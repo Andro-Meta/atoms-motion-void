@@ -241,7 +241,7 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
 
     /** Every 200 ms while playing: turn music down, or fade out and jump over it, as the Sound menu says. */
     final Runnable soundTick = new Runnable() { public void run() {
-        try { if (playing()) follow(); } catch (Exception ignored) {}
+        try { if (playing()) follow(); } catch (Exception x) { android.util.Log.w("amvsound", "follow failed", x); }   // never silently: a failure here means no skips
         ui.postDelayed(this, 200);
     } };
 
@@ -263,7 +263,7 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
             // only when playback runs into the skip by itself: a jump you make into a song is left alone
             // skip whenever playback is inside a skippable stretch (also when you resume there or switch the setting on
             // mid-song), unless you jumped into this stretch yourself
-            if (skip && t >= from && t < to - 2 && !(userSeek >= a - 2 && userSeek < z) && System.currentTimeMillis() > settle) { android.util.Log.i("amvsound", "skip " + now().id + " " + t + " -> " + to); jumpTo = to; fading = 5; return; }
+            if (skip && t >= from && t < to - 2 && !(userSeek >= 0 && userSeek >= a - 2 && userSeek < z) && System.currentTimeMillis() > settle) { android.util.Log.i("amvsound", "skip " + now().id + " " + t + " -> " + to); jumpTo = to; fading = 5; return; }
             if (t >= a - 2 && t < z) target = base * (float) Math.pow(10, -r.optDouble(6, 0) / 20);   // 2 s early, to meet a loud start
         }
         vol += (target - vol) * (target < vol ? 0.35f : 0.15f);   // down in about a second, back up in about two
