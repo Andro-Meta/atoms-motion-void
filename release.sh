@@ -7,6 +7,7 @@
 set -e
 cd "$(dirname "$0")"
 read CODE NAME < version.txt
+(cd research && python bundle_wiki.py)   # the wiki inside the app, from research/wiki (also checks its script parses)
 bash build.sh
 cp AtomsMotionVoid.apk "out/AtomsMotionVoid-$CODE.apk"
 gh release create "v$NAME" "out/AtomsMotionVoid-$CODE.apk" --repo Andro-Meta/atoms-motion-void --title "Version $NAME" --notes-file release-notes.md

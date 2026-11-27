@@ -25,9 +25,9 @@ MAP = [
     ("mrs-ladys-farm", 150, 430), ("antigone-hall", 500, 345), ("barnaby-james-book-store", 530, 372), ("the-lemon-barbershop", 548, 410),
     ("lemon-park", 618, 440), ("the-town-square", 705, 400), ("lemon-post-office", 770, 362), ("old-town-hall", 655, 340),
     ("lemon-library", 790, 440), ("lemon-cafe", 575, 470), ("the-territot", 455, 410), ("the-food-hangar", 410, 455),
-    ("lemon-train-depot", 690, 472), ("the-trestle", 835, 528), ("the-crutch-mill", 250, 535), ("grassell-family-field", 370, 505),
+    ("lemon-train-depot", 690, 472), ("the-trestle", 835, 528), ("the-crutch-mill", 250, 535), ("grassell-family-field", 370, 570),
     ("allen-woods", 320, 640), ("rammage-road", 845, 640), ("lemon-falls", 900, 600), ("the-blue-house-on-the-hill", 775, 300),
-    ("glister-hall", 905, 300), ("goose-hollow", 115, 650), ("bradleton-fair", 955, 455), ("st-patricks", 715, 540),
+    ("glister-hall", 905, 300), ("goose-hollow", 115, 650), ("bradleton-fair", 955, 455), ("st-patricks", 742, 572),
 ]
 
 # kind (pin colour and icon, filter) and rank (1 = always labelled, 2 = from a little zoom, 3 = when zoomed in)
@@ -74,7 +74,7 @@ GHOSTS = {"world": [("westbrook", 20, -78, "Or here? In AMV 22 Mr. Grave says he
 CITY = [   # 1000 x 700: Windsor Street across the middle, the river and boardwalk on the right
     ("windsor-street", 120, 330, "town", 1), ("claridge-house", 240, 312, "home", 2), ("the-white-cliffs", 700, 312, "home", 1),
     ("the-pontiac-vindago-theatre", 500, 290, "town", 1), ("gresham-park", 500, 450, "nature", 1), ("the-william-pines", 500, 590, "home", 1),
-    ("183-hollowing", 330, 625, "home", 3), ("the-alley", 300, 455, "town", 2), ("bransons-office", 865, 215, "town", 2),
+    ("183-hollowing", 330, 625, "home", 3), ("the-alley", 300, 455, "town", 2), ("bransons-office", 815, 215, "town", 2),
     ("the-palisades", 760, 150, "home", 3), ("st-james-hospital", 150, 520, "town", 2), ("lake-regent", 115, 110, "water", 1),
 ]
 BOYHOOD = [   # 1000 x 700: Washington Street, the creek behind it, the woods beyond, the school to the west

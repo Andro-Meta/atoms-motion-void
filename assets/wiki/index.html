@@ -222,8 +222,7 @@ body.mapopen { overflow:hidden; }
 .mapwrap svg { transform-origin:0 0; overflow:visible; will-change:transform; }
 .mapwrap, .mapwrap svg { touch-action:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }   /* the map handles every touch itself; without this the WebView takes the drag as a page scroll and cancels it */
 .ml { font:600 15px var(--mono); fill:var(--map-ink); letter-spacing:.14em; paint-order:stroke; stroke:var(--map-land); stroke-width:4px; opacity:.85; }
-.ml { transition:opacity .3s; } .near .ml.town, .near .ml.small:not(.street), .vnear .ml { opacity:0 !important; pointer-events:none; }
-.terrain path, .terrain ellipse, .terrain circle, .terrain rect { vector-effect:non-scaling-stroke; }
+.ml { transition:opacity .3s; } .near .compass, .near .ml.town, .near .ml.small:not(.street), .vnear .ml { opacity:0 !important; pointer-events:none; }
 .ml.big { font-size:22px; letter-spacing:.3em; cursor:pointer; } .ml.town { font:400 44px var(--type); letter-spacing:.35em; opacity:.55; cursor:pointer; } .ml.small { font-size:12px; letter-spacing:.08em; font-weight:500; }
 textPath[data-pin] { cursor:pointer; }
 .pin { cursor:pointer; outline:none; }
@@ -868,7 +867,7 @@ const ART = {
       <text class="ml small" x="1030" y="478" text-anchor="end">to Bradleton →</text>
       ${compass(70, 75)}</g>${vignette(1000, 760)}`,
   city: () => { const H = [200, 330, 640], V = [200, 360, 640, 800], r = rng(5), cells = [];
-    for (let x = 210; x < 860; x += 38) for (let y = 160; y < 690; y += 34) if (!(x > 410 && x < 590 && y > 370 && y < 530) && r() > .3) cells.push([x, y]);
+    for (let x = 210; x < 820; x += 38) for (let y = 160; y < 690; y += 34) if (!(x > 410 && x < 590 && y > 370 && y < 530) && r() > .3) cells.push([x, y]);
     return `${ground("var(--map-land)", 1000, 700)}<g class="terrain">
       ${trees(140, 120, 130, 90, 50, 17)}<ellipse cx="115" cy="110" rx="70" ry="40" fill="var(--map-water)" stroke="var(--map-water-line)" stroke-width="2"/>
       <path d="M905 -40 C 880 200, 940 400, 900 760" fill="none" stroke="var(--map-water)" stroke-width="90"/><path d="M858 -40 C 833 200, 893 400, 853 760" fill="none" stroke="var(--map-road)" stroke-width="6" stroke-dasharray="3 3"/>
@@ -988,6 +987,8 @@ function closeViewer() { const el = $("#mapfull"); if (el) { el.hidden = true; e
 function initMap(m) {
   const svg = $("#mapsvg"), wrap = $("#mapwrap"); if (!svg) return;
   const W = m.w, H = m.h, phone = innerWidth < 720;
+  // thin outlines (coasts, contours) keep their width on screen; thick strokes are the land itself (rivers, roads) and scale with it
+  for (const el of svg.querySelectorAll(".terrain path, .terrain ellipse, .terrain circle, .terrain rect")) if (parseFloat(el.getAttribute("stroke-width") || "1") <= 3) el.style.vectorEffect = "non-scaling-stroke";
   const S = MAP = { m, svg, wrap, vb: null, ptrs: new Map(), moved: 0, filter: "all", sel: null, anim: 0, tour: null };
   const aspect = () => wrap.clientHeight / wrap.clientWidth;
   const clamp = v => { const w = Math.max(W * .14, Math.min(W * 1.25, v.w)), h = w * aspect();

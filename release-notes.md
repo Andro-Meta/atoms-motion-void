@@ -1,3 +1,4 @@
-**What's new in 1.5.1**
+**What's new in 1.5.2**
 
-- "Check for updates" (at the bottom of the episode list) now always answers with a message: you're up to date, or the update, or why it couldn't check. It also lets you turn automatic checks on or off.
+- **Maps:** rivers and roads now keep their true size as you zoom. Zoomed out, the river in the City no longer floods the houses, and places that were drawn in the water (Branson's office, St. Patrick's, the Grassell family field) are back on dry land.
+- The compass and small lettering fade when you zoom in close, and the City's blocks stop at the boardwalk.
