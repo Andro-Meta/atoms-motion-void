@@ -99,6 +99,7 @@ public final class MainActivity extends Activity {
     ScrollView pPage; LinearLayout pStick, pGuide, pCtl; ImageView pStickArt; TextView pStickTitle, pStickTime, pStickPlay;
     org.json.JSONObject guide; String guideFor = "";
     LinearLayout readCard; TextView readText, readAt, pPremise, pPremiseK; String readKey = "";
+    Episode pEp; TextView pMusicK;   // the show the player is showing: its buttons act on this even if the playback service has been stopped
     FrameLayout wiki;
     android.webkit.WebView wikiView;
     java.util.Map<String, List<String[]>> music;   // episode id -> [artist, song] (song may be null)
@@ -960,7 +961,7 @@ public final class MainActivity extends Activity {
         pPlay.setGravity(Gravity.CENTER);
         pPlay.setBackground(round(ACCENT, dp(40)));
         pPlay.setElevation(dp(6));
-        pPlay.setOnClickListener(v -> svc(PlayerService::toggle));
+        pPlay.setOnClickListener(v -> playPause());
         ctl.addView(pPlay, new LinearLayout.LayoutParams(dp(78), dp(78)));
         ctl.addView(fit(button("30↻", 17, v -> svc(s -> s.seekBy(30))), 10, 17), new LinearLayout.LayoutParams(0, dp(64), 1));
         ctl.addView(fit(button("⏭", 26, v -> svc(s -> s.skip(1))), 12, 26), new LinearLayout.LayoutParams(0, dp(64), 1));
@@ -997,7 +998,7 @@ public final class MainActivity extends Activity {
         readText.setTypeface(Typeface.SERIF);
         readText.setLineSpacing(0, 1.3f);
         readText.setMaxLines(7);
-        readText.setMinLines(5);   // a steady height, so the page below doesn't jump between short and long paragraphs
+        readText.setMinLines(7);   // a steady height (the text after the current phrase fills it), so the page never jumps
         readText.setEllipsize(TextUtils.TruncateAt.END);
         readText.setPadding(0, dp(10), 0, 0);
         readCard.addView(readText);
@@ -1021,6 +1022,7 @@ public final class MainActivity extends Activity {
 
         LinearLayout more = column();
         pNext = text(13, DIM);
+        pNext.setOnClickListener(v -> svc(sv -> sv.skip(1)));
         pNext.setPadding(0, dp(16), 0, 0);
         oneLine(pNext);
         more.addView(pNext);
@@ -1037,15 +1039,17 @@ public final class MainActivity extends Activity {
         more.addView(pDesc);
         pGuide = column();   // the story it belongs to, and the people, places and maps in it (filled per episode)
         more.addView(pGuide);
-        pMusic = text(14, DIM);
-        pMusic.setLineSpacing(0, 1.3f);
-        pMusic.setPadding(0, dp(4), 0, dp(6));
+        pMusicK = kicker("MUSIC");   // the same section label as the rest of the player
+        more.addView(pMusicK);
+        pMusic = text(15, DIM);
+        pMusic.setLineSpacing(0, 1.35f);
+        pMusic.setPadding(dp(2), 0, 0, dp(6));
         more.addView(pMusic);
         pWiki = text(14, ACCENT);
         pWiki.setTypeface(Typeface.DEFAULT_BOLD);
         pWiki.setPadding(0, dp(10), 0, dp(24));
         pWiki.setText("\u2630  About this episode in the wiki  \u203a");
-        pWiki.setOnClickListener(v -> { PlayerService s = PlayerService.current; if (s != null && s.now() != null) openWiki(s.now().id.replace(":", "-")); });
+        pWiki.setOnClickListener(v -> { Episode e = shownEp(); if (e != null) openWiki(e.id.replace(":", "-")); });
         more.addView(pWiki);
         c.addView(more);
         final View tail = new View(this);   // room to scroll until the controls pin, however short the page below them
@@ -1075,7 +1079,7 @@ public final class MainActivity extends Activity {
         pStickPlay = text(18, Color.WHITE);
         pStickPlay.setGravity(Gravity.CENTER);
         pStickPlay.setBackground(round(ACCENT, dp(23)));
-        pStickPlay.setOnClickListener(v -> svc(PlayerService::toggle));
+        pStickPlay.setOnClickListener(v -> playPause());
         LinearLayout.LayoutParams spl = new LinearLayout.LayoutParams(dp(46), dp(46));
         spl.setMargins(dp(2), 0, dp(2), 0);
         pStick.addView(pStickPlay, spl);
@@ -1140,6 +1144,13 @@ public final class MainActivity extends Activity {
             if (a0 > 0) b.setSpan(new android.text.style.ForegroundColorSpan(DIM), 0, a0, 0);
             b.setSpan(new android.text.style.BackgroundColorSpan(0x33C8553D), a0, Math.min(b.length(), a1), 0);
             if (a1 < b.length()) b.setSpan(new android.text.style.ForegroundColorSpan(0xFFCFC6BC), a1, b.length(), 0);
+        }
+        for (int n = i + 1; n < sText.size() && b.length() < 420; n++) {   // what comes next, dimmed, so the card is never half empty
+            int a0 = b.length();
+            String nx = sText.get(n);
+            b.append(nx.startsWith("\u266a") ? "\n" : " ").append(nx);
+            b.setSpan(new android.text.style.ForegroundColorSpan(0xFF6F645B), a0, b.length(), 0);
+            if (nx.startsWith("\u266a")) b.setSpan(new android.text.style.StyleSpan(Typeface.ITALIC), a0, b.length(), 0);
         }
         readText.setText(b);
     }
@@ -1210,10 +1221,27 @@ public final class MainActivity extends Activity {
         entityRow(box, "ON THE MAP", maps, true);
         pGuide.addView(kicker("IN THIS EPISODE"));
         if (heard(e)) { pGuide.addView(box); return; }
-        TextView reveal = text(14, FG);   // not heard yet: the names could give things away, so they wait for a tap
-        reveal.setPadding(dp(14), dp(12), dp(14), dp(12));
-        reveal.setBackground(outline(LINE));
-        reveal.setText(count + " people, places and things in the wiki  ·  Show (may spoil)");
+        LinearLayout reveal = new LinearLayout(this);   // not heard yet: the names could give things away, so they wait for a tap
+        reveal.setGravity(Gravity.CENTER_VERTICAL);
+        reveal.setPadding(dp(16), dp(12), dp(12), dp(12));
+        reveal.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x22FFFFFF), round(0x14FFFFFF, dp(16)), null));
+        LinearLayout rt = column();
+        TextView r1 = text(15, FG);
+        r1.setTypeface(Typeface.DEFAULT_BOLD);
+        r1.setText(count + (count == 1 ? " page" : " pages") + " in the wiki");
+        TextView r2 = text(13, DIM);
+        r2.setText("People, places and things. Hidden until you've heard it, in case they give something away.");
+        r2.setPadding(0, dp(2), dp(8), 0);
+        rt.addView(r1); rt.addView(r2);
+        reveal.addView(rt, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView pill = text(14, Color.WHITE);
+        pill.setTypeface(Typeface.DEFAULT_BOLD);
+        pill.setText("Show");
+        pill.setGravity(Gravity.CENTER);
+        pill.setPadding(dp(16), 0, dp(16), 0);
+        pill.setBackground(round(ACCENT, dp(18)));
+        reveal.addView(pill, new LinearLayout.LayoutParams(-2, dp(36)));
+        reveal.setContentDescription(count + " wiki pages for this episode, hidden in case of spoilers. Tap to show.");
         reveal.setOnClickListener(v -> { int at = pGuide.indexOfChild(v); pGuide.removeView(v); pGuide.addView(box, at); });
         pGuide.addView(reveal);
     }
@@ -1717,7 +1745,7 @@ public final class MainActivity extends Activity {
         TextView foot = sFoot = text(12, DIM);
         foot.setPadding(dp(24), dp(16), dp(24), dp(16));
         foot.setLineSpacing(0, 1.3f);
-        foot.setOnClickListener(v -> { PlayerService s = PlayerService.current; if (s != null && s.now() != null && Fixer.open(this, s.now().id) > 0) fixer.show(s.now().id); });
+        foot.setOnClickListener(v -> { Episode e = shownEp(); if (e != null && Fixer.open(this, e.id) > 0) fixer.show(e.id); });
         sList.addFooterView(foot, null, true);
         sAdapter = new BaseAdapter() {
             public int getCount() { return sText.size(); }
@@ -1782,10 +1810,11 @@ public final class MainActivity extends Activity {
     }
 
     void openScript() {
-        PlayerService s = PlayerService.current;
-        if (s == null || s.now() == null || !loadScript(s.now())) return;
-        sTitle.setText(s.now().label());
-        int gaps = Fixer.open(this, s.now().id);
+        Episode now = shownEp();
+        if (now == null) return;
+        if (!loadScript(now)) { toast("There's no script for this show yet."); return; }
+        sTitle.setText(now.label());
+        int gaps = Fixer.open(this, now.id);
         android.text.SpannableStringBuilder fb = new android.text.SpannableStringBuilder("Transcribed from the audio, so a few words may be off. Tap a paragraph to listen from there.");
         if (gaps > 0) {
             fb.append("\n\n");
@@ -1857,6 +1886,20 @@ public final class MainActivity extends Activity {
     }
 
     void openPlayer() { player.setVisibility(View.VISIBLE); refresh(); }
+
+    /** The show on screen: the service's, else the one the player last showed. */
+    Episode shownEp() { PlayerService s = PlayerService.current; return s != null && s.now() != null ? s.now() : pEp; }
+
+    /** Play or pause; if the service has nothing loaded (Android stopped it while paused), carry on with the show on screen. */
+    void playPause() {
+        PlayerService s = PlayerService.current;
+        if (s != null && s.now() != null) { s.toggle(); return; }
+        Episode e = pEp;
+        if (e == null) return;
+        final List<Episode> q = new ArrayList<>(e.special ? specials : episodes);
+        if (!q.contains(e)) q.add(e);
+        svc(sv -> sv.play(q, q.indexOf(e)));
+    }
     void closePlayer() { player.setVisibility(View.GONE); refresh(); }
 
     @Override public void onBackPressed() {
@@ -1898,6 +1941,7 @@ public final class MainActivity extends Activity {
         contMore.setContentDescription(unf.size() + " unfinished episodes. Resume one, or clear it back to the start.");
         contMore.setVisibility(unf.isEmpty() ? View.GONE : View.VISIBLE);
         if (e != null) {
+            pEp = e;
             boolean on = s.playing();
             int d = s.dur(), p = s.pos();
             miniTitle.setText(e.label());
@@ -1916,19 +1960,17 @@ public final class MainActivity extends Activity {
             pStickPlay.setContentDescription(on ? "Pause" : "Play");
             images.show(pStickArt, e.art, dp(42));
             List<String[]> songs = songsFor(e);
+            pMusicK.setVisibility(songs.isEmpty() ? View.GONE : View.VISIBLE);
             if (songs.isEmpty()) pMusic.setVisibility(View.GONE);
             else {
                 android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
-                int h = b.length(); b.append("MUSIC\n");
-                b.setSpan(new android.text.style.ForegroundColorSpan(ACCENT), h, b.length(), 0);
-                b.setSpan(new android.text.style.RelativeSizeSpan(0.8f), h, b.length(), 0);
-                b.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), h, b.length(), 0);
                 for (String[] t : songs) {
                     int a0 = b.length(); b.append(t[0]);
                     b.setSpan(new android.text.style.ForegroundColorSpan(FG), a0, b.length(), 0);
                     if (t[1] != null) { b.append("  \u2013  "); int s0 = b.length(); b.append(t[1]); b.setSpan(new android.text.style.StyleSpan(Typeface.ITALIC), s0, b.length(), 0); }
                     b.append("\n");
                 }
+                while (b.length() > 0 && b.charAt(b.length() - 1) == '\n') b.delete(b.length() - 1, b.length());
                 pMusic.setText(b);
                 pMusic.setVisibility(View.VISIBLE);
             }

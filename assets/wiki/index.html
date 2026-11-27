@@ -726,7 +726,7 @@ function soFar(p) {   // the beats you've heard that this page is part of: a who
   return `<section class="sofar"><div class="ring" style="--p:${pct}"><b>${heard.length}/${eps.length}<br>heard</b></div><div><h3>${heard.length ? "Story so far" : "Not met yet"}</h3>
     <p class="dimtxt" style="margin:0 0 8px">${heard.length ? `From the ${heard.length} episode${heard.length > 1 ? "s" : ""} you've heard${spoil ? ", plus the rest (spoilers are on)" : ""}. Tap ▶ to hear the moment.` : ""}</p>
     ${body}
-    <p class="note">${next ? `Up next: ${playLink(next, null, shortEp(next) + (D.byId[next].n != null ? " · " + D.byId[next].title : ""))} · ${eps.length - heard.length} more to come` : "You've heard every episode " + (p.type === "story" ? "of this story." : "they're in.")}</p></div></section>`;
+    <p class="note">${next ? `Up next: ${playLink(next, null, shortEp(next) + (D.byId[next].n != null ? " · " + D.byId[next].title : ""))}${eps.length - heard.length > 1 ? ` · then ${eps.length - heard.length - 1} more` : ""}` : "You've heard every episode " + (p.type === "story" ? "of this story." : "they're in.")}</p></div></section>`;
 }
 
 /* ---- 3. connections web ---- */

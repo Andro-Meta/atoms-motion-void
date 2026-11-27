@@ -68,8 +68,8 @@ def player_guide(data):
             ps = parts.get(a, [])
             st.append({"id": p["id"], "name": p["name"], "premise": p.get("premise") or "", "part": ps.index(ep) + 1 if ep in ps else 0, "of": len(ps)})
         for p in data["pages"]:   # a story page that lists this show without the app's arc naming it (Captain Atomic in the Stalwarts)
-            if p["type"] == "story" and ep in p.get("episodes", []) and all(x["id"] != p["id"] for x in st) and len(p["episodes"]) < 12:
-                st.append({"id": p["id"], "name": p["name"], "premise": p.get("premise") or "", "part": 0, "of": 0})
+            if (e["n"] is None or len(p.get("episodes", [])) <= 2) and p["type"] == "story" and ep in p.get("episodes", []) and all(x["id"] != p["id"] for x in st) and len(p["episodes"]) < 12:   # specials only: a numbered episode's story pages also list setup and echoes
+                st.append({"id": p["id"], "name": p["name"], "premise": (p.get("premise") or "") if len(p.get("episodes", [])) > 1 else "", "part": 0, "of": 0})   # a one-show story: its premise would repeat the show's own
         g = group_page.get(norm(e.get("group", "")))
         if g and all(x["id"] != g["id"] for x in st):
             st.append({"id": g["id"], "name": g["name"], "premise": g.get("premise") or "", "part": 0, "of": 0})
