@@ -1,0 +1,24 @@
+"""The browser version: docs/ (published by GitHub Pages) = web/index.html (the player) + the app's wiki, scripts and
+episode list, and out/AtomsMotionVoid-web.zip, the same folder to unzip and open (index.html) with no server.
+Run from amv-app:  python research/make_web.py"""
+import json, os, shutil
+HERE = os.path.dirname(os.path.abspath(__file__)); APP = os.path.join(HERE, ".."); DOCS = os.path.join(APP, "docs")
+
+def main():
+    for d in ("wiki", "scripts"):
+        shutil.rmtree(os.path.join(DOCS, d), ignore_errors=True)
+        shutil.copytree(os.path.join(APP, "assets", d), os.path.join(DOCS, d))
+    shutil.copyfile(os.path.join(APP, "web", "index.html"), os.path.join(DOCS, "index.html"))
+    shutil.copyfile(os.path.join(APP, "assets", "episodes.json"), os.path.join(DOCS, "episodes.json"))
+    shutil.copyfile(os.path.join(APP, "icon-512.png"), os.path.join(DOCS, "icon.png"))
+    s = open(os.path.join(APP, "assets", "wiki", "data.js"), encoding="utf-8").read()
+    arcs = json.loads(s[s.index("{"):s.rindex("}") + 1])["arcs"]
+    arcs = [{"name": a["name"], "parts": [p.replace("amv-", "amv:", 1) for p in a["parts"]]} for a in arcs]
+    json.dump(arcs, open(os.path.join(DOCS, "arcs.json"), "w", encoding="utf-8"))
+    json.dump({"name": "Atoms, Motion & the Void", "short_name": "AMV", "start_url": ".", "display": "standalone", "background_color": "#14110f",
+               "theme_color": "#14110f", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}, open(os.path.join(DOCS, "manifest.json"), "w"))
+    open(os.path.join(DOCS, ".nojekyll"), "w").close()   # serve folders as they are
+    print("docs/: the web version")
+
+if __name__ == "__main__":
+    main()

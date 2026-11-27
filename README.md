@@ -49,6 +49,13 @@ An unofficial Android app for Sean Hurley's podcast *Atoms, Motion & the Void*, 
 
 Sherwin keeps secrets, and so does the app. Some of them only turn up at the right hour, or once you've heard enough.
 
+## In a browser
+
+No install: open **[andro-meta.github.io/atoms-motion-void](https://andro-meta.github.io/atoms-motion-void/)** on any phone or computer. On a phone,
+"Add to Home Screen" makes it open like an app. It has the player with the read-along card, your place and what you've
+heard (kept in that browser), and the whole wiki. AMV 19–37, the Old Numbers and Captain Atomic are only on
+atomsmotion.com, which a secure web page can't play inside itself, so those open in their own tab.
+
 ## Install
 
 Download the latest `AtomsMotionVoid-<n>.apk` from [Releases](https://github.com/Andro-Meta/atoms-motion-void/releases/latest)

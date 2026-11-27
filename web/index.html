@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Atoms, Motion &amp; the Void</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root { --bg:#14110f; --card:#221d1a; --line:#3a322d; --fg:#f2ede6; --dim:#a79c92; --acc:#c8553d; --pill:#f0a08c; --past:#7a6f66; --next:#b3a89e; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; background:var(--bg); color:var(--fg); font:16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+a { color:var(--pill); }
+.serif { font-family:Georgia, "Noto Serif", serif; }
+#views { position:fixed; inset:0 0 64px 0; }
+.view { position:absolute; inset:0; overflow-y:auto; display:none; }
+.view.on { display:block; }
+#wiki { border:0; width:100%; height:100%; display:block; background:var(--bg); }
+.wrap { max-width:720px; margin:0 auto; padding:0 16px 120px; }
+.hero { padding:42px 4px 8px; }
+.hero h1 { font:700 2.4rem/1.1 Georgia, serif; margin:0 0 8px; }
+.hero p { margin:0; color:var(--dim); }
+.card { background:var(--card); border-radius:18px; }
+#cont { display:flex; gap:14px; align-items:center; padding:14px; margin:18px 0 10px; cursor:pointer; }
+#cont img, .row img, #pArt { background:var(--line); object-fit:cover; }
+#cont img { width:64px; height:64px; border-radius:10px; flex:none; }
+.k { font-size:.72rem; letter-spacing:.14em; font-weight:700; color:var(--acc); }
+.t { font-weight:700; }
+.d { color:var(--dim); font-size:.9rem; }
+.big { width:52px; height:52px; border-radius:50%; background:var(--acc); color:#fff; font-size:1.3rem; flex:none; }
+.tabs { display:flex; background:var(--card); border-radius:22px; padding:4px; margin:10px 0 14px; }
+.tabs button { flex:1; padding:9px; border-radius:18px; font-weight:700; color:var(--dim); }
+.tabs button.on { background:var(--acc); color:#fff; }
+details.sec { margin:0 0 10px; }
+details.sec summary { list-style:none; padding:14px 18px; cursor:pointer; display:flex; align-items:center; gap:10px; }
+details.sec summary::-webkit-details-marker { display:none; }
+details.sec summary b { font:700 1.2rem Georgia, serif; display:block; }
+details.sec summary::after { content:"\203A"; font-size:1.6rem; color:var(--dim); margin-left:auto; transition:transform .2s; }
+details.sec[open] summary::after { transform:rotate(90deg); color:var(--pill); }
+.row { display:flex; gap:12px; align-items:center; padding:9px 12px; }
+.row img { width:58px; height:58px; border-radius:9px; flex:none; }
+.row .m { flex:1; min-width:0; }
+.row .d { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.row.heard .t { color:var(--dim); }
+.row.heard .t::before { content:"\2713  "; color:var(--acc); }
+.row.now { background:#2c2521; border-radius:12px; }
+.pl { width:42px; height:42px; border-radius:50%; border:1.5px solid var(--line); flex:none; }
+.ext { font-size:.75rem; color:var(--dim); }
+.foot { text-align:center; color:var(--dim); font-size:.85rem; padding:24px 0; }
+.foot a { display:inline-block; border:1.5px solid var(--line); border-radius:20px; padding:7px 14px; margin:6px 4px; text-decoration:none; font-weight:700; }
+nav { position:fixed; left:0; right:0; bottom:0; height:64px; display:flex; background:#1b1714; border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+nav button { flex:1; color:var(--dim); font-size:.78rem; font-weight:700; }
+nav button span { display:block; font-size:1.25rem; line-height:1.2; }
+nav button.on { color:var(--fg); }
+#mini { position:fixed; left:10px; right:10px; bottom:72px; display:none; align-items:center; gap:12px; padding:9px 12px; z-index:5; box-shadow:0 6px 24px #0008; cursor:pointer; }
+#mini img { width:42px; height:42px; border-radius:8px; }
+#mini .m { flex:1; min-width:0; }
+#mini .t { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#player { position:fixed; inset:0; background:var(--bg); z-index:10; overflow-y:auto; display:none; }
+#player .wrap { padding-top:14px; }
+.top { display:flex; align-items:center; gap:8px; }
+.top .k { flex:1; color:var(--dim); }
+.chip { border:1.5px solid var(--line); border-radius:20px; padding:6px 12px; font-weight:700; }
+.ph { display:flex; gap:16px; align-items:center; margin:16px 0; }
+#pArt { width:120px; height:120px; border-radius:14px; flex:none; }
+#pTitle { font:700 1.45rem/1.2 Georgia, serif; }
+input[type=range] { width:100%; accent-color:var(--acc); }
+.times { display:flex; justify-content:space-between; color:var(--dim); font-size:.85rem; }
+.ctl { display:flex; align-items:center; justify-content:space-around; margin:10px 0 18px; font-size:1.2rem; }
+.ctl .big { width:76px; height:76px; font-size:1.8rem; }
+#ra { padding:14px 18px 16px; margin-bottom:16px; }
+#ra .h { display:flex; gap:10px; align-items:baseline; }
+#ra .h .d { flex:1; }
+#raWin { height:calc(1.3em * 7); overflow:hidden; font:18px/1.3 Georgia, serif; margin-top:10px; position:relative;
+  -webkit-mask-image:linear-gradient(transparent, #000 1.1em, #000 calc(100% - 1.4em), transparent); mask-image:linear-gradient(transparent, #000 1.1em, #000 calc(100% - 1.4em), transparent); }
+#raCol p { margin:0 0 .35em; color:var(--next); }
+#raCol p.past { color:var(--past); }
+#raCol .past { color:var(--past); }
+#raCol .now { color:#f7f2ec; background:#c8553d38; border-radius:3px; }
+#raCol p.song { font-style:italic; }
+#raCol { padding-bottom:calc(1.3em * 5); }
+.note { color:var(--dim); font-size:.9rem; }
+</style>
+</head>
+<body>
+<div id="views">
+  <div class="view on" id="v-listen"><div class="wrap">
+    <div class="hero"><h1>Atoms, Motion<br>&amp; the Void</h1><p id="counts">Sherwin Sleeves</p></div>
+    <div id="cont" class="card" hidden></div>
+    <div class="tabs"><button class="on" data-t="0">Episodes</button><button data-t="1">Specials</button></div>
+    <div id="list"></div>
+    <div class="foot">The show and its world belong to Sean Hurley.<br>
+      <a href="http://www.atomsmotion.com/" target="_blank" rel="noopener">atomsmotion.com &#8599;</a><a href="https://radioghost.com/" target="_blank" rel="noopener">radioghost.com &#8599;</a><br>
+      <span>A fan-made player. On Android? <a href="https://github.com/Andro-Meta/atoms-motion-void/releases/latest" target="_blank" rel="noopener" style="border:0;padding:0;margin:0">Get the app</a>.</span></div>
+  </div></div>
+  <div class="view" id="v-wiki"><iframe id="wiki" title="The Sherwin Sleeves Notebooks"></iframe></div>
+</div>
+<div id="mini" class="card"><img alt=""><div class="m"><div class="t"></div><div class="d"></div></div><button class="big" style="width:44px;height:44px;font-size:1rem" id="mPlay">&#9654;</button></div>
+<nav><button class="on" data-v="listen"><span>&#9835;</span>Listen</button><button data-v="wiki" data-h=""><span>&#9776;</span>Wiki</button><button data-v="wiki" data-h="wander"><span>&#9861;</span>Wander</button><button data-v="wiki" data-h="map"><span>&#9906;</span>Map</button></nav>
+<div id="player"><div class="wrap">
+  <div class="top"><button class="chip" id="pClose" aria-label="Close player">&#8964;</button><div class="k">NOW PLAYING</div><button class="chip" id="pSpeed">1&times;</button></div>
+  <div class="ph"><img id="pArt" alt=""><div><div id="pTitle"></div><div class="d" id="pSub"></div></div></div>
+  <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position">
+  <div class="times"><span id="tNow">0:00</span><span id="tLeft">-0:00</span></div>
+  <div class="ctl"><button id="back" aria-label="Back 15 seconds">&#8634; 15</button><button class="big" id="pPlay" aria-label="Play">&#9654;</button><button id="fwd" aria-label="Forward 30 seconds">30 &#8635;</button></div>
+  <div id="ra" class="card" hidden><div class="h"><span class="k">READ ALONG</span><span class="d" id="raAt"></span><a href="#" id="raWiki">Wiki &#8599;</a></div><div id="raWin"><div id="raCol"></div></div></div>
+  <p class="note" id="pDesc"></p>
+</div></div>
+<audio id="au" preload="metadata"></audio>
+<script>
+"use strict";
+const $ = s => document.querySelector(s), au = $("#au");
+const store = { get(k, d) { try { const v = localStorage.getItem("amv." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem("amv." + k, JSON.stringify(v)); } catch (e) {} } };
+const clock = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, "0"); return h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${m}:${x}`; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const SECURE = location.protocol === "https:";
+// ponytail: an https page can't play http audio, so shows only on atomsmotion.com (http) open in their own tab; the local copy plays them all
+const inline = e => !(SECURE && e.audio.startsWith("http:"));
+let EPS = [], SHOW_ART = "", ARCS = [], OFFSETS = { _default: -300 }, cur = null, tab = 0;
+const heard = new Set(store.get("heard", []));
+const label = e => e.n != null ? `AMV ${e.n}: ${e.title}` : e.title;
+const art = e => (SECURE && (e.art || "").startsWith("http:")) || !e.art ? SHOW_ART : e.art;
+
+/* ---------- list: the serials as folds, as in the app ---------- */
+const SERIALS = ["The First Account", "The Fingerprints of the Fallen Down", "Night Stories", "The Bellwether Dispatch", "The Old Numbers", "One Fell Swoop", "Unputdownable"];
+const BESIDE = { "amv:captainatomic": "amv:45" };
+function serialOf(e) { return ARCS.find(a => SERIALS.includes(a.name) && a.parts.includes(e.id)); }
+function section(e) {
+  const a = serialOf(e); if (a) return a.name;
+  if (BESIDE[e.id]) return section(EPS.find(x => x.id === BESIDE[e.id]));
+  if (e.special) return "Stand-alone specials";
+  return e.n <= 3 ? "Before the First Account" : e.n <= 48 ? "The Second Account" : "Later episodes";
+}
+const homeTab = e => { if (BESIDE[e.id]) return 0; const a = serialOf(e); return (a ? EPS.find(x => x.id === a.parts[0]) : e).special ? 1 : 0; };
+function groups(t) {
+  const g = new Map();
+  for (const e of EPS.filter(e => e.special === (t === 1))) {
+    if (BESIDE[e.id]) continue;
+    const a = serialOf(e);
+    if (a) { if (homeTab(e) === t && !g.has(a.name)) g.set(a.name, a.parts.map(id => EPS.find(x => x.id === id)).filter(Boolean)); continue; }
+    const k = section(e); if (!g.has(k)) g.set(k, []); g.get(k).push(e);
+    if (t === 0) for (const x of EPS) if (BESIDE[x.id] === e.id) g.get(k).push(x);
+  }
+  const one = g.get("Stand-alone specials"); if (one) { g.delete("Stand-alone specials"); g.set("Stand-alone specials", one); }
+  return g;
+}
+const next = () => {   // Continue: the last one if unfinished, else the first not heard
+  const last = EPS.find(e => e.id === store.get("last"));
+  if (last && !heard.has(last.id) && store.get("pos:" + last.id, 0) > 0) return last;
+  return EPS.find(e => !e.special && !heard.has(e.id)) || EPS[0];
+};
+function render() {
+  const n = next(), pos = store.get("pos:" + n.id, 0);
+  const c = $("#cont"); c.hidden = false;
+  c.innerHTML = `<img src="${esc(art(n))}" alt=""><div style="flex:1;min-width:0"><div class="k">${pos > 0 ? "CONTINUE LISTENING" : "UP NEXT"}</div><div class="t">${esc(label(n))}</div><div class="d">${pos > 0 ? clock((n.dur || 0) - pos) + " left" : clock(n.dur || 0)}</div></div><button class="big" aria-label="Play">&#9654;</button>`;
+  c.onclick = () => play(n);
+  let html = "";
+  for (const [name, eps] of groups(tab)) {
+    const h = eps.filter(e => heard.has(e.id)).length, open = eps.some(e => e === n || (cur && e.id === cur.id));
+    html += `<details class="sec card"${open ? " open" : ""}><summary><div><b>${esc(name)}</b><span class="d">${eps.length} ${eps.length === 1 ? "show" : "shows"} &middot; ${h === eps.length ? "all heard &#10003;" : h + " heard"}</span></div></summary>`;
+    for (const e of eps) html += `<div class="row${heard.has(e.id) ? " heard" : ""}${cur && cur.id === e.id ? " now" : ""}" data-id="${esc(e.id)}"><img loading="lazy" src="${esc(art(e))}" alt=""><div class="m"><div class="t">${esc(label(e))}</div><div class="d">${clock(e.dur || 0)}${inline(e) ? "" : ' <span class="ext">&middot; opens on atomsmotion.com</span>'}</div><div class="d">${esc(e.desc || "")}</div></div><button class="pl" aria-label="Play">&#9654;</button></div>`;
+    html += `</details>`;
+  }
+  $("#list").innerHTML = html;
+}
+$("#list").onclick = ev => { const r = ev.target.closest(".row"); if (r) play(EPS.find(e => e.id === r.dataset.id)); };
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { tab = +b.dataset.t; document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b)); render(); });
+
+/* ---------- player ---------- */
+function play(e, at) {
+  if (!e) return;
+  if (!inline(e)) { window.open(e.audio, "_blank", "noopener"); heardMaybe(e); return; }
+  if (!cur || cur.id !== e.id) {
+    cur = e; store.set("last", e.id);
+    au.src = e.audio; au.playbackRate = store.get("speed", 1);
+    const p = at != null ? at : store.get("pos:" + e.id, 0);
+    au.addEventListener("loadedmetadata", () => { if (p > 0 && p < au.duration - 5) au.currentTime = p; }, { once: true });
+    $("#pArt").src = art(e); $("#pTitle").textContent = label(e);
+    $("#pSub").textContent = e.n != null ? "Episode " + e.n + " · Sherwin Sleeves" : "Sherwin Sleeves";
+    $("#pDesc").textContent = e.desc || "";
+    $("#raWiki").href = "#"; $("#raWiki").onclick = ev => { ev.preventDefault(); closePlayer(); show("wiki", e.id.replace(":", "-")); };
+    loadScript(e);
+    if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: label(e), artist: "Sherwin Sleeves", album: "Atoms, Motion & the Void", artwork: [{ src: art(e), sizes: "512x512" }] });
+  } else if (at != null) au.currentTime = at;
+  au.play().catch(() => {});
+  $("#mini").onclick = ev => { if (ev.target.id !== "mPlay") openPlayer(); }; $("#mPlay").onclick = toggle;
+  $("#mini").style.display = "flex"; openPlayer(); render();
+}
+function heardMaybe(e) { heard.add(e.id); store.set("heard", [...heard]); pushHeard(); }
+const openPlayer = () => { $("#player").style.display = "block"; raKey = ""; tick(); };
+const closePlayer = () => { $("#player").style.display = "none"; };
+$("#pClose").onclick = closePlayer;
+$("#mini").onclick = ev => { if (ev.target.id !== "mPlay") openPlayer(); };
+const toggle = () => au.paused ? au.play() : au.pause();
+$("#mPlay").onclick = $("#pPlay").onclick = toggle;
+$("#back").onclick = () => au.currentTime = Math.max(0, au.currentTime - 15);
+$("#fwd").onclick = () => au.currentTime = Math.min(au.duration || 1e9, au.currentTime + 30);
+const SPEEDS = [1, 1.25, 1.5, 0.75];
+$("#pSpeed").onclick = () => { const s = SPEEDS[(SPEEDS.indexOf(au.playbackRate) + 1) % SPEEDS.length] || 1; au.playbackRate = s; store.set("speed", s); $("#pSpeed").textContent = s + "×"; };
+$("#pSpeed").textContent = store.get("speed", 1) + "×";
+$("#seek").oninput = () => { if (au.duration) au.currentTime = $("#seek").value / 1000 * au.duration; };
+if ("mediaSession" in navigator) {
+  navigator.mediaSession.setActionHandler("seekbackward", () => $("#back").onclick());
+  navigator.mediaSession.setActionHandler("seekforward", () => $("#fwd").onclick());
+}
+au.onplay = au.onpause = () => { const s = au.paused ? "&#9654;" : "&#10074;&#10074;"; $("#pPlay").innerHTML = s; $("#mPlay").innerHTML = s; };
+au.onended = () => { heardMaybe(cur); store.set("pos:" + cur.id, 0); const g = [...groups(homeTab(cur)).values()].flat(), i = g.findIndex(x => x.id === cur.id); render(); if (g[i + 1] && inline(g[i + 1])) play(g[i + 1]); };
+let lastSave = 0;
+function tick() {
+  if (!cur) return;
+  const t = au.currentTime, d = au.duration || cur.dur || 0;
+  $("#tNow").textContent = clock(t); $("#tLeft").textContent = "-" + clock(d - t);
+  if (d && document.activeElement !== $("#seek")) $("#seek").value = t / d * 1000;
+  $("#mini .t").textContent = label(cur); $("#mini .d").textContent = clock(t) + " / " + clock(d);
+  $("#mini img").src = art(cur);
+  if (Date.now() - lastSave > 4000) { lastSave = Date.now(); store.set("pos:" + cur.id, t); if (d && t > d * 0.95 && !heard.has(cur.id)) heardMaybe(cur); }
+  readAlong(t * 1000);
+}
+au.ontimeupdate = tick;
+
+/* ---------- read along: the script under a fixed window, as in the app ---------- */
+let sAt = [], sText = [], lineT = [], lineW = [], anchors = {}, lagMs = -300, raKey = "";
+async function loadScript(e) {
+  sAt = []; sText = []; lineT = []; lineW = []; anchors = {}; raKey = "";
+  const base = "scripts/" + e.id.replace(":", "_");
+  try {
+    const [txt, times] = await Promise.all([fetch(base + ".txt").then(r => r.ok ? r.text() : ""), fetch(base + ".times").then(r => r.ok ? r.text() : "")]);
+    for (const l of txt.split("\n")) { const i = l.indexOf("\t"); if (i > 0) { sAt.push(+l.slice(0, i)); sText.push(l.slice(i + 1)); } }
+    for (const l of times.split("\n")) { const i = l.indexOf("\t"); if (i > 0) { lineT.push(+l.slice(0, i)); lineW.push(l.slice(i + 1).split(" ")); } }
+  } catch (x) {}
+  lagMs = OFFSETS[e.id] != null ? OFFSETS[e.id] : OFFSETS._default;
+  $("#ra").hidden = !sText.length;
+  $("#raCol").innerHTML = sText.map((p, i) => `<p data-i="${i}"${p.startsWith("♪") ? ' class="song"' : ""}>${esc(p)}</p>`).join("");
+  $("#raWin").scrollTop = 0;
+}
+const norm = w => w.toLowerCase().replace(/[^a-z0-9]/g, "");
+function charAt(i, ms) {   // where in paragraph i the voice is: between the transcript lines that start inside it
+  const text = sText[i], t0 = sAt[i] * 1000, t1 = i + 1 < sAt.length ? sAt[i + 1] * 1000 : t0 + 60000;
+  let pts = anchors[i];
+  if (!pts) {
+    pts = [[0, t0]];
+    const toks = [...text.matchAll(/\S+/g)].map(m => [m.index, norm(m[0])]).filter(x => x[1]);
+    let k = 0;
+    for (let L = 0; L < lineT.length; L++) {
+      const s = lineT[L] * 1000; if (s <= t0 || s >= t1) continue;
+      const w = lineW[L];
+      for (let j = k; j + 2 < toks.length; j++) if (toks[j][1] === w[0] && toks[j + 1][1] === w[1] && toks[j + 2][1] === w[2]) { if (s > pts[pts.length - 1][1]) pts.push([toks[j][0], s]); k = j + 1; break; }
+    }
+    pts.push([text.length, t1]); anchors[i] = pts;
+  }
+  for (let n = 0; n + 1 < pts.length; n++) { const [c0, s0] = pts[n], [c1, s1] = pts[n + 1]; if (ms <= s1) return c0 + Math.round((c1 - c0) * Math.max(0, Math.min(1, (ms - s0) / Math.max(1, s1 - s0)))); }
+  return text.length;
+}
+function phrases(t) {   // a sentence, or a clause of a long one; a clause of under six words joins the next
+  const s = [...t.matchAll(/[^.!?…,;:—]+(?:[.!?…,;:—]+["'”’)]*)?\s*/g)].map(m => [m.index, m.index + m[0].length]).filter(x => x[1] > x[0]);
+  for (let q = 0; q + 1 < s.length;) { if (t.slice(s[q][0], s[q][1]).trim().split(/\s+/).length < 6) { s[q][1] = s[q + 1][1]; s.splice(q + 1, 1); } else q++; }
+  return s.length ? s : [[0, t.length]];
+}
+function readAlong(ms) {
+  if (!sText.length || $("#player").style.display !== "block") return;
+  ms += lagMs;
+  let i = 0; while (i + 1 < sAt.length && sAt[i + 1] * 1000 <= ms) i++;
+  const t = sText[i], s = phrases(t), at = charAt(i, ms);
+  let k = 0; while (k + 1 < s.length && s[k][1] <= at) k++;
+  const key = i + "#" + k; if (key === raKey) return;
+  const [pi] = raKey ? raKey.split("#").map(Number) : [-1];
+  raKey = key;
+  $("#raAt").textContent = "following " + clock(sAt[i]);
+  const col = $("#raCol");
+  if (pi !== i) col.querySelectorAll("p").forEach((p, n) => { p.className = (n < i ? "past " : "") + (sText[n].startsWith("♪") ? "song" : ""); if (n !== i && p.children.length) p.textContent = sText[n]; });
+  const p = col.children[i];
+  if (t.startsWith("♪")) p.innerHTML = `<span class="now" style="background:none">${esc(t)}</span>`;
+  else p.innerHTML = `<span class="past">${esc(t.slice(0, s[k][0]))}</span><span class="now">${esc(t.slice(s[k][0], s[k][1]))}</span>${esc(t.slice(s[k][1]))}`;
+  const win = $("#raWin"), lh = parseFloat(getComputedStyle(win).lineHeight) || 23;
+  const top = Math.max(0, p.querySelector(".now").offsetTop - lh);   // the phrase on the window's second line
+  const far = top < win.scrollTop || top - win.scrollTop > lh * 16;   // back, or far ahead: a seek
+  win.scrollTo({ top, behavior: far ? "auto" : "smooth" });
+}
+
+/* ---------- views: Listen, and the wiki (its own page, told what you've heard) ---------- */
+const wiki = $("#wiki");
+const heardParam = () => [...heard].map(id => id.replace(/^amv:/, "")).join(",");
+function pushHeard() { try { wiki.contentWindow.setHeard([...heard].map(id => id.replace(/^amv:/, ""))); } catch (e) {} }
+function show(v, hash) {
+  document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + v));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v && (v === "listen" || (b.dataset.h || "") === (hash || "").split("/")[0])));
+  if (v !== "wiki") return;
+  if (!wiki.src) wiki.src = "wiki/index.html?heard=" + heardParam() + (hash ? "#" + hash : "");
+  else try { wiki.contentWindow.location.hash = hash || ""; } catch (e) {}
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.v, b.dataset.h));
+wiki.onload = () => {
+  const w = wiki.contentWindow;
+  w.AMVApp = { tab: (t, h) => document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === "wiki" && ((b.dataset.h || "") === (t === "wiki" || t === "search" ? "" : t)))), found() {}, unfollow() {} };
+  w.document.addEventListener("click", ev => {   // the wiki's play links (amv://play?ep=amv:12&t=754) play here
+    const a = ev.target.closest && ev.target.closest('a[href^="amv://"]'); if (!a) return;
+    ev.preventDefault();
+    const u = new URL(a.getAttribute("href").replace("amv://", "https://x/"));
+    if (u.pathname === "/play") { const e = EPS.find(x => x.id === u.searchParams.get("ep")); const t = u.searchParams.get("t"); play(e, t != null ? +t : null); }
+    else show("listen");
+  }, true);
+};
+
+Promise.all([fetch("episodes.json").then(r => r.json()), fetch("arcs.json").then(r => r.json()), fetch("scripts/offsets.json").then(r => r.json()).catch(() => ({ _default: -300 }))]).then(([d, arcs, off]) => {
+  EPS = d.episodes; SHOW_ART = d.art; ARCS = arcs; OFFSETS = off;
+  const sp = EPS.filter(e => e.special), old = sp.filter(e => /oldnumber/.test(e.id)).length;
+  $("#counts").textContent = `Sherwin Sleeves · ${EPS.length - sp.length} episodes · ${sp.length - old} specials · ${old} Old Numbers`;
+  render();
+  const last = EPS.find(e => e.id === store.get("last"));
+  if (last && inline(last)) { cur = null; $("#mini").style.display = "flex"; const keep = last; $("#mini").onclick = ev => { if (ev.target.id === "mPlay") return; play(keep); }; $("#mPlay").onclick = () => play(keep);
+    $("#mini .t").textContent = label(last); $("#mini .d").textContent = clock(store.get("pos:" + last.id, 0)) + " / " + clock(last.dur || 0); $("#mini img").src = art(last); }
+});
+</script>
+</body>
+</html>
