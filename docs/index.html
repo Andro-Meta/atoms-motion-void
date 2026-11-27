@@ -73,7 +73,8 @@ input[type=range] { width:100%; accent-color:var(--acc); }
 .ctl .big { width:76px; height:76px; font-size:1.8rem; }
 #ra { padding:14px 18px 16px; margin-bottom:16px; }
 #ra .h { display:flex; gap:10px; align-items:baseline; }
-#ra .h .d { flex:1; }
+#ra .h .d { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#ra .h a, #ra .h .k { white-space:nowrap; font-size:.85rem; }
 #raWin { height:calc(1.3em * 7); overflow:hidden; font:18px/1.3 Georgia, serif; margin-top:10px; position:relative;
   -webkit-mask-image:linear-gradient(transparent, #000 1.1em, #000 calc(100% - 1.4em), transparent); mask-image:linear-gradient(transparent, #000 1.1em, #000 calc(100% - 1.4em), transparent); }
 #raCol p { margin:0 0 .35em; color:var(--next); }
@@ -93,12 +94,39 @@ input[type=range] { width:100%; accent-color:var(--acc); }
 #scBody .sp.cur { background:var(--card); color:var(--fg); }
 #scBody .sp.past { color:var(--past); }
 #ra { cursor:pointer; }
+.kick { font-size:.72rem; letter-spacing:.12em; font-weight:700; color:var(--acc); margin:18px 2px 8px; }
+.chips { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none; }
+.chips a { flex:none; white-space:nowrap; padding:8px 14px; border-radius:20px; background:#ffffff1a; color:var(--fg); text-decoration:none; font-weight:700; font-size:.9rem; }
+.chips a.map { background:#3d2620; color:var(--pill); }
+.chips.here a { background:#c8553d26; }
+.lab { font-size:.7rem; letter-spacing:.1em; color:var(--dim); margin:8px 2px 4px; }
+.story { display:block; background:#ffffff14; border-radius:14px; padding:12px 14px; margin-bottom:8px; color:var(--fg); text-decoration:none; }
+.story b { font:700 1rem Georgia, serif; }
+.story .part { float:right; font-size:.75rem; font-weight:700; color:var(--pill); background:#3d2620; border-radius:12px; padding:3px 10px; }
+.story .d { margin-top:6px; } .story .more { color:var(--acc); font-weight:700; font-size:.85rem; margin-top:8px; }
+.reveal { display:flex; align-items:center; gap:10px; background:#ffffff14; border-radius:16px; padding:12px 12px 12px 16px; cursor:pointer; }
+.reveal .m { flex:1; } .pillb { background:var(--acc); color:#fff; border-radius:18px; padding:8px 16px; font-weight:700; }
+.marker { padding:14px 18px 2px; } .marker .k { font-size:.7rem; } .marker b { font:700 1.05rem Georgia, serif; display:block; margin-top:2px; } .marker i { color:var(--dim); font-size:.85rem; display:block; margin-top:3px; }
+#where { padding:14px 18px; margin:18px 0 0; background:#2a211d; border:1px solid #5a3a2e; }
+#where .h { display:flex; align-items:center; gap:10px; } #where .h .d { flex:1; }
+#where p { font:17px/1.45 Georgia, serif; color:#8c8177; margin:8px 0; } #where p mark { background:#c8553d33; color:var(--fg); }
+#where .btns { display:flex; gap:8px; margin-top:6px; }
+#sheetBg { position:fixed; inset:0; background:#0009; z-index:30; display:none; align-items:flex-end; justify-content:center; }
+#sheet { background:#1e1a17; border-radius:22px 22px 0 0; width:100%; max-width:560px; padding:22px 20px calc(20px + env(safe-area-inset-bottom)); max-height:85vh; overflow-y:auto; }
+#sheet h3 { font:700 1.35rem Georgia, serif; margin:0 0 6px; } #sheet .btns { display:flex; justify-content:flex-end; gap:10px; margin-top:16px; flex-wrap:wrap; }
+#sheet .act { display:flex; gap:14px; align-items:center; padding:11px 8px; border-radius:12px; cursor:pointer; } #sheet .act:hover { background:#ffffff0d; }
+#sheet .act .i { width:36px; text-align:center; color:var(--pill); font-size:1.1rem; }
+#sheet label.opt { display:flex; gap:12px; align-items:center; padding:10px 6px; cursor:pointer; }
+.cream { background:#efe7d6; color:#2b2622; border-radius:6px; padding:18px 22px 20px; transform:rotate(-1.2deg); box-shadow:0 8px 24px #0008; margin:14px 6px 8px; font-family:ui-monospace, Consolas, monospace; }
+.cream .top { font-size:.7rem; letter-spacing:.3em; color:#6b6259; } .cream .big2 { font-size:1.9rem; font-weight:700; margin:8px 0 4px; } .cream .body { font-size:.95rem; line-height:1.3; white-space:pre-line; }
+.btn { border:1.5px solid var(--line); border-radius:20px; padding:8px 16px; font-weight:700; } .btn.p { background:var(--acc); border-color:var(--acc); color:#fff; }
 </style>
 </head>
 <body>
 <div id="views">
   <div class="view on" id="v-listen"><div class="wrap">
     <div class="hero"><h1>Atoms, Motion<br>&amp; the Void</h1><p id="counts">Sherwin Sleeves</p></div>
+    <div id="where" class="card" hidden></div>
     <div id="cont" class="card" hidden></div>
     <div class="tabs"><button class="on" data-t="0">Episodes</button><button data-t="1">Specials</button></div>
     <div id="list"></div>
@@ -111,15 +139,20 @@ input[type=range] { width:100%; accent-color:var(--acc); }
 <div id="mini" class="card"><img alt=""><div class="m"><div class="t"></div><div class="d"></div></div><button class="big" style="width:44px;height:44px;font-size:1rem" id="mPlay">&#9654;</button></div>
 <nav><button class="on" data-v="listen"><span>&#9835;</span>Listen</button><button data-v="wiki" data-h=""><span>&#9776;</span>Wiki</button><button data-v="wiki" data-h="wander"><span>&#9861;</span>Wander</button><button data-v="wiki" data-h="map"><span>&#9906;</span>Map</button></nav>
 <div id="player"><div class="wrap">
-  <div class="top"><button class="chip" id="pClose" aria-label="Close player">&#8964;</button><div class="k">NOW PLAYING</div><button class="chip" id="pSpeed">1&times;</button></div>
+  <div class="top"><button class="chip" id="pClose" aria-label="Close player">&#8964;</button><div class="k">NOW PLAYING</div><button class="chip" id="pSpeed">1&times;</button><button class="chip" id="pSound" aria-label="Sound">&#9834;</button></div>
   <div class="ph"><img id="pArt" alt=""><div><div id="pTitle"></div><div class="d" id="pSub"></div></div></div>
   <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position">
   <div class="times"><span id="tNow">0:00</span><span id="tLeft">-0:00</span></div>
   <div class="ctl"><button id="back" aria-label="Back 15 seconds">&#8634; 15</button><button class="big" id="pPlay" aria-label="Play">&#9654;</button><button id="fwd" aria-label="Forward 30 seconds">30 &#8635;</button></div>
-  <div id="ra" class="card" hidden><div class="h"><span class="k">READ ALONG</span><span class="d" id="raAt"></span><a href="#" id="raWiki">Wiki</a> <a href="#" id="raOpen">Open &#8599;</a></div><div id="raWin"><div id="raCol"></div></div></div>
+  <div id="ra" class="card" hidden><div class="h"><span class="k">READ ALONG</span><span class="d" id="raAt"></span><a href="#" id="raMap">&#9678; Map</a> <a href="#" id="raWiki">Wiki</a> <a href="#" id="raOpen">Open &#8599;</a></div><div id="raWin"><div id="raCol"></div></div></div>
+  <div id="hereBox" hidden><div class="kick">WHO&#39;S HERE NOW</div><div class="chips here" id="here"></div></div>
+  <div class="d" id="upNext" style="margin-top:14px"></div>
+  <div id="premBox" hidden><div class="kick">THIS EPISODE</div><div class="serif" id="prem" style="font-size:1.15rem;line-height:1.45"></div></div>
   <p class="note" id="pDesc"></p>
+  <div id="guide"></div>
 </div></div>
 <div id="script"><div class="bar"><button class="chip" id="scClose" aria-label="Close the script">&#8964;</button><div class="m"><div class="k" style="color:var(--dim)">SCRIPT</div><div class="t" id="scTitle"></div></div></div><div id="scBody"></div></div>
+<div id="sheetBg"><div id="sheet" role="dialog"></div></div>
 <audio id="au" preload="metadata"></audio>
 <script>
 "use strict";
@@ -173,12 +206,16 @@ function render() {
   for (const [name, eps] of groups(tab)) {
     const h = eps.filter(e => heard.has(e.id)).length, open = eps.some(e => e === n || (cur && e.id === cur.id));
     html += `<details class="sec card"${open ? " open" : ""}><summary><div><b>${esc(name)}</b><span class="d">${eps.length} ${eps.length === 1 ? "show" : "shows"} &middot; ${h === eps.length ? "all heard &#10003;" : h + " heard"}</span></div></summary>`;
-    for (const e of eps) html += `<div class="row${heard.has(e.id) ? " heard" : ""}${cur && cur.id === e.id ? " now" : ""}" data-id="${esc(e.id)}"><img loading="lazy" src="${esc(art(e))}" alt=""><div class="m"><div class="t">${esc(label(e))}</div><div class="d">${clock(e.dur || 0)}${inline(e) ? "" : ' <span class="ext">&middot; opens on atomsmotion.com</span>'}</div><div class="d">${esc(e.desc || "")}</div></div><button class="pl" aria-label="Play">&#9654;</button></div>`;
+    for (const e of eps) html += markerFor(e) + `<div class="row${heard.has(e.id) ? " heard" : ""}${cur && cur.id === e.id ? " now" : ""}" data-id="${esc(e.id)}"><img loading="lazy" src="${esc(art(e))}" alt=""><div class="m"><div class="t">${esc(label(e))}</div><div class="d">${clock(e.dur || 0)}${inline(e) ? "" : ' <span class="ext">&middot; opens on atomsmotion.com</span>'}</div><div class="d">${esc(e.desc || "")}</div></div><button class="pl" aria-label="Play">&#9654;</button></div>`;
     html += `</details>`;
   }
   $("#list").innerHTML = html;
 }
-$("#list").onclick = ev => { const r = ev.target.closest(".row"); if (r) play(EPS.find(e => e.id === r.dataset.id)); };
+$("#list").onclick = ev => { const r = ev.target.closest(".row"); if (!r || Date.now() - held < 600) return; play(EPS.find(e => e.id === r.dataset.id)); };
+let held = 0, holdT = null;   // hold a show (or right-click it) for its menu, as in the app
+$("#list").addEventListener("pointerdown", ev => { const r = ev.target.closest(".row"); if (!r) return; holdT = setTimeout(() => { held = Date.now(); showMenu(EPS.find(e => e.id === r.dataset.id)); }, 550); });
+["pointerup", "pointercancel", "pointermove"].forEach(t => $("#list").addEventListener(t, ev => { if (t !== "pointermove" || Math.abs(ev.movementY) > 4) clearTimeout(holdT); }));
+$("#list").addEventListener("contextmenu", ev => { const r = ev.target.closest(".row"); if (r) { ev.preventDefault(); held = Date.now(); showMenu(EPS.find(e => e.id === r.dataset.id)); } });
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { tab = +b.dataset.t; document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b)); render(); });
 
 /* ---------- player ---------- */
@@ -194,14 +231,14 @@ function play(e, at) {
     $("#pSub").textContent = e.n != null ? "Episode " + e.n + " · Sherwin Sleeves" : "Sherwin Sleeves";
     $("#pDesc").textContent = e.desc || "";
     $("#raWiki").href = "#"; $("#raWiki").onclick = ev => { ev.preventDefault(); ev.stopPropagation(); go({ player: false, script: false }); show("wiki", e.id.replace(":", "-")); };
-    loadScript(e);
+    loadScript(e); fillGuide(e); soundFor(e);
     if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: label(e), artist: "Sherwin Sleeves", album: "Atoms, Motion & the Void", artwork: [{ src: art(e), sizes: "512x512" }] });
   } else if (at != null) au.currentTime = at;
   au.play().catch(() => {});
   $("#mini").onclick = ev => { if (ev.target.id !== "mPlay") openPlayer(); }; $("#mPlay").onclick = toggle;
   $("#mini").style.display = "flex"; openPlayer(); render();
 }
-function heardMaybe(e) { heard.add(e.id); store.set("heard", [...heard]); pushHeard(); }
+function heardMaybe(e) { heard.add(e.id); store.set("heard", [...heard]); pushHeard(); checkSecrets(); }
 /* Back: every screen (Wiki, the player, the script) is a history entry, so the phone's Back button steps back through
    them; on the first screen Back stays put (a guard entry under it), so it never closes the site. */
 let ST = { v: "listen" };
@@ -211,7 +248,7 @@ function apply(st) {
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === st.v && (st.v === "listen" || (b.dataset.h || "") === (st.h || "").split("/")[0])));
   $("#player").style.display = st.player ? "block" : "none";
   $("#script").style.display = st.script ? "block" : "none";
-  if (st.player) { raKey = ""; tick(); }
+  if (st.player) { raKey = ""; tick(); } else checkSecrets();
   if (st.script) { scKey = -1; renderScript(); followScript(true); }
 }
 const go = patch => { const st = Object.assign({}, ST, patch); history.pushState(st, ""); apply(st); };
@@ -252,6 +289,7 @@ function tick() {
   if (Date.now() - lastSave > 4000) { lastSave = Date.now(); store.set("pos:" + cur.id, t); if (d && t > d * 0.95 && !heard.has(cur.id)) heardMaybe(cur); }
   readAlong(t * 1000);
   followScript(false);
+  extrasTick(t);
 }
 au.ontimeupdate = tick;
 
@@ -302,7 +340,7 @@ function readAlong(ms) {
   const key = i + "#" + k; if (key === raKey) return;
   const [pi] = raKey ? raKey.split("#").map(Number) : [-1];
   raKey = key;
-  $("#raAt").textContent = "following " + clock(sAt[i]);
+  if (!window.numbersShowing) $("#raAt").textContent = "following " + clock(sAt[i]);
   const col = $("#raCol");
   if (pi !== i) col.querySelectorAll("p").forEach((p, n) => { p.className = (n < i ? "past " : "") + (sText[n].startsWith("♪") ? "song" : ""); if (n !== i && p.children.length) p.textContent = sText[n]; });
   const p = col.children[i];
@@ -349,7 +387,8 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.da
 addEventListener("keydown", ev => { if (ev.key === "Escape" && (ST.player || ST.script)) back(); });
 wiki.onload = () => {
   const w = wiki.contentWindow;
-  w.AMVApp = { tab: (t, h) => document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === "wiki" && ((b.dataset.h || "") === (t === "wiki" || t === "search" ? "" : t)))), found() {}, unfollow() {} };
+  w.AMVApp = { tab: (t, h) => document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === "wiki" && ((b.dataset.h || "") === (t === "wiki" || t === "search" ? "" : t)))), found: id => { if (id === "numbers" && heard.has("amv:42")) setSecret("numbers"); }, unfollow: () => { following = false; } };
+  pushSecrets();
   w.document.addEventListener("click", ev => {   // the wiki's play links (amv://play?ep=amv:12&t=754) play here
     const a = ev.target.closest && ev.target.closest('a[href^="amv://"]'); if (!a) return;
     ev.preventDefault();
@@ -361,15 +400,19 @@ wiki.onload = () => {
   ["pointerdown", "keydown"].forEach(t => w.addEventListener(t, arm, true));
 };
 
-Promise.all([fetch("episodes.json", { cache: "no-cache" }).then(r => r.json()), fetch("arcs.json", { cache: "no-cache" }).then(r => r.json()), fetch("scripts/offsets.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ _default: -300 }))]).then(([d, arcs, off]) => {
+Promise.all([fetch("episodes.json", { cache: "no-cache" }).then(r => r.json()), fetch("arcs.json", { cache: "no-cache" }).then(r => r.json()), fetch("scripts/offsets.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ _default: -300 })),
+  fetch("player.json").then(r => r.json()).catch(() => ({})), fetch("wikilinks.json").then(r => r.json()).catch(() => []), fetch("sound.json").then(r => r.json()).catch(() => ({})),
+  fetch("postcards.json").then(r => r.json()).catch(() => []), new Promise(r => addEventListener("load", r))]).then(([d, arcs, off, guide, links, sound, cards]) => {
+  GUIDE = guide; SOUND = sound; POSTCARDS = cards; buildLinks(links);
   EPS = d.episodes; SHOW_ART = d.art; ARCS = arcs; OFFSETS = off;
   const sp = EPS.filter(e => e.special), old = sp.filter(e => /oldnumber/.test(e.id)).length;
   $("#counts").textContent = `Sherwin Sleeves · ${EPS.length - sp.length} episodes · ${sp.length - old} specials · ${old} Old Numbers`;
-  render();
+  render(); showWhere(); radioArm();
   const last = EPS.find(e => e.id === store.get("last"));
   if (last && inline(last)) { cur = null; $("#mini").style.display = "flex"; const keep = last; $("#mini").onclick = ev => { if (ev.target.id === "mPlay") return; play(keep); }; $("#mPlay").onclick = () => play(keep);
     $("#mini .t").textContent = label(last); $("#mini .d").textContent = clock(store.get("pos:" + last.id, 0)) + " / " + clock(last.dur || 0); $("#mini img").src = art(last); }
 });
 </script>
+<script src="extras.js"></script>
 </body>
 </html>
