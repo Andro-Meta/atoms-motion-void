@@ -1,7 +1,7 @@
 """Wiki portraits: research/portraits/<page-id>.(webp|png|jpg) -> assets/wiki/portraits/<page-id>.webp,
 a square crop (research/portraits/focus.json says where the face is) at 360 px, WebP quality 80: sharp in a 120 px circle
 on a 3x phone screen, about 15-30 KB each. Run before bundle_wiki.py. Self-check: python research/make_portraits.py --test"""
-import json, os, sys
+import json, shutil, os, sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,6 +31,10 @@ def main():
         im.save(os.path.join(HERE, "wiki", "portraits", pid + ".webp"), "WEBP", quality=Q, method=6)
         done.append(pid)
         print("%s: %d KB" % (pid, os.path.getsize(out) // 1024))
+    for alias, who in focus.get("_same", {}).items():   # a page for another name of someone pictured shows their portrait
+        if who in done:
+            for d in (DST, os.path.join(HERE, "wiki", "portraits")): shutil.copyfile(os.path.join(d, who + ".webp"), os.path.join(d, alias + ".webp"))
+            done.append(alias)
     for f in os.listdir(DST):   # a portrait whose source was removed goes too
         if f[:-5] not in done: os.remove(os.path.join(DST, f))
     json.dump(sorted(done), open(os.path.join(HERE, "portraits.json"), "w"))
