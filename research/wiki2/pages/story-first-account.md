@@ -7,6 +7,7 @@ episodes: [amv_4, amv_5, amv_6, amv_7, amv_8, amv_9, amv_10, amv_11, amv_12, amv
 first: amv_4
 related: [sherwin-sleeves, the-stalwarts, branson, story-barrel-bain, story-mr-grave, story-exponent-of-westbrook, story-second-account, the-antioch-twins, the-antioch-house, artur-barrel-bain, tristam-barrel-bain, mr-grave, errol-mccluskey, westbrook, streamlines-of-the-futurist, the-technologist, bildeberg-silka, theme-fire, theme-identity, theme-notebooks-and-writing]
 summary: AMV 4 to AMV 24, the story that begins when a man with a tape recorder recruits Sherwin into the Stalwarts and grows, episode by episode, into one long secret-society serial.
+premise: A man with a tape recorder recruits Sherwin into a secret society, and one episode starts leading into the next.
 ---
 **The First Account** is the story told in [[AMV 4]]–[[AMV 24]]. It begins when a man with a portable tape recorder
 knocks at [[sherwin-sleeves|Sherwin Sleeves]]'s door in [[AMV 4]] and tells him he is a Stalwart, and from there the

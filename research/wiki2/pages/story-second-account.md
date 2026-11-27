@@ -7,6 +7,7 @@ episodes: [amv_25, amv_26, amv_27, amv_28, amv_29, amv_30, amv_31, amv_32, amv_3
 first: amv_25
 related: [story-first-account, sherwin-sleeves, lemon, marked-mountain, story-race-car-robber, story-orwell-storyteller, story-stalwarts-series, story-exponent-of-westbrook, story-fingerprints-of-the-fallen-down, the-lost-episodes, theme-lemon-small-town-life, theme-home, budgie-halliday, gerald-vinner, the-moonshiner, miss-patton, andrew-lee, sarro, the-dunns, harry-balfour, harriet-beasley, neve, neve-kimble, the-stalwarts, flip-hackery, the-goose-hollow-sisters, sheriff-ray, flashlight-jaspers, chesskers, russ-taylor, helen-eleanor, avis-hearne]
 summary: Episodes 25 to 48 of Atoms, Motion & the Void, mostly stand-alone tales of Sherwin's retirement in the small town of Lemon, with two two-parters, two lost episodes and a six-part secret-society series.
+premise: Mostly stand-alone tales of Sherwin's retirement in the small town of Lemon.
 ---
 **The Second Account** is the second block of twenty-four episodes of *Atoms, Motion & the
 Void*, [[AMV 25]]–[[AMV 48]]. Where the [[story-first-account|First Account]] grew into one long serial, the Second

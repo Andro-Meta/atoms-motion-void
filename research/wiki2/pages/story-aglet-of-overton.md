@@ -7,6 +7,7 @@ episodes: [amv_62]
 first: amv_62
 related: [carl-overton, sean-hurley, alice, the-two-bit, dr-overtons-trinkets, corpse-on-board, sherwin-sleeves, story-later-episodes, story-starlight-express, carl-the-burial-man, theme-death-and-rebirth, theme-trains, theme-home]
 summary: Sean's first story in the series, about a man who buries the friendless, driving a dead doctor north to a strange little town named after him.
+premise: Sean tells this one himself: a man whose work is burying the friendless drives a dead doctor north.
 ---
 ***The Aglet of Overton*** is the story told in [[AMV 62]]. It is the first in the series by [[sean-hurley|Sean]], [[Sherwin Sleeves]]'s valet and secretary, "ombudsman and amanuensis", who also helps record and edit the episodes, told in Sean's own voice. Sherwin explains that Sean has asked for years to be included and has finally worn him down. He wonders whether it is because his grass is long, his laundry filthy and his dishes piled in the sink ([[AMV 62]] 00:14–01:35). The episode opens with "You're listening, mostly, to Atoms, Motion & the Void" (00:00).
 

@@ -5,8 +5,9 @@ name: Unputdownable
 aka: ["Unputdownable (serial)", "Unputdownable (2024)"]
 episodes: [amv_unputdownablechapter1, amv_unputdownablechapter2, amv_unputdownablechapter3, amv_unputdownablechapter4, amv_unputdownablechapter5]
 first: amv_unputdownablechapter1
-related: [sean-hurley, the-lost-episodes]
+related: [sean-hurley, the-lost-episodes, richard-spring, allison, bill-pines, jenkins, k-unputdownable, officer-jenks, the-colauge, praxis, the-stadia-7000, the-sailboat-unputdownable, the-coffee-stone, the-crystal-ball-cafe, the-quarter-pass-key, the-pinnacle-cliffs, the-oaken-woods]
 summary: Sean Hurley's unfinished 2024 science-fiction serial about a rich would-be novelist who sets out to find his vanished driver.
+premise: A rich would-be novelist sets out to find the driver who has vanished from his life. Sean's own unfinished science-fiction serial.
 ---
 **Unputdownable** is [[sean-hurley|Sean Hurley]]'s own science-fiction serial from 2024, told by Sean. It sits outside the *Atoms, Motion & the Void* story: Sherwin Sleeves does not narrate it, and nothing in it mentions Lemon or any other part of the show. It only shares its title with [[AMV 13]], "Unputdownable," and has nothing else to do with that episode. Five chapters were posted. The story is told mostly by Richard Spring, a rich man trying to become a novelist, whose driver Allison disappears from his car while he is watching two strangers in an alley.
 
@@ -59,19 +60,19 @@ Arthur and Allison Jenkins pushed the car off together (14:01, 15:53). The fores
 - The day of the story: the alley scene, the chase through the park and the dock, ||{amv_unputdownablechapter5} the car going over the Pinnacle Cliffs||, the bay chase and the beach. Chapters 3 and 5 run alongside Chapters 1, 2 and 4.
 
 ## Characters
-- Richard Spring: narrator, 42, rich, would-be novelist; head of SkyRocket; owner of the sailboat *Unputdownable*.
-- Allison: Richard's companion, chauffeur and shopper; red- or copper-haired; ||{amv_unputdownablechapter3} Jenkins's daughter, who staged her own disappearance||.
-- K: the small, froggy-faced man in the alley; Richard's name for him.
-- Bartholomew Z. Quinge ("Bart Z," "Bartsy," "Z"): Richard's invented name for the gentleman in black, ||{amv_unputdownablechapter3} who is Pines (Bill Pines), president of Praxis||.
-- Jenkins: the twin car's driver; ||{amv_unputdownablechapter3} Pines's butler, a former soap actor, and Allison's father||, ||{amv_unputdownablechapter5} first name Arthur||.
-- Officer Jenks: Richard's novel-name for the gentle, twangy policeman who phones him.
+- [[richard-spring|Richard Spring]]: narrator, 42, rich, would-be novelist; head of SkyRocket; owner of the sailboat [[the-sailboat-unputdownable|*Unputdownable*]].
+- [[allison|Allison]]: Richard's companion, chauffeur and shopper; red- or copper-haired; ||{amv_unputdownablechapter3} Jenkins's daughter, who staged her own disappearance||.
+- [[k-unputdownable|K]]: the small, froggy-faced man in the alley; Richard's name for him.
+- [[bill-pines|Bartholomew Z. Quinge]] ("Bart Z," "Bartsy," "Z"): Richard's invented name for the gentleman in black, ||{amv_unputdownablechapter3} who is Pines (Bill Pines), president of Praxis||.
+- [[jenkins|Jenkins]]: the twin car's driver; ||{amv_unputdownablechapter3} Pines's butler, a former soap actor, and Allison's father||, ||{amv_unputdownablechapter5} first name Arthur||.
+- [[officer-jenks|Officer Jenks]]: Richard's novel-name for the gentle, twangy policeman who phones him.
 - The cabbie: a tall, bald old man in a Hawaiian shirt.
 - Dr. Raleigh: a doctor at Richard's hospital.
-- Pines's car: a Stadia 7000 that speaks and calls itself a new autonomy.
-- The Norwegian sailors, the Coast Guard men, and the interception officers.
+- Pines's car: a [[the-stadia-7000|Stadia 7000]] that speaks and calls itself a new autonomy.
+- The Norwegian sailors, the Coast Guard men, and [[the-colauge|the interception officers]].
 
 ## Places and things
-The Crystal Ball Café; Grand Street; the alley with the permanent puddle; Mansard Parkway; the Quarter Pass Key; the Pinnacle Cliffs and the shingle; the Praxis island; the Oaken Woods; the condemned area; Pines's estate; the Stadia 7000 cars; the sailboat *Unputdownable*; smart watches and "Tappies"; the coffee stones; Praxis; the Colauge (Agency Network); the interceptor craft.
+[[the-crystal-ball-cafe|The Crystal Ball Café]]; Grand Street; the alley with the permanent puddle; Mansard Parkway; [[the-quarter-pass-key|the Quarter Pass Key]]; [[the-pinnacle-cliffs|the Pinnacle Cliffs and the shingle]]; [[praxis|the Praxis island]]; [[the-oaken-woods|the Oaken Woods]]; the condemned area; Pines's estate; [[the-stadia-7000|the Stadia 7000 cars]]; [[the-sailboat-unputdownable|the sailboat *Unputdownable*]]; smart watches and "Tappies"; [[the-coffee-stone|the coffee stones]]; [[praxis|Praxis]]; [[the-colauge|the Colauge (Agency Network)]]; [[the-colauge|the interceptor craft]].
 
 ## Themes
 - Watching versus acting: a man who wants to see a novel unfold rather than live one.

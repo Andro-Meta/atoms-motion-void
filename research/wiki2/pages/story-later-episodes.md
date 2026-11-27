@@ -7,6 +7,7 @@ episodes: [amv_46, amv_47, amv_48, amv_49, amv_50, amv_51, amv_52, amv_53, amv_5
 first: amv_46
 related: [sherwin-sleeves, lemon, story-second-account, story-fingerprints-of-the-fallen-down, story-night-stories, flip-hackery, the-goose-hollow-sisters, flashlight-jaspers, sheriff-ray, dudgeon-lurie, barnaby-james, gerald-cutler, parkman, carl-overton, sean-hurley, theme-lemon-small-town-life, theme-identity]
 summary: An overview of the seventeen episodes from AMV 46 to AMV 62, mostly tall tales about Lemon's eccentrics, two serials, three listener-request answers and a story told by Sean.
+premise: Tall tales of Lemon's eccentrics, answers to listeners' letters, and a story told by Sean.
 ---
 The episodes from [[AMV 46]] to [[AMV 62]] are the later run of *Atoms, Motion & the Void*. Almost all are narrated by [[Sherwin Sleeves]] from his cabin above [[lemon|Lemon]], New Hampshire. Most are stand-alone tall tales about one local eccentric, usually someone the town both despises and quietly copies. Among them are two serials, three answers to listener mail, and a final episode handed over to Sherwin's assistant Sean. This page groups them and traces what they share. The serials have their own pages: [[story-fingerprints-of-the-fallen-down|The Fingerprints of the Fallen Down]] and [[story-night-stories|Night Stories]].
 

@@ -7,6 +7,7 @@ episodes: [amv_thebellwetherdispatch1, amv_thebellwetherdispatch2, amv_thebellwe
 first: amv_thebellwetherdispatch1
 related: [sherwin-sleeves, ronald-vinegar, sarah-bellwether, mary-bellwether, stanley-ackers, the-cottis, moonfellow, the-underground-post-office, lemon, marked-mountain, the-lemon-times, amory-snow, the-lost-episodes]
 summary: A seven-part story in which Sherwin re-enacts a century-old postcard weather service for the town of Lemon.
+premise: Lemon re-enacts a hundred-year-old postcard weather service, and Sherwin is cast as the man who began it.
 ---
 *The Bellwether Dispatch* is a seven-part story told by [[sherwin-sleeves]] in [[lemon]], New Hampshire, in 2016. It centres on the town's re-enactment of a hundred-year-old weather-report postcard service, with clues to a hidden treasure on the cards. Every part opens with the same ritual line, "What it is and what it is not being the same thing" ([[amv_thebellwetherdispatch1|Dispatch 1]] 00:29), and closes with the same subscription notice and the same sign-off about "strong, strong bees" and "P.S. Infinity".
 

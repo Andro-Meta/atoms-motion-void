@@ -7,6 +7,7 @@ episodes: [amv_40, amv_41, amv_42, amv_43, amv_44, amv_45, amv_captainatomic]
 first: amv_40
 related: [the-stalwarts, sherwin-sleeves, the-three-benches, owen-martindale, the-honolican, the-wild-bed, spencer-chatton, the-numbers-station, westbrook, the-exponent-of-westbrook, story-exponent-of-westbrook, young-sherwin, washington-street, the-book-of-privy-counsel, spinny, captain-atomic, n-11, old-ironsides, freemans-comet, edwin-dooch, the-radio-ghost, story-first-account, marked-mountain, lemon, theme-home, theme-identity, theme-twins-and-doubles, theme-notebooks-and-writing]
 summary: Six linked episodes (AMV 40–45) in which old Sherwin is called back into service by a trail of benches in Lemon.
+premise: Old Sherwin is called back into service by a trail of benches around Lemon.
 ---
 **The Stalwarts series** is the six-part story that runs from [[AMV 40]], *The Three Benches*, to [[AMV 45]],
 *The Radio Ghost*, and it calls [[sherwin-sleeves|Sherwin]] back into the service of

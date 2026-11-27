@@ -7,6 +7,7 @@ episodes: [amv_whisperpraymakeroomlive]
 first: amv_whisperpraymakeroomlive
 related: [sherwin-sleeves, steve-king, catherine-bell, the-girl-in-the-sackcloth, story-night-stories]
 summary: Sherwin's one-man Christmas musical about a hateful radio host receiving three life-changing calls.
+premise: A hateful radio host's last Christmas Eve broadcast, and the three calls that come in. Sherwin's one-man musical.
 ---
 *Whisper, Pray, Make Room* is Sherwin's second one-man play, a Christmas musical drama. It tells of the radio host [[steve-king|Steve "The Sledgehammer" King]] on his last broadcast, Christmas Eve. It is performed as a live radio show, with King's callers coming in over the phone lines.
 

@@ -7,6 +7,7 @@ episodes: [amv_9, amv_21, amv_22, amv_23, amv_24, amv_40, amv_41, amv_42, amv_43
 first: amv_9
 related: [westbrook, the-exponent-of-westbrook, errol-mccluskey, sherwin-sleeves, the-national-corps, fort-alert, mr-grave, the-technologist, the-book-of-privy-counsel, the-stalwarts, story-first-account, story-mr-grave, story-stalwarts-series, captain-atomic, theme-home, theme-flight-and-the-moon, theme-twins-and-doubles]
 summary: A three-part story told years apart, about a lonely post in the Arctic ice, the woman Sherwin relieved there, and the station he keeps going back to.
+premise: Told years apart: a lonely post in the Arctic ice, and the station Sherwin keeps going back to.
 ---
 **The Exponent of Westbrook** is the only story in *Atoms, Motion & the Void* whose numbered parts are spread across
 the whole run of the show. [[AMV 9|Part 1]] tells how a young [[sherwin-sleeves|Sherwin Sleeves]] is posted alone to

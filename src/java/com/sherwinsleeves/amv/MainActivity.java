@@ -96,6 +96,9 @@ public final class MainActivity extends Activity {
     LinearLayout header, headerTabs, stickyTabs, mini, contCard;
     ImageView miniArt, bigArt, bgArt, headArt, contArt;
     TextView pScript, sTitle, pMusic, pWiki;
+    // the player scrolls as one page: the art shrinks away, a compact bar keeps the controls, the story and the wiki follow
+    ScrollView pPage; LinearLayout pStick, pGuide, pCtl; ImageView pStickArt; TextView pStickTitle, pStickTime, pStickPlay;
+    org.json.JSONObject guide; String guideFor = "";
     FrameLayout wiki;
     android.webkit.WebView wikiView;
     java.util.Map<String, List<String[]>> music;   // episode id -> [artist, song] (song may be null)
@@ -740,7 +743,7 @@ public final class MainActivity extends Activity {
         else if (heard) m.add("played");
         meta.setText(TextUtils.join("  \u00b7  ", m));
         meta.setVisibility(m.isEmpty() ? View.GONE : View.VISIBLE);
-        d.setText(e.desc.replaceAll("\\s*Music [Bb]y:?[\\s\\S]*$", ""));
+        d.setText(e.desc.replaceAll("(?i)\\s*(with )?music by:?[\\s\\S]*$", ""));
         boolean part = !heard && at > 0 && e.dur > 0;
         pb.setVisibility(part ? View.VISIBLE : View.GONE);
         pb.setProgress(part ? at * 1000 / e.dur : 0);
@@ -878,6 +881,13 @@ public final class MainActivity extends Activity {
         bar.addView(new View(this), new LinearLayout.LayoutParams(dp(48), dp(48)));
         c.addView(bar);
 
+        pPage = new ScrollView(this);
+        pPage.setVerticalScrollBarEnabled(false);
+        pPage.setClipToPadding(false);
+        LinearLayout body = column();
+        pPage.addView(body);
+        c.addView(pPage, new LinearLayout.LayoutParams(-1, 0, 1));
+        LinearLayout c0 = c; c = body;   // the rest of the player is built into the scrolling page
         int side = Math.min(getResources().getDisplayMetrics().widthPixels - dp(64), (int) (getResources().getDisplayMetrics().heightPixels * 0.36));
         bigArt = art(dp(18));
         bigArt.setElevation(dp(16));
@@ -929,6 +939,7 @@ public final class MainActivity extends Activity {
         ctl.addView(fit(button("30↻", 17, v -> svc(s -> s.seekBy(30))), 10, 17), new LinearLayout.LayoutParams(0, dp(64), 1));
         ctl.addView(fit(button("⏭", 26, v -> svc(s -> s.skip(1))), 12, 26), new LinearLayout.LayoutParams(0, dp(64), 1));
         c.addView(ctl);
+        pCtl = ctl;
 
         // four equal buttons sharing the row; their text shrinks to fit narrow screens or large text settings
         LinearLayout chips = new LinearLayout(this);
@@ -954,7 +965,6 @@ public final class MainActivity extends Activity {
         c.addView(hs);
         hereLabel.setVisibility(View.GONE);
 
-        ScrollView sc = new ScrollView(this);
         LinearLayout more = column();
         pNext = text(13, DIM);
         pNext.setPadding(0, dp(16), 0, 0);
@@ -964,6 +974,8 @@ public final class MainActivity extends Activity {
         pDesc.setLineSpacing(0, 1.25f);
         pDesc.setPadding(0, dp(10), 0, dp(8));
         more.addView(pDesc);
+        pGuide = column();   // the story it belongs to, and the people, places and maps in it (filled per episode)
+        more.addView(pGuide);
         pMusic = text(14, DIM);
         pMusic.setLineSpacing(0, 1.3f);
         pMusic.setPadding(0, dp(4), 0, dp(6));
@@ -974,11 +986,173 @@ public final class MainActivity extends Activity {
         pWiki.setText("\u2630  About this episode in the wiki  \u203a");
         pWiki.setOnClickListener(v -> { PlayerService s = PlayerService.current; if (s != null && s.now() != null) openWiki(s.now().id.replace(":", "-")); });
         more.addView(pWiki);
-        sc.addView(more);
-        c.addView(sc, new LinearLayout.LayoutParams(-1, 0, 1));
+        c.addView(more);
+        final View tail = new View(this);   // room to scroll until the controls pin, however short the page below them
+        c.addView(tail, new LinearLayout.LayoutParams(-1, 0));
+        final LinearLayout bodyF = body;
+        bodyF.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, orr, ob) -> {
+            int need = Math.max(0, pPage.getHeight() - (bodyF.getHeight() - tail.getHeight() - pCtl.getBottom()) + dp(8));
+            if (tail.getLayoutParams().height != need) { tail.getLayoutParams().height = need; ui.post(tail::requestLayout); }
+        });
+        c = c0;
+
+        // the compact bar: once the big controls scroll away, the episode and its controls stay pinned under the top bar
+        pStick = new LinearLayout(this);
+        pStick.setGravity(Gravity.CENTER_VERTICAL);
+        pStick.setPadding(dp(14), dp(8), dp(10), dp(8));
+        pStick.setBackground(round(0xF21F1A17, dp(16)));
+        pStick.setElevation(dp(8));
+        pStickArt = art(dp(8));
+        pStick.addView(pStickArt, new LinearLayout.LayoutParams(dp(42), dp(42)));
+        LinearLayout st = column();
+        st.setPadding(dp(12), 0, dp(6), 0);
+        pStickTitle = text(15, FG); pStickTitle.setTypeface(Typeface.DEFAULT_BOLD); oneLine(pStickTitle);
+        pStickTime = text(12, DIM); oneLine(pStickTime);
+        st.addView(pStickTitle); st.addView(pStickTime);
+        pStick.addView(st, new LinearLayout.LayoutParams(0, -2, 1));
+        pStick.addView(fit(button("↺15", 14, v -> svc(s -> s.seekBy(-15))), 10, 14), new LinearLayout.LayoutParams(dp(46), dp(46)));
+        pStickPlay = text(18, Color.WHITE);
+        pStickPlay.setGravity(Gravity.CENTER);
+        pStickPlay.setBackground(round(ACCENT, dp(23)));
+        pStickPlay.setOnClickListener(v -> svc(PlayerService::toggle));
+        LinearLayout.LayoutParams spl = new LinearLayout.LayoutParams(dp(46), dp(46));
+        spl.setMargins(dp(2), 0, dp(2), 0);
+        pStick.addView(pStickPlay, spl);
+        pStick.addView(fit(button("30↻", 14, v -> svc(s -> s.seekBy(30))), 10, 14), new LinearLayout.LayoutParams(dp(46), dp(46)));
+        pStick.setOnClickListener(v -> pPage.smoothScrollTo(0, 0));   // tap the bar: back to the full player
+        FrameLayout strip = new FrameLayout(this);   // the pinned bar sits on a solid strip, so the page never shows around it
+        strip.setPadding(dp(12), dp(2), dp(12), dp(10));
+        strip.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{BG, BG, 0x0014110F}));
+        strip.addView(pStick, new FrameLayout.LayoutParams(-1, -2));
+        pStick.setBackground(round(0xFF272120, dp(16)));
+        FrameLayout.LayoutParams skl2 = new FrameLayout.LayoutParams(-1, -2, Gravity.TOP);
+        skl2.topMargin = dp(56);
+        player.addView(strip, skl2);
+        strip.setVisibility(View.INVISIBLE);
+        pStick.setVisibility(View.VISIBLE);
+        final View pStickBox = strip;
+        pPage.setOnScrollChangeListener((v, x, y, ox, oy) -> {
+            float f = Math.min(1f, y / (float) Math.max(1, bigArt.getHeight()));
+            bigArt.setPivotY(bigArt.getHeight());
+            bigArt.setScaleX(1 - 0.45f * f); bigArt.setScaleY(1 - 0.45f * f);   // the art shrinks as it scrolls away
+            bigArt.setAlpha(1 - 0.85f * f);
+            boolean show = y > pCtl.getTop() - dp(24);
+            if (show != (pStickBox.getVisibility() == View.VISIBLE)) {
+                if (show) { pStickBox.setAlpha(0f); pStickBox.setTranslationY(-dp(8)); pStickBox.setVisibility(View.VISIBLE); pStickBox.animate().alpha(1f).translationY(0).setDuration(160).start(); }
+                else pStickBox.animate().alpha(0f).setDuration(120).withEndAction(() -> pStickBox.setVisibility(View.INVISIBLE)).start();
+            }
+        });
         player.setVisibility(View.GONE);
         player.setElevation(dp(12));   // above the sticky tabs (elevation 4), whatever the order
         root.addView(player, new FrameLayout.LayoutParams(-1, -1));
+    }
+
+    /** Below the description: the story this show belongs to (premise, which part), then the wiki's people, places,
+     *  things and maps for it. Names in a show you haven't finished wait behind one tap, so nothing is given away. */
+    void fillGuide(Episode e) {
+        pGuide.removeAllViews();
+        if (guide == null) try { guide = new org.json.JSONObject(new String(Episode.read(getAssets().open("player.json")), "UTF-8")); } catch (Exception x) { guide = new org.json.JSONObject(); }
+        org.json.JSONObject g = guide.optJSONObject(e.id);
+        if (g == null) return;
+        org.json.JSONArray st = g.optJSONArray("stories");
+        if (st != null && st.length() > 0) {
+            pGuide.addView(kicker(st.length() == 1 ? "THE STORY" : "THE STORIES"));
+            for (int i = 0; i < st.length(); i++) {
+                org.json.JSONObject o = st.optJSONObject(i);
+                LinearLayout card = column();
+                card.setPadding(dp(14), dp(12), dp(14), dp(12));
+                card.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x22FFFFFF), round(0x14FFFFFF, dp(14)), null));
+                LinearLayout top = new LinearLayout(this);
+                top.setGravity(Gravity.CENTER_VERTICAL);
+                TextView n = text(16, FG);
+                n.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+                n.setText(o.optString("name"));
+                top.addView(n, new LinearLayout.LayoutParams(0, -2, 1));
+                if (o.optInt("of") > 0) {
+                    TextView part = text(12, PILL_FG);
+                    part.setTypeface(Typeface.DEFAULT_BOLD);
+                    part.setText("Part " + o.optInt("part") + " of " + o.optInt("of"));
+                    part.setPadding(dp(10), dp(4), dp(10), dp(4));
+                    part.setBackground(round(PILL, dp(12)));
+                    top.addView(part);
+                }
+                card.addView(top);
+                if (!o.optString("premise").isEmpty()) {
+                    TextView pr = text(14, DIM);
+                    pr.setLineSpacing(0, 1.2f);
+                    pr.setPadding(0, dp(6), 0, 0);
+                    pr.setText(o.optString("premise"));
+                    card.addView(pr);
+                }
+                TextView more = text(13, ACCENT);
+                more.setTypeface(Typeface.DEFAULT_BOLD);
+                more.setPadding(0, dp(8), 0, 0);
+                more.setText("Read about the story  \u203a");
+                card.addView(more);
+                final String id = o.optString("id");
+                card.setOnClickListener(v -> openWiki(id));
+                LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, -2);
+                cl.bottomMargin = dp(8);
+                pGuide.addView(card, cl);
+            }
+        }
+        org.json.JSONArray people = g.optJSONArray("people"), places = g.optJSONArray("places"), things = g.optJSONArray("things");
+        int count = (people == null ? 0 : people.length()) + (places == null ? 0 : places.length()) + (things == null ? 0 : things.length());
+        if (count == 0) return;
+        LinearLayout box = column();
+        org.json.JSONArray maps = new org.json.JSONArray();
+        org.json.JSONArray unmapped = new org.json.JSONArray();   // a place that's on a map is listed once, under On the map
+        if (places != null) for (int i = 0; i < places.length(); i++) { org.json.JSONArray x = places.optJSONArray(i); if (x == null) continue; if (x.length() > 2) maps.put(x); else unmapped.put(x); }
+        entityRow(box, "PEOPLE", people, false);
+        entityRow(box, "PLACES", unmapped, false);
+        entityRow(box, "THINGS", things, false);
+        entityRow(box, "ON THE MAP", maps, true);
+        pGuide.addView(kicker("IN THIS EPISODE"));
+        if (heard(e)) { pGuide.addView(box); return; }
+        TextView reveal = text(14, FG);   // not heard yet: the names could give things away, so they wait for a tap
+        reveal.setPadding(dp(14), dp(12), dp(14), dp(12));
+        reveal.setBackground(outline(LINE));
+        reveal.setText(count + " people, places and things in the wiki  ·  Show (may spoil)");
+        reveal.setOnClickListener(v -> { int at = pGuide.indexOfChild(v); pGuide.removeView(v); pGuide.addView(box, at); });
+        pGuide.addView(reveal);
+    }
+
+    TextView kicker(String s) {
+        TextView k = text(11, ACCENT);
+        k.setText(s);
+        k.setTypeface(Typeface.DEFAULT_BOLD);
+        k.setLetterSpacing(0.12f);
+        k.setPadding(dp(2), dp(18), 0, dp(8));
+        return k;
+    }
+
+    /** One labelled, side-scrolling row of wiki chips; a tap opens that page (or the map, centred on the place). */
+    void entityRow(LinearLayout box, String label, org.json.JSONArray items, boolean map) {
+        if (items == null || items.length() == 0) return;
+        TextView l = text(11, DIM);
+        l.setText(label);
+        l.setLetterSpacing(0.1f);
+        l.setPadding(dp(2), dp(6), 0, dp(4));
+        box.addView(l);
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout row = new LinearLayout(this);
+        for (int i = 0; i < items.length(); i++) {
+            org.json.JSONArray x = items.optJSONArray(i);
+            if (x == null) continue;
+            final String target = map ? x.optString(2) : x.optString(0);
+            TextView ch = text(14, FG);
+            ch.setText((map ? "\u25cb  " : "") + x.optString(1));
+            ch.setPadding(dp(14), dp(8), dp(14), dp(8));
+            ch.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x22FFFFFF), round(map ? PILL : 0x1AFFFFFF, dp(18)), null));
+            if (map) ch.setTextColor(PILL_FG);
+            ch.setOnClickListener(v -> openWiki(target));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+            lp.rightMargin = dp(8);
+            row.addView(ch, lp);
+        }
+        hs.addView(row);
+        box.addView(hs);
     }
 
     // ---- the wiki, bundled in assets/wiki (works offline) ----
@@ -1178,6 +1352,24 @@ public final class MainActivity extends Activity {
         return linkRe;
     }
 
+    /** A story outside AMV (Sean's own serials) links names only to its own wiki pages: an "Alice" there is not
+     *  The Starlight Express's Alice. AMV episodes link to every page, as before. */
+    boolean linkable(String epId, String pageId) {
+        if (epId == null || !epId.contains("unputdownable")) return true;
+        if (guide == null) try { guide = new org.json.JSONObject(new String(Episode.read(getAssets().open("player.json")), "UTF-8")); } catch (Exception x) { guide = new org.json.JSONObject(); }
+        org.json.JSONObject g = guide.optJSONObject(epId);
+        if (g == null) return false;
+        for (String k : new String[]{"people", "places", "things", "stories"}) {
+            org.json.JSONArray a = g.optJSONArray(k);
+            for (int i = 0; a != null && i < a.length(); i++) {
+                Object x = a.opt(i);
+                String id = x instanceof org.json.JSONArray ? ((org.json.JSONArray) x).optString(0) : x instanceof org.json.JSONObject ? ((org.json.JSONObject) x).optString("id") : "";
+                if (pageId.equals(id)) return true;
+            }
+        }
+        return false;
+    }
+
     /** The paragraph with each wiki name (first time it appears in the paragraph) marked as a link. */
     CharSequence linked(CharSequence text) {
         android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(text);
@@ -1186,7 +1378,7 @@ public final class MainActivity extends Activity {
         String s = sb.toString();
         while (m.find()) {
             String id = linkIds.get(m.group(1));
-            if (id == null || done.contains(id) || partOfLongerName(s, m.start(1), m.end(1))) continue;
+            if (id == null || done.contains(id) || !linkable(scriptFor, id) || partOfLongerName(s, m.start(1), m.end(1))) continue;
             done.add(id);
             sb.setSpan(new WikiLink(id), m.start(1), m.end(1), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
@@ -1538,7 +1730,7 @@ public final class MainActivity extends Activity {
             if (t.startsWith("♪")) continue;   // song lyrics
             java.util.regex.Matcher m = linkPattern().matcher(t);
             java.util.List<String[]> inPara = new ArrayList<>();
-            while (m.find()) { String id = linkIds.get(m.group(1)); if (id != null && !partOfLongerName(t, m.start(1), m.end(1))) inPara.add(new String[]{id, m.group(1)}); }
+            while (m.find()) { String id = linkIds.get(m.group(1)); if (id != null && linkable(e.id, id) && !partOfLongerName(t, m.start(1), m.end(1))) inPara.add(new String[]{id, m.group(1)}); }
             for (int q = inPara.size() - 1; q >= 0; q--) if (!found.containsKey(inPara.get(q)[0])) found.put(inPara.get(q)[0], inPara.get(q)[1]);   // latest mention first
         }
         hereRow.removeAllViews();
@@ -1617,7 +1809,13 @@ public final class MainActivity extends Activity {
             pPlay.setContentDescription(on ? "Pause" : "Play");
             pTitle.setText(e.title);
             pSub.setText((e.special ? "Special" : "Episode " + e.n) + "  ·  " + teller(e));
-            pDesc.setText(e.desc.replaceAll("\\s*Music [Bb]y:?[\\s\\S]*$", ""));   // the songs get their own list below
+            pDesc.setText(e.desc.replaceAll("(?i)\\s*(with )?music by:?[\\s\\S]*$", ""));   // the songs get their own list below
+            if (!e.id.equals(guideFor)) { guideFor = e.id; fillGuide(e); pPage.scrollTo(0, 0); }
+            pStickTitle.setText(e.label());
+            pStickTime.setText(Episode.clock(p / 1000) + (d > 0 ? " / " + Episode.clock(d / 1000) : ""));
+            pStickPlay.setText(on ? "❚❚" : "▶");
+            pStickPlay.setContentDescription(on ? "Pause" : "Play");
+            images.show(pStickArt, e.art, dp(42));
             List<String[]> songs = songsFor(e);
             if (songs.isEmpty()) pMusic.setVisibility(View.GONE);
             else {

@@ -7,6 +7,7 @@ episodes: [amv_50, amv_51, amv_52, amv_53, amv_54]
 first: amv_50
 related: [the-great-achievement, the-dundee-clock, the-girl-in-the-sackcloth, the-boy-in-the-dirty-sheet, mrs-lady, trash-island, goodwin-sand, fortinbras, glister-hall, gruel-mcgee, jane-cross, butler, marked-mountain, sherwin-sleeves, the-lost-episodes, story-later-episodes]
 summary: A five-episode serial (AMV 50-54) in which Sherwin unplugs his life, moves into a cave, and follows a shared dream from a chicken farm in the corn to the wall of Glister Hall.
+premise: Bedtime stories in five chapters, beginning the night Sherwin decides to unplug his life.
 ---
 **Night Stories** is the name Sherwin gives to the five-episode serial [[AMV 50]]–[[AMV 54]]. Every episode opens with the same line, "Night Stories, a wonderful program of stories and music that rivals the moon in radiance" ([[AMV 51]] 00:11). The episodes carry on under it as numbered chapters. It begins as a comic essay about a lost light switch and a broken bedside clock. Over five episodes it turns into a dream serial about two watchers, a sea of technological trash and a pink stone wall, all told from a cave on [[Marked Mountain]]. It stops on a cliffhanger.
 

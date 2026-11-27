@@ -7,6 +7,7 @@ episodes: [amv_12, amv_13, amv_14, amv_15, amv_16, amv_17, amv_18, amv_19]
 first: amv_13
 related: [story-first-account, artur-barrel-bain, tristam-barrel-bain, sherwin-sleeves, the-stalwarts, mr-cassidy, mistrigial, claridge-house, the-alley, the-honolican, streamlines-of-the-futurist, bodhi-seti-satva, the-antioch-twins, the-william-pines, gresham-park, story-mr-grave, theme-identity, theme-twins-and-doubles, theme-surrender]
 summary: Six linked episodes in which a playwright offers to take over Sherwin's life, and Sherwin spends the autumn watching another man be him.
+premise: A playwright offers to take over Sherwin's life for a while, and Sherwin lets him.
 ---
 **The Advanced Disappearance** is this wiki's name for the six-episode run [[AMV 13]]–[[AMV 18]], the heart of the
 [[story-first-account|First Account]]. [[sherwin-sleeves|Sherwin Sleeves]] is starring in a play he dislikes by a

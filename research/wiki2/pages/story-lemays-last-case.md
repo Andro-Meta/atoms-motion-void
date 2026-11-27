@@ -7,6 +7,7 @@ episodes: [amv_35]
 first: amv_35
 related: [harriet-beasley, gordon-beasley, lemay, sherwin-sleeves, lemon-cafe, lemon, theme-notebooks-and-writing]
 summary: Sherwin is asked to finish, or refuse to finish, the last mystery novel of a dead local author, in which a character based on his widow is murdered.
+premise: Sherwin is asked to finish the last mystery novel of a local author who has died.
 ---
 *Lemay's Last Case* is [[AMV 35]]. It is framed as a library reading ("Nights Bridge Library presents, Lemay's Last Case by Gordon Beasley", read by [[sean-hurley|Sean]], [[AMV 35]] 00:00-00:15) and then turns into [[Sherwin Sleeves]]'s own account of a day in [[lemon|Lemon]].
 

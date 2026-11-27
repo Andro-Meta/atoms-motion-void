@@ -181,7 +181,7 @@ def pages():
                     "alt": [a for a in meta.get("aka", []) if names.fix(a, R) != a],   # ...but keep it findable in search
                     "episodes": [e.replace("_", "-") for e in meta.get("episodes", []) if isinstance(meta.get("episodes"), list)],
                     "first": meta.get("first", "").replace("_", "-"), "related": meta.get("related", []),
-                    "summary": names.fix(meta.get("summary", ""), R), "body": names.fix(body, R)})
+                    "summary": names.fix(meta.get("summary", ""), R), "premise": names.fix(meta.get("premise", ""), R), "body": names.fix(body, R)})
     return out
 
 

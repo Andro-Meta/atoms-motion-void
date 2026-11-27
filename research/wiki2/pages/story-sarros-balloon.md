@@ -7,6 +7,7 @@ episodes: [amv_32]
 first: amv_32
 related: [andrew-lee, sarro, sherwin-sleeves, marked-mountain, lemon, theme-flight-and-the-moon]
 summary: On a sleepless night of fireworks Sherwin catches a runaway hot air balloon and spends the storm with its drunken pilot.
+premise: On a sleepless night of fireworks, Sherwin catches a runaway hot-air balloon.
 ---
 *Sarro's Balloon* is [[AMV 32]], a stand-alone story of Sherwin's life in [[lemon|Lemon]]. It opens on a sleepless night with fireworks in the distance.
 

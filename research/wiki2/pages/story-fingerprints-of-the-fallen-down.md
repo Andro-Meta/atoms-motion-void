@@ -7,6 +7,7 @@ episodes: [amv_47, amv_48, amv_49, amv_thefingerprintsofthefallendown1montminny]
 first: amv_48
 related: [paradox-mountain, avis-hearne, helen-eleanor, redmond-moxley, russ-taylor, the-whippoorwill-clock, the-moxley-boxes, marjorie-malander, sheriff-ray, amelia-bloombird, montminny, sherwin-sleeves, lemon, sean-hurley, the-lost-episodes, story-later-episodes]
 summary: Sherwin's two-part "Metaphysical Murder Mystery" (AMV 48 and 49), in which a clock omen sends him up Paradox Mountain; a later story told by Sean shares its title.
+premise: A homemade clock gives Sherwin a frightening reading, and he sets out to understand it. A metaphysical murder mystery in two parts.
 ---
 *The Fingerprints of the Fallen Down* is the title of a murder mystery told by [[Sherwin Sleeves]] across two episodes. Each one is announced as "A Metaphysical Murder Mystery". **Part One** is [[AMV 48]], "The Whippoorwill to Paradox" ([[AMV 48]] 01:05–01:14), and **Part Two** is [[AMV 49]], "The Moxley Box". A homemade clock gives Sherwin a frightening reading, and that sends him from the gossip of [[lemon|Lemon]] up the twin summits of [[Paradox Mountain]]. The same title returns in a later story told by Sean rather than Sherwin, [[amv_thefingerprintsofthefallendown1montminny|The Fingerprints of the Fallen Down #1: Montminny]]. No Part Three is ever told.
 

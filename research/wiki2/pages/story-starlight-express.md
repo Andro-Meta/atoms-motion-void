@@ -7,6 +7,7 @@ episodes: [amv_thestarlightexpress]
 first: amv_thestarlightexpress
 related: [mary-lou, carl-the-burial-man, sherwin-sleeves, the-radio-ghost, old-frederick, alice, mr-lee, milton-and-harietta, charlie-the-postman, emmeline, walter, the-starlight-express-station, sean-hurley]
 summary: A novella about a terminally ill woman who runs out of gas at a closed filling station and is folded into a gravedigger's rounds among the dying.
+premise: A woman with a terminal diagnosis drives into the flatlands and runs out of gas at a closed filling station. A novella Sean reads in full.
 ---
 **The Starlight Express** is a novella told outside the numbered run of *Atoms, Motion & the Void* episodes. It is a self-contained piece: [[sherwin-sleeves|Sherwin Sleeves]] does not narrate it and nothing in it ties it to [[lemon|Lemon]] or the rest of the show.
 

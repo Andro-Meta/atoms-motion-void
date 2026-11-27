@@ -7,6 +7,7 @@ episodes: [amv_onefellswoopchapters1through4, amv_onefellswoopchapters58]
 first: amv_onefellswoopchapters1through4
 related: [alistair-smoke, regina-field, anne-sylvie, edward-ashbery, sherwin-sleeves, lemon, the-lost-episodes]
 summary: A murder mystery serial narrated by a crow with an unusual nose, who tries to solve a killing in a candy-coloured city district before the police do.
+premise: A crow with an unusual nose tries to solve a murder in a candy-coloured city before the police do.
 ---
 *One Fell Swoop* is a murder-mystery serial of which only eight chapters exist, told in two parts; the story stops mid-scene. It is narrated in the first person by a crow who thinks of himself as a detective, later named [[alistair-smoke|Alistair Smoke]]. Unlike the main run of *Atoms, Motion & the Void* it has no Sherwin Sleeves frame and no stated link to [[lemon]] or [[marked-mountain]].
 

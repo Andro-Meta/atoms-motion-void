@@ -7,6 +7,7 @@ episodes: [amv_18, amv_19, amv_20, amv_21, amv_22, amv_23, amv_24]
 first: amv_19
 related: [story-first-account, story-barrel-bain, story-exponent-of-westbrook, mr-grave, bildeberg-silka, edna, mr-bowman, sherwin-sleeves, errol-mccluskey, westbrook, the-stalwarts, the-technologist, the-bilderberg-children, the-william-pines, theme-surrender, theme-identity, theme-death-and-rebirth, theme-fire]
 summary: The last six episodes of the First Account, in which Sherwin learns to drift out of his body and falls into the hands of a sinister old man bound for the Arctic.
+premise: The First Account's last chapter, in which Sherwin learns to drift out of his own body.
 ---
 **The Morphine Ghost and Mr. Grave** covers the last six episodes of the
 [[story-first-account|First Account]], [[AMV 19]]–[[AMV 24]]. They carry straight on from the

@@ -34,6 +34,55 @@ def wiki_links(data):
     title = {p["id"]: p.get("name", "") for p in data["pages"]}   # third field: the page's own title, for chips in the player
     return sorted(([n, i, title.get(i, n)] for n, i in pairs.items()), key=lambda x: -len(x[0]))
 
+def player_guide(data):
+    """For the player's lower half, per show: the stories it belongs to (with part number and a spoiler-free premise)
+    and the wiki pages for the people, places and things in it (places with their map), most-appearing first."""
+    s = open(os.path.join(HERE, "wiki", "explore.js"), encoding="utf-8").read()
+    atlas = json.loads(s[s.index("=") + 1:].strip().rstrip(";"))["atlas"]
+    on_map = {}
+    for m in sorted(atlas, key=lambda m: m["id"] == "world"):   # a town map before the world map
+        for pl in m["places"]: on_map.setdefault(pl["id"], m["id"])
+    norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
+    stories = {norm(p["name"]): p for p in data["pages"] if p["type"] == "story"}
+    group_page = {norm(p["name"]): p for p in data["pages"] if p["type"] == "story"}
+    parts = {a["name"]: a["parts"] for a in data["arcs"]}
+    def best_page(eps):   # the app's arc names differ from the wiki's ("Barrel-Bain (a First Account chapter)"): match on shared episodes
+        eps = set(eps); best, score = None, 0.5
+        for p in data["pages"]:
+            if p["type"] != "story" or not eps: continue
+            have = set(p.get("episodes", []))
+            j = len(eps & have) / len(eps | have) if have else 0
+            if j >= score: best, score = p, j
+        return best
+    kinds = {"character": "people", "place": "places", "thing": "things", "organisation": "things"}
+    out = {}
+    for e in data["episodes"]:
+        if e.get("missing"): continue
+        ep, st = e["id"], []
+        for a in e.get("arcs", []):
+            p = stories.get(norm(a)) or best_page(parts.get(a, []))
+            if not p: continue
+            ps = parts.get(a, [])
+            st.append({"id": p["id"], "name": p["name"], "premise": p.get("premise") or "", "part": ps.index(ep) + 1 if ep in ps else 0, "of": len(ps)})
+        for p in data["pages"]:   # a story page that lists this show without the app's arc naming it (Captain Atomic in the Stalwarts)
+            if p["type"] == "story" and ep in p.get("episodes", []) and all(x["id"] != p["id"] for x in st) and len(p["episodes"]) < 12:
+                st.append({"id": p["id"], "name": p["name"], "premise": p.get("premise") or "", "part": 0, "of": 0})
+        g = group_page.get(norm(e.get("group", "")))
+        if g and all(x["id"] != g["id"] for x in st):
+            st.append({"id": g["id"], "name": g["name"], "premise": g.get("premise") or "", "part": 0, "of": 0})
+        st.sort(key=lambda x: x["of"] or 999)   # the tightest story first: a chapter before its serial
+        ents = {"people": [], "places": [], "things": []}
+        for p in data["pages"]:
+            k = kinds.get(p["type"])
+            if k and ep in p.get("episodes", []):
+                ents[k].append((len(p["episodes"]), p))
+        res = {"stories": st}
+        for k, l in ents.items():
+            l.sort(key=lambda x: (-x[0], x[1]["name"]))
+            res[k] = [[p["id"], p["name"]] + ([("map/%s/%s" % (on_map[p["id"]], p["id"]))] if p["id"] in on_map else []) for _, p in l[:16]]
+        out["amv:" + ep[4:]] = res
+    return out
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     page = open(os.path.join(HERE, "wiki", "index.html"), encoding="utf-8").read()
@@ -62,6 +111,9 @@ def main():
         if e.get("missing") or not e.get("music"): continue
         music["amv:" + e["id"][4:]] = [[c["artist"], c.get("song")] for c in e["music"]]
     json.dump(music, open(os.path.join(APP, "assets", "music.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    guide = player_guide(data)
+    json.dump(guide, open(os.path.join(APP, "assets", "player.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    print("player.json: %d shows" % len(guide))
     links = wiki_links(data)
     json.dump(links, open(os.path.join(APP, "assets", "wikilinks.json"), "w", encoding="utf-8"), ensure_ascii=False)
     print("wikilinks.json: %d names" % len(links))

@@ -7,6 +7,7 @@ episodes: [amv_28, amv_29]
 first: amv_28
 related: [sherwin-sleeves, leonard-and-tuttle, neve, lemon, the-lemon-barbershop, bradleton-fair, the-ford-galaxy, story-second-account, theme-identity, theme-lemon-small-town-life, neve-kimble]
 summary: A two-part comic caper in which Sherwin's first-ever visit to a barber gets him taken for a car thief, and he decides to enjoy it.
+premise: Sherwin's first-ever visit to a barber gets him taken for a car thief, and he decides to enjoy it.
 ---
 **The Race Car Robber** is a two-part story, [[AMV 28]] and [[AMV 29]], in the [[story-second-account|Second
 Account]]. Arthritis has made it too painful for [[sherwin-sleeves|Sherwin Sleeves]] to go on cutting his own hair,

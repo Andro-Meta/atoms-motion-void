@@ -7,6 +7,7 @@ episodes: [amv_36, amv_37, amv_38]
 first: amv_36
 related: [the-lost-episodes, sherwin-sleeves, neve-kimble, tommy-till, mighty-the-horse, kat, the-way-of-keir-lowry, keir-lowry, sangre-di-cristo, story-second-account, theme-surrender, theme-home, theme-trains, neve]
 summary: A three-part story about a newly retired Sherwin who sets out to go "home" by letting the world decide the way; only two parts are told.
+premise: Newly retired, Sherwin sets out for “home” and lets the world choose the way. Two of its three parts were made.
 ---
 **The Orwell Storyteller** is a three-part story in the [[story-second-account|Second Account]]. Only two parts exist:
 [[AMV 36]] and [[AMV 37]]. After more than sixty years on the stage, [[sherwin-sleeves|Sherwin Sleeves]] retires
