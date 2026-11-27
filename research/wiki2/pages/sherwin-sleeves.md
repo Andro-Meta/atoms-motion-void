@@ -135,7 +135,7 @@ Decades later, stranded in a copy of his own cabin, he says that as a younger ma
 Shortly after President Kennedy was assassinated, Sherwin was playing Lincoln at the Strand in Philadelphia when a
 man called [[Branson]] forced his way in with a portable recorder. Branson offered five dollars a tape for secrets and
 then told him he was already a member of the Stalwarts ([[AMV 4]] 01:39–08:38). For years Sherwin recorded people
-for Branson. In [[AMV 6]] he stalks [[the-pennbennies|the Pennbennies]] and ||{amv_whisperpraymakeroomlive} ends up joining them at their writing table||.
+for Branson. In [[AMV 6]] he stalks [[the-pennbennies|the Pennbennies]] and ||{AMV 6} ends up joining them at their writing table||.
 :::spoiler {AMV 12} Branson's exit and the book (AMV 12)
 When his recording days ended, Branson gave him the black observation suit called the
 [[the-honolican|Honolican]] and a new contact, Doppler, and reminded him of the training manual
@@ -307,10 +307,10 @@ Sherwin keeps being renamed, mistaken for someone else, or stepping into another
 - **[[errol-mccluskey|Errol McCluskey]]**: he spent a day and a half with her, and says he could not claim with legitimacy to have loved her, only that every atom in his body had been prepared to ([[AMV 22]] 34:39). She is the nearest thing to
   a love story in his life.
 - **[[artur-barrel-bain|Artur]]** and **[[tristam-barrel-bain|Tristam Barrel-Bain]]**: his double and his silent
-  "sister". ||{amv_whisperpraymakeroomlive} They are the twins he tried to save from the fire.||
+  "sister". ||{AMV 18} They are the twins he tried to save from the fire.||
 - **[[Branson]]**: recruiter and paymaster. Sherwin never liked him and always felt one step behind him
   ([[AMV 12]] 04:40).
-- **[[mr-grave|Mr. Grave]]**: ||{amv_whisperpraymakeroomlive} his jailer, whose body he ends up living in||.
+- **[[mr-grave|Mr. Grave]]**: ||{AMV 24} his jailer, whose body he ends up living in||.
 - **Women he did not quite reach:**
   - [[lizzy-queelfight|Lizzy Queelfight]], whom he courted on the slowest burner setting ([[AMV 3]] 13:35).
   - [[Miss Patton]] in Ottawa, who never came to skate ([[AMV 30]]).
@@ -329,7 +329,7 @@ Sherwin's life does not add up, and the show does not try to make it. The clashe
    though, as he admits privately, he has "no idea" where that is (11:48). One reading: the Orwell Storyteller
    journey is how he eventually reached Lemon. Nothing says so.
 4. **The age of the fire.** He was 13 in [[AMV 2]]; twelve or so at the twins' birth, with the fire some months later, in [[AMV 5]]; bedridden through 1950 at 13 in [[AMV 10]]; and his hair grew back about the age of fifteen in [[AMV 28]] (03:38). Since the twins were born in 1950 ([[AMV 5]] 02:45), a fire some months later falls in late 1950 or after, which squares badly with spending all of 1950 in bed recovering.
-5. **What happened in the fire.** In [[AMV 5]] he reaches the cribs and carries out two children, long since dead. In [[AMV 18]] he says he only tried to save the two infants. ||{amv_whisperpraymakeroomlive} Then the twins turn out to be alive as adults.||
+5. **What happened in the fire.** In [[AMV 5]] he reaches the cribs and carries out two children, long since dead. In [[AMV 18]] he says he only tried to save the two infants. ||{AMV 18} Then the twins turn out to be alive as adults.||
 6. **The first kiss.** In [[AMV 3]] he describes his first intimate encounter with Lizzy Queelfight (13:42), seen
    from outside his body. In [[AMV 9]], at 26, Errol's request for a kiss is a question he has never heard before.
    These can both be true, since Lizzy never asked.
@@ -359,7 +359,7 @@ The show supplies its own answer in two places. Errol's account of the notebooks
 - **The mailman.** His boyhood wish to be a mailman ([[AMV 5]]) comes back again and again:
   - In [[AMV 26]] he becomes Budgie Halliday's private mailman.
   - In [[AMV 19]] the blackbird he rides delivers the key.
-  - In the [[story-bellwether-dispatch|Bellwether Dispatch]] ||{amv_whisperpraymakeroomlive} he ends as keeper of an underground post office||.
+  - In the [[story-bellwether-dispatch|Bellwether Dispatch]] ||{amv_thebellwetherdispatch7} he ends as keeper of an underground post office||.
 - **The glass helmet.** He wears one into the Antioch fire ([[AMV 5]]), ||{AMV 24} and again outside Westbrook in space
   ([[AMV 24]] 28:12)||. In [[AMV 25]] he runs into a hailstorm wearing a mixing bowl lined with wet bread.
 - **The numbers.** The numbers he broadcasts in [[AMV 42]] (4, 8, 15, 16, 23, 42) match the sequence of numbers in the TV series *Lost*. The show does not comment on this.

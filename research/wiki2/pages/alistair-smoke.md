@@ -21,7 +21,7 @@ He is a matte black crow (OFS 5–8 54:42); he splashes ink from a jar over his 
 
 ## In the story
 He finds the body of [[miriam-lettsky|Miriam Lettsky]], smashes her window, and watches the unseen killer repeatedly rework the scene ([[amv_onefellswoopchapters1through4|OFS 1–4]]). When the blind [[regina-field|Regina]] is poisoned by her tea, he samples it himself against his better judgment and is poisoned too (OFS 5–8 08:33–08:57). He later wakes Regina and urges her to the window, though he forgets for a moment that she is blind; she climbs out to the roof herself (OFS 5–8 40:32–46:41). He watches the police work and recognises [[anne-sylvie|Detective Anne Sylvie]] from earlier cases, suspecting she half-recognises him (49:39–54:25).
-:::spoiler {amv_thestarlightexpress} The end of chapter 8
+:::spoiler {amv_onefellswoopchapters58} The end of chapter 8
 Anne steps onto the roof where he is hiding with the sleeping Regina and says "You again", looking at him as if he had something to do with the night's terrors (100:19–100:34).
 :::
 

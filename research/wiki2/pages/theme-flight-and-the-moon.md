@@ -77,7 +77,7 @@ on this planet (27:02). The series spends years explaining what he meant.
   (40:10–41:19). The boy has already drawn a small man in a large space helmet beside a three-finned rocket in the book
   (34:26).
   :::
-- **[[AMV 45]]** — ||{amv_thestarlightexpress} the old man turns the cabin into a rocket and himself into its captain (14:56), and the programme
+- **[[AMV 45]]** — ||{AMV 45} the old man turns the cabin into a rocket and himself into its captain (14:56), and the programme
   *Rocketing the Void* begins: a spaceman scanning alien galaxies with his crusty talking ship (16:12–17:31). The voice
   the child heard from space was always his own, from later.|| See [[the-radio-ghost]].
 

@@ -7,7 +7,7 @@ worked for a travelling theatre, and has no family ([About Sherwin](https://radi
 
 The show lives on two sites: [atomsmotion.com](http://www.atomsmotion.com/amvshows.htm) (the episode list, the FAQ,
 the Old Numbers) and Sean's blog [radioghost.com](https://radioghost.com/). Everything below comes from those sites
-and from the shows themselves; all 78 surviving shows have been transcribed for this wiki. Where the information comes from and how names are spelled: [[how-this-was-made|About this wiki]].
+and from the shows themselves; all 78 surviving shows have been transcribed for this wiki, and so has Sean's serial [[story-unputdownable|Unputdownable]]. Where the information comes from and how names are spelled: [[how-this-was-made|About this wiki]].
 
 ## How the shows fit together
 
@@ -21,22 +21,34 @@ themselves the serial starts in [[AMV 4]], when [[Branson]] recruits Sherwin; AM
 
 **The Second Account (AMV 25–48).** Mostly stand-alone stories, with a few series inside it
 ([episode list](http://www.atomsmotion.com/amvshows.htm)):
+- [[story-race-car-robber|The Race Car Robber]] (AMV 28–29)
 - [[story-orwell-storyteller|Orwell Storyteller]] (AMV 36–37, part 3 never made)
-- [[story-stalwarts-series|The Stalwarts]] (AMV 40–45), made in 2011 for paying listeners and only made public in 2018
-- [[story-fingerprints-of-the-fallen-down|The Fingerprints of the Fallen Down]] (AMV 48–49), "a metaphysical murder
-  mystery"
+- [[story-stalwarts-series|The Stalwarts]] (AMV 40–45), made in 2011 for paying listeners and only made public in 2018.
+  Its extra, [[captain-atomic|Captain Atomic: Rocketing the Void]], is the radio serial played inside AMV 45.
 
-**Later episodes (AMV 50–62).** [[story-night-stories|Night Stories]] (AMV 50–52), the island and
-[[Glister Hall]] pair (AMV 53–54), answers to listener letters (AMV 55–59, 2020–21) and the YouTube episodes
-(AMV 60–62, 2024).
+Sean's two Accounts are loose groupings, so this wiki's episode guide (and the app) follows the serials instead: AMV 48
+opens [[story-fingerprints-of-the-fallen-down|The Fingerprints of the Fallen Down]] and is listed with it, which leaves
+the Second Account at AMV 25–47, and Captain Atomic is listed right after AMV 45.
 
-**Specials.** [[story-bellwether-dispatch|The Bellwether Dispatch]] (2016, seven of a planned eight),
+**The Fingerprints of the Fallen Down (AMV 48–49).** Sherwin's two-part "metaphysical murder mystery". Part Three was
+never told.
+
+**[[story-night-stories|Night Stories]] (AMV 50–54).** A five-episode serial that ends at [[Glister Hall]].
+
+**Later episodes (AMV 55–62).** Answers to listener letters (AMV 55–59, 2020–21) and the YouTube episodes
+(AMV 60–62, 2024), the last a story told by Sean.
+
+**Specials.** [[story-bellwether-dispatch|The Bellwether Dispatch]] (2016, seven of a planned eight, set in Lemon),
 [[story-whisper-pray-make-room|Whisper, Pray, Make Room]] (live, 2012), *Fingerprints of the Fallen Down #1 —
-Montminny* (2020), [[story-one-fell-swoop|One Fell Swoop]] (2025, chapters 1–8) and
-[[story-starlight-express|The Starlight Express]] (2026, a novella read in full).
+[[montminny|Montminny]]* (2020), [[story-one-fell-swoop|One Fell Swoop]] (2025, chapters 1–8) and
+[[story-starlight-express|The Starlight Express]] (2026, a novella read in full). Montminny is a Lemon story told by
+Sean; it shares the Fingerprints title but is not its Part Three.
+
+**Also by Sean, outside the story.** [[story-unputdownable|Unputdownable]] (2024), a science-fiction serial: chapters
+1–5 were posted, and they are in the app and transcribed here.
 
 **Numbers are not release order.** AMV 36–37 were recorded in 2009 and posted in 2012; AMV 40–45 were made in 2011
-and posted in 2018; AMV 46 came out in 2012 but AMV 48 not until 2015.
+and posted in 2018; AMV 48 came out in 2012 but AMV 49 not until 2015.
 
 ## What's missing
 
@@ -83,7 +95,8 @@ In the story, see [[The Stalwarts]].
 
 ## Other work by Sean
 
-- *The Rule Book & Calendar of Kittery Embers*, a children's serial (chapters 1–17). See [[Kittery Embers]].
+- *The Rule Book & Calendar of Kittery Embers*, a children's serial (chapters 1–17). Not part of AMV; its chapters are on [atomsmotion.com](http://www.atomsmotion.com/kittery.htm).
 - *The Poor Man's Lullaby*, a 37-song solo album (2011).
-- *Unputdownable*, a science-fiction serial (2024, chapters 1–5).
-- Art for many episodes is by **Kevin Kobasic**; see [[Kevin Kobasic]].
+- [[story-unputdownable|Unputdownable]], a science-fiction serial (2024, chapters 1–5). It only shares its title
+  with [[AMV 13]].
+- Art for many episodes is by **Kevin Kobasic**.

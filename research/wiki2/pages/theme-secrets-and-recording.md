@@ -27,7 +27,7 @@ and the machines that keep them.)
   already a Stalwart (08:32–08:38). See [[the-carry-corder|the care recorder]].
 - **[[AMV 6]] – the art of listening.** A recording of people talking, Sherwin has found, hints at their deepest natures
   (03:10), and secret listening frees the listener from keeping up his own identity (03:26). He bugs the
-  [[the-pennbennies|Pennbennies]]; ||{amv_whisperpraymakeroomlive} the only words on his tape are "uncle" and "aunt"||. Their secret is a glass box of
+  [[the-pennbennies|Pennbennies]]; ||{AMV 6} the only words on his tape are "uncle" and "aunt"||. Their secret is a glass box of
   notebooks.
 - **[[AMV 9]] – codes at Alert.** At [[fort-alert|Fort Alert]] others do the code work and secret detecting (06:40)
   while Sherwin catalogues objects.
@@ -53,7 +53,7 @@ In Lemon the secret becomes a gentle thing, usually a love that cannot say its n
 - **[[AMV 28]] – the barbershop.** Sherwin plays a non-eavesdropping magazine reader to overhear
   [[leonard-and-tuttle|Leonard and Tuttle]] (24:37). See [[story-race-car-robber|The Race Car Robber]].
 - **[[AMV 32]] – the secret hope.** [[sarro|Sarro]]'s balloon notes were secretly a hope for a kind of boyfriend
-  (26:32); ||{amv_whisperpraymakeroomlive} Sherwin's own secret is the note he found and never read||.
+  (26:32); ||{AMV 32} Sherwin's own secret is the note he found and never read||.
 - **[[AMV 34]] – the man in the bank.** Sherwin suspects [[harry-balfour|Harry Balfour]] of watching him (10:08–10:31)
   and sneaks in to test it; Harry looks straight at him, smiling and waving (15:08).
 - **[[AMV 35]] – the stolen notebook.** Years earlier [[gordon-beasley|Gordon Beasley]] secretly took his wife's white
@@ -71,19 +71,19 @@ The Stalwarts return, and their old tools with them.
   secret code of birds (03:02).
 - **[[AMV 42]] – the numbers station.** The copy of his cabin is a [[the-numbers-station|numbers station]], the kind of
   open broadcast governments use to reach embedded operatives, readable only with the key (25:25–25:52). As a boy he
-  listened to such stations in wonder (24:12–24:24). ||{amv_whisperpraymakeroomlive} He reads the numbers on air (34:41–35:23), hears a boom across the
+  listened to such stations in wonder (24:12–24:24). ||{AMV 42} He reads the numbers on air (34:41–35:23), hears a boom across the
   ice, and sees a lamp swinging on a ridge: [[westbrook|Westbrook]] (35:56–36:44).||
 - **[[AMV 44]] – the secret listener.** In his childhood home Sherwin remembers becoming a master of the art of
   invisibility to keep listening to *[[captain-atomic|Captain Atomic]]* after the radio was moved: soft socks, a blanket
   over the glowing dial, ear to the speaker cloth (32:02–32:44). The Stalwart's craft, it seems, was learned as a child
   (inference).
-- **[[AMV 45]] – the broadcaster.** ||{amv_whisperpraymakeroomlive} The secret listener becomes the secret voice: at the desk beside the cabin's
+- **[[AMV 45]] – the broadcaster.** ||{AMV 45} The secret listener becomes the secret voice: at the desk beside the cabin's
   broadcast microphone (13:52) the old man starts *Rocketing the Void* for the boy's ears alone, as the
   [[the-radio-ghost|radio ghost]].||
 
 ### Lemon secrets (AMV 46–49)
 - **[[AMV 47]]** — the [[flashlight-jaspers|Flashlight Jaspers]] are said to be frauds, and zealous citizens sneak into
-  their museum hours to check (18:48). ||{amv_whisperpraymakeroomlive} In the windowless fourth room Sherwin's match discovers their secret
+  their museum hours to check (18:48). ||{AMV 47} In the windowless fourth room Sherwin's match discovers their secret
   (32:20–33:36).||
 - **[[AMV 48]]** — the [[the-whippoorwill-clock|Whippoorwill Clocks]] have secret uses beyond telling time, kept like a
   password (02:22, 05:03). [[amelia-bloombird|Amelia Bloombird]] sells gossip only for gossip, and Sherwin pays with
@@ -119,7 +119,7 @@ The Stalwarts return, and their old tools with them.
 - **[[story-one-fell-swoop|One Fell Swoop]].** A crow detective presses his eye to a sixth-floor window
   ([[amv_onefellswoopchapters1through4|OFS 1–4]] 05:46).
 - **[[amv_thestarlightexpress|The Starlight Express]].** [[mary-lou|Mary Lou]] leaves without telling her husband of her
-  diagnosis. ||{amv_whisperpraymakeroomlive} The hospital letter she left for him turns up under the band of her typewriter, proof that he read it
+  diagnosis. ||{amv_thestarlightexpress} The hospital letter she left for him turns up under the band of her typewriter, proof that he read it
   (159:04–159:16).||
 - **[[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room]].** The talk-show host has a little secret he meant to take
   to the grave (31:13).

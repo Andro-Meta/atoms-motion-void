@@ -94,7 +94,7 @@ whisper "cancel" as though someone else were saying it ([[AMV 9]] 10:24).
 - **[[AMV 50]] — the un-situation.** The Great Achievement is not an achievement but an "un-situation," a decommissioning,
   having more by establishing less (01:56–02:21). His stopped clock turns out to be unplugged, and he chooses not to plug
   it back in (09:45–09:51).
-- **[[AMV 51]] — unplugged.** ||{amv_thestarlightexpress} Following the Girl in the Sack Cloth, he throws his toaster into the fire, drops money,
+- **[[AMV 51]] — unplugged.** ||{AMV 51} Following the Girl in the Sack Cloth, he throws his toaster into the fire, drops money,
   home and habits, and lives in a cave; like his clock and toaster, he has been unplugged (16:14–17:28).|| See
   [[the-great-achievement]].
 - **[[AMV 53]] — letting it run.** [[mrs-lady|Mrs. Lady]] argues that what is happening to them both can't happen, and
@@ -114,10 +114,10 @@ whisper "cancel" as though someone else were saying it ([[AMV 9]] 10:24).
 - **[[amv_thebellwetherdispatch1|Bellwether Dispatch 1]].** Sherwin's refusal at the town meeting turns out to be
   [[ronald-vinegar|Ronald Vinegar]]'s own historic line, and the village claims him (08:05). He decides to stay in the part
   as long as possible (09:21).
-- **[[amv_thebellwetherdispatch6|Bellwether Dispatch 6]].** ||{amv_thestarlightexpress} Planning to flee, he lies that he is Ronald Vinegar; then,
+- **[[amv_thebellwetherdispatch6|Bellwether Dispatch 6]].** ||{amv_thebellwetherdispatch6} Planning to flee, he lies that he is Ronald Vinegar; then,
   held by [[sarah-bellwether|Sarah Bellwether]], he feels a rusted bit break off inside him (15:20) and becomes, in every
   ghostly way, her father (15:44). The lie surrenders into a truth.||
-- **[[amv_thebellwetherdispatch7|Bellwether Dispatch 7]].** ||{amv_thestarlightexpress} He, who has refused so many things, takes over Sarah's
+- **[[amv_thebellwetherdispatch7|Bellwether Dispatch 7]].** ||{amv_thebellwetherdispatch7} He, who has refused so many things, takes over Sarah's
   watch so she can go (26:05–26:20).||
 - **[[amv_thestarlightexpress|The Starlight Express]].** The same move in its plainest form: after a terminal diagnosis,
   [[mary-lou|Mary Lou]] drives until she runs out of gas just shy of the pump (16:10), and lets the station and its route

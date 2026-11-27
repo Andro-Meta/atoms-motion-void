@@ -20,9 +20,9 @@ eventually asks about itself: who is writing these stories down, and when?
 ### The First Account and before (AMV 1–24)
 - **[[AMV 6]] – the glass box.** The [[the-pennbennies|Pennbennies]] keep a glass box of notebooks (19:49) and write
   Nancy Drew pastiches, rotating chairs on the hour (21:31). Sherwin's clue-book gets an imitation title (29:21), and
-  ||{amv_thestarlightexpress} he ends by sitting at their table to write it as a fourth writer (31:52)||. Writing is how he joins.
+  ||{AMV 6} he ends by sitting at their table to write it as a fourth writer (31:52)||. Writing is how he joins.
 - **[[AMV 7]] – the mourner's companion.** [[winchester|Winchester]] sends Sherwin for a notebook and a pen (17:08)
-  and dictates personal fairy tales for sick children. ||{amv_thestarlightexpress} When Sherwin writes Winchester's own tale, it turns out to be
+  and dictates personal fairy tales for sick children. ||{AMV 7} When Sherwin writes Winchester's own tale, it turns out to be
   his.|| See [[the-mourners-companion]].
 - **[[AMV 9]] – the hidden book.** [[errol-mccluskey|Errol]] says a book somewhere on [[westbrook|Westbrook]]'s shelves
   will tell him everything; "Read the book" (30:47–31:20).
@@ -55,9 +55,9 @@ In Lemon the writing is smaller and more human: letters, poems, a newspaper, an 
 - **[[AMV 30]] – the annual letter.** Each year Sherwin writes [[miss-patton|Miss Patton]] the same invitation to his
   snack-park on the river (32:13–32:25).
 - **[[AMV 32]] – letters from Charlie.** [[andrew-lee|Andrew Lee]] and his daughter imagined a boy opening one of her
-  balloon notes and writing back (26:45–28:12); ||{amv_thestarlightexpress} Sherwin has been carrying one, unread||.
+  balloon notes and writing back (26:45–28:12); ||{AMV 32} Sherwin has been carrying one, unread||.
 - **[[AMV 35]] – the unfinished novel.** [[gordon-beasley|Gordon Beasley]]'s last mystery lacks its ending; his widow
-  [[harriet-beasley|Harriet]], a poet, wants it buried. ||{amv_thestarlightexpress} Sherwin copies the first line of her last poem in as the
+  [[harriet-beasley|Harriet]], a poet, wants it buried. ||{AMV 35} Sherwin copies the first line of her last poem in as the
   novel's last line (29:17–29:32).|| Sherwin is himself a character in the book.
 - **[[AMV 36]]–[[AMV 37]] – *The Way of Keir Lowry*.** Sherwin follows a book about being carried along (07:10), and loses
   the notebooks of his one-man show on the train ([[AMV 37]] 03:17). The sheriff locks him up to read the forbidden
@@ -132,7 +132,7 @@ In Lemon the writing is smaller and more human: letters, poems, a newspaper, an 
   books.
 - **AMV 24: writing as the frame.** The station's notebooks, written in all three tenses, fold the series into a loop.
 - **AMV 25–37: writing as intimacy.** Letters, poems and the unfinished novel are about being known by one person.
-- **AMV 40–45: writing as self-making.** A notebook holds the show's title; ||{amv_thestarlightexpress} the old man writes the boy who becomes
+- **AMV 40–45: writing as self-making.** A notebook holds the show's title; ||{AMV 45} the old man writes the boy who becomes
   him, in the Book of Privy Counsel||.
 - **AMV 50–62: writing in the open.** Notes on terminology, sentences counted aloud, listener letters, a finished story
   and a new writing shed, and at last a story handed over to Sean.

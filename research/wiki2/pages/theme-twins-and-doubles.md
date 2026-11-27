@@ -21,7 +21,7 @@ ceasing to be oneself, is on [[theme-identity|Identity]].
 
 ### The First Account and before (AMV 1–24)
 - **[[AMV 3]] – the man on the porch.** Watching [[lizzy-queelfight|Lizzy Queelfight]] kiss a man in the dark, Sherwin
-  floats out of his body and watches "myself" kissing her (13:35–13:42). ||{amv_thestarlightexpress} The man is
+  floats out of his body and watches "myself" kissing her (13:35–13:42). ||{AMV 3} The man is
   [[baron-markovits|Baron Markovits]].|| It is the first time Sherwin sees himself from outside.
 - **[[AMV 5]] – twins and the split view.** Abigail Antioch has twins, a boy and a girl she names Adam and Eve (06:51),
   and the town reads two children as the devil's work. On the night of the fire the feverish Sherwin's point of view
@@ -57,7 +57,7 @@ ceasing to be oneself, is on [[theme-identity|Identity]].
 - **[[AMV 34]] – the photograph.** In a 1958 newspaper he sees a bearded man in round spectacles in a dining car and has
   no doubt it is him (35:41–35:58), though he remembers almost nothing of being [[captain-s|Captain S.]]
 - **[[AMV 35]] – fictional doubles.** [[gordon-beasley|Gordon Beasley]]'s mysteries put the town into print: Sherwin is
-  Herman Leaves (07:55). ||{amv_thestarlightexpress} The fictional Sherwin turns out to be the murderer||, and the real people must decide how the
+  Herman Leaves (07:55). ||{AMV 35} The fictional Sherwin turns out to be the murderer||, and the real people must decide how the
   book ends.
 
 ### The Stalwarts series (AMV 40–45)
@@ -114,10 +114,10 @@ ceasing to be oneself, is on [[theme-identity|Identity]].
 ## How it changes over the series
 - **AMV 3–8: the uncanny double.** Doubles are strangers who know too much (Baron, Winchester).
 - **AMV 5, 15: the double as comfort.** The split view of the fire becomes a bedtime trick.
-- **AMV 13–18: the double as practice.** A stand-in is chosen, trained and watched to his death. ||{amv_thestarlightexpress} The twins come back
+- **AMV 13–18: the double as practice.** A stand-in is chosen, trained and watched to his death. ||{AMV 18} The twins come back
   from the fire as the ones who make it happen.||
 - **AMV 21–24: the double as captor.** Two minds in one body.
-- **AMV 40–45: the double as the younger self.** The copies are of Sherwin's own voice, cabin and boyhood, and ||{amv_thestarlightexpress} the
+- **AMV 40–45: the double as the younger self.** The copies are of Sherwin's own voice, cabin and boyhood, and ||{AMV 45} the
   five-year-old Sherwin||, whom the old man must look after.
 - **AMV 49–62: the double as neighbour.** Moxley, Mrs. Lady, [[butler|Butler]], Henry Ronald Jones, Gerald Cutler, the Overtons. The
   doubles become comic and local, and Sherwin keeps copying them.

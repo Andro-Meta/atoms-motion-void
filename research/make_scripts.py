@@ -110,13 +110,15 @@ def main():
     for f in sorted(os.listdir(SRC)):
         if not f.endswith(".txt"): continue
         src = os.path.join(fixed, f) if os.path.exists(os.path.join(fixed, f)) else os.path.join(SRC, f)
+        keep, names.RULES = names.RULES, (names.rules_for(f) if names.rules_for(f) is not None else names.RULES)
         paras = turns(paragraphs(clean(parse(open(src, encoding="utf-8").read()))))
+        names.RULES = keep
         with open(os.path.join(DST, name_for(f) + ".txt"), "w", encoding="utf-8", newline="\n") as o:
             for t, p in paras: o.write("%d\t%s\n" % (t, p))
         n += 1
     print("%d scripts -> %s" % (n, os.path.normpath(DST)))
     import names_check   # the master transcripts should already use every right spelling, not rely on fixing at build time
-    texts = {f[:-4]: open(os.path.join(fixed, f), encoding="utf-8").read() for f in os.listdir(fixed) if f.endswith(".txt")}
+    texts = {f[:-4]: open(os.path.join(fixed, f), encoding="utf-8").read() for f in os.listdir(fixed) if f.endswith(".txt") and names.rules_for(f) is None}
     left = names_check.listed_left(texts)
     print("names: %s" % ("all spelled right" if not left else "%d known misspellings left in research/fixed (run names_check.py --apply)" % len(left)))
 

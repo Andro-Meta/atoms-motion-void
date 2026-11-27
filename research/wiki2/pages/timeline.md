@@ -54,7 +54,7 @@ into years, and the other candidates are listed under Contradictions.
 - **1950.** The [[the-antioch-twins|Antioch twins]] are born ([[AMV 5]] 02:45). Sherwin spends the year of 1950,
   "when I was thirteen", in bed, reading fifty-two books ([[AMV 10]] 06:40-07:35).
 - **1950 or early 1951.** The [[the-antioch-house|Antioch fire]], seven or eight months after the birth ([[AMV 5]] 10:11).
-  Sherwin is burned at thirteen ([[AMV 2]] 26:06-26:12). ||{amv_whisperpraymakeroomlive} The twins survive in secret.||
+  Sherwin is burned at thirteen ([[AMV 2]] 26:06-26:12). ||{AMV 18} The twins survive in secret.||
 - **1953.** Sherwin is a great fan of the second season of *The Adventures of Superman*, because Clark Kent is an alien
   like him ([[AMV 2]] 17:36-17:59). By the main line he would be about sixteen (inferred).
 - **c. 1952 (inferred).** His hair grows back "about the age of fifteen", and from then on he cuts it himself

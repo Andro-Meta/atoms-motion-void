@@ -596,7 +596,8 @@
    "label": null,
    "sim": 0.285,
    "known": null,
-   "sherwin": false
+   "sherwin": false,
+   "why": "Michael heard it: not Sherwin. Lyrics match Teddybears feat. Iggy Pop, 'Punkrocker'"
   },
   {
    "ep": "amv_29",
@@ -1078,7 +1079,8 @@
    "label": null,
    "sim": 0.346,
    "known": null,
-   "sherwin": true
+   "sherwin": true,
+   "why": "Michael heard it: Sherwin"
   },
   {
    "ep": "amv_43",
@@ -1362,7 +1364,8 @@
    "label": null,
    "sim": 0.314,
    "known": null,
-   "sherwin": false
+   "sherwin": true,
+   "why": "Michael heard it: Sherwin"
   },
   {
    "ep": "amv_51",
@@ -1492,7 +1495,8 @@
    "label": null,
    "sim": 0.367,
    "known": null,
-   "sherwin": true
+   "sherwin": true,
+   "why": "Michael heard it: Sherwin"
   },
   {
    "ep": "amv_59",

@@ -17,6 +17,10 @@ he follows it a little further than is sensible, and it ends in a small act of k
 Several are pegged to holidays. Two of its chapters are lost. And in the middle sits a six-part
 series that brings back the secret society of the First Account.
 
+Sean's own episode list puts AMV 48 here. This wiki's episode guide and the app list it with the serial it opens,
+[[story-fingerprints-of-the-fallen-down|The Fingerprints of the Fallen Down]], so there the Second Account runs AMV
+25–47. They also list [[captain-atomic|Captain Atomic: Rocketing the Void]] right after [[AMV 45]], where it is played.
+
 ## Overview
 
 The Second Account opens with Sherwin's first week in Lemon. It is told as a memory, and there is no sign of the

@@ -32,11 +32,11 @@ need ever be taken again. Not breathing is rarely a horror here. More often it i
   breathes deeply without noticing that his breath has come back (22:05–22:12) and finds himself running as swiftly as
   ever (23:34–24:11). The episode ends with Sherwin repeating Winchester's line, "I wish I didn't have to breathe"
   (30:04), and the words "everlasting joy" (30:12).
-- **[[AMV 18]]** — ||{amv_whisperpraymakeroomlive} as the stand-in dies, even the inner tone and railway thunder are swallowed by a breathtaking
+- **[[AMV 18]]** — ||{AMV 18} as the stand-in dies, even the inner tone and railway thunder are swallowed by a breathtaking
   silence (17:59).||
-- **[[AMV 21]]** — ||{amv_whisperpraymakeroomlive} inside [[mr-bowman|Mr. Bowman]]'s shot body, Sherwin notes that it is not breathing and its heart is
+- **[[AMV 21]]** — ||{AMV 21} inside [[mr-bowman|Mr. Bowman]]'s shot body, Sherwin notes that it is not breathing and its heart is
   not beating, and yet he feels peaceful and alive (09:08–09:17).||
-- **[[AMV 24]]** — ||{amv_whisperpraymakeroomlive} strapped to the hull of the rising station, he is aware only of his own breath huffing inside the
+- **[[AMV 24]]** — ||{AMV 24} strapped to the hull of the rising station, he is aware only of his own breath huffing inside the
   helmet and fogging its glass (28:32, 29:13).||
 
 ### The Second Account (AMV 25–37)
@@ -55,7 +55,7 @@ need ever be taken again. Not breathing is rarely a horror here. More often it i
   its breathy whistle (12:20).
 - **[[AMV 62]]** — the fullest late version. At the dead doctor's mountain cabin the narrator of Sean's story sinks to the
   bottom of a pond, holds his breath, and feels that no breath need be taken again, that the breathlessness could go on as
-  long as he wanted (59:57–60:07). ||{amv_whisperpraymakeroomlive} He keeps forgetting his task and sinking back into "the breathless joys" of the bottom
+  long as he wanted (59:57–60:07). ||{AMV 62} He keeps forgetting his task and sinking back into "the breathless joys" of the bottom
   (62:14) before he lies down in the grave.||
 
 ### Specials

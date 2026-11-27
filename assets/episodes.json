@@ -821,6 +821,61 @@
    "special": true
   },
   {
+   "id": "amv:unputdownablechapter1",
+   "n": null,
+   "title": "Unputdownable - Chapter 1",
+   "desc": "A sci-fi thriller about the end of one world and the beginning of another, told by Sean Hurley. Chapter 1 of the five he posted in 2024.",
+   "audio": "https://radioghost.com/wp-content/uploads/2024/02/Unputdownable-Chapter-1-Upload.mp3",
+   "dur": 1052,
+   "art": "https://radioghost.com/wp-content/uploads/2024/02/Unputdowable-Cover-Image-By-Sean-Hurley.png",
+   "date": "Sun, 04 Feb 2024 12:11:52 +0000",
+   "special": true
+  },
+  {
+   "id": "amv:unputdownablechapter2",
+   "n": null,
+   "title": "Unputdownable - Chapter 2",
+   "desc": "A sci-fi thriller about the end of one world and the beginning of another, told by Sean Hurley. Chapter 2 of the five he posted in 2024.",
+   "audio": "https://radioghost.com/wp-content/uploads/2024/02/Unputdownable-Chapter-2-Upload-Smaller.mp3",
+   "dur": 1685,
+   "art": "https://radioghost.com/wp-content/uploads/2024/02/Unputdowable-Cover-Image-By-Sean-Hurley.png",
+   "date": "Sun, 04 Feb 2024 12:11:52 +0000",
+   "special": true
+  },
+  {
+   "id": "amv:unputdownablechapter3",
+   "n": null,
+   "title": "Unputdownable - Chapter 3",
+   "desc": "A sci-fi thriller about the end of one world and the beginning of another, told by Sean Hurley. Chapter 3 of the five he posted in 2024.",
+   "audio": "https://radioghost.com/wp-content/uploads/2024/02/Unputdownable-Chapter-3-Upload-Smaller.mp3",
+   "dur": 1904,
+   "art": "https://radioghost.com/wp-content/uploads/2024/02/Unputdowable-Cover-Image-By-Sean-Hurley.png",
+   "date": "Sun, 04 Feb 2024 12:11:52 +0000",
+   "special": true
+  },
+  {
+   "id": "amv:unputdownablechapter4",
+   "n": null,
+   "title": "Unputdownable - Chapter 4",
+   "desc": "A sci-fi thriller about the end of one world and the beginning of another, told by Sean Hurley. Chapter 4 of the five he posted in 2024.",
+   "audio": "https://radioghost.com/wp-content/uploads/2024/02/Unputdownable-Chapter-4-112-Smaller-Upload.mp3",
+   "dur": 2204,
+   "art": "https://radioghost.com/wp-content/uploads/2024/02/Unputdowable-Cover-Image-By-Sean-Hurley.png",
+   "date": "Sun, 04 Feb 2024 12:11:52 +0000",
+   "special": true
+  },
+  {
+   "id": "amv:unputdownablechapter5",
+   "n": null,
+   "title": "Unputdownable - Chapter 5",
+   "desc": "A sci-fi thriller about the end of one world and the beginning of another, told by Sean Hurley. Chapter 5 of the five he posted in 2024.",
+   "audio": "https://radioghost.com/wp-content/uploads/2024/02/Unputdownable-Chapter-5-Upload-Smaller.mp3",
+   "dur": 1688,
+   "art": "https://radioghost.com/wp-content/uploads/2024/02/Unputdowable-Cover-Image-By-Sean-Hurley.png",
+   "date": "Sun, 04 Feb 2024 12:11:52 +0000",
+   "special": true
+  },
+  {
    "id": "amv:onefellswoopchapters1through4",
    "n": null,
    "title": "One Fell Swoop - Chapters 1 through 4",

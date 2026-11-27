@@ -148,6 +148,7 @@ Every song heard in the shows, by who made it, with the episode and minute where
 - **Stan Richardson**: [[AMV 17]]
 - **Stars of the Lid**: [[AMV 6]]; [[AMV 10]]
 - **Sufjan Stevens**: [[AMV 12]]
+- **Teddybears feat. Iggy Pop**, "Punkrocker": [[AMV 29]]
 - **Tim Hecker**
   - "Harmony in Blue, Chimera": [[AMV 21]]
   - "Stags, Aircraft, Kings": [[AMV 22]]

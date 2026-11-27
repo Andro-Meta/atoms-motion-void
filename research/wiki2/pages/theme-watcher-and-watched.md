@@ -39,7 +39,7 @@ This page is about the act of watching and being watched. The recorders, codes a
   Sherwin Sleeves and himself as someone else ([[AMV 17]] 03:25–03:48). The [[bodhi-seti-satva|Bodhi Seti Satva]] gives the
   practice its name: a stand-in lives the practitioner's life while the practitioner observes from a distance
   ([[AMV 18]] 16:25–16:31).
-- **[[AMV 24]] – watching pain.** ||{amv_thefingerprintsofthefallendown1montminny} Living in Grave's body, Sherwin watches its pain the way he once watched the sun
+- **[[AMV 24]] – watching pain.** ||{AMV 24} Living in Grave's body, Sherwin watches its pain the way he once watched the sun
   rise, while Grave, inside, burns (32:42–32:56).|| Watching has become a way to survive.
 
 ### The Second Account (AMV 25–37)
@@ -79,7 +79,7 @@ This page is about the act of watching and being watched. The recorders, codes a
   wife, perhaps the dead doctor through the empty windows (54:21–54:49).
 
 ### Specials
-- **[[amv_thebellwetherdispatch7|Bellwether Dispatch 7]]** — ||{amv_thefingerprintsofthefallendown1montminny} Sherwin asks to take over Sarah's "final bit of watching
+- **[[amv_thebellwetherdispatch7|Bellwether Dispatch 7]]** — ||{amv_thebellwetherdispatch7} Sherwin asks to take over Sarah's "final bit of watching
   over," to keep watch over the town in her place (26:20–26:58).||
 - **[[amv_thefingerprintsofthefallendown1montminny|Montminny]]** — the town photographs [[montminny|Montminny]] so often
   that in nearly every picture he seems to float (17:02–17:16).

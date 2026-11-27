@@ -5,7 +5,7 @@ name: Atoms, Motion & the Void (the phrase)
 aka: ["atoms, motion, and the void", "Atoms, Motion and the Void", "the trinity", "the atoms programme"]
 episodes: [amv_18, amv_42, amv_45]
 first: amv_18
-related: [sherwin-sleeves, the-radio-ghost, bodhi-seti-satva, story-barrel-bain, the-numbers-station, westbrook]
+related: [sherwin-sleeves, the-radio-ghost, bodhi-seti-satva, story-barrel-bain, the-numbers-station, westbrook, story-night-stories, story-orwell-storyteller, story-fingerprints-of-the-fallen-down]
 summary: The show's title phrase, as it appears inside the stories: a trinity in AMV 18 and a map in AMV 42.
 ---
 ***Atoms, Motion & the Void*** is the name of the show, and every episode opens and closes with it. Inside the stories it also turns up a few times as a phrase in its own right. This page covers those uses. For the stories as a whole see [[sherwin-sleeves|Sherwin Sleeves]] and [[story-first-account]].
@@ -21,3 +21,29 @@ At the cabin's radio desk in [[AMV 42]], "The Numbers Station", Sherwin finds a 
 - The words name the three things the show keeps returning to: matter (atoms), change and travel (motion), and emptiness, silence and death (the void). This summary is an interpretation. The show itself only glosses the phrase in AMV 18 and AMV 42.
 - The closing song of [[AMV 45]] sings of the atom, the motion and the void ([[AMV 45]] 37:00); see [[the-radio-ghost]].
 - Harvey Porter's potion and Sherwin's [[thirteenification-of-corners|Thirteenification]] both try to bring back "that which had passed into the void" ([[AMV 10]] 29:55-29:59).
+
+## Reading the title
+*This section is an interpretation. The show never sorts its stories this way.*
+
+The pencil map in [[AMV 42]] is the nearest thing to a key: ||{AMV 42} ATOMS is the island and its cabin, MOTION the
+footsteps from the door, VOID the lake, with [[westbrook|Westbrook]] at its edge||. Read that way, the stories lean
+three ways.
+
+- **Atoms: things, home and Lemon's solid world.** Objects that hold a town's attention: the
+  [[the-whippoorwill-clock|Whippoorwill Clocks]] and [[the-moxley-boxes|Moxley boxes]] of
+  [[story-fingerprints-of-the-fallen-down|Fingerprints]], the postcards of the
+  [[story-bellwether-dispatch|Bellwether Dispatch]] ||{amv_thebellwetherdispatch7} and the
+  [[the-underground-post-office|underground post office]] it ends in||, and the cabin itself.
+- **Motion: going out and letting the road decide.** [[story-orwell-storyteller|The Orwell Storyteller]], who heads
+  "home" by letting the world choose the way; [[story-race-car-robber|The Race Car Robber]]; the journey north in
+  [[story-mr-grave|Mr. Grave]]; the climb up [[paradox-mountain|Paradox Mountain]]; [[captain-atomic|Captain Atomic]]
+  wandering from planet to planet.
+- **The void: death, emptiness and letting go.** [[story-barrel-bain|Barrel-Bain]], which ends in the [[AMV 18]]
+  litany; Westbrook, ||{AMV 42} "at the very edge of the void"||; [[story-night-stories|Night Stories]], where
+  ||{AMV 51} [[the-great-achievement|the Great Achievement]] is unplugging from everything||. Several specials lean
+  this way too: [[story-whisper-pray-make-room|Whisper, Pray, Make Room]],
+  [[story-starlight-express|The Starlight Express]] and Sean's own [[story-aglet-of-overton|The Aglet of Overton]]
+  ([[AMV 62]]).
+
+Most episodes pass through all three: they leave the cabin, walk out, and come back changed, which is the route the
+map draws.

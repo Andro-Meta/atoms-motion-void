@@ -89,13 +89,13 @@ of his own cabin, a boy's bedroom on [[washington-street|Washington Street]], an
 - **[[AMV 45]] — the cabin at the top of the hill.** As a boy he found a cabin in the endless woods and told his
   mother that was where he lived; she forbade him to go back, and he went anyway (04:43–05:06). There he knew what it
   meant "to be myself, to be home" (05:44), and that he would spend his life alone (06:25). As a boy he even wore its outsized clothes, disguised as his "one-day self" (10:14–10:27).
-  ||{amv_thestarlightexpress} It seems to be the same cabin he lives in now, and from it the [[the-radio-ghost|radio ghost]] sends Captain Atomic
+  ||{AMV 45} It seems to be the same cabin he lives in now, and from it the [[the-radio-ghost|radio ghost]] sends Captain Atomic
   home on the airwaves (15:04–15:19, 30:22).||
 
 ### Lemon tales and Night Stories (AMV 46–54)
 - **[[AMV 46]]** — watching the [[the-goose-hollow-sisters|Goose Hollow sisters]], he daydreams that they come from a
   planet made of old dresses and stay on in bitter homesickness, having forgotten why they came (27:24–27:41).
-- **[[AMV 51]]** — ||{amv_thestarlightexpress} the Great Achievement is a full separation from money and from home (16:25): he moves into a cave
+- **[[AMV 51]]** — ||{AMV 51} the Great Achievement is a full separation from money and from home (16:25): he moves into a cave
   on Marked Mountain||.
 - **[[AMV 53]]** — [[mrs-lady|Mrs. Lady]] lives in a hut of corn stalks, though living corn, he notes, refuses to be a
   home (08:54).
@@ -113,7 +113,7 @@ of his own cabin, a boy's bedroom on [[washington-street|Washington Street]], an
   mountain cabin, feels he has finally arrived, "home at last" (61:09).
 
 ### Specials
-- **[[amv_thebellwetherdispatch5|Bellwether Dispatch 5]]–[[amv_thebellwetherdispatch6|6]].** ||{amv_thestarlightexpress} Deep under the mill an
+- **[[amv_thebellwetherdispatch5|Bellwether Dispatch 5]]–[[amv_thebellwetherdispatch6|6]].** ||{amv_thebellwetherdispatch6} Deep under the mill an
   old woman asks whether Ronald has come home at last (BD5 22:14), and welcomes him home as "first father"
   (BD6 13:02).|| Home is a role he is invited to play.
 - **[[amv_thebellwetherdispatch7|Bellwether Dispatch 7]].** The family meant to make a home on the moon (04:29).

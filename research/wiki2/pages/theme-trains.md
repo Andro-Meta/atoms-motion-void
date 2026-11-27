@@ -26,7 +26,7 @@ the train as his image for his own creative life: a train charging down the trac
 - **[[AMV 13]]** — in [[artur-barrel-bain|Barrel-Bain]]'s play *[[mistrigial|Mistrigial]]*, the businessman's train
   never arrives at his station (02:29–02:35). The train as the failure to get home.
 - **[[AMV 18]]** — as the practice nears its end, Sherwin hears an inner tone and a far-off railway thunder (02:25,
-  08:11). ||{amv_whisperpraymakeroomlive} When he sinks into the silence of the stand-in's death, even the railway thunder is swallowed (17:59).||
+  08:11). ||{AMV 18} When he sinks into the silence of the stand-in's death, even the railway thunder is swallowed (17:59).||
 - **[[AMV 21]]** — in [[mr-grave|Mr. Grave]]'s shifting illusions a car turns out to be an airplane, then a train door
   shuts and they are in a railway station (26:03–26:19). Here the train is a trap.
 

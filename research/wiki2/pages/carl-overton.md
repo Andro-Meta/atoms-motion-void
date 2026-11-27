@@ -20,14 +20,14 @@ summary: The friendless doctor whose body the narrator of "The Aglet of Overton"
 ## In the story
 - The narrator stops at [[the-two-bit|the Two-Bit]], an old two-pump station that was once a train depot. A boy in coveralls with "Carl" stitched on the pocket insists on filling the tank (22:15-25:34). Inside is a rack of maps with a handwritten label, "Maps of Overton" (28:08-28:22). The boy says it is "Dr. Overton's town... It's not even a town. It's just his land" (30:55-31:03). He adds that Overton found the place maybe thirty or forty years ago, when it was a depot, and that the town still has a train that just goes through town (32:42-33:12).
 
-:::spoiler {amv_thestarlightexpress} The Overtons (AMV 62)
+:::spoiler {AMV 62} The Overtons (AMV 62)
 An older man comes in, tanned, with a fixed smile and slicked white hair, and the boy calls him Dr. Overton. He takes a train ticket from the boy, kisses it, and leaves by the back door in a dark suit, barefoot, wishing everyone a good and beautiful day to be alive and on their way home (33:32-35:44). Back on the road the car feels lighter, and at the town sign the body bag is empty and "zipped back up for some reason" (37:01-38:10). A man of about forty, in a robe, swims ashore across the lake with flowers for the garden: "middle-aged Dr. Carl Overton" (37:37-39:05). The sign changes from population 23 to 24 (37:21, 40:50). The narrator guesses that "my Dr. Carl Overton" is taking the train home and that he will have to meet him up at the cabin (40:18-40:28). Whether the boy Carl is a third age of the same man is never said; the narrator imagines the town's people as all Dr. Carl Overtons hopping on and off the train (39:27) but does not name the boy among them.
 
 He climbs the trail anyway to bury what is left, and decides the hole is now his, not Overton's (42:21-42:28). At the top is a cabin like a child's drawing of the one he himself drew in the corner of every school notebook (53:20-53:42). Its contents match the cellar of his own old house, where a naked old man who had once lived there played the naming game Old Farmer beside him and Alice and died: a chair with a stack of books and a stick through its rails, a pail, a broom, wires on hooks, an old hole in a corner (47:58-52:48, 56:31-57:11). He strips, swims, lights the pipe and lies down in a hole of his own digging. His wife Alice puts the wallet beside him, the ring on his finger and the watch on his wrist, and draws the blanket of grass across his body as the stone hand of the mountain closes round him (59:39-64:37).
 :::
 
 ## Relationships
-- **[[the-burier|The narrator]]**, the burier, who weighs 160 pounds, the same as Overton (13:03). ||{amv_thestarlightexpress} By the end he takes Overton's place in the grave.||
+- **[[the-burier|The narrator]]**, the burier, who weighs 160 pounds, the same as Overton (13:03). ||{AMV 62} By the end he takes Overton's place in the grave.||
 - **Alice**, the narrator's wife, who has left him yet "sat right beside me" on every journey (18:02-18:11). She cried a little at the "tip", and the narrator had the sense she knew Overton (10:53-11:05).
 - **Carl at the Two-Bit**, the boy attendant, who is not stated to be Overton.
 
@@ -38,8 +38,8 @@ He climbs the trail anyway to bury what is left, and decides the hole is now his
 - The telling ends on the words "thinking of Stephen King" (64:37). Whether this has anything to do with [[steve-king|Steve "The Sledgehammer" King]] of [[story-whisper-pray-make-room|Whisper, Pray, Make Room]] is not said.
 
 ## Open questions
-- ||{amv_thestarlightexpress} Is Overton the afterlife, a town of one man at many ages, or a story of the narrator's own death? The story names none of these.||
-- Is Alice alive? She "left", yet she is beside him throughout, and ||{amv_thestarlightexpress} she buries him at the end||.
+- ||{AMV 62} Is Overton the afterlife, a town of one man at many ages, or a story of the narrator's own death? The story names none of these.||
+- Is Alice alive? She "left", yet she is beside him throughout, and ||{AMV 62} she buries him at the end||.
 
 ## Appearances
 - [[amv_onefellswoopchapters1through4|One Fell Swoop - Chapters 1 through 4]]: 15:07, 16:45, 16:47, 17:18, 66:25

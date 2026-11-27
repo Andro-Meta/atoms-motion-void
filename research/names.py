@@ -26,6 +26,12 @@ def _load():
 
 
 RULES = _load()
+OUTSIDE = ("unputdownable",)   # Sean's own serials outside AMV: their names are their own (Arthur Jenkins is not Artur Barrel-Bain)
+
+
+def rules_for(key):
+    """[] (no fixes) for a show or page outside the AMV story, else None (the normal rules)."""
+    return [] if any(o in (key or "").lower() for o in OUTSIDE) else None
 
 
 def fix(text, rules=None):

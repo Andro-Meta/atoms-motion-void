@@ -23,7 +23,7 @@ teddy bears he has to own up to.
   mended and his hair grew back, but the wound is deeper, and it is part of why he never married (26:06–26:35).
 - **[[AMV 5]]** — the [[the-antioch-house|Antioch fire]]. In a fever, wearing his glass [[space-ranger-helmet|space helmet]], the boy runs into
   the blazing Antioch house (14:06–16:32). His underwear burns away, the helmet melts over his hair (16:32–17:57), and
-  he bursts through the second-floor window as a ball of fire into the pool (18:26). ||{amv_whisperpraymakeroomlive} The twins he carries are
+  he bursts through the second-floor window as a ball of fire into the pool (18:26). ||{AMV 18} The twins he carries are
   reported dead.||
 - **[[AMV 9]]** — a self-destructive Sherwin is fascinated by the Buddhist monk who set himself alight on 16 August 1963
   (01:40–01:50), partly because of his own "deep personal experience with fire" (02:19).
@@ -77,25 +77,25 @@ teddy bears he has to own up to.
   lamp glass and does not mind (25:12). The fireman song from [[AMV 12]] (15:54) plays again (21:31).
 - **[[AMV 44]]** — at the bottom of the station's well the only light is a single still wick (12:28). On his childhood
   street he passes the Antioch mansion with its sentinel trees, standing (26:07).
-- **[[AMV 45]]** — ||{amv_whisperpraymakeroomlive} the cabin becomes a rocket, and Captain Atomic's first countdown ends on "fire" (15:42)||.
+- **[[AMV 45]]** — ||{AMV 45} the cabin becomes a rocket, and Captain Atomic's first countdown ends on "fire" (15:42)||.
 
 ### Lemon tales and The Fingerprints of the Fallen Down (AMV 46–49)
 - **[[AMV 46]]** — the [[the-goose-hollow-sisters|Goose Hollow sisters]] light a weekend bonfire on a metal tower,
   once by a visiting child on a zipline, now by Emma or Bim sliding down the wire with a blowtorch (17:50–18:14).
 - **[[AMV 47]]** — in the windowless fourth room of the [[flashlight-jaspers|Flashlight Jaspers]]' house Sherwin
-  remembers the matches he carries for the chess candle, and strikes one (32:08–32:24). ||{amv_whisperpraymakeroomlive} Its light shows him the
+  remembers the matches he carries for the chess candle, and strikes one (32:08–32:24). ||{AMV 47} Its light shows him the
   family's secret.||
 - **[[AMV 48]]** — [[avis-hearne|Avis Hearne]] has burned down her chicken coop by accident (18:05). On
   [[paradox-mountain|Paradox Mountain]] Sherwin follows a bitter smell and a wail of blue smoke (37:07–37:24) to
   [[helen-eleanor|Helen Eleanor]], who has sent up "gypsy smoke" to summon [[sheriff-ray|Sheriff Ray]] (41:31, 46:10).
-- **[[AMV 49]]** — the biggest fire in Lemon. ||{amv_whisperpraymakeroomlive} The townspeople converge on a fire in the snow and burn their
+- **[[AMV 49]]** — the biggest fire in Lemon. ||{AMV 49} The townspeople converge on a fire in the snow and burn their
   [[the-moxley-boxes|Moxley boxes]] and the cash inside; Sherwin reflects that they are burning their own safety and
   futures (36:24–38:31).||
 
 ### Night Stories (AMV 50–54)
 - **[[AMV 51]]** — fire as kitchen. In a dream [[the-girl-in-the-sackcloth|the Girl in the Sack Cloth]] strips his
   dead mailbox toaster, throws it in his wood fire and fishes it out with the log tongs, toast inside (08:07–08:15). He
-  copies her, and the best toast of his life follows. ||{amv_whisperpraymakeroomlive} Later he watches her throw toaster, tongs and bread into the
+  copies her, and the best toast of his life follows. ||{AMV 51} Later he watches her throw toaster, tongs and bread into the
   fire and let them burn, and he follows suit: his escape from time began with a stopped clock and moved on to "a
   reliance on fire" (15:23–16:14).||
 
@@ -118,7 +118,7 @@ teddy bears he has to own up to.
   he faces it: he once imagined he was the sort to catch a baby dropped from a burning building, but he is the one who
   set fire to bears and lied about it (02:34–03:07). The boy in the burning house has become the old man who started
   the fire.
-- **[[amv_thestarlightexpress|The Starlight Express]]** — ||{amv_whisperpraymakeroomlive} [[carl-the-burial-man|Carl]] burns
+- **[[amv_thestarlightexpress|The Starlight Express]]** — ||{amv_thestarlightexpress} [[carl-the-burial-man|Carl]] burns
   [[emmeline|Emmeline]]'s house after her death because it was her wish (73:29–74:14)||, and
   [[mary-lou|Mary Lou]] wants to say that no one should ever be burned or buried (79:41). Fire as funeral rite.
 - **[[amv_onefellswoopchapters58|One Fell Swoop 5–8]]** — the crow's name is Smoke (09:22), and in the poisoned tea he
@@ -130,7 +130,7 @@ teddy bears he has to own up to.
 1. **The wound (AMV 2, 5).** Fire is something that happened to him and lives in his voice.
 2. **The pull (AMV 9, 12).** Fire draws him: to the monk, into Branson's office. Each time he comes out holding
    something.
-3. **The reversal (AMV 18).** ||{amv_whisperpraymakeroomlive} The Antioch fire turns out not to have killed the twins.||
+3. **The reversal (AMV 18).** ||{AMV 18} The Antioch fire turns out not to have killed the twins.||
 4. **The weapon (AMV 21).** For a moment fire is an intention aimed at someone else, never used.
 5. **The engine and the sun (AMV 22–24).** Fire lifts Westbrook and becomes the image of pain he can watch.
 6. **The hearth (AMV 27–45).** Stoves, spirit fires and candles that keep an old man alive.

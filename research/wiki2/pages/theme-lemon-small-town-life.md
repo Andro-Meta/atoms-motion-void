@@ -110,7 +110,7 @@ After the Stalwarts series the show turns into something like a gazetteer of Lem
 - **[[AMV 49]].** A town-wide craze. [[redmond-moxley|Redmond Moxley]], "the most odious person in town" (07:10),
   sells wooden boxes at the cooperative (21:26), and soon everyone is hoarding cash in
   [[the-moxley-boxes|Moxley boxes]] and walking about slowly with pine switches, a quiet burn going through town
-  (12:50, 22:52). ||{amv_thefingerprintsofthefallendown1montminny} It ends with the town burning its savings in the snow.||
+  (12:50, 22:52). ||{AMV 49} It ends with the town burning its savings in the snow.||
 
 ### Night Stories (AMV 50–54)
 - **[[AMV 52]].** [[mrs-lady|Mrs. Lady]]'s foreign chicken collectors roam Lemon for a week asking where the chicken lady

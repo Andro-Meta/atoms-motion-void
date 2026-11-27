@@ -26,12 +26,12 @@ own page: [[theme-twins-and-doubles|Twins and Doubles]].
   of the mirror: "I look like Superman! Why don't I talk like Superman?" (19:03–19:08). You can copy a face; the self is
   harder.
 - **[[AMV 3]] – at least it was me.** Coming home to find [[lizzy-queelfight|Lizzy Queelfight]] kissing a man on her
-  dark porch, Sherwin floats out of his body and is consoled to decide the man is himself (13:13–14:03). ||{amv_whisperpraymakeroomlive} It is
+  dark porch, Sherwin floats out of his body and is consoled to decide the man is himself (13:13–14:03). ||{AMV 3} It is
   [[baron-markovits|Baron Markovits]], and Lizzy also thought it was Sherwin.|| Earlier, Baron's words had come back to
   him as Lear's lines and carried him off course on stage (09:46–10:54).
 - **[[AMV 6]] – imitation as method.** Stalking the [[the-pennbennies|Pennbennies]] for the
   [[the-stalwarts|Stalwarts]], Sherwin copies their walk and their way of sitting (10:34–10:47). Secret listening works,
-  he says, because you need not keep up your own identity while you do it (03:26). ||{amv_whisperpraymakeroomlive} He ends by joining their table as
+  he says, because you need not keep up your own identity while you do it (03:26). ||{AMV 6} He ends by joining their table as
   a fourth writer, speaking only "Uncle" and "Aunt" (31:13–31:52).||
 - **[[AMV 7]]–[[AMV 8]] – Winchester.** The dying stranger already calls the pond by Sherwin's private name, the
   [[the-linney|Linney]] (06:42). ||{AMV 8} Writing Winchester's [[the-mourners-companion|mourner's companion]], Sherwin finds his
@@ -86,7 +86,7 @@ Back in [[lemon|Lemon]] the theme turns comic. Strangers keep deciding who Sherw
   (35:41–35:58), though he remembers almost nothing; he calls it being himself and witnessing himself as a stranger
   (39:35).
 - **[[AMV 35]] – Herman Leaves.** In the late [[gordon-beasley|Gordon Beasley]]'s novels Sherwin is the wandering old
-  Herman Leaves (07:55), and ||{amv_whisperpraymakeroomlive} in the last one Herman Leaves is the murderer (11:43)||.
+  Herman Leaves (07:55), and ||{AMV 35} in the last one Herman Leaves is the murderer (11:43)||.
 - **[[AMV 36]]–[[AMV 37]] – the suitor and Mr. Corwick.** On [[neve-kimble|Neve Kimble]]'s train he is treated as an
   accidental suitor (40:44); in the Badlands [[tommy-till|Sheriff Till]] first greets him as "Mr. Corwick" (23:05), then
   writes Sherwin's name into his reservation book and promptly "finds" it there (23:33–23:42). See
@@ -116,7 +116,7 @@ Back in [[lemon|Lemon]] the theme turns comic. Strangers keep deciding who Sherw
   whole town is copying Moxley too.
 
 ### Night Stories (AMV 50–54)
-- **[[AMV 51]]** — ||{amv_whisperpraymakeroomlive} he gives up his old life by following the example of
+- **[[AMV 51]]** — ||{AMV 51} he gives up his old life by following the example of
   [[the-girl-in-the-sackcloth|the Girl in the Sack Cloth]].||
 - **[[AMV 52]]–[[AMV 53]]** — town gossip calls him Mr. Lady and [[mrs-lady|Mrs. Lady]] Mrs. Sleeves ([[AMV 52]]
   26:03), and he greets her that way (28:07). In their shared dream he finds he is no longer in his own body but in the
@@ -149,7 +149,7 @@ Back in [[lemon|Lemon]] the theme turns comic. Strangers keep deciding who Sherw
   then newspaper editor, and the town loves each version.
 - **[[amv_thestarlightexpress|The Starlight Express]].** [[mary-lou|Mary Lou]] runs from her own life into someone
   else's: she wears a check shirt she has found hanging at the station (26:06), insists the gravedigger be called Carl
-  though his name is something like Danner or Richard (49:22, 83:38), and ||{amv_whisperpraymakeroomlive} takes over his route||.
+  though his name is something like Danner or Richard (49:22, 83:38), and ||{amv_thestarlightexpress} takes over his route||.
 - **[[story-one-fell-swoop|One Fell Swoop]].** The crow explains that his body's name, Alistair, came before his own,
   Smoke ([[amv_onefellswoopchapters58|One Fell Swoop 5–8]] 09:44–09:53).
 - **[[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room]].** Sherwin plays the radio host Steve "The Sledgehammer"
@@ -158,10 +158,10 @@ Back in [[lemon|Lemon]] the theme turns comic. Strangers keep deciding who Sherw
 ## How it changes over the series
 - **Early (AMV 2–11): a private ache.** Being someone else is a wish (Superman, Lumpy) or a hallucination (the porch).
 - **The swap (AMV 13–18): a discipline.** Losing the self becomes something one can practise, with minders and a book.
-- **Grave (AMV 20–24): a weapon.** Identity is taken by force and impersonation used to deceive. ||{amv_whisperpraymakeroomlive} Sherwin keeps
+- **Grave (AMV 20–24): a weapon.** Identity is taken by force and impersonation used to deceive. ||{AMV 24} Sherwin keeps
   Grave's body.||
 - **Lemon (AMV 25–37): a comedy of being cast.** Robber, commissioner, ghost, [[captain-s|Captain S.]]; he accepts each part.
-- **The Stalwarts series (AMV 40–45): identity handed on.** ||{amv_whisperpraymakeroomlive} A five-year-old defends his name against the old man he
+- **The Stalwarts series (AMV 40–45): identity handed on.** ||{AMV 45} A five-year-old defends his name against the old man he
   will become||, and the old man's job is to write that self into being.
 - **The late Lemon shows (AMV 49–61): mimicry and renaming.** He copies Moxley, the girl, strangers in a shop, a man
   pushing a car; the town renames him [[gruel-mcgee|Gruel McGee]].

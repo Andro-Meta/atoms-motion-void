@@ -57,15 +57,22 @@ public final class MainActivity extends Activity {
         "The Bellwether Dispatch||amv:thebellwetherdispatch1 amv:thebellwetherdispatch2 amv:thebellwetherdispatch3 amv:thebellwetherdispatch4 amv:thebellwetherdispatch5 amv:thebellwetherdispatch6 amv:thebellwetherdispatch7|",
         "The Old Numbers||amv:oldnumber7 amv:oldnumber8 amv:oldnumber9 amv:oldnumber10 amv:oldnumber12|Sherwin before AMV 1 (2007–08), outside the story. Only these five survive: Old Number 5 was never posted, and 1–4, 6 and 11 are gone from Sean's site.",
         "One Fell Swoop||amv:onefellswoopchapters1through4 amv:onefellswoopchapters58|An Alistair Smoke mystery.",
+        "Unputdownable||amv:unputdownablechapter1 amv:unputdownablechapter2 amv:unputdownablechapter3 amv:unputdownablechapter4 amv:unputdownablechapter5|Sean's science-fiction serial (2024), outside the AMV story; AMV 13 only shares the title. Chapters 1–5 were posted; the rest never followed.  (radioghost.com/?p=3028)",
     };
 
     /** Arcs that are whole serials: each is its own fold in the Episodes/Specials list (with every part, specials included), so not repeated under Stories. */
     static final java.util.Set<String> SERIALS = new java.util.HashSet<>(java.util.Arrays.asList(
-        "The First Account", "The Fingerprints of the Fallen Down", "Night Stories", "The Bellwether Dispatch", "The Old Numbers", "One Fell Swoop"));
+        "The First Account", "The Fingerprints of the Fallen Down", "Night Stories", "The Bellwether Dispatch", "The Old Numbers", "One Fell Swoop", "Unputdownable"));
     /** Specials that belong beside an episode: shown in the Episodes list right after it, with a note on the row. */
     static final String[][] BESIDE = {{"amv:captainatomic", "amv:45", "The serial played in AMV 45"}};
     /** Notes for specials that belong to the AMV world but to no serial. */
     static final String[][] NOTES = {{"amv:thefingerprintsofthefallendown1montminny", "A Lemon story, told by Sean"}};
+    /** Who tells it: Sherwin, except the stories Sean tells himself (as the wiki's pages say). */
+    static String teller(Episode e) {
+        for (String k : new String[]{"unputdownable", "thestarlightexpress", "montminny", "onefellswoop", "amv:62"})
+            if (e.id.contains(k) && (!k.equals("amv:62") || e.id.equals(k))) return "Sean Hurley";
+        return "Sherwin Sleeves";
+    }
     static String besideOf(Episode e) { for (String[] b : BESIDE) if (b[0].equals(e.id)) return b[1]; return null; }
     static final class Arc { String name, label, note; boolean serial; final List<Episode> parts = new ArrayList<>(); }
     /** A section of the Episodes list, folded like an accordion; the open one is followed by its Win. */
@@ -653,7 +660,8 @@ public final class MainActivity extends Activity {
         } else {
             final List<Episode> src = new ArrayList<>(shown);
             int left = src.size() - shownDone - shownBusy;
-            info.setText(src.size() + " " + what + "  ·  " + (shownDone == 0 ? "none" : String.valueOf(shownDone)) + " downloaded");
+            int sp = 0; for (Episode e : src) if (e.special) sp++;   // (a special filed beside its episode, like Captain Atomic, is counted as a special)
+            info.setText((tab == 0 && sp > 0 ? (src.size() - sp) + " episodes + " + sp + (sp == 1 ? " special" : " specials") : src.size() + " " + what) + "  ·  " + (shownDone == 0 ? "none" : String.valueOf(shownDone)) + " downloaded");
             b.setVisibility(View.VISIBLE);
             if (left == 0) {
                 b.setText(shownBusy > 0 ? "Downloading " + shownBusy + "…" : "✓  All downloaded");
@@ -1608,7 +1616,7 @@ public final class MainActivity extends Activity {
             pPlay.setText(on ? "❚❚" : "▶");
             pPlay.setContentDescription(on ? "Pause" : "Play");
             pTitle.setText(e.title);
-            pSub.setText((e.special ? "Special" : "Episode " + e.n) + "  ·  Sherwin Sleeves");
+            pSub.setText((e.special ? "Special" : "Episode " + e.n) + "  ·  " + teller(e));
             pDesc.setText(e.desc.replaceAll("\\s*Music [Bb]y:?[\\s\\S]*$", ""));   // the songs get their own list below
             List<String[]> songs = songsFor(e);
             if (songs.isEmpty()) pMusic.setVisibility(View.GONE);

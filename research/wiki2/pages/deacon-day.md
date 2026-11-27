@@ -15,7 +15,7 @@ Deacon Day was editor of [[the-lemon-times|the Lemon Times]] in 1916, in the cen
 - **Mary.** Day's "true quarry" is the librarian [[mary-bellwether|Mary Bellwether]] (16:10). He had already asked her at [[lemon-library|the library]] to write a weather column; she refused, fearing it might draw her out of doors or damage her standing as a psychic (18:57-19:19). Learning that she secretly loved Vinegar, he proposed that Vinegar fetch her reports, "his roundabout, rascally way" of using her heart as "the soft, reliable tool of leverage" (19:23-20:17).
 - **Vinegar's answer.** Vinegar first replies "I am afraid I can be of no service there"; Day whispers "though she is quite in love with you", and Vinegar grows tall and agrees ([[amv_thebellwetherdispatch3|Dispatch 3]] 20:22-21:18).
 - **The doggerel.** Day finds the first forecast, a rhyming card, "repugnant", but has nothing else to fill the space and prints it in 1916, "while squashing it thereafter" ([[amv_thebellwetherdispatch1|Dispatch 1]] 12:26-12:39). Someone takes it as a cipher to [[amory-snow|Amory Snow]]'s treasure (12:43-13:20).
-- **The ban.** After the first dispatch Day made it known he would never print another ([[amv_thebellwetherdispatch1|Dispatch 1]] 10:52-11:05). In 2016, Ackers, "largely making use of Deacon Day's century-old note", re-issues the ban on anything written by or about Vinegar, even if Vinegar flew a rocket to the moon (paraphrasing [[amv_thebellwetherdispatch2|Dispatch 2]] 13:15-13:54). ||{amv_thefingerprintsofthefallendown1montminny} There is a rumour that Vinegar really did build a rocket and that Day knew and suppressed it (14:03-14:34). See [[moonfellow]].||
+- **The ban.** After the first dispatch Day made it known he would never print another ([[amv_thebellwetherdispatch1|Dispatch 1]] 10:52-11:05). In 2016, Ackers, "largely making use of Deacon Day's century-old note", re-issues the ban on anything written by or about Vinegar, even if Vinegar flew a rocket to the moon (paraphrasing [[amv_thebellwetherdispatch2|Dispatch 2]] 13:15-13:54). ||{amv_thebellwetherdispatch2} There is a rumour that Vinegar really did build a rocket and that Day knew and suppressed it (14:03-14:34). See [[moonfellow]].||
 
 ## Relationships
 - [[ronald-vinegar]]: hires and bans him.
@@ -23,5 +23,5 @@ Deacon Day was editor of [[the-lemon-times|the Lemon Times]] in 1916, in the cen
 - [[stanley-ackers]]: his modern successor at the paper, who quotes "Deacon Day's century-old note" ([[amv_thebellwetherdispatch2|Dispatch 2]] 13:15).
 
 ## Open questions
-- Why Day banned Vinegar so "strongly and strangely and categorically" is not explained ([[amv_thebellwetherdispatch2|Dispatch 2]] 14:34-14:43). ||{amv_thefingerprintsofthefallendown1montminny} The show only floats the rocket rumour.||
+- Why Day banned Vinegar so "strongly and strangely and categorically" is not explained ([[amv_thebellwetherdispatch2|Dispatch 2]] 14:34-14:43). ||{amv_thebellwetherdispatch2} The show only floats the rocket rumour.||
 

@@ -26,7 +26,7 @@ then into a kind of practice, and in the late stories into a journey home.
 - **[[AMV 7]]** — the first time death is defeated by a story. [[winchester|Winchester]], who says he is dying, has
   Sherwin read [[the-mourners-companion|mourner's companion]] tales to sick children, each of whom vanishes after two
   or three readings (23:19, 24:50). Sherwin, collapsing himself, feels sure he will not die (24:18), and wakes without
-  his fear: "Death had, in this administration, died" (32:44). ||{amv_whisperpraymakeroomlive} A nurse tells him Winchester lived and simply left
+  his fear: "Death had, in this administration, died" (32:44). ||{AMV 7} A nurse tells him Winchester lived and simply left
   (33:05).||
 - **[[AMV 8]]** — Winchester and then Sherwin wish they did not have to breathe (07:41, 30:04); the episode ends on the
   words "everlasting joy" (30:12). See [[theme-breath]].
@@ -50,7 +50,7 @@ then into a kind of practice, and in the late stories into a journey home.
   can slip into other bodies.
 - **[[AMV 20]]** — warned by [[mr-bowman|Mr. Bowman]], he falls out of his body (29:58); gunmen shoot it in its chair
   (31:00), and he wonders whether this is how a body ends (31:12).
-- **[[AMV 21]]** — ||{amv_whisperpraymakeroomlive} Bowman is shot and goes ahead alone down the "black road" into the tunnel of the wound
+- **[[AMV 21]]** — ||{AMV 21} Bowman is shot and goes ahead alone down the "black road" into the tunnel of the wound
   (08:21–08:48)||, while Sherwin finds himself peaceful and alive inside the corpse, and feels he could live there in
   the winter woods (09:17–09:53).
 - **[[AMV 22]]** — [[mr-grave|Mr. Grave]]'s cosmology: the universe is "an endless cycle of living and dying"
@@ -94,14 +94,14 @@ then into a kind of practice, and in the late stories into a journey home.
 
 ### The Fingerprints of the Fallen Down (AMV 48–49)
 - **[[AMV 48]]** — a [[the-whippoorwill-clock|Whippoorwill Clock]] seems to point at 79, and Sherwin, who is 79, fears it
-  is the date of his death (08:44, 09:45). ||{amv_whisperpraymakeroomlive} The day ends beside [[avis-hearne|Avis Hearne]], shot dead beneath a tree
+  is the date of his death (08:44, 09:45). ||{AMV 48} The day ends beside [[avis-hearne|Avis Hearne]], shot dead beneath a tree
   on [[paradox-mountain|Paradox Mountain]] (47:34–49:14).||
 - **[[AMV 49]]** — at the money fire he thinks this shall be his grave and that he could die right then (46:16, 47:29).
-  ||{amv_whisperpraymakeroomlive} The vision ends with Avis's cold hand in his (52:25).||
+  ||{AMV 49} The vision ends with Avis's cold hand in his (52:25).||
 
 ### Night Stories (AMV 50–54)
 - **[[AMV 50]]–[[AMV 51]]** — a smaller death and rebirth. The stopped [[the-dundee-clock|Dundee clock]] turns out only
-  to be unplugged (50 09:45), and so does the toaster (51 06:37). ||{amv_whisperpraymakeroomlive} The Great Achievement is Sherwin's own unplugging: he
+  to be unplugged (50 09:45), and so does the toaster (51 06:37). ||{AMV 51} The Great Achievement is Sherwin's own unplugging: he
   gives up cabin, money and habits to live wild in a cave, "unplugged" like his machines (51 17:28).|| See
   [[the-great-achievement]].
 
@@ -127,13 +127,13 @@ then into a kind of practice, and in the late stories into a journey home.
 - **[[amv_thebellwetherdispatch1|Bellwether Dispatch]]** — the weather report passes through a nearly deceased
   janitor who keeps being found dead in the street (BD1 05:40, 14:12) and, in the old days, the dying whispers of a
   church sweep (BD3 27:30). [[anna-lee-cottis|Anna Lee Cottis]] is said to be still falling into the [[the-cottis|Cottis]] (BD4 05:04).
-  ||{amv_whisperpraymakeroomlive} Sarah welcomes "home" a father gone for a century (BD6 13:02).||
+  ||{amv_thebellwetherdispatch6} Sarah welcomes "home" a father gone for a century (BD6 13:02).||
 - **[[amv_thefingerprintsofthefallendown1montminny|Montminny]]** — Sean's eulogy for [[montminny|Montminny]], whose
   caravan fell nearly to dust ten minutes after he died (22:45); ghosts, he suggests, may be our own dead spirits from
   the future (49:57).
 - **[[amv_thestarlightexpress|The Starlight Express]]** — the fullest late treatment. [[mary-lou|Mary Lou]], terminally
   ill, takes over a gravedigger's route among the dying; a phone left ringing is how they learn who has gone
-  (71:24–72:00). ||{amv_whisperpraymakeroomlive} [[carl-the-burial-man|Carl]] waits beside [[emmeline|Emmeline]]'s burning house, as she wished
+  (71:24–72:00). ||{amv_thestarlightexpress} [[carl-the-burial-man|Carl]] waits beside [[emmeline|Emmeline]]'s burning house, as she wished
   (73:29–74:09).|| The end, Mary Lou thinks, should be more like the kind of day you had (80:02).
 - **[[amv_onefellswoopchapters1through4|One Fell Swoop]]** — murder as detective story; the crow
   [[alistair-smoke|Alistair Smoke]] finds most deaths banal in the end (23:16).

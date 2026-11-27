@@ -51,18 +51,44 @@ def arcs():
     return out
 
 
+def app_lists():
+    """The app's SERIALS (arcs that are a fold of their own) and BESIDE (special id -> episode id it is listed after)."""
+    src = read(os.path.join(APP, "src", "java", "com", "sherwinsleeves", "amv", "MainActivity.java"))
+    serials = re.findall(r'"([^"]+)"', re.search(r"SERIALS = .*?asList\((.*?)\)\);", src, re.S).group(1))
+    beside = dict(re.findall(r'\{"(amv:[^"]+)", "(amv:[^"]+)", "[^"]*"\}', re.search(r"BESIDE = \{(.*?)\};", src, re.S).group(1)))
+    return serials, beside
+
+
+# The guide's groups, in order: the same folds as the app's Listen page (Episodes, then Specials)
+ORDER = ["The Old Numbers", "Before the First Account", "The First Account", "The Second Account", "The Fingerprints of the Fallen Down",
+         "Night Stories", "Later episodes", "The Bellwether Dispatch", "Unputdownable", "One Fell Swoop", "Stand-alone specials"]
+
+
+def group_of(e, A, serials, beside, byid):
+    """Its serial, else the episode it is listed beside, else Sean's grouping (AMV 48 opens Fingerprints, so the Second Account is 25-47 here)."""
+    for a in A:
+        if a["name"] in serials and e["id"] in a["ids"]: return a["name"]
+    if e["id"] in beside: return group_of(byid[beside[e["id"]]], A, serials, beside, byid)
+    if e["special"]: return "Stand-alone specials"
+    return "Before the First Account" if e["n"] <= 3 else "The Second Account" if e["n"] <= 48 else "Later episodes"
+
+
 def main():
     d = json.load(open(os.path.join(APP, "assets", "episodes.json"), encoding="utf-8"))
     A = arcs()
+    serials, beside = app_lists()
+    byid = {e["id"]: e for e in d["episodes"]}
     eps = []
     for e in d["episodes"]:
         name = re.sub(r"[^A-Za-z0-9]", "_", e["id"])
         summ = read(os.path.join(HERE, "summaries", name + ".md"))
-        summ = names.strip_notes(re.sub(r"^# .*\n", "", summ).strip())   # the page draws its own title
+        summ = names.strip_notes(re.sub(r"^# .*\n", "", summ).strip(), names.rules_for(name))   # the page draws its own title
         has_tr = os.path.exists(os.path.join(HERE, "transcripts", name + ".txt")) or \
             (not e["special"] and os.path.exists(os.path.join(HERE, "transcripts", "AMV%02d.txt" % e["n"])))
-        group = "The Old Numbers" if e.get("group") == "oldnumbers" else "Specials" if e["special"] else "Before the First Account" if e["n"] <= 3 else "The First Account" if e["n"] <= 24 else "The Second Account" if e["n"] <= 48 else "Later episodes"
+        group = group_of(e, A, serials, beside, byid)
         eps.append({"id": name.replace("_", "-"), "n": None if e["special"] else e["n"], "title": e["title"], "blurb": e["desc"],
+                    "after": byid[beside[e["id"]]]["n"] if e["id"] in beside else None,
+                    "art": e.get("art", ""),   # the episode's cover, shown on its page (online only)   # listed just after this episode
                     "date": e["date"][5:16], "dur": e["dur"], "group": group, "summary": summ, "transcribed": has_tr,
                     "arcs": [a["name"] for a in A if e["id"] in a["ids"]],
                     "music": [dict(c, source="podcast feed") for c in credits(e["desc"])]})
@@ -83,8 +109,7 @@ def main():
     for x in eps:
         m = re.match(r"amv-oldnumber(\d+)$", x["id"])
         if m: x["on"] = int(m.group(1))
-    order = ["The Old Numbers", "Before the First Account", "The First Account", "The Second Account", "Later episodes", "Specials"]
-    eps.sort(key=lambda x: (order.index(x["group"]), x.get("on") or x["n"] or 0))
+    eps.sort(key=lambda x: (ORDER.index(x["group"]), x.get("on") or x["n"] or (x["after"] + 0.5 if x.get("after") else 0)))
     extra = json.loads(read(os.path.join(HERE, "music.json")) or "{}")   # credits found on Sean's sites
     for x in eps:
         key = "amv:" + x["id"][4:]
@@ -111,6 +136,7 @@ def main():
     sites = read(os.path.join(HERE, "about.md"))   # reader-facing; sites.md keeps the raw research notes
     data = {
         "episodes": eps,
+        "groups": [g for g in ORDER if any(x["group"] == g for x in eps)],
         "arcs": [{"name": a["name"], "note": a["note"], "parts": [re.sub(r"[^A-Za-z0-9]", "-", i) for i in a["ids"]]} for a in A],
         "firstAccount": re.sub(r"^# .*\n", "", fa).strip(),
         "faBrief": section(fa, "1."),
@@ -150,11 +176,12 @@ def pages():
         if not f.endswith(".md"): continue
         meta, body = front_matter(read(os.path.join(d, f)))
         pid = meta.get("id") or f[:-3]
-        out.append({"id": pid, "type": meta.get("type", "topic"), "name": meta.get("name", pid), "aka": [a for a in meta.get("aka", []) if names.fix(a) == a],   # never show a misspelling as a name
-                    "alt": [a for a in meta.get("aka", []) if names.fix(a) != a],   # ...but keep it findable in search
+        R = names.rules_for(pid)   # [] for a story outside AMV: its names are its own
+        out.append({"id": pid, "type": meta.get("type", "topic"), "name": meta.get("name", pid), "aka": [a for a in meta.get("aka", []) if names.fix(a, R) == a],   # never show a misspelling as a name
+                    "alt": [a for a in meta.get("aka", []) if names.fix(a, R) != a],   # ...but keep it findable in search
                     "episodes": [e.replace("_", "-") for e in meta.get("episodes", []) if isinstance(meta.get("episodes"), list)],
                     "first": meta.get("first", "").replace("_", "-"), "related": meta.get("related", []),
-                    "summary": names.fix(meta.get("summary", "")), "body": names.fix(body)})
+                    "summary": names.fix(meta.get("summary", ""), R), "body": names.fix(body, R)})
     return out
 
 
