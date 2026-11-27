@@ -565,7 +565,33 @@ public final class MainActivity extends Activity {
         ver.setOnClickListener(v -> Updater.check(this, true));
         ver.setOnLongClickListener(v -> { boolean on = !Updater.auto(this); Updater.prefs(this).edit().putBoolean("auto", on).apply();
             android.widget.Toast.makeText(this, on ? "Automatic update checks on" : "Automatic update checks off", android.widget.Toast.LENGTH_SHORT).show(); return true; });
-        list.addFooterView(ver, null, false);
+        LinearLayout foot = column();   // under the list: Sean's own sites, then the version
+        foot.setGravity(Gravity.CENTER_HORIZONTAL);
+        foot.setPadding(0, dp(24), 0, 0);
+        LinearLayout sites = new LinearLayout(this);
+        sites.setGravity(Gravity.CENTER);
+        String[][] links = {{"atomsmotion.com", "http://www.atomsmotion.com/"}, {"radioghost.com", "https://radioghost.com/"}};
+        for (String[] l : links) {
+            TextView lk = text(13, PILL_FG);
+            lk.setTypeface(Typeface.DEFAULT_BOLD);
+            lk.setText(l[0] + " ↗");
+            lk.setPadding(dp(14), dp(8), dp(14), dp(8));
+            lk.setBackground(outline(LINE));
+            lk.setContentDescription("Open " + l[0] + " in the browser");
+            lk.setOnClickListener(v -> { try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(l[1]))); } catch (Exception ignored) {} });
+            LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(-2, -2);
+            tl.setMargins(dp(5), 0, dp(5), 0);
+            sites.addView(lk, tl);
+        }
+        TextView by = text(12, DIM);
+        by.setText("The show and its world belong to Sean Hurley.");
+        by.setPadding(dp(16), 0, dp(16), dp(10));
+        by.setGravity(Gravity.CENTER);
+        foot.addView(by, new LinearLayout.LayoutParams(-1, -2));
+        foot.addView(sites);
+        ver.setPadding(dp(16), dp(18), dp(16), dp(20));
+        foot.addView(ver, new LinearLayout.LayoutParams(-1, -2));
+        list.addFooterView(foot, null, false);
 
         adapter = new BaseAdapter() {
             public int getCount() { return rows.size(); }
