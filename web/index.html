@@ -305,7 +305,7 @@ wiki.onload = () => {
   }, true);
 };
 
-Promise.all([fetch("episodes.json").then(r => r.json()), fetch("arcs.json").then(r => r.json()), fetch("scripts/offsets.json").then(r => r.json()).catch(() => ({ _default: -300 }))]).then(([d, arcs, off]) => {
+Promise.all([fetch("episodes.json", { cache: "no-cache" }).then(r => r.json()), fetch("arcs.json", { cache: "no-cache" }).then(r => r.json()), fetch("scripts/offsets.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ _default: -300 }))]).then(([d, arcs, off]) => {
   EPS = d.episodes; SHOW_ART = d.art; ARCS = arcs; OFFSETS = off;
   const sp = EPS.filter(e => e.special), old = sp.filter(e => /oldnumber/.test(e.id)).length;
   $("#counts").textContent = `Sherwin Sleeves · ${EPS.length - sp.length} episodes · ${sp.length - old} specials · ${old} Old Numbers`;
