@@ -53,8 +53,9 @@ Sherwin keeps secrets, and so does the app. Some of them only turn up at the rig
 
 No install: open **[andro-meta.github.io/atoms-motion-void](https://andro-meta.github.io/atoms-motion-void/)** on any phone or computer. On a phone,
 "Add to Home Screen" makes it open like an app. It has the player with the read-along card, your place and what you've
-heard (kept in that browser), and the whole wiki. AMV 19–37, the Old Numbers and Captain Atomic are only on
-atomsmotion.com, which a secure web page can't play inside itself, so those open in their own tab.
+heard (kept in that browser), and the whole wiki. AMV 19–37 and the Old Numbers are only on atomsmotion.com, which a
+secure web page can't play, so the browser version plays the Internet Archive's copy of the same files. Captain Atomic
+was never archived, so it opens in its own tab.
 
 ## Install
 
