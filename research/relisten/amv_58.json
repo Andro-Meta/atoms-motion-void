@@ -1,0 +1,59 @@
+[
+ {
+  "kind": "unclear",
+  "start": 136,
+  "end": 148,
+  "line": 11,
+  "old": "In my left jacket pocket [unclear] the narrow [unclear] of a package addressed to one Henry",
+  "prev": "but a memory of it.",
+  "next": "Ronald Jones, in my right a small paper bag and in that a trifling figure carved of wood",
+  "heard": [
+   {
+    "start": 136.0,
+    "end": 142.3,
+    "text": "Ronald Jones. In my left jacket pocketights the narrow",
+    "no_speech": 0.0
+   },
+   {
+    "start": 142.3,
+    "end": 148.0,
+    "text": "scapulant of a package addressed to one Henry Ronald Jones. In my",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1732,
+  "end": 1745,
+  "line": 236,
+  "old": "my skin and the [unclear] that held me all together, and the [unclear],",
+  "prev": "spring out to me in the language of the inside of things, of the whiffle ticking beneath",
+  "next": "pulsing out from the intimate surface of my heart. And so, how I longed to keep my whistled",
+  "heard": [
+   {
+    "start": 1732.0,
+    "end": 1745.0,
+    "text": "jumble, timblos, pulsing out from the intimate surface.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 2314,
+  "end": 2330,
+  "line": 318,
+  "old": "bellow out my final request for reprieve. \"Transcendence, [unclear],\" I cried to the door,",
+  "prev": "falling screens, and I struck so hard against the door as I knew I must to awaken him, as I began to",
+  "next": "\"takes all roads and hears all languages, my friend. All things fall back into the star.",
+  "heard": [
+   {
+    "start": 2314.0,
+    "end": 2333.4,
+    "text": "takes all roads and",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

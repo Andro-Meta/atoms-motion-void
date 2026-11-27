@@ -1,0 +1,1433 @@
+[
+ {
+  "name": "Vietnam",
+  "type": "place",
+  "aka": [
+   "Vietnam"
+  ],
+  "eps": {
+   "AMV09": [
+    "01:40",
+    "03:25",
+    "05:19"
+   ]
+  },
+  "notes": [
+   "AMV09: Where Sherwin hoped enlisting would send him"
+  ],
+  "page": null
+ },
+ {
+  "name": "jeep-ski",
+  "type": "thing",
+  "aka": [
+   "jeep-ski"
+  ],
+  "eps": {
+   "AMV09": [
+    "08:48",
+    "09:35",
+    "15:13"
+   ]
+  },
+  "notes": [
+   "AMV09: Combination army jeep and snowmobile, jerry-rigged for autopilot, which Sherwin drives to Westbrook and Errol leaves in"
+  ],
+  "page": null
+ },
+ {
+  "name": "the fishing hut",
+  "type": "place",
+  "aka": [
+   "the fishing hut"
+  ],
+  "eps": {
+   "AMV09": [
+    "17:19",
+    "20:33",
+    "33:53"
+   ]
+  },
+  "notes": [
+   "AMV09: Ramshackle ice-fishing hut Errol pretends is Westbrook station as a test of Sherwin's trust"
+  ],
+  "page": null
+ },
+ {
+  "name": "Harry Potter and the Sorcerer's Stone",
+  "type": "work",
+  "aka": [
+   "Harry Potter",
+   "Harry Potter and the Sorcerer's Stone",
+   "the Harry Potter books"
+  ],
+  "eps": {
+   "AMV10": [
+    "21:21",
+    "21:49",
+    "22:05"
+   ],
+   "amv_oldnumber8": [
+    "17:45"
+   ]
+  },
+  "notes": [
+   "AMV10: The misplaced book Harvey reads hidden in the pillows; Sherwin finds it among the children's science books",
+   "AMV10: Fictional wizard Harvey resembles and imitates",
+   "amv_oldnumber8: Named as a modern thing in the catalogue song idea"
+  ],
+  "page": null
+ },
+ {
+  "name": "Harvey Porter and the Pot of Hair",
+  "type": "work",
+  "aka": [
+   "Harvey Porter and the Pot of Hair",
+   "a pot of hair"
+  ],
+  "eps": {
+   "AMV10": [
+    "20:13",
+    "20:25",
+    "23:09"
+   ]
+  },
+  "notes": [
+   "AMV10: Harvey's retitled copy of Harry Potter and the Sorcerer's Stone, with his own story taped over its first thirty pages"
+  ],
+  "page": null
+ },
+ {
+  "name": "Harvey's grandmother",
+  "type": "character",
+  "aka": [
+   "Grandmother",
+   "Harvey's grandmother"
+  ],
+  "eps": {
+   "AMV10": [
+    "21:05",
+    "27:59",
+    "29:19"
+   ]
+  },
+  "notes": [
+   "AMV10: Harvey Porter's grandmother, who died at home; her wig is the hair in the pot"
+  ],
+  "page": null
+ },
+ {
+  "name": "Harvey's notebook",
+  "type": "thing",
+  "aka": [
+   "Harvey's notebook"
+  ],
+  "eps": {
+   "AMV10": [
+    "16:19",
+    "18:03",
+    "18:19"
+   ]
+  },
+  "notes": [
+   "AMV10: Spiral notebook hidden in the radiator grate; Sherwin finds it blank because Harvey tears the pages out"
+  ],
+  "page": null
+ },
+ {
+  "name": "Mr. Hopkins",
+  "type": "character",
+  "aka": [
+   "Mr. Hopkins"
+  ],
+  "eps": {
+   "AMV10": [
+    "21:25",
+    "21:29",
+    "21:37"
+   ]
+  },
+  "notes": [
+   "AMV10: In Harvey's story, the man he called to take his grandmother away, who never came back and was later dead too"
+  ],
+  "page": null
+ },
+ {
+  "name": "Opensium",
+  "type": "concept",
+  "aka": [
+   "Lumos",
+   "Opensium"
+  ],
+  "eps": {
+   "AMV10": [
+    "27:55",
+    "28:03",
+    "28:31"
+   ]
+  },
+  "notes": [
+   "AMV10: Spells Harvey shouts to open his door and switch on lights"
+  ],
+  "page": null
+ },
+ {
+  "name": "Thirteenification of Corners",
+  "type": "concept",
+  "aka": [
+   "Thirteenification of Corners",
+   "thirteenifying the corner",
+   "thirteening"
+  ],
+  "eps": {
+   "AMV10": [
+    "01:50",
+    "02:27",
+    "03:59"
+   ]
+  },
+  "notes": [
+   "AMV10: Sherwin's private project of recreating from memory the objects of his thirteenth year, 1950"
+  ],
+  "page": null
+ },
+ {
+  "name": "Black Beauty",
+  "type": "thing",
+  "aka": [
+   "Black Beauty",
+   "the black rose"
+  ],
+  "eps": {
+   "AMV11": [
+    "12:39",
+    "12:56",
+    "13:49"
+   ]
+  },
+  "notes": [
+   "AMV11: Max's prized black rose at the base of the garden lamppost, which Lumpy refuses to tend; becomes Sherwin's image for his inner darkness"
+  ],
+  "page": null
+ },
+ {
+  "name": "Cansuttle Court",
+  "type": "place",
+  "aka": [
+   "Cansuttle Court"
+  ],
+  "eps": {
+   "AMV11": [
+    "07:10",
+    "14:15",
+    "14:54"
+   ]
+  },
+  "notes": [
+   "AMV11: The Fox family estate in the play; awarded to Lumpy at the end"
+  ],
+  "page": null
+ },
+ {
+  "name": "Lumpy's employment card",
+  "type": "thing",
+  "aka": [
+   "Lumpy's employment card",
+   "the card"
+  ],
+  "eps": {
+   "AMV11": [
+    "11:48",
+    "12:07",
+    "15:18"
+   ]
+  },
+  "notes": [
+   "AMV11: Notarized document signed by Max defining Lumpy's duties; Sherwin kept the prop as a souvenir"
+  ],
+  "page": null
+ },
+ {
+  "name": "Pumpkin",
+  "type": "character",
+  "aka": [
+   "Pumpkin",
+   "Pumpkin Fox"
+  ],
+  "eps": {
+   "AMV11": [
+    "08:20",
+    "08:38",
+    "08:54"
+   ]
+  },
+  "notes": [
+   "AMV11: Maxwell Fox's bonbon-snacking wife in the play"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Truscan",
+  "type": "organisation",
+  "aka": [
+   "Truscans",
+   "the Truscan"
+  ],
+  "eps": {
+   "AMV11": [
+    "08:26",
+    "08:38",
+    "29:37"
+   ]
+  },
+  "notes": [
+   "AMV11: Newspaper (in the play) that spelled Max's name wrong, the play's opening line"
+  ],
+  "page": null
+ },
+ {
+  "name": "Branson's iron ball",
+  "type": "thing",
+  "aka": [
+   "Branson's iron ball",
+   "black metal sphere",
+   "the cannonball"
+  ],
+  "eps": {
+   "AMV12": [
+    "14:19",
+    "18:52",
+    "19:14"
+   ]
+  },
+  "notes": [
+   "AMV12: Oversized cannon-ball with a welded eyelet that Branson handcuffs himself to; when he drops it he floats upward"
+  ],
+  "page": null
+ },
+ {
+  "name": "Branson's office",
+  "type": "place",
+  "aka": [
+   "Branson's office"
+  ],
+  "eps": {
+   "AMV12": [
+    "11:09",
+    "12:35",
+    "18:41"
+   ]
+  },
+  "notes": [
+   "AMV12: Office behind an iron spear fence near the boardwalk; Branson sets it ablaze before leaving"
+  ],
+  "page": null
+ },
+ {
+  "name": "the businessman who cannot get home",
+  "type": "character",
+  "aka": [
+   "the businessman who cannot get home"
+  ],
+  "eps": {
+   "AMV13": [
+    "02:29",
+    "03:35",
+    "04:11"
+   ]
+  },
+  "notes": [
+   "AMV13: Figure in a Mistrigial vignette prevented from getting home by a mysterious force; switches places with Mistrigial"
+  ],
+  "page": null
+ },
+ {
+  "name": "the woman at Barrel-Bain's door",
+  "type": "character",
+  "aka": [
+   "the groupie girl",
+   "the woman at Barrel-Bain's door"
+  ],
+  "eps": {
+   "AMV14": [
+    "15:45",
+    "18:18",
+    "20:09"
+   ]
+  },
+  "notes": [
+   "AMV14: Woman found asleep by the penthouse door with flowers and a silk-wrapped wine bottle; later found slumped by the stair rails, in her early fifties"
+  ],
+  "page": null
+ },
+ {
+  "name": "Artur Barrel-Bain's apartment",
+  "type": "place",
+  "aka": [
+   "Artur Barrel-Bain's apartment"
+  ],
+  "eps": {
+   "AMV15": [
+    "08:36",
+    "13:25",
+    "21:11"
+   ]
+  },
+  "notes": [
+   "AMV15: Has no bedroom, only reading rooms and studies each with a small closet, plus a large balcony with iron furniture"
+  ],
+  "page": null
+ },
+ {
+  "name": "Artur's notes",
+  "type": "thing",
+  "aka": [
+   "Artur's notes",
+   "the notes"
+  ],
+  "eps": {
+   "AMV15": [
+    "13:52",
+    "14:01",
+    "15:32"
+   ]
+  },
+  "notes": [
+   "AMV15: Letters Artur has hidden for the narrator to stumble on as he lives Artur's life; the first is in Tristam's hand"
+  ],
+  "page": null
+ },
+ {
+  "name": "Peter Pan",
+  "type": "work",
+  "aka": [
+   "Peter Pan"
+  ],
+  "eps": {
+   "AMV15": [
+    "04:11"
+   ],
+   "amv_45": [
+    "18:51"
+   ]
+  },
+  "notes": [
+   "AMV15: Sam James's wild freedom reminds Sherwin of Peter Pan",
+   "amv_45: On first reading it, Captain Atomic fell in with the pirates"
+  ],
+  "page": null
+ },
+ {
+  "name": "the eleven prescribed cigarettes",
+  "type": "concept",
+  "aka": [
+   "eleven cigarette limit",
+   "eleven cigarettes a day",
+   "the cigarette box",
+   "the eleven prescribed cigarettes"
+  ],
+  "eps": {
+   "AMV15": [
+    "15:03",
+    "15:14",
+    "15:18"
+   ],
+   "AMV17": [
+    "16:09",
+    "16:39"
+   ]
+  },
+  "notes": [
+   "AMV15: Artur smokes eleven a day, delivered by mail every two weeks and kept in a dark wooden box on the desk",
+   "AMV17: The narrator's daily cigarette allowance; he considers petitioning Tristam to expand it"
+  ],
+  "page": null
+ },
+ {
+  "name": "the largest key",
+  "type": "thing",
+  "aka": [
+   "Artur's keys",
+   "skeleton key",
+   "the large key",
+   "the largest key"
+  ],
+  "eps": {
+   "AMV15": [
+    "16:17"
+   ],
+   "AMV19": [
+    "03:00",
+    "05:46",
+    "21:39"
+   ]
+  },
+  "notes": [
+   "AMV15: Artur promises a later note about his keys and especially the use of the largest key",
+   "AMV19: Old forged key from Artur's set whose lock nobody knew; the blackbird carries it to Edna's sill and it opens door 13 of Albert's storage facility"
+  ],
+  "page": null
+ },
+ {
+  "name": "183 Hollowing",
+  "type": "place",
+  "aka": [
+   "183",
+   "183 Hollowing"
+  ],
+  "eps": {
+   "AMV16": [
+    "16:24",
+    "16:30",
+    "20:51"
+   ]
+  },
+  "notes": [
+   "AMV16: Residence of a young libertarian couple who dance about undressed; Sherwin peeps there from a hidden stepladder"
+  ],
+  "page": null
+ },
+ {
+  "name": "4th Street",
+  "type": "place",
+  "aka": [
+   "4th Street",
+   "Fourth Street"
+  ],
+  "eps": {
+   "AMV16": [
+    "08:50",
+    "15:33"
+   ],
+   "AMV20": [
+    "31:30"
+   ]
+  },
+  "notes": [
+   "AMV16: Street the impostor walks down on his nine-block trek home",
+   "AMV20: Street on Bowman's route out of the city"
+  ],
+  "page": null
+ },
+ {
+  "name": "Hollowing Avenue",
+  "type": "place",
+  "aka": [
+   "Hollowing",
+   "Hollowing Avenue"
+  ],
+  "eps": {
+   "AMV16": [
+    "15:33",
+    "15:55",
+    "20:51"
+   ]
+  },
+  "notes": [
+   "AMV16: Increasingly residential, impoverished avenue the impostor walks down"
+  ],
+  "page": null
+ },
+ {
+  "name": "the jewelry store Christmas village",
+  "type": "thing",
+  "aka": [
+   "Christmas window",
+   "model village",
+   "the jewelry store Christmas village"
+  ],
+  "eps": {
+   "AMV16": [
+    "09:51",
+    "10:10",
+    "11:14"
+   ]
+  },
+  "notes": [
+   "AMV16: Window display of a snowy mountain village with a diamond ring in an open present; Sherwin had forgotten he stops there nightly"
+  ],
+  "page": null
+ },
+ {
+  "name": "the protocols",
+  "type": "concept",
+  "aka": [
+   "list of protocols",
+   "my way of being",
+   "the protocols"
+  ],
+  "eps": {
+   "AMV17": [
+    "08:50",
+    "10:13",
+    "10:49"
+   ]
+  },
+  "notes": [
+   "AMV17: The narrator's childhood list of rules for his future behaviour"
+  ],
+  "page": null
+ },
+ {
+  "name": "the secret tree in the pond",
+  "type": "place",
+  "aka": [
+   "the magic land",
+   "the pond behind the elementary school",
+   "the secret tree in the pond",
+   "the vast birch tree"
+  ],
+  "eps": {
+   "AMV17": [
+    "06:32",
+    "07:49",
+    "11:08"
+   ]
+  },
+  "notes": [
+   "AMV17: Childhood pond behind the narrator's school whose central birch he failed to see for years; the epiphany returns to him"
+  ],
+  "page": null
+ },
+ {
+  "name": "atoms, motion, and the void",
+  "type": "concept",
+  "aka": [
+   "Atoms, Motion & the Void (play)",
+   "Atoms, Motion and the Void",
+   "atoms, motion, and the void"
+  ],
+  "eps": {
+   "AMV18": [
+    "31:14"
+   ],
+   "amv_whisperpraymakeroomlive": [
+    "89:45",
+    "90:17",
+    "92:44"
+   ]
+  },
+  "notes": [
+   "AMV18: The trinity of love, universe and self in the narrator's closing realisation",
+   "amv_whisperpraymakeroomlive: Sean's first play, which took eight months of daily preparation and has no breaks"
+  ],
+  "page": null
+ },
+ {
+  "name": "the one true thing",
+  "type": "concept",
+  "aka": [
+   "the one true thing",
+   "the unity of all things"
+  ],
+  "eps": {
+   "AMV18": [
+    "13:37",
+    "13:50",
+    "14:09"
+   ]
+  },
+  "notes": [
+   "AMV18: The realisation the Bodhi Seti Satva practice leads to"
+  ],
+  "page": null
+ },
+ {
+  "name": "Albert",
+  "type": "character",
+  "aka": [
+   "Al",
+   "Albert"
+  ],
+  "eps": {
+   "AMV19": [
+    "15:14",
+    "17:28",
+    "18:32"
+   ],
+   "AMV20": [
+    "02:33",
+    "03:22",
+    "12:05"
+   ],
+   "amv_26": [
+    "16:53",
+    "25:59",
+    "26:24"
+   ]
+  },
+  "notes": [
+   "AMV19: Edna's long-dead husband; his storage facility near the lake holds their keepsakes",
+   "AMV20: Edna's late husband, reddish-haired; was a silker who went to the Bilderberg meetings",
+   "amv_26: Budgie's late brother, previous owner of Sherwin's cabin and of the mailbox in the woods"
+  ],
+  "page": null
+ },
+ {
+  "name": "Albert's storage facility",
+  "type": "place",
+  "aka": [
+   "Albert's facility",
+   "Albert's storage facility",
+   "door 13"
+  ],
+  "eps": {
+   "AMV19": [
+    "30:05",
+    "30:15",
+    "31:48"
+   ]
+  },
+  "notes": [
+   "AMV19: Metal bunkers near the lake and Edna's old house; door 13 holds the family's keepsakes and the second radio"
+  ],
+  "page": null
+ },
+ {
+  "name": "David",
+  "type": "character",
+  "aka": [
+   "David",
+   "David in Buffalo"
+  ],
+  "eps": {
+   "AMV19": [
+    "17:30",
+    "18:36",
+    "30:43"
+   ],
+   "amv_oldnumber8": [
+    "11:48",
+    "13:08",
+    "15:43"
+   ],
+   "amv_whisperpraymakeroomlive": [
+    "05:13",
+    "05:22"
+   ]
+  },
+  "notes": [
+   "AMV19: Edna's son, far away, who never visits, calls or sends cards",
+   "amv_oldnumber8: Friend for whom Sherwin wrote a song after his girlfriend left; now he doesn't care, and Sherwin reflects on his rising esteem",
+   "amv_whisperpraymakeroomlive: First caller, who calls King the most dangerous hate show host in the country"
+  ],
+  "page": null
+ },
+ {
+  "name": "the blackbird",
+  "type": "character",
+  "aka": [
+   "my window blackbird",
+   "the bird",
+   "the black starling",
+   "the blackbird",
+   "the thieving blackbird"
+  ],
+  "eps": {
+   "AMV19": [
+    "19:02",
+    "21:01",
+    "23:13"
+   ],
+   "AMV20": [
+    "15:13",
+    "20:24",
+    "22:06"
+   ],
+   "AMV21": [
+    "03:59",
+    "13:32"
+   ]
+  },
+  "notes": [
+   "AMV19: Bird on Sherwin's sill that talks back to him, takes the key, and knocks Edna's radio five stories to the sidewalk",
+   "AMV20: Bird Sherwin co-inhabits; knocked Edna's radio from the windowsill; stunned by a gunshot on a bunker roof",
+   "AMV21: Stunned on the gambrel roof of the barracks; Mr. Grave says it will be fine"
+  ],
+  "page": null
+ },
+ {
+  "name": "the man on the street",
+  "type": "character",
+  "aka": [
+   "a championship man who lives nearby",
+   "the man on the street"
+  ],
+  "eps": {
+   "AMV19": [
+    "29:16",
+    "29:42",
+    "29:53"
+   ]
+  },
+  "notes": [
+   "AMV19: Neighbour who shouts 'Thank God' at the radio's destruction until Edna says she has another"
+  ],
+  "page": null
+ },
+ {
+  "name": "the compound",
+  "type": "place",
+  "aka": [
+   "barracks",
+   "the bunkers",
+   "the compound"
+  ],
+  "eps": {
+   "AMV20": [
+    "13:57",
+    "25:24",
+    "25:49"
+   ],
+   "AMV21": [
+    "03:59",
+    "17:32"
+   ]
+  },
+  "notes": [
+   "AMV20: Military-like fortification of silver-black bunkers hidden in the Bristol forest, with armed guards",
+   "AMV21: Soldiers' barracks Mr. Grave walks the handcuffed Sherwin through to a black sedan"
+  ],
+  "page": null
+ },
+ {
+  "name": "Liechtenstein",
+  "type": "place",
+  "aka": [
+   "Liechtenstein"
+  ],
+  "eps": {
+   "AMV21": [
+    "20:20",
+    "21:56",
+    "26:31"
+   ],
+   "AMV22": [
+    "02:52",
+    "02:57",
+    "26:44"
+   ]
+  },
+  "notes": [
+   "AMV21: Mr. Grave says it is their true destination, amid false images of France, Berlin and Moscow",
+   "AMV22: Microscopic fairy-tale land in the German mountains where the castle stands"
+  ],
+  "page": null
+ },
+ {
+  "name": "the fishing shack",
+  "type": "place",
+  "aka": [
+   "Dr. Overton's cabin",
+   "grotto graveyard",
+   "the fishing shack",
+   "the grotto",
+   "the shack"
+  ],
+  "eps": {
+   "AMV22": [
+    "34:29"
+   ],
+   "AMV23": [
+    "26:15",
+    "26:28",
+    "28:04"
+   ],
+   "amv_62": [
+    "09:16",
+    "10:08",
+    "28:47"
+   ]
+  },
+  "notes": [
+   "AMV22: Where Errol waited on the ice outside Westbrook station with a bottle of wine",
+   "AMV23: Where Sherwin first met Errol McCluskey; has a gas heater, cans of chicken soup and a direct line to the station",
+   "amv_62: Dr. Overton's cliffside cabin near a mountain top shaped like a waving stone hand, with a pond and arching bridge; left to the narrator in lieu of payment"
+  ],
+  "page": null
+ },
+ {
+  "name": "the maid in the dark green dress",
+  "type": "character",
+  "aka": [
+   "the maid in the dark green dress"
+  ],
+  "eps": {
+   "AMV22": [
+    "02:16",
+    "03:52",
+    "04:52"
+   ]
+  },
+  "notes": [
+   "AMV22: Frightened servant who brings Mr. Grave breakfast and is sent to apologise to the Hapsburgs"
+  ],
+  "page": null
+ },
+ {
+  "name": "the party to end all parties",
+  "type": "event",
+  "aka": [
+   "lullaby for Liechtenstein",
+   "the party to end all parties"
+  ],
+  "eps": {
+   "AMV22": [
+    "18:46",
+    "26:44",
+    "28:20"
+   ]
+  },
+  "notes": [
+   "AMV22: Ongoing lavish gathering at the castle with concerts and Mr. Grave's lectures on the end of the world"
+  ],
+  "page": null
+ },
+ {
+  "name": "Rudolf Island",
+  "type": "place",
+  "aka": [
+   "Rudolf Island"
+  ],
+  "eps": {
+   "AMV23": [
+    "06:40",
+    "07:15",
+    "16:56"
+   ]
+  },
+  "notes": [
+   "AMV23: On the edge of the Arctic ice shelf; where the boat stops and the passengers disembark"
+  ],
+  "page": null
+ },
+ {
+  "name": "snow cruisers",
+  "type": "thing",
+  "aka": [
+   "snow cruisers",
+   "the shuttles",
+   "the snow cruiser"
+  ],
+  "eps": {
+   "AMV23": [
+    "18:07",
+    "19:03",
+    "22:09"
+   ],
+   "AMV24": [
+    "14:46",
+    "18:55",
+    "19:07"
+   ]
+  },
+  "notes": [
+   "AMV23: Ten or twelve large black vehicles with enormous wheels carrying the party toward Westbrook",
+   "AMV24: A dozen cruisers, each with a medical kit of injectable morphine"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Arctic ice shelf",
+  "type": "place",
+  "aka": [
+   "the Arctic Ocean",
+   "the Arctic ice shelf",
+   "the Arctic shelf"
+  ],
+  "eps": {
+   "AMV23": [
+    "07:15",
+    "16:56",
+    "17:56"
+   ]
+  },
+  "notes": [
+   "AMV23: Permanent ice the snow cruisers cross"
+  ],
+  "page": null
+ },
+ {
+  "name": "the boat to Rudolf Island",
+  "type": "thing",
+  "aka": [
+   "the boat to Rudolf Island",
+   "the ship"
+  ],
+  "eps": {
+   "AMV23": [
+    "02:35",
+    "07:55",
+    "15:10"
+   ]
+  },
+  "notes": [
+   "AMV23: Ship carrying Mr. Grave and the young people north"
+  ],
+  "page": null
+ },
+ {
+  "name": "the coming end of days",
+  "type": "event",
+  "aka": [
+   "the coming end of days",
+   "the end of time",
+   "the ice breaking",
+   "the melt",
+   "the world ending"
+  ],
+  "eps": {
+   "AMV23": [
+    "03:12",
+    "05:43",
+    "19:23"
+   ],
+   "AMV24": [
+    "08:10",
+    "15:04",
+    "15:14"
+   ]
+  },
+  "notes": [
+   "AMV23: Mr. Grave's apocalyptic briefing; he heads to Westbrook as the world ends",
+   "AMV24: Ice melts and cracks at both poles; the frozen sea becomes a black-blue ocean under a red and yellow sky"
+  ],
+  "page": null
+ },
+ {
+  "name": "the haggard sailor",
+  "type": "character",
+  "aka": [
+   "the haggard sailor",
+   "the sailor",
+   "the smoking wrinkled sailor"
+  ],
+  "eps": {
+   "AMV23": [
+    "06:00",
+    "06:39",
+    "14:42"
+   ]
+  },
+  "notes": [
+   "AMV23: Crevassed-faced sailor who says they go as far as Rudolf Island, nine hours away"
+  ],
+  "page": null
+ },
+ {
+  "name": "scale model of Westbrook",
+  "type": "thing",
+  "aka": [
+   "scale model of Westbrook",
+   "the bone-like sculpture",
+   "the log sculpture"
+  ],
+  "eps": {
+   "AMV24": [
+    "07:39",
+    "08:18",
+    "09:22"
+   ]
+  },
+  "notes": [
+   "AMV24: Porous bone-like model whose protrusions are the station's machines; a thin book slides out of it"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Westbrook library",
+  "type": "place",
+  "aka": [
+   "the Westbrook library",
+   "the old library"
+  ],
+  "eps": {
+   "AMV24": [
+    "05:08",
+    "08:51",
+    "10:23"
+   ]
+  },
+  "notes": [
+   "AMV24: Reading room with mahogany desks and a hidden fireplace, holding the hundred or so notebooks"
+  ],
+  "page": null
+ },
+ {
+  "name": "the black foam costume",
+  "type": "thing",
+  "aka": [
+   "the black foam costume",
+   "the foam body suit",
+   "the silver glass helmet"
+  ],
+  "eps": {
+   "AMV24": [
+    "15:23",
+    "16:15",
+    "25:30"
+   ]
+  },
+  "notes": [
+   "AMV24: Part skin-diver, part spacewalker suit with a wire-firing coil, worn by Errol then Mr. Grave/Sherwin"
+  ],
+  "page": null
+ },
+ {
+  "name": "the black glass vehicle",
+  "type": "thing",
+  "aka": [
+   "the black glass vehicle",
+   "the glass-black vehicle",
+   "the vehicle"
+  ],
+  "eps": {
+   "AMV24": [
+    "18:16",
+    "26:04",
+    "28:53"
+   ]
+  },
+  "notes": [
+   "AMV24: Single-seat vehicle hidden in the ice on Westbrook's outer wall; the Technologist's home"
+  ],
+  "page": null
+ },
+ {
+  "name": "the main driver",
+  "type": "character",
+  "aka": [
+   "the drivers",
+   "the main driver"
+  ],
+  "eps": {
+   "AMV24": [
+    "14:28",
+    "19:47",
+    "20:33"
+   ]
+  },
+  "notes": [
+   "AMV24: Told by Sherwin over the satellite phone to shoot the approaching 'enemy combatant', Mr. Grave"
+  ],
+  "page": null
+ },
+ {
+  "name": "the white pool",
+  "type": "concept",
+  "aka": [
+   "the white pool"
+  ],
+  "eps": {
+   "AMV24": [
+    "05:42",
+    "09:08",
+    "11:16"
+   ]
+  },
+  "notes": [
+   "AMV24: Mr. Grave's name for the blissful numbness of the painkillers"
+  ],
+  "page": null
+ },
+ {
+  "name": "the zither",
+  "type": "thing",
+  "aka": [
+   "the coil",
+   "the wire",
+   "the zither"
+  ],
+  "eps": {
+   "AMV24": [
+    "15:57",
+    "17:00",
+    "28:12"
+   ]
+  },
+  "notes": [
+   "AMV24: Coiled wire fired from the suit like a harpoon to swing along the ice and the station's carapace"
+  ],
+  "page": null
+ },
+ {
+  "name": "She-fus",
+  "type": "concept",
+  "aka": [
+   "She-fus",
+   "facetious"
+  ],
+  "eps": {
+   "amv_1": [
+    "24:40",
+    "24:46",
+    "26:24"
+   ]
+  },
+  "notes": [
+   "amv_1: The narrator's claimed first word, 'facetious', which he still says"
+  ],
+  "page": null
+ },
+ {
+  "name": "the abandoned barns",
+  "type": "place",
+  "aka": [
+   "the abandoned barns",
+   "the barns"
+  ],
+  "eps": {
+   "amv_1": [
+    "05:45",
+    "05:55",
+    "06:07"
+   ]
+  },
+  "notes": [
+   "amv_1: Tipping, paint-stripped barns 'abandoned to beauty' that the narrator loved"
+  ],
+  "page": null
+ },
+ {
+  "name": "the elderly cart-keeper",
+  "type": "character",
+  "aka": [
+   "the elderly cart-keeper",
+   "the shopping cart collector person"
+  ],
+  "eps": {
+   "amv_1": [
+    "10:40",
+    "13:51",
+    "14:16"
+   ]
+  },
+  "notes": [
+   "amv_1: In an orange vest and silver glasses, he takes the cart the narrator left out for a stranger"
+  ],
+  "page": null
+ },
+ {
+  "name": "the farm",
+  "type": "place",
+  "aka": [
+   "the far away farm",
+   "the farm",
+   "the home my father grew up in"
+  ],
+  "eps": {
+   "amv_1": [
+    "04:56",
+    "05:25",
+    "05:36"
+   ]
+  },
+  "notes": [
+   "amv_1: Rotting family homestead among cornfields, with a silo and pasture"
+  ],
+  "page": null
+ },
+ {
+  "name": "the narrator's father",
+  "type": "character",
+  "aka": [
+   "my father",
+   "the narrator's father"
+  ],
+  "eps": {
+   "amv_1": [
+    "04:33",
+    "04:50",
+    "05:04"
+   ],
+   "amv_44": [
+    "27:44"
+   ],
+   "amv_59": [
+    "06:58",
+    "07:58"
+   ]
+  },
+  "notes": [
+   "amv_1: Drives the De Soto to the abandoned farm where he grew up; always letting air out of the tyres",
+   "amv_44: His bowling trophy sits on the boy's shelf",
+   "amv_59: Young Sherwin fetched the paper for him"
+  ],
+  "page": null
+ },
+ {
+  "name": "Superman",
+  "type": "character",
+  "aka": [
+   "Clark Kent",
+   "Superman"
+  ],
+  "eps": {
+   "amv_2": [
+    "17:09",
+    "17:23",
+    "17:48"
+   ]
+  },
+  "notes": [
+   "amv_2: Sherwin identifies with Clark Kent's isolation as a stranger from another planet"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Sandpit Tractor",
+  "type": "thing",
+  "aka": [
+   "giant yellow industrial tractor",
+   "the Sandpit Tractor",
+   "the tractor"
+  ],
+  "eps": {
+   "amv_2": [
+    "03:02",
+    "03:47",
+    "04:28"
+   ]
+  },
+  "notes": [
+   "amv_2: The tractor Sherwin hid behind from the meese; 'Get to the tractor!' became his motto in bad times"
+  ],
+  "page": null
+ },
+ {
+  "name": "the disorganized face",
+  "type": "character",
+  "aka": [
+   "the disorganized face",
+   "the looney tune"
+  ],
+  "eps": {
+   "amv_2": [
+    "08:55",
+    "09:49",
+    "10:56"
+   ]
+  },
+  "notes": [
+   "amv_2: A deranged woman at the White Pin who accuses Sherwin of watching her and calls him a dirty old cornmonger"
+  ],
+  "page": null
+ },
+ {
+  "name": "the meese",
+  "type": "character",
+  "aka": [
+   "meese",
+   "moose",
+   "the meese"
+  ],
+  "eps": {
+   "amv_2": [
+    "01:44",
+    "01:50",
+    "02:08"
+   ]
+  },
+  "notes": [
+   "amv_2: A pair of moose that charged the boy Sherwin at the sand pits and backed off after smelling the tractor tire he had urinated on",
+   "amv_2: Sherwin's insisted plural of moose, backed by his lexicographers and 'linguineers'"
+  ],
+  "page": null
+ },
+ {
+  "name": "Petipan field",
+  "type": "place",
+  "aka": [
+   "Petipan field"
+  ],
+  "eps": {
+   "amv_25": [
+    "04:00",
+    "06:22",
+    "09:16"
+   ]
+  },
+  "notes": [
+   "amv_25: The useless mountain meadow where the Ford Clumpster rests"
+  ],
+  "page": null
+ },
+ {
+  "name": "the farmer",
+  "type": "character",
+  "aka": [
+   "Old Farmer",
+   "the farmer"
+  ],
+  "eps": {
+   "amv_25": [
+    "07:03",
+    "08:54"
+   ],
+   "amv_62": [
+    "50:24",
+    "50:38",
+    "51:13"
+   ]
+  },
+  "notes": [
+   "amv_25: Imagined original driver of the Clumpster, 'some old sporty head case from 1923'",
+   "amv_62: Naming game played in a cellar, calling out what you see as fancily as you can"
+  ],
+  "page": null
+ },
+ {
+  "name": "the furry bag creature",
+  "type": "character",
+  "aka": [
+   "the furry bag creature"
+  ],
+  "eps": {
+   "amv_25": [
+    "15:32",
+    "16:09",
+    "19:20"
+   ]
+  },
+  "notes": [
+   "amv_25: Unidentifiable brown and white animal tearing around the field in the hail; Sherwin carries it into the Clumpster and it is gone afterward"
+  ],
+  "page": null
+ },
+ {
+  "name": "the girl in the Clumpster",
+  "type": "character",
+  "aka": [
+   "the girl in the Clumpster"
+  ],
+  "eps": {
+   "amv_25": [
+    "26:39",
+    "27:42",
+    "28:10"
+   ]
+  },
+  "notes": [
+   "amv_25: Barefoot young woman of 19 or 20 in a heavy dress who appears in the passenger seat in Sherwin's daydream, fearing her father"
+  ],
+  "page": null
+ },
+ {
+  "name": "the girl's father",
+  "type": "character",
+  "aka": [
+   "the girl's father"
+  ],
+  "eps": {
+   "amv_25": [
+    "26:58",
+    "28:01",
+    "28:17"
+   ]
+  },
+  "notes": [
+   "amv_25: Man in the daydream who stalks across the field and drives a pick through the Clumpster roof"
+  ],
+  "page": null
+ }
+]

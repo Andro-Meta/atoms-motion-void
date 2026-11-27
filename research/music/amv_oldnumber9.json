@@ -1,0 +1,67 @@
+[
+ {
+  "narration_end": 9.46,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 8.56,
+  "sung": false,
+  "label": null,
+  "gap_db": -49.0,
+  "script_times": [
+   0,
+   11
+  ]
+ },
+ {
+  "narration_end": 591.46,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -29.2,
+  "script_times": [
+   570,
+   594
+  ]
+ },
+ {
+  "narration_end": 764.1,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 764.28,
+  "sung": false,
+  "label": null,
+  "gap_db": -25.8,
+  "script_times": [
+   752,
+   767
+  ]
+ },
+ {
+  "narration_end": 927.0,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 936.3,
+  "sung": false,
+  "label": null,
+  "gap_db": -48.0,
+  "script_times": [
+   925,
+   936
+  ]
+ },
+ {
+  "narration_end": 1099.86,
+  "lyrics_start": 1105.44,
+  "lyrics_end": 1109.8,
+  "narration_resume": 1119.68,
+  "sung": true,
+  "label": "Sherwin, \"the Arctic song\"",
+  "gap_db": -24.2,
+  "script_times": [
+   1098,
+   1119
+  ]
+ }
+]

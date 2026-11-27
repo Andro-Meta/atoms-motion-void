@@ -1,0 +1,26 @@
+[
+ {
+  "line": 98,
+  "time": "09:52",
+  "next_time": "10:16",
+  "text": "I heard one of the Goose Hollow girls say that some things become easier when they get",
+  "next": "harder.",
+  "vocal_share": 0.99,
+  "between": "",
+  "heard": "I heard one of the Goose Hollow girls say that some things become easier when they get harder. I was in the large local grocery store, the food hangar it's called, and there's a slogan image on the counter.",
+  "segments": [
+   [
+    "10:08",
+    "I heard one of the Goose Hollow girls say that some things become easier when they get harder."
+   ],
+   [
+    "10:16",
+    "I was in the large local grocery store, the food hangar it's called, and there's a slogan"
+   ],
+   [
+    "10:23",
+    "image on the counter."
+   ]
+  ]
+ }
+]

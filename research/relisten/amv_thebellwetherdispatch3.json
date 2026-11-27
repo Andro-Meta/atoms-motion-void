@@ -1,0 +1,54 @@
+[
+ {
+  "kind": "gap",
+  "start": 350,
+  "end": 424,
+  "line": 51,
+  "old": "together colonize the moon.",
+  "prev": "Lemon along with him on the 300,000 mile journey that they might, all for one and one for all,",
+  "next": "Ronald Vinegar's unattended lecture occurred sometime in the middle of the summer of 1914.",
+  "heard": [
+   {
+    "start": 350.0,
+    "end": 353.4,
+    "text": "Together colonize the moon.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 380.0,
+    "end": 410.0,
+    "text": "Thank you.",
+    "no_speech": 0.81
+   },
+   {
+    "start": 410.0,
+    "end": 440.0,
+    "text": "I love you.",
+    "no_speech": 0.79
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 866,
+  "end": 917,
+  "line": 126,
+  "old": "as the flounder and the killer whale, were not natural to the local wetland habitat.",
+  "prev": "rivers in town and that most of the fish he claimed to be on intimate terms with, such",
+  "next": "It was at this point in 1916 that Ronald Vinegar was approached",
+  "heard": [
+   {
+    "start": 866.0,
+    "end": 872.5,
+    "text": "rd got out that Ronald Vinegar had never fished a day in his life and could not spell properly the names of any of the lakes and rivers in town and that most of the fish he claimed to be on intimate terms with, such as the flounder and the killer whale, were not natural to the local wetland habitat.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 896.0,
+    "end": 926.0,
+    "text": "Thank you.",
+    "no_speech": 0.63
+   }
+  ]
+ }
+]

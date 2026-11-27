@@ -1,0 +1,94 @@
+[
+ {
+  "line": 5,
+  "time": "01:39",
+  "next_time": "02:09",
+  "text": "You're listening to Atoms, Motion & the Void.",
+  "next": "The lights came on, two golden bulbs in the distant corner,",
+  "vocal_share": 0.49,
+  "between": null,
+  "heard": "© transcript Emily Beynon The lights came on, two golden bulbs in the distant corner, straining their filament over Over the Topple, the club.",
+  "segments": [
+   [
+    "01:53",
+    "© transcript Emily Beynon"
+   ],
+   [
+    "02:08",
+    "The lights came on, two golden bulbs in the distant corner, straining their filament over"
+   ],
+   [
+    "02:15",
+    "Over the Topple, the club."
+   ]
+  ]
+ },
+ {
+  "line": 372,
+  "time": "32:49",
+  "next_time": "33:07",
+  "text": "We ran, Bowman and I, as fast as flesh could go.",
+  "next": "We were instantly plastered and iced over with snow.",
+  "vocal_share": 0.53,
+  "between": null,
+  "heard": "We ran, bowmen and I, as fast as flesh could go.",
+  "segments": [
+   [
+    "32:46",
+    "We ran, bowmen and I, as fast as flesh could go."
+   ]
+  ]
+ },
+ {
+  "line": 379,
+  "time": "33:30",
+  "next_time": "37:33",
+  "text": "As our bodies went to sleep.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "vocal_share": 0.11,
+  "between": null,
+  "heard": "As our bodies went to sleep. . Thank you Amen. Thank you. One of these days, I'm going to cut you into little pieces. . Thank you. Thank you. .",
+  "segments": [
+   [
+    "33:56",
+    "As our bodies went to sleep."
+   ],
+   [
+    "34:06",
+    "."
+   ],
+   [
+    "34:36",
+    "Thank you"
+   ],
+   [
+    "34:47",
+    "Amen."
+   ],
+   [
+    "35:21",
+    "Thank you."
+   ],
+   [
+    "35:42",
+    "One of these days, I'm going to cut you into little pieces."
+   ],
+   [
+    "36:22",
+    "."
+   ],
+   [
+    "37:05",
+    "Thank you."
+   ],
+   [
+    "37:14",
+    "Thank you."
+   ],
+   [
+    "37:38",
+    "."
+   ]
+  ]
+ }
+]

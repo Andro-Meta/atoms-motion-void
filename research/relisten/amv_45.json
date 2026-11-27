@@ -1,0 +1,59 @@
+[
+ {
+  "kind": "unclear",
+  "start": 130,
+  "end": 141,
+  "line": 10,
+  "old": "and there, in the steady amber light of the day, the crayfish shot and [unclear].",
+  "prev": "I crossed the night-slick grass, stooped above the silver creek,",
+  "next": "And then around the neighborhood I roved, like an old coat hunting for its closet.",
+  "heard": [
+   {
+    "start": 130.0,
+    "end": 141.0,
+    "text": "and then around the neighborhood I roved,",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 334,
+  "end": 347,
+  "line": 47,
+  "old": "I would lay down on the bed and stare at the ragged ceiling [unclear] of moon-grey paste",
+  "prev": "I would sit out on the porch with my lunch, I would rest inside on the soft chair and read.",
+  "next": "and know what it felt like in my bones to truly live here, what it truly meant to be myself, to be home.",
+  "heard": [
+   {
+    "start": 334.0,
+    "end": 347.0,
+    "text": "and know what it felt like in my bones.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 2302,
+  "end": 2351,
+  "line": 249,
+  "old": "You've been listening to Atoms, Motion & the Void.",
+  "prev": "♪ What can I do?",
+  "next": "Atoms, Motion & the Void.",
+  "heard": [
+   {
+    "start": 2302.0,
+    "end": 2308.4,
+    "text": "You've been listening to Atoms, Motion & the Void.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 2332.0,
+    "end": 2351.0,
+    "text": "Thank you for watching!",
+    "no_speech": 0.44
+   }
+  ]
+ }
+]

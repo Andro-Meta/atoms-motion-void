@@ -1,0 +1,76 @@
+[
+ {
+  "kind": "unclear",
+  "start": 166,
+  "end": 184,
+  "line": 18,
+  "old": "It is a very primitive and nice little microcosm of frogs and lily pads and [unclear] boulders and insects, as I said, but I have never been troubled by bugs.",
+  "prev": "But pressing through the birchy fence and with a little arm machete hacking, one can break upon the little deer trail that winds around the pond periphery and, forgoing all else, relieve oneself of the world.",
+  "next": "They do not like my taste and I do not mind their sound.",
+  "heard": [
+   {
+    "start": 166.0,
+    "end": 184.0,
+    "text": "They do not like my taste, and I do not mind.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 258,
+  "end": 276,
+  "line": 29,
+  "old": "But after some careful [unclear] I remembered that the world was a free world and that if I had a philosophy it would be that anyone might go anywhere for any reason.",
+  "prev": "I was, of course, a little outraged at the trespassing fact of him, as though arriving home I'd found some unknown fellow in my bathroom shaving away with my razor kit.",
+  "next": "The Linney Pond was his, it was mine, it was no one's, it was everyone's.",
+  "heard": [
+   {
+    "start": 258.0,
+    "end": 275.7,
+    "text": "The Linney Pond was his.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1055,
+  "end": 1089,
+  "line": 158,
+  "old": "[unclear]",
+  "prev": "and went down to the gift store to get a notebook and pen so that we might start, how I could not guess, with Annie Robbins.",
+  "next": "When I returned the following afternoon, I was surprised to find a quiet hall,",
+  "heard": [
+   {
+    "start": 1055.0,
+    "end": 1055.8,
+    "text": "Annie Robbins.",
+    "no_speech": 0.02
+   },
+   {
+    "start": 1085.0,
+    "end": 1115.0,
+    "text": "Thank you.",
+    "no_speech": 0.86
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1605,
+  "end": 1614,
+  "line": 236,
+  "old": "I tossed and turned against these [unclear].",
+  "prev": "I closed my eyes, seeing stars and flashings, and in my ear a type of fuzzy electronic hum going in and out.",
+  "next": "Winchester added his voice to the room, and I concentrated on it.",
+  "heard": [
+   {
+    "start": 1605.0,
+    "end": 1624.8,
+    "text": "steht, und könnte reden",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

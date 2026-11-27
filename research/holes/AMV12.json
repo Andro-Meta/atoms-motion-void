@@ -1,0 +1,66 @@
+[
+ {
+  "line": 105,
+  "time": "11:15",
+  "next_time": "12:35",
+  "text": "I was already thinking of as my copy of Streamlines of the Futurist.",
+  "next": "Even at the best, most normal of times, entering Branson's office felt like a violation of",
+  "vocal_share": 0.3,
+  "between": null,
+  "heard": "I was already thinking of as my copy of Streamlines of the Futurist. Thank you. To be continued... felt like a",
+  "segments": [
+   [
+    "11:12",
+    "I was already thinking of as my copy of Streamlines of the Futurist."
+   ],
+   [
+    "11:54",
+    "Thank you."
+   ],
+   [
+    "12:24",
+    "To be continued..."
+   ],
+   [
+    "12:42",
+    "felt like a"
+   ]
+  ]
+ },
+ {
+  "line": 171,
+  "time": "20:47",
+  "next_time": "21:05",
+  "text": "I stood outside the burning office building, watching him lift away into the sky until,",
+  "next": "in a sudden blur, he blinked away. I do not remember walking home. I remember setting",
+  "vocal_share": 0.53,
+  "between": "",
+  "heard": "I stood outside the burning office building, watching him lift away into the sky, until, in a sudden blur, he blinked away. I do not remember walking home. I remember setting the books down.",
+  "segments": [
+   [
+    "20:44",
+    "I stood outside the burning office building, watching him lift away into the sky, until, in a sudden blur, he blinked away. I do not remember walking home. I remember setting the books down."
+   ]
+  ]
+ },
+ {
+  "line": 189,
+  "time": "22:47",
+  "next_time": "23:30",
+  "text": "as organized and edited by Sherwin Sleeves.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "vocal_share": 0.13,
+  "between": null,
+  "heard": "as organized and edited by Sherwin Sleeves. Thank you.",
+  "segments": [
+   [
+    "22:44",
+    "as organized and edited by Sherwin Sleeves."
+   ],
+   [
+    "23:22",
+    "Thank you."
+   ]
+  ]
+ }
+]

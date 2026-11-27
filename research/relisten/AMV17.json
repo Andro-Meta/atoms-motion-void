@@ -1,0 +1,112 @@
+[
+ {
+  "kind": "unclear",
+  "start": 389,
+  "end": 405,
+  "line": 42,
+  "old": "I recalled in my sensory way the [unclear] experience that attended the small pond lurking in the woods behind my elementary school.",
+  "prev": "Certain excitements and moments of epiphany from my younger life.",
+  "next": "We children were, of course, forbidden to visit it.",
+  "heard": [
+   {
+    "start": 389.0,
+    "end": 405.0,
+    "text": "We children were, of course, familiar with the world.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 445,
+  "end": 459,
+  "line": 49,
+  "old": "Especially on those chilly or drizzly days the teachers wrongly construed as [unclear] to such expeditions.",
+  "prev": "But when there was not, I would try to make a break for it.",
+  "next": "Inclement weather to me, however, meant an almost certain pilgrimage to the pond.",
+  "heard": [
+   {
+    "start": 445.0,
+    "end": 459.0,
+    "text": "Inclement weather to me, however, was a very strange thing.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 502,
+  "end": 522,
+  "line": 56,
+  "old": "It was so obvious to me now that I'd seen it, this great tree [unclear] in the center of the pond, that I became agitated by a creeping awareness that the world must not be as plainly accessible as I had once thought.",
+  "prev": "How could it be, I wondered, that I had come to my pond so regularly and failed to see this most present being?",
+  "next": "If I had not seen this obvious tree, what else was I missing?",
+  "heard": [
+   {
+    "start": 502.0,
+    "end": 522.0,
+    "text": "If I had not seen this obvious thing, I would have been in a state of shock.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 687,
+  "end": 899,
+  "line": 78,
+  "old": "I found my true self then and there, a body alive, standing in the dark shadows, in the pure, simple, unadorned, unmemorable, but beautiful experience of the moment by moment, of the delicate rotary of one breath after another.",
+  "prev": "Something had allowed my perspective to change just enough to allow for clear sight.",
+  "next": "The tall city buildings lay down against the distant sky in their painter's pose.",
+  "heard": [
+   {
+    "start": 687.0,
+    "end": 707.0,
+    "text": "I found my true self then and there, a body alive, standing in the dark shadows, in the pure, simple, unadorned, unmemorable, but beautiful experience of the moment by moment, of the delicate rotary of one breath after another.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 717.0,
+    "end": 747.0,
+    "text": "© BF-WATCH TV 2021",
+    "no_speech": 0.71
+   },
+   {
+    "start": 747.0,
+    "end": 777.0,
+    "text": "© BF-WATCH TV 2021",
+    "no_speech": 0.64
+   },
+   {
+    "start": 777.0,
+    "end": 807.0,
+    "text": "© BF-WATCH TV 2021",
+    "no_speech": 0.7
+   },
+   {
+    "start": 807.0,
+    "end": 837.0,
+    "text": "© BF-WATCH TV 2021",
+    "no_speech": 0.57
+   },
+   {
+    "start": 837.0,
+    "end": 867.0,
+    "text": "© BF-WATCH TV 2021",
+    "no_speech": 0.8
+   },
+   {
+    "start": 867.0,
+    "end": 897.0,
+    "text": "Thank you.",
+    "no_speech": 0.72
+   },
+   {
+    "start": 897.0,
+    "end": 899.0,
+    "text": "Oh",
+    "no_speech": 0.76
+   }
+  ]
+ }
+]

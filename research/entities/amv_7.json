@@ -1,0 +1,19 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin"], "times": ["01:21", "08:37", "19:51", "27:53", "32:33"], "note": "Narrator, in his seventies; follows Winchester into St. James Hospital, where his breathing proves undetectable, and becomes the reciter of mourner's companion stories"},
+ {"name": "Winchester", "type": "character", "aka": ["Mr. Winchester"], "times": ["07:31", "13:31", "14:15", "20:15", "32:58"], "note": "Overdressed long-haired old man who also calls the pond the Linney; writes fairy-tale mourner's companions for sick children; lives and departs"},
+ {"name": "the Linney", "type": "place", "aka": ["the Linney Pond", "the bog"], "times": ["03:32", "03:41", "06:42", "07:09", "27:24"], "note": "Overgrown pond ringed by birches a short drive from Sherwin's home, privately named by him; Winchester uses the same name"},
+ {"name": "Mourner's Companion", "type": "concept", "aka": ["mourner's companion"], "times": ["08:10", "08:17", "20:15", "22:43", "27:34"], "note": "Remembered as a book of grief; Winchester's term for a personalised fairy tale composed for a dying person from an interview"},
+ {"name": "St. James Hospital", "type": "place", "aka": ["St. James"], "times": ["09:02", "10:17", "11:50"], "note": "Hospital with road-wide halls and dice-sized tiles; its third floor is a tonsils and adenoid wing"},
+ {"name": "Annie Robbins", "type": "character", "aka": ["Annie"], "times": ["17:08", "17:27", "19:22", "20:31", "24:22"], "note": "Girl in the room next to Winchester whose favourite colour is red; first subject of a mourner's companion; later gone from her room"},
+ {"name": "Snow Mountain", "type": "place", "aka": [], "times": ["20:36"], "note": "Warm snowy mountain where Annie lives in Winchester's story for her"},
+ {"name": "Kevin Stevens", "type": "character", "aka": ["Kevin"], "times": ["22:57", "23:10", "24:42"], "note": "Child whose favourite food was cheese noodles; read a mourner's companion"},
+ {"name": "Mary Montgomery", "type": "character", "aka": [], "times": ["23:10", "24:42"], "note": "Child read a mourner's companion"},
+ {"name": "the duty nurse", "type": "character", "aka": [], "times": ["13:25", "32:53"], "note": "Nurse who shows Sherwin the patient chart and tells him Winchester lived"},
+ {"name": "the local doctor", "type": "character", "aka": [], "times": ["11:02", "11:18"], "note": "Bland, efficient 'middle fencer' who finds Sherwin's heart and breathing faint and sends him to St. James"},
+ {"name": "Henry David Thoreau", "type": "real-person", "aka": ["Thoreau"], "times": ["05:48"], "note": "Sherwin likens himself and Winchester to two Thoreaus at the pond"},
+ {"name": "Nancy Drew", "type": "work", "aka": [], "times": ["00:00"], "note": "Opening excerpt read from a Nancy Drew mystery about a haunted house"},
+ {"name": "Helen Corning", "type": "character", "aka": ["Helen"], "times": ["00:08", "00:13"], "note": "Nancy Drew's friend in the opening excerpt, who reports a haunted house"},
+ {"name": "Aunt Rosemary", "type": "character", "aka": [], "times": ["00:31", "00:58"], "note": "Helen's widowed aunt in the Nancy Drew excerpt"},
+ {"name": "Twin Elms", "type": "place", "aka": [], "times": ["00:35", "00:46"], "note": "Old family mansion in Cliffwood in the Nancy Drew excerpt"},
+ {"name": "Cliffwood", "type": "place", "aka": [], "times": ["00:35"], "note": "Location of Twin Elms in the Nancy Drew excerpt"}
+]

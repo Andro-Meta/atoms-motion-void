@@ -1,0 +1,118 @@
+[
+ {
+  "narration_end": 44.34,
+  "narration_resume": null,
+  "music_start": 44.34,
+  "music_end": 89,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   30,
+   90
+  ],
+  "music_db": -25.6,
+  "skip": [
+   45.34,
+   87.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 106.36,
+  "narration_resume": null,
+  "music_start": 106.36,
+  "music_end": 105,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   90,
+   106
+  ],
+  "music_db": -44.4,
+  "skip": null
+ },
+ {
+  "narration_end": 373.62,
+  "narration_resume": 553.28,
+  "music_start": 373.62,
+  "music_end": 553.28,
+  "sung": true,
+  "lyrics_start": 374.25,
+  "lyrics_end": 550.5,
+  "label": null,
+  "script_times": [
+   370,
+   548
+  ],
+  "music_db": -16.1,
+  "skip": [
+   374.62,
+   551.78
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 970.52,
+  "narration_resume": 1095.12,
+  "music_start": 970.52,
+  "music_end": 1095.12,
+  "sung": true,
+  "lyrics_start": 973.0,
+  "lyrics_end": 1093.75,
+  "label": "Feist, \"Tout Doucement\"",
+  "script_times": [
+   969,
+   1098
+  ],
+  "music_db": -16.3,
+  "skip": [
+   971.52,
+   1093.62
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1459.56,
+  "narration_resume": 1486.56,
+  "music_start": 1459.56,
+  "music_end": 1486.56,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1451,
+   1481
+  ],
+  "music_db": -18.1,
+  "skip": [
+   1460.56,
+   1485.06
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1493.42,
+  "narration_resume": null,
+  "music_start": 1493.42,
+  "music_end": 1818.0,
+  "sung": true,
+  "lyrics_start": 1512.75,
+  "lyrics_end": 1815.25,
+  "label": null,
+  "script_times": [
+   1481,
+   null
+  ],
+  "music_db": -15.8,
+  "skip": [
+   1494.42,
+   1816.5
+  ],
+  "skip_check": []
+ }
+]

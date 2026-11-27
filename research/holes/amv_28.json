@@ -1,0 +1,58 @@
+[
+ {
+  "line": 8,
+  "time": "01:15",
+  "next_time": "01:45",
+  "text": "You're listening to Atoms, Motion & the Void.",
+  "next": "Each time I come through Lemon, driving, or in business, my eye has been caught by",
+  "vocal_share": 0.68,
+  "between": "Void.",
+  "heard": "You're listening to Atoms, Motion & the Void. Each time I come through Lemon, driving,",
+  "segments": [
+   [
+    "01:14",
+    "You're listening to Atoms, Motion & the Void."
+   ],
+   [
+    "01:49",
+    "Each time I come through Lemon, driving,"
+   ]
+  ]
+ },
+ {
+  "line": 67,
+  "time": "08:26",
+  "next_time": "10:34",
+  "text": "he asked. Because it was his world that counted, his opinion that mattered.",
+  "next": "There was no Home and Garden, and there was no Reader's Digest, but there was the bland landscape of lunatic asylum music",
+  "vocal_share": 0.24,
+  "between": "Thank you. Thank you. Thank you.",
+  "heard": "he asked, because it was his world that counted, his opinion that mattered. Thank you. Thank you. Thank you. there was no home in garden and there was no reader's digest but there was the bland landscape of lunatic asylum music that i All right.",
+  "segments": [
+   [
+    "08:23",
+    "he asked, because it was his world that counted, his opinion that mattered."
+   ],
+   [
+    "09:02",
+    "Thank you."
+   ],
+   [
+    "09:34",
+    "Thank you."
+   ],
+   [
+    "10:07",
+    "Thank you."
+   ],
+   [
+    "10:32",
+    "there was no home in garden and there was no reader's digest but there was the bland landscape of lunatic asylum music that i"
+   ],
+   [
+    "10:41",
+    "All right."
+   ]
+  ]
+ }
+]

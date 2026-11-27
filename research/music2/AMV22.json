@@ -1,0 +1,127 @@
+[
+ {
+  "narration_end": 0.0,
+  "narration_resume": 93.74,
+  "music_start": 0.25,
+  "music_end": 93.74,
+  "sung": true,
+  "lyrics_start": 10.0,
+  "lyrics_end": 93.5,
+  "label": "The Ink Spots, \"Someone's Rocking My Dreamboat\"",
+  "script_times": [
+   null,
+   95
+  ],
+  "music_db": -23.1,
+  "skip": [
+   1.25,
+   92.24
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 102.98,
+  "narration_resume": 118.96,
+  "music_start": 102.98,
+  "music_end": 118.96,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   95,
+   119
+  ],
+  "music_db": -15.4,
+  "skip": [
+   103.98,
+   117.46
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 849.06,
+  "narration_resume": null,
+  "music_start": 849.06,
+  "music_end": 993,
+  "sung": true,
+  "lyrics_start": 867.75,
+  "lyrics_end": 992.75,
+  "label": "The Raconteurs, \"Intimate Secretary\"",
+  "script_times": [
+   844,
+   994
+  ],
+  "music_db": -8.2,
+  "skip": [
+   850.06,
+   991.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1180.38,
+  "narration_resume": 1399.18,
+  "music_start": 1180.38,
+  "music_end": 1399.18,
+  "sung": true,
+  "lyrics_start": 1180.5,
+  "lyrics_end": 1392.5,
+  "label": "Rammstein, \"Rosenrot\"",
+  "script_times": [
+   1170,
+   1401
+  ],
+  "music_db": -8.2,
+  "skip": [
+   1181.38,
+   1397.68
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1712.22,
+  "narration_resume": 1800.68,
+  "music_start": 1712.22,
+  "music_end": 1800.68,
+  "sung": true,
+  "lyrics_start": 1719.75,
+  "lyrics_end": 1787.5,
+  "label": "Sleeves, \"Lullaby for Liechtenstein\"",
+  "script_times": [
+   1700,
+   1801
+  ],
+  "music_db": -15.7,
+  "skip": [
+   1713.22,
+   1799.18
+  ],
+  "skip_check": [
+   "sing",
+   "Liechtenstein",
+   "Liechtenstein",
+   "Liechtenstein."
+  ]
+ },
+ {
+  "narration_end": 2139.34,
+  "narration_resume": 2339.98,
+  "music_start": 2139.34,
+  "music_end": 2339.98,
+  "sung": true,
+  "lyrics_start": 2142.25,
+  "lyrics_end": 2339.75,
+  "label": "The Pixies, \"Where Is My Mind?\"",
+  "script_times": [
+   2122,
+   2339
+  ],
+  "music_db": -17.4,
+  "skip": [
+   2140.34,
+   2338.48
+  ],
+  "skip_check": []
+ }
+]

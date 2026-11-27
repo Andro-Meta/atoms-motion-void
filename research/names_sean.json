@@ -1,0 +1,758 @@
+[
+ {
+  "name": "Alistair",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Alistair Smoke",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Amory Snow",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Antioch",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Artur",
+  "sean_writes_it": 6,
+  "sean_writes_instead": {
+   "Arthur": [
+    "radioghost.com/?p=1132"
+   ]
+  }
+ },
+ {
+  "name": "Artur Barrel-Bain",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Atoms, Motion & the Void",
+  "sean_writes_it": 44,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Avis Hearne",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Barrel-Bain",
+  "sean_writes_it": 8,
+  "sean_writes_instead": {
+   "Barrel-Bain's": [
+    "atomsmotion.com/amvshows.htm",
+    "feed: The Advanced Disappearance of Sherwin Sleeves"
+   ]
+  }
+ },
+ {
+  "name": "Barrel-Bain's",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {
+   "Barrel-Bain": [
+    "atomsmotion.com/amvshows.htm",
+    "feed: Atoms, Motion & the Void",
+    "feed: The Advanced Disappearance of Sherwin Sleeves",
+    "feed: The Boy in the Tree, The Boy in the Bed"
+   ]
+  }
+ },
+ {
+  "name": "Bellwether",
+  "sean_writes_it": 44,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Bildeberg Silka",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Bodhi Seti Satva",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Captain Atomic",
+  "sean_writes_it": 5,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Chesskers",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Cottis",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Danny Kaye",
+  "sean_writes_it": 6,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Donald",
+  "sean_writes_it": 0,
+  "sean_writes_instead": {
+   "McDonald": [
+    "atomsmotion.com/music.htm",
+    "radioghost.com/?p=1194",
+    "radioghost.com/?p=29"
+   ]
+  }
+ },
+ {
+  "name": "Dudgeon Lurie",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Exponent of Westbrook",
+  "sean_writes_it": 7,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Flip Hackery",
+  "sean_writes_it": 6,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Flying Yankee",
+  "sean_writes_it": 5,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Fortinbras",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Glister Hall",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Goodwin Sand",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Goose Hollow",
+  "sean_writes_it": 7,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Gruel McGee",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Harvey Porter",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Harvey Porter and the Pot of Hair",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Helen Eleanor",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {
+   "Helen Eleanor’s": [
+    "radioghost.com/?p=2495"
+   ],
+   "Helen Eleanor's": [
+    "feed: The Moxley Box"
+   ]
+  }
+ },
+ {
+  "name": "Kevin Kobasic",
+  "sean_writes_it": 11,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Kittery Embers",
+  "sean_writes_it": 11,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Lemay",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {
+   "Lemay’s": [
+    "radioghost.com/?p=58",
+    "radioghost.com/?p=78"
+   ],
+   "Lemay's": [
+    "atomsmotion.com/amvshows.htm",
+    "feed: Lemay's Last Case"
+   ]
+  }
+ },
+ {
+  "name": "Lemay's Last Case",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Lemon",
+  "sean_writes_it": 34,
+  "sean_writes_instead": {
+   "Lemon’s": [
+    "radioghost.com/?p=2975"
+   ],
+   "Lemon's": [
+    "feed: Sherwin of Lemon's Cobble Cure"
+   ]
+  }
+ },
+ {
+  "name": "Lizzy",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Lizzy Queelfight",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Lumpy",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Maccaw Meadows",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Marked Mountain",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Maxwell Fox",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Mighty",
+  "sean_writes_it": 7,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Minishing Lake",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Mister",
+  "sean_writes_it": 0,
+  "sean_writes_instead": {
+   "Minister": [
+    "atomsmotion.com/kittery.htm"
+   ]
+  }
+ },
+ {
+  "name": "Montminny",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Mourner's Companion",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Mr. Grave",
+  "sean_writes_it": 6,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Mr. Grave's",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "NHPR",
+  "sean_writes_it": 39,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Nestor Carroway",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Neve",
+  "sean_writes_it": 0,
+  "sean_writes_instead": {
+   "Never": [
+    "atomsmotion.com/amvshows.htm",
+    "feed: Atoms, Motion & the Void",
+    "radioghost.com/?p=1905",
+    "radioghost.com/?p=2211"
+   ]
+  }
+ },
+ {
+  "name": "Night Stories",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Old Town Hall",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "One Fell Swoop",
+  "sean_writes_it": 5,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Paradox Mountain",
+  "sean_writes_it": 6,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Pennbennies",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Pennbenny",
+  "sean_writes_it": 0,
+  "sean_writes_instead": {
+   "Pennbennies": [
+    "atomsmotion.com/amvshows.htm",
+    "feed: The Pennbennies",
+    "radioghost.com/?p=793"
+   ]
+  }
+ },
+ {
+  "name": "Redmond Moxley",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Redwing Blackbird",
+  "sean_writes_it": 14,
+  "sean_writes_instead": {
+   "Redwing Blackbird’s": [
+    "radioghost.com/?p=559",
+    "radioghost.com/?p=746",
+    "radioghost.com/?p=756"
+   ]
+  }
+ },
+ {
+  "name": "Ronald Vinegar",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Roy Harter",
+  "sean_writes_it": 8,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Sarro",
+  "sean_writes_it": 14,
+  "sean_writes_instead": {
+   "Sarro’s": [
+    "radioghost.com/?p=1424",
+    "radioghost.com/?p=559",
+    "radioghost.com/?p=740",
+    "radioghost.com/?p=746"
+   ],
+   "Sarro's": [
+    "atomsmotion.com/PublicRadio.htm",
+    "atomsmotion.com/amvshows.htm",
+    "feed: Sarro's Balloon"
+   ]
+  }
+ },
+ {
+  "name": "Sarro's Balloon",
+  "sean_writes_it": 3,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Sean Hurley",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Sheriff Ray",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Sherwin",
+  "sean_writes_it": 260,
+  "sean_writes_instead": {
+   "Sherwin’s": [
+    "radioghost.com/?p=1253",
+    "radioghost.com/?p=1260",
+    "radioghost.com/?p=1267",
+    "radioghost.com/?p=1299"
+   ],
+   "Sherwin's": [
+    "atomsmotion.com/PublicRadio.htm",
+    "atomsmotion.com/amvshows.htm",
+    "atomsmotion.com/faq.htm",
+    "atomsmotion.com/news.htm"
+   ]
+  }
+ },
+ {
+  "name": "Sherwin Sleeves",
+  "sean_writes_it": 51,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Sherwin of Lemon's Cobble Cure",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Skip Gorman",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Sleeves",
+  "sean_writes_it": 75,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Spinny",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Stalwarts",
+  "sean_writes_it": 24,
+  "sean_writes_instead": {
+   "Stalwart": [
+    "atomsmotion.com/amvshows.htm",
+    "feed: Streamlines of the Futurist",
+    "radioghost.com/?p=1256",
+    "radioghost.com/?p=2863"
+   ],
+   "Starts": [
+    "radioghost.com/?p=756"
+   ]
+  }
+ },
+ {
+  "name": "Steve \"The Sledgehammer\" King",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Streamlines of the Futurist",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Terry",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Admiral's Lounge",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Aglet of Overton",
+  "sean_writes_it": 3,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Bellwether Dispatch",
+  "sean_writes_it": 43,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Bildeberg Silka",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Book of Privy Counsel",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Christmas lala song",
+  "sean_writes_it": 0,
+  "sean_writes_instead": {
+   "Christmas La La Song": [
+    "radioghost.com/?p=1194",
+    "radioghost.com/?p=1253",
+    "radioghost.com/?p=1686",
+    "radioghost.com/?p=1732"
+   ],
+   "Song The Christmas Song": [
+    "atomsmotion.com/music.htm"
+   ]
+  }
+ },
+ {
+  "name": "The Cottis",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Droll Foxes",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Exponent of Westbrook",
+  "sean_writes_it": 7,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Fingerprints of the Fallen Down",
+  "sean_writes_it": 12,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The First Account",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Flashlight Jaspers",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Flying Yankee",
+  "sean_writes_it": 5,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Great Achievement",
+  "sean_writes_it": 6,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Lemon River",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Lemon Times",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Mailbox in the Woods",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Moonshiner",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Mourner's Companion",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Numbers Station",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Orwell Storyteller",
+  "sean_writes_it": 6,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Pennbennies",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The People of the Trees",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Race Car Robber",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Radio Ghost",
+  "sean_writes_it": 51,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Rule Book & Calendar of Kittery Embers",
+  "sean_writes_it": 4,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Second Account",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Stalwarts",
+  "sean_writes_it": 12,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Stalwarts series",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Starlight Express",
+  "sean_writes_it": 5,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Technologist",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Three Benches",
+  "sean_writes_it": 9,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The Wild Bed",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The boy in the dirty sheet",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The cave",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The farm",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The girl in the sackcloth",
+  "sean_writes_it": 0,
+  "sean_writes_instead": {
+   "Girl in the Sack Cloth": [
+    "feed: The Girl in the Sack Cloth",
+    "radioghost.com/?p=2817",
+    "radioghost.com/?p=440"
+   ],
+   "Girl In the Sack Cloth": [
+    "radioghost.com/?p=1686"
+   ]
+  }
+ },
+ {
+  "name": "The lost and found",
+  "sean_writes_it": 6,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "The meese",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "There's a House in Eden",
+  "sean_writes_it": 0,
+  "sean_writes_instead": {
+   "End Theme House in Eden": [
+    "atomsmotion.com/music.htm"
+   ]
+  }
+ },
+ {
+  "name": "Tristam",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Tristam Barrel-Bain",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Vinner",
+  "sean_writes_it": 0,
+  "sean_writes_instead": {
+   "Inner": [
+    "atomsmotion.com/amvshows.htm",
+    "feed: The Boy in the Tree, The Boy in the Bed"
+   ]
+  }
+ },
+ {
+  "name": "Walter",
+  "sean_writes_it": 0,
+  "sean_writes_instead": {
+   "Water": [
+    "atomsmotion.com/amvshows.htm",
+    "feed: The Exponent of Westbrook, Pt. 2"
+   ]
+  }
+ },
+ {
+  "name": "Westbrook",
+  "sean_writes_it": 8,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Whisper, Pray, Make Room",
+  "sean_writes_it": 30,
+  "sean_writes_instead": {}
+ },
+ {
+  "name": "Winchester",
+  "sean_writes_it": 2,
+  "sean_writes_instead": {
+   "Manchester": [
+    "atomsmotion.com/PublicRadio.htm",
+    "radioghost.com/?p=3"
+   ]
+  }
+ },
+ {
+  "name": "Young Sherwin",
+  "sean_writes_it": 1,
+  "sean_writes_instead": {}
+ }
+]

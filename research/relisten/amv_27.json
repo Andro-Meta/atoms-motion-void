@@ -1,0 +1,96 @@
+[
+ {
+  "kind": "unclear",
+  "start": 964,
+  "end": 975,
+  "line": 210,
+  "old": "Otherwise, I'd track them down and [unclear] in their bed with a knife.",
+  "prev": "But I have to talk like I have to drink, and get some of the bad business out.",
+  "next": "She gritted her teeth and stabbed an invisible knife downward,",
+  "heard": [
+   {
+    "start": 964.0,
+    "end": 975.0,
+    "text": "She gritted her teeth and stabbed an indignant woman in the back of her head.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 1453,
+  "end": 1515,
+  "line": 294,
+  "old": "The woman continued,",
+  "prev": "We were in the trailer altogether,",
+  "next": "And they just lived off that.",
+  "heard": [
+   {
+    "start": 1453.0,
+    "end": 1462.9,
+    "text": "It was me and my brother Dil, and then my best friend Anna moved in, and we were all close, and they were a couple.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 1462.9,
+    "end": 1468.7,
+    "text": "I don't know why I couldn't get over it when it happened, and I don't know why it's even worse now.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 1468.7,
+    "end": 1473.1,
+    "text": "Everything I did was to make it less worse, which is the only reason why I'm here, but",
+    "no_speech": 0.01
+   },
+   {
+    "start": 1473.1,
+    "end": 1478.8,
+    "text": "the opposite happened. I wanted it to go away, but it all came here to live, all the bad",
+    "no_speech": 0.01
+   },
+   {
+    "start": 1478.8,
+    "end": 1484.3,
+    "text": "feelings. They could do what they wanted and they still can. It was their money and it still is.",
+    "no_speech": 0.11
+   },
+   {
+    "start": 1485.0,
+    "end": 1490.0,
+    "text": "But I took care of them, you see. I don't know if they know that or if they remember something",
+    "no_speech": 0.11
+   },
+   {
+    "start": 1490.0,
+    "end": 1495.9,
+    "text": "different. That's something I wonder and want to ask. What do you remember? Because all I know is",
+    "no_speech": 0.11
+   },
+   {
+    "start": 1495.9,
+    "end": 1500.9,
+    "text": "I worked and you never worked. So how can you remember different? It was just me bringing home",
+    "no_speech": 0.11
+   },
+   {
+    "start": 1500.9,
+    "end": 1505.9,
+    "text": "the money. No one else worked. And yes, it was Dill's number that hit. But I stopped at the",
+    "no_speech": 0.11
+   },
+   {
+    "start": 1505.9,
+    "end": 1511.4,
+    "text": "lottery to pick it up. He picked it out and I picked it up. I placed that number, she said",
+    "no_speech": 0.24
+   },
+   {
+    "start": 1511.4,
+    "end": 1515.0,
+    "text": "severely. So it was me working and they just lived off.",
+    "no_speech": 0.24
+   }
+  ]
+ }
+]

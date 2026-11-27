@@ -1,0 +1,19 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Mr. Sleeves", "Sherwin"], "times": ["02:10", "04:02", "05:25", "34:00"], "note": "Narrator; new resident of Lemon whose mailbox sits off in the woods; becomes Budgie's private deliverer of notes"},
+ {"name": "Gerald Vinner", "type": "character", "aka": ["Gerald"], "times": ["03:54", "19:34", "21:21", "24:34", "31:10"], "note": "Sherwin's postman; anonymously exchanged notes with Budgie through the woods mailbox and breaks it off once she reveals herself"},
+ {"name": "Budgie Halliday", "type": "character", "aka": ["Elizabeth Budgie Halliday", "Budgie", "Town Clerk"], "times": ["05:12", "06:32", "13:24", "14:15", "26:01"], "note": "Lemon town clerk, about sixty, with nine eye problems; sister of the cabin's late owner Al; hand-delivers Sherwin a pencilled Form 287-B"},
+ {"name": "Albert", "type": "character", "aka": ["Al"], "times": ["16:53", "25:59", "26:24"], "note": "Budgie's late brother, previous owner of Sherwin's cabin and of the mailbox in the woods"},
+ {"name": "the mailbox in the woods", "type": "thing", "aka": ["the letterbox", "Al's old mailbox"], "times": ["02:10", "18:53", "23:39", "27:00"], "note": "Sherwin's post box on a birch stump about a mile from his cabin, set off into the woods; outside legal zoning"},
+ {"name": "Marked Mountain", "type": "place", "aka": [], "times": ["02:10"], "note": "The long dirt road up it runs past Sherwin's mailbox to his cabin"},
+ {"name": "Lemon", "type": "place", "aka": [], "times": ["05:04", "05:25"], "note": "Town of which Sherwin is a new resident"},
+ {"name": "Old Town Hall", "type": "place", "aka": ["Lemon Town Hall", "town hall"], "times": ["05:04", "08:27", "11:44", "33:45"], "note": "Brick building with a Greek facade and skimpy Corinthian columns in the village square; Budgie works in its blinding basement"},
+ {"name": "Form 287-B", "type": "thing", "aka": [], "times": ["05:17", "06:36", "08:58", "15:53"], "note": "Budgie's handwritten confirmation-of-residency form asking Sherwin to list dependents including plants"},
+ {"name": "Sherwin's cabin", "type": "place", "aka": ["the cabin"], "times": ["02:40", "16:53", "26:07"], "note": "Sherwin's home up Marked Mountain, formerly Al's"},
+ {"name": "Mentis rei dector", "type": "concept", "aka": [], "times": ["19:09", "19:55", "20:04"], "note": "Budgie's 'Latin' term meaning Sherwin's mailbox set-up is illegal"},
+ {"name": "ultra-spectrum lighting", "type": "thing", "aka": [], "times": ["15:14", "16:05"], "note": "Blinding fluorescent lights Budgie uses with drug-store sunglasses to see"},
+ {"name": "Dooby dooby doo", "type": "concept", "aka": [], "times": ["13:54", "21:28", "28:26", "34:03"], "note": "Budgie's siren call to guide visitors to her through the dark room"},
+ {"name": "the rock by the birch stand", "type": "place", "aka": [], "times": ["32:01", "32:43", "34:22"], "note": "Gerald's hidden drop under a displaced rock in the woods, where Sherwin swaps Budgie's note for his poem"},
+ {"name": "We will be two owls maybe", "type": "work", "aka": ["Gerald's poem"], "times": ["34:38"], "note": "Gerald Vinner's poem of secret and beautiful things, which Sherwin reads to Budgie"},
+ {"name": "Gerald Vinner's postal truck", "type": "thing", "aka": [], "times": ["31:10"], "note": "Rasping diesel truck Gerald drives on his route"},
+ {"name": "the hail-dented car", "type": "thing", "aka": [], "times": ["04:34"], "note": "Sherwin's car, usually driven down to fetch the post"}
+]

@@ -1,0 +1,20 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin", "the dying Sherwin Sleeves"], "times": ["03:49", "19:38", "23:38", "24:20", "26:05"], "note": "The narrator observes his double (Artur living as Sherwin) decline and die, and shares the death through the Bodhi Seti Satva"},
+ {"name": "Tristam Barrel-Bain", "type": "character", "aka": ["Tristam"], "times": ["04:31", "06:53", "08:26", "09:00", "24:44"], "note": "Shows the narrator the Antioch fire clipping, has him read the Book of the Bodhi Seti Satva, and finally speaks two words: 'Thank you'"},
+ {"name": "Artur Barrel-Bain", "type": "character", "aka": ["Artur"], "times": ["08:26", "08:52", "11:57"], "note": "Revealed, with Tristam, as one of the Antioch twins thought to have died in the fire"},
+ {"name": "the Antioch twins", "type": "character", "aka": ["the two infants"], "times": ["07:02", "07:14", "08:26", "11:57"], "note": "Infants the boy Sherwin tried to save from the fire; reported dead, but they are Artur and Tristam"},
+ {"name": "Antioch homestead fire", "type": "event", "aka": ["Midnight fire takes Antioch homestead", "the Antioch homestead"], "times": ["05:46", "06:08", "07:02"], "note": "40-year-old newspaper clipping, framed on the study wall, shows the fire in which Sherwin nearly died"},
+ {"name": "the inner sound", "type": "concept", "aka": ["the bell tone", "the railway thunder", "the tone and thunder"], "times": ["02:25", "06:40", "08:05", "08:16", "17:59"], "note": "A tone and far-off railway thunder the narrator hears as he sinks, as if in a diving vessel, into silence"},
+ {"name": "The Book of the Bodhi Seti Satva", "type": "work", "aka": ["the living book", "the living volume"], "times": ["12:15", "13:09", "14:42", "17:16", "18:39"], "note": "Living book made of forest-floor matter, kept in a dish of gravy-like liquid; its roots wrap the narrator's wrist and enter his arm"},
+ {"name": "Bodhi Seti Satva", "type": "concept", "aka": ["Sattva", "the Sattva state"], "times": ["13:09", "13:26", "13:50", "15:15", "16:08"], "note": "Transformative practice leading to realisation of the one true thing; the narrator learns he has been undergoing it all along"},
+ {"name": "the one true thing", "type": "concept", "aka": ["the unity of all things"], "times": ["13:37", "13:50", "14:09"], "note": "The realisation the Bodhi Seti Satva practice leads to"},
+ {"name": "remote self-observation", "type": "concept", "aka": [], "times": ["16:22", "16:38", "16:46"], "note": "Rare practice in which a double assumes the practitioner's life and is observed from a distance until the original identity loosens"},
+ {"name": "shared transmigration", "type": "concept", "aka": [], "times": ["16:46", "16:53"], "note": "Gift accompanying remote self-observation: the doppelganger's death is observed and experienced by the original host"},
+ {"name": "Cassidy", "type": "character", "aka": ["Mr. Cassidy"], "times": ["18:05"], "note": "Among the Stalwarts who carry the paralysed narrator on a gurney"},
+ {"name": "Stalwarts", "type": "organisation", "aka": ["stalwarts"], "times": ["18:11", "24:38"], "note": "Six to eight carry the narrator to Sherwin's deathbed and stand in the candle shadows"},
+ {"name": "Fourth Avenue", "type": "place", "aka": [], "times": ["18:29"], "note": "Street the gurney procession moves down"},
+ {"name": "Gresham Park", "type": "place", "aka": ["the Gresham Park"], "times": ["18:59"], "note": "Passed on the way, known by its ornamental fence; there all distinctions between the narrator and the world fail"},
+ {"name": "William Pines rooming house", "type": "place", "aka": ["Sherwin's room"], "times": ["19:38", "23:38"], "note": "Where the dying Sherwin Sleeves lies"},
+ {"name": "original sin", "type": "concept", "aka": [], "times": ["29:56"], "note": "Defined in the narrator's writing as the illusion that one is a separate person"},
+ {"name": "atoms, motion, and the void", "type": "concept", "aka": [], "times": ["31:14"], "note": "The trinity of love, universe and self in the narrator's closing realisation"}
+]

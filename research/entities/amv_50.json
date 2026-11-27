@@ -1,0 +1,10 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin Senior"], "times": ["01:49", "09:37"], "note": "Narrator; calls himself and his clock 'Sherwin Senior and Dundee Senior'"},
+ {"name": "Night Stories", "type": "work", "aka": [], "times": ["00:00"], "note": "Program of stories and music; this is Chapter One, The Great Achievement"},
+ {"name": "The Great Achievement", "type": "concept", "aka": [], "times": ["02:03", "05:33", "11:52", "13:42", "14:41"], "note": "Sherwin's name for an un-situation, an unconscious 'decommissioning' he built without knowing; still unrevealed at episode's end"},
+ {"name": "true green storm", "type": "concept", "aka": ["yesterday's doomsday storm"], "times": ["05:26", "05:39", "11:44", "13:54"], "note": "Sherwin's term for swirlingly cinematic storms; during one he could not find his cabin light switch"},
+ {"name": "Dundee Electric Tock Junior", "type": "thing", "aka": ["Dundee Junior", "the Dundee", "Dundee Senior"], "times": ["06:57", "07:15", "07:43", "08:12", "09:37"], "note": "Sherwin's faux-wood bedside clock, stopped at 6:18 for years; he later finds it was only unplugged and leaves it so"},
+ {"name": "6:18 on a Tuesday in February", "type": "concept", "aka": ["6:18"], "times": ["07:07", "08:47", "09:02"], "note": "Sherwin's joke that his whole life now takes place at the least associated time, day and month"},
+ {"name": "Sherwin's cabin", "type": "place", "aka": [], "times": ["06:01", "06:15"], "note": "Where, after years, he can no longer find the light switch"},
+ {"name": "the stalwart toaster", "type": "thing", "aka": [], "times": ["14:47"], "note": "Named as the hero of the following episode"}
+]

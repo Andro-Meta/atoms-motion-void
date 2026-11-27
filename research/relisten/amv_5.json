@@ -1,0 +1,90 @@
+[
+ {
+  "kind": "unclear",
+  "start": 230,
+  "end": 250,
+  "line": 15,
+  "old": "It was hoped that this final word might quell the tide of interest, and that the local zealots might return to their foggy Christ-window discoveries and meet [unclear] Mary's sculpture visitations.",
+  "prev": "that the child she was carrying was, to the Church's satisfaction, immaculately conceived, as was apparently possible, according to some winky-eyed interpretation of Scripture.",
+  "next": "But a great debate arose as to whether an immaculate conception necessitated the rebirth of Christ, or whether the child in her womb might just be a normal citizen, a potential plumber, or sports reporter.",
+  "heard": [
+   {
+    "start": 230.0,
+    "end": 250.0,
+    "text": "But a great debate arose as to whether an",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 1170,
+  "end": 1442,
+  "line": 76,
+  "old": "He nodded and reached for me, and I crept upwards into his small arms.",
+  "prev": "This is just this, I said. You had to deliver the mail, I said. This is just this.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "heard": [
+   {
+    "start": 1170.0,
+    "end": 1177.8,
+    "text": "This is just this. He nodded and reached for me, and I crept upwards into his small arms.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 1200.0,
+    "end": 1230.0,
+    "text": "Thank you.",
+    "no_speech": 0.86
+   },
+   {
+    "start": 1230.0,
+    "end": 1260.0,
+    "text": "Thank you.",
+    "no_speech": 0.87
+   },
+   {
+    "start": 1260.0,
+    "end": 1290.0,
+    "text": "Thank you.",
+    "no_speech": 0.85
+   },
+   {
+    "start": 1290.0,
+    "end": 1320.0,
+    "text": "Thank you.",
+    "no_speech": 0.84
+   },
+   {
+    "start": 1320.0,
+    "end": 1350.0,
+    "text": "Thank you.",
+    "no_speech": 0.8
+   },
+   {
+    "start": 1350.0,
+    "end": 1380.0,
+    "text": "Piano music",
+    "no_speech": 0.89
+   },
+   {
+    "start": 1380.0,
+    "end": 1410.0,
+    "text": "I love you.",
+    "no_speech": 0.9
+   },
+   {
+    "start": 1410.0,
+    "end": 1440.0,
+    "text": "Thank you.",
+    "no_speech": 0.84
+   },
+   {
+    "start": 1440.0,
+    "end": 1442.1,
+    "text": "you",
+    "no_speech": 0.8
+   }
+  ]
+ }
+]

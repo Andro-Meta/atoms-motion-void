@@ -1,0 +1,70 @@
+[
+ {
+  "kind": "unclear",
+  "start": 2451,
+  "end": 2464,
+  "line": 322,
+  "old": "skin. I dip my quill in the [unclear] pink on my belly and write,",
+  "prev": "and bathe my chest in droplets of the cold tea, hoping the poison has no power to penetrate my",
+  "next": "Come with me now, Lady Regina, on the back of an envelope.",
+  "heard": [
+   {
+    "start": 2451.0,
+    "end": 2463.7,
+    "text": "Come with me now, Lady Regina.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 2474,
+  "end": 2487,
+  "line": 326,
+  "old": "Only when her eyes open in their glazing [unclear] do I remember that poor Lady Regina",
+  "prev": "mouth and hold it out for her to read, like a valet at the airport.",
+  "next": "is blind. Panic is no friend to memory.",
+  "heard": [
+   {
+    "start": 2474.0,
+    "end": 2487.0,
+    "text": "is blind, panicked, and in a state of panic.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 2627,
+  "end": 2640,
+  "line": 348,
+  "old": "the front steps of the buttercup to secretly smoke his [unclear] black cigarettes. As the residents come",
+  "prev": "building supervisor, Mr. Mitchell, has just arrived. I know him a little. He often sits on",
+  "next": "and go, Mr. Mitchell will drop them aflame into the bushes or cup them in his hand. It is such a",
+  "heard": [
+   {
+    "start": 2627.0,
+    "end": 2640.0,
+    "text": "and go, Mr. Mitchell will drop them a flower.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 4708,
+  "end": 4721,
+  "line": 631,
+  "old": "lurching [unclear] away. I've seen her use this trick before. When she really wants something,",
+  "prev": "Which, due to his crime scene gloves, looks more like a soft air punch with empty fingertips",
+  "next": "she dramatizes her question with an action prompt. Gives them a physical dimension,",
+  "heard": [
+   {
+    "start": 4708.0,
+    "end": 4721.0,
+    "text": "she dramatizes her question with an action.",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "line": 8,
+  "time": "01:50",
+  "next_time": "02:51",
+  "text": "You're listening to Atoms, Motion & the Void.",
+  "next": "Recording the conversations of others and selling this work for a few dollars a week quickly became more than a moonlighting second job for me.",
+  "vocal_share": 0.61,
+  "between": "Void. Thank you.",
+  "heard": "You're listening to Atoms, Motion & the Void. Thank you. recording the conversations of others and selling this work for a few dollars a week quickly became",
+  "segments": [
+   [
+    "01:56",
+    "You're listening to Atoms, Motion & the Void."
+   ],
+   [
+    "02:26",
+    "Thank you."
+   ],
+   [
+    "02:52",
+    "recording the conversations of others and selling this work for a few dollars a week"
+   ],
+   [
+    "02:57",
+    "quickly became"
+   ]
+  ]
+ }
+]

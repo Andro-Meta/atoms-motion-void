@@ -1,0 +1,1339 @@
+[
+ {
+  "name": "the Lemon train depot",
+  "type": "place",
+  "aka": [
+   "Santa Ana Amtrak station",
+   "Santa Ana Depot",
+   "Santa Ana station",
+   "the Lemon train depot",
+   "the depot"
+  ],
+  "eps": {
+   "amv_34": [
+    "19:25",
+    "29:22",
+    "44:05"
+   ],
+   "amv_36": [
+    "03:48",
+    "29:39",
+    "29:42"
+   ]
+  },
+  "notes": [
+   "amv_34: Tile-roofed depot beside which the Flying Yankee cars sat burnt out and were restored",
+   "amv_36: Shabby desert depot with one bench and an emergency lamp; Neve Kimble says it is abandoned and not the Amtrak station"
+  ],
+  "page": null
+ },
+ {
+  "name": "the dining car",
+  "type": "place",
+  "aka": [
+   "the dining car"
+  ],
+  "eps": {
+   "amv_34": [
+    "25:33",
+    "35:13",
+    "49:08"
+   ]
+  },
+  "notes": [
+   "amv_34: Flying Yankee car where the candlelit dinners and speech take place"
+  ],
+  "page": null
+ },
+ {
+  "name": "the observation car",
+  "type": "place",
+  "aka": [
+   "the observation car"
+  ],
+  "eps": {
+   "amv_34": [
+    "44:53",
+    "45:21",
+    "48:04"
+   ]
+  },
+  "notes": [
+   "amv_34: Flying Yankee car with violet theatre chairs where Sherwin dresses before the speech"
+  ],
+  "page": null
+ },
+ {
+  "name": "the train aquarium",
+  "type": "thing",
+  "aka": [
+   "the train aquarium"
+  ],
+  "eps": {
+   "amv_34": [
+    "03:31",
+    "03:49",
+    "09:27"
+   ]
+  },
+  "notes": [
+   "amv_34: Fishless tank on Harry Balfour's desk with a bubbling diver and a circling underwater train"
+  ],
+  "page": null
+ },
+ {
+  "name": "the train conductor",
+  "type": "character",
+  "aka": [
+   "the train conductor"
+  ],
+  "eps": {
+   "amv_34": [
+    "40:16",
+    "40:31",
+    "41:08"
+   ]
+  },
+  "notes": [
+   "amv_34: Gentleman who asked Sherwin after a performance for the monologue; Sherwin went with him to Lemon to give the speech himself"
+  ],
+  "page": null
+ },
+ {
+  "name": "Beasley Orchard",
+  "type": "place",
+  "aka": [
+   "Beasley Graveyard",
+   "Beasley Orchard",
+   "Beasley family cemetery",
+   "the lower orchard"
+  ],
+  "eps": {
+   "amv_35": [
+    "06:22",
+    "06:43",
+    "14:55"
+   ]
+  },
+  "notes": [
+   "amv_35: Family cemetery among the apple trees at the edge of the Beasley estate where Gordon is buried"
+  ],
+  "page": null
+ },
+ {
+  "name": "Gabrielle Weasley",
+  "type": "character",
+  "aka": [
+   "Gabrielle Weasley"
+  ],
+  "eps": {
+   "amv_35": [
+    "00:09",
+    "08:30",
+    "09:14"
+   ]
+  },
+  "notes": [
+   "amv_35: Gordon's fictional version of Harriet, an eccentric poet found dead in the orchard"
+  ],
+  "page": null
+ },
+ {
+  "name": "Gordon's publisher",
+  "type": "character",
+  "aka": [
+   "Gordon's publisher",
+   "dreary gentleman",
+   "the publisher"
+  ],
+  "eps": {
+   "amv_35": [
+    "05:17",
+    "05:32",
+    "11:01"
+   ]
+  },
+  "notes": [
+   "amv_35: Valued Harriet's poems and pressed to represent them; she is meeting him the same afternoon"
+  ],
+  "page": null
+ },
+ {
+  "name": "the white notebook",
+  "type": "thing",
+  "aka": [
+   "her famous white notebook",
+   "the white notebook"
+  ],
+  "eps": {
+   "amv_35": [
+    "05:17",
+    "06:22",
+    "16:33"
+   ]
+  },
+  "notes": [
+   "amv_35: Harriet's notebook of poems, once secretly taken by Gordon to his publisher; Sherwin copies the first line of her final poem from it to end the novel"
+  ],
+  "page": null
+ },
+ {
+  "name": "Amtrak",
+  "type": "organisation",
+  "aka": [
+   "Amtrak"
+  ],
+  "eps": {
+   "amv_36": [
+    "03:48",
+    "29:54",
+    "29:58"
+   ]
+  },
+  "notes": [
+   "amv_36: Kat claimed the depot was the Amtrak station"
+  ],
+  "page": null
+ },
+ {
+  "name": "Cheops",
+  "type": "character",
+  "aka": [
+   "Cheops"
+  ],
+  "eps": {
+   "amv_36": [
+    "28:55",
+    "41:28",
+    "41:40"
+   ]
+  },
+  "notes": [
+   "amv_36: A very large Egyptian on Neve's staff who stops the train when the black button is pressed"
+  ],
+  "page": null
+ },
+ {
+  "name": "Jerry",
+  "type": "character",
+  "aka": [
+   "Jerry"
+  ],
+  "eps": {
+   "amv_36": [
+    "28:38",
+    "37:23",
+    "37:30"
+   ]
+  },
+  "notes": [
+   "amv_36: Young man in striped pajamas on Neve's staff; training for baseball on a Cape Cod team"
+  ],
+  "page": null
+ },
+ {
+  "name": "London",
+  "type": "place",
+  "aka": [
+   "London"
+  ],
+  "eps": {
+   "amv_36": [
+    "09:32"
+   ],
+   "amv_57": [
+    "09:06"
+   ]
+  },
+  "notes": [
+   "amv_36: Sherwin says he has lived there",
+   "amv_57: One of the cities where Sherwin sprinted down cobbled lanes"
+  ],
+  "page": null
+ },
+ {
+  "name": "Neve Kimble's train",
+  "type": "thing",
+  "aka": [
+   "Neve Kimble's train",
+   "my train",
+   "the great black train"
+  ],
+  "eps": {
+   "amv_36": [
+    "10:23",
+    "15:00",
+    "30:42"
+   ]
+  },
+  "notes": [
+   "amv_36: Private train (coach, sleeper, galley and Neve's huge bedroom car); 'This is not a public train... This is my home'"
+  ],
+  "page": null
+ },
+ {
+  "name": "Neve's button box",
+  "type": "thing",
+  "aka": [
+   "Neve's button box",
+   "the black button",
+   "the controller"
+  ],
+  "eps": {
+   "amv_36": [
+    "35:20",
+    "35:48",
+    "40:44"
+   ]
+  },
+  "notes": [
+   "amv_36: Remote with coloured buttons: white coffee, blue water and crackers, yellow dinner order, black 'emergency, emergency, suitor on board'"
+  ],
+  "page": null
+ },
+ {
+  "name": "South Dakota Badlands",
+  "type": "place",
+  "aka": [
+   "South Dakota Badlands",
+   "the Badlands",
+   "the badlands"
+  ],
+  "eps": {
+   "amv_36": [
+    "39:47"
+   ],
+   "amv_37": [
+    "02:00",
+    "04:11",
+    "08:35"
+   ]
+  },
+  "notes": [
+   "amv_36: In Neve's hypothetical test of Keir Lowry's method",
+   "amv_37: Canyon wilderness where Sherwin is stranded, surviving on prickly pear"
+  ],
+  "page": null
+ },
+ {
+  "name": "Neve Kimble's locomotive",
+  "type": "thing",
+  "aka": [
+   "Neve Kimble's locomotive",
+   "the old train"
+  ],
+  "eps": {
+   "amv_37": [
+    "02:22",
+    "02:52",
+    "03:13"
+   ]
+  },
+  "notes": [
+   "amv_37: Old train with a rusted stack that carries off Sherwin's valise and notebooks"
+  ],
+  "page": null
+ },
+ {
+  "name": "Newport Folk Festival",
+  "type": "event",
+  "aka": [
+   "Newport Folk",
+   "Newport Folk Festival"
+  ],
+  "eps": {
+   "amv_37": [
+    "44:58",
+    "45:57",
+    "46:24"
+   ]
+  },
+  "notes": [
+   "amv_37: In the interview, where Skip Gorman discovered old-time music as a teenager"
+  ],
+  "page": null
+ },
+ {
+  "name": "Robinson Crusoe",
+  "type": "work",
+  "aka": [
+   "Robinson Crusoe"
+  ],
+  "eps": {
+   "amv_37": [
+    "03:51"
+   ],
+   "amv_42": [
+    "02:05"
+   ]
+  },
+  "notes": [
+   "amv_37: Pictured emaciated on his beach",
+   "amv_42: Sherwin feels like a not-so-noble Robinson Crusoe"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Badlands phone box",
+  "type": "thing",
+  "aka": [
+   "the Badlands phone box",
+   "the payphone",
+   "the phone booth",
+   "the red phone booth"
+  ],
+  "eps": {
+   "amv_37": [
+    "08:35",
+    "13:29",
+    "15:13"
+   ],
+   "amv_thestarlightexpress": [
+    "45:16",
+    "47:19",
+    "88:10"
+   ]
+  },
+  "notes": [
+   "amv_37: Shattered old black phone box ringing in the wilderness, its coin slot plugged with juniper twigs",
+   "amv_thestarlightexpress: Self-lit red booth beside the highway where Old Frederick calls looking for Carl"
+  ],
+  "page": null
+ },
+ {
+  "name": "Abraham Lincoln",
+  "type": "work",
+  "aka": [
+   "Abraham Lincoln",
+   "John Drinkwater's Abraham Lincoln"
+  ],
+  "eps": {
+   "amv_4": [
+    "01:56",
+    "02:10"
+   ],
+   "amv_48": [
+    "21:50",
+    "21:57"
+   ]
+  },
+  "notes": [
+   "amv_4: Play by John Drinkwater in which Sherwin played Lincoln at the Strand Theatre",
+   "amv_48: One of Sherwin's go-to historical figures for reference"
+  ],
+  "page": null
+ },
+ {
+  "name": "Elm Street",
+  "type": "place",
+  "aka": [
+   "Elm Street"
+  ],
+  "eps": {
+   "amv_4": [
+    "00:00",
+    "00:27"
+   ],
+   "amv_5": [
+    "10:50"
+   ]
+  },
+  "notes": [
+   "amv_4: Dallas street on the motorcade route (archival report)",
+   "amv_5: Street of the Antioch home"
+  ],
+  "page": null
+ },
+ {
+  "name": "Kennedy assassination",
+  "type": "event",
+  "aka": [
+   "Kennedy assassination",
+   "the assassination of President Kennedy"
+  ],
+  "eps": {
+   "amv_4": [
+    "00:00",
+    "00:43",
+    "01:39"
+   ]
+  },
+  "notes": [
+   "amv_4: Cold open archival radio report from Dallas; timing anchor for Branson's visit"
+  ],
+  "page": null
+ },
+ {
+  "name": "the garbage truck",
+  "type": "thing",
+  "aka": [
+   "1937 Ford Deluxe half-ton flatbed pickup",
+   "jalopy",
+   "the garbage truck"
+  ],
+  "eps": {
+   "amv_4": [
+    "11:36",
+    "12:19",
+    "18:42"
+   ]
+  },
+  "notes": [
+   "amv_4: Roy Cunney's filthy 50-year-old truck that often broke down on the log trail; it rolls off the mountain"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Stalwart suit",
+  "type": "thing",
+  "aka": [
+   "night-shade costume",
+   "suit of invisibility and imperviousness",
+   "the Stalwart suit"
+  ],
+  "eps": {
+   "amv_40": [
+    "31:31",
+    "31:41",
+    "32:42"
+   ]
+  },
+  "notes": [
+   "amv_40: Sherwin's silken black Stalwart garments, not worn in many years"
+  ],
+  "page": null
+ },
+ {
+  "name": "the café (Lemon)",
+  "type": "place",
+  "aka": [
+   "the café (Lemon)"
+  ],
+  "eps": {
+   "amv_40": [
+    "02:57",
+    "03:42",
+    "09:06"
+   ]
+  },
+  "notes": [
+   "amv_40: Crowded, slush-floored café where Sherwin gets coffee before his walk"
+  ],
+  "page": null
+ },
+ {
+  "name": "the hot springs oasis",
+  "type": "place",
+  "aka": [
+   "the hot springs oasis"
+  ],
+  "eps": {
+   "amv_40": [
+    "21:58",
+    "27:19",
+    "32:42"
+   ]
+  },
+  "notes": [
+   "amv_40: Warm green patch of grass and yellow beach sand by the Lemon River, around the third bench"
+  ],
+  "page": null
+ },
+ {
+  "name": "the old ladies of Lemon",
+  "type": "character",
+  "aka": [
+   "the old ladies of Lemon"
+  ],
+  "eps": {
+   "amv_40": [
+    "07:03",
+    "10:26",
+    "21:12"
+   ]
+  },
+  "notes": [
+   "amv_40: Women who complain, laughing, that Owen will kill himself on his boulder"
+  ],
+  "page": null
+ },
+ {
+  "name": "the town square",
+  "type": "place",
+  "aka": [
+   "the Commons",
+   "the square",
+   "the town square"
+  ],
+  "eps": {
+   "amv_40": [
+    "04:47",
+    "05:50",
+    "06:03"
+   ]
+  },
+  "notes": [
+   "amv_40: Actually triangular; one side is a vacant field where the first bench and a useless hydrant stand"
+  ],
+  "page": null
+ },
+ {
+  "name": "the witch's wood stove",
+  "type": "thing",
+  "aka": [
+   "the witch's wood stove"
+  ],
+  "eps": {
+   "amv_40": [
+    "27:46",
+    "28:17",
+    "31:07"
+   ]
+  },
+  "notes": [
+   "amv_40: Small wood stove beside the third bench whose grate shows the video"
+  ],
+  "page": null
+ },
+ {
+  "name": "growler-gramp",
+  "type": "thing",
+  "aka": [
+   "growler-gramp"
+  ],
+  "eps": {
+   "amv_41": [
+    "20:09",
+    "20:41",
+    "21:35"
+   ]
+  },
+  "notes": [
+   "amv_41: Mr. Chatton's home-made green-glass fly with mirror eyes and silver strands, lost on the river-bed, which the boy Sherwin took for a floating bed"
+  ],
+  "page": null
+ },
+ {
+  "name": "the islet of six trees",
+  "type": "place",
+  "aka": [
+   "the almost island",
+   "the islet of six trees"
+  ],
+  "eps": {
+   "amv_41": [
+    "29:22",
+    "32:11",
+    "32:38"
+   ]
+  },
+  "notes": [
+   "amv_41: Rocky jutting in a vast lake with a birch, oak, elm, cherry, spruce and apple tree in full leaf in winter, where Sherwin stands unclothed, home at last"
+  ],
+  "page": null
+ },
+ {
+  "name": "Atoms, Motion & the Void",
+  "type": "work",
+  "aka": [
+   "Atoms, Motion & the Void",
+   "Atoms, Motion and Void",
+   "the atoms programme"
+  ],
+  "eps": {
+   "amv_42": [
+    "17:07",
+    "19:47",
+    "22:41"
+   ]
+  },
+  "notes": [
+   "amv_42: In-story radio programme broadcast from the replica cabin, heading of the numbers schedule; Sherwin fills it by reading the numbers"
+  ],
+  "page": null
+ },
+ {
+  "name": "the announcer",
+  "type": "character",
+  "aka": [
+   "the announcer",
+   "the announcer's voice"
+  ],
+  "eps": {
+   "amv_42": [
+    "19:47",
+    "20:33",
+    "34:30"
+   ]
+  },
+  "notes": [
+   "amv_42: Voice that opens and signs off the programme"
+  ],
+  "page": null
+ },
+ {
+  "name": "the cathedral radio",
+  "type": "thing",
+  "aka": [
+   "the cathedral radio",
+   "the radio"
+  ],
+  "eps": {
+   "amv_42": [
+    "14:07",
+    "19:55"
+   ],
+   "amv_44": [
+    "28:54",
+    "29:50",
+    "31:32"
+   ]
+  },
+  "notes": [
+   "amv_42: Old radio beside the replica desk that plays the sound; Sherwin's own radio at home is broken",
+   "amv_44: Old-fashioned radio briefly kept in young Sherwin's room, allowed one 30-minute session a night"
+  ],
+  "page": null
+ },
+ {
+  "name": "the owl clock",
+  "type": "thing",
+  "aka": [
+   "owl time",
+   "the large, quiet clock",
+   "the owl clock"
+  ],
+  "eps": {
+   "amv_42": [
+    "16:38",
+    "33:49"
+   ],
+   "amv_thestarlightexpress": [
+    "28:22",
+    "34:44",
+    "39:52"
+   ]
+  },
+  "notes": [
+   "amv_42: Prominent desk clock with an owl's stone face",
+   "amv_thestarlightexpress: Wooden owl clock in the station; Mary Lou calls the station's slowed time 'owl time'"
+  ],
+  "page": null
+ },
+ {
+  "name": "the schedule notebook",
+  "type": "thing",
+  "aka": [
+   "old sketchbook",
+   "schedule book",
+   "the schedule notebook"
+  ],
+  "eps": {
+   "amv_42": [
+    "13:14",
+    "16:00",
+    "16:54"
+   ]
+  },
+  "notes": [
+   "amv_42: Sketchbook of times and numbers with a sketch of island, cabin and lake labelled ATOMS, MOTION, VOID, and a torn scrap reading 'Westbrook'"
+  ],
+  "page": null
+ },
+ {
+  "name": "the trickster forest",
+  "type": "place",
+  "aka": [
+   "the island's seven trees",
+   "the trickster forest"
+  ],
+  "eps": {
+   "amv_42": [
+    "02:43",
+    "04:38",
+    "27:40"
+   ]
+  },
+  "notes": [
+   "amv_42: Elm, oak, apple, cherry, birch and maple that loop Sherwin back on himself like the Penrose stairs"
+  ],
+  "page": null
+ },
+ {
+  "name": "Westbrook Lantern",
+  "type": "thing",
+  "aka": [
+   "Westbrook Lantern",
+   "the Westbrook lamp",
+   "the station light"
+  ],
+  "eps": {
+   "amv_43": [
+    "04:18",
+    "05:26",
+    "07:31"
+   ]
+  },
+  "notes": [
+   "amv_43: Swinging lamp atop the station that Sherwin steers by; he burns his fingers stilling it"
+  ],
+  "page": null
+ },
+ {
+  "name": "the derelict trawler",
+  "type": "thing",
+  "aka": [
+   "the boat",
+   "the derelict trawler"
+  ],
+  "eps": {
+   "amv_43": [
+    "09:56",
+    "10:21",
+    "13:07"
+   ]
+  },
+  "notes": [
+   "amv_43: Fishing trawler frozen half-sunk in the lake ice, with smashed gauges; Sherwin finds a compass on its console"
+  ],
+  "page": null
+ },
+ {
+  "name": "the small boy at Westbrook",
+  "type": "character",
+  "aka": [
+   "the small boy at Westbrook"
+  ],
+  "eps": {
+   "amv_43": [
+    "37:41",
+    "38:13",
+    "39:00"
+   ]
+  },
+  "notes": [
+   "amv_43: Small boy who runs up the station stairs and weeps at the dead ends; Sherwin greets him and is 'so happy to see him again'"
+  ],
+  "page": null
+ },
+ {
+  "name": "the old boat",
+  "type": "thing",
+  "aka": [
+   "the old boat"
+  ],
+  "eps": {
+   "amv_44": [
+    "23:15",
+    "24:47",
+    "25:29"
+   ]
+  },
+  "notes": [
+   "amv_44: Drifting wooden boat that carries the narrator, and the sleeping boy, to shore"
+  ],
+  "page": null
+ },
+ {
+  "name": "the storybook stairs",
+  "type": "place",
+  "aka": [
+   "the bottom of the well",
+   "the storybook stairs"
+  ],
+  "eps": {
+   "amv_44": [
+    "10:08",
+    "11:26",
+    "12:04"
+   ]
+  },
+  "notes": [
+   "amv_44: Wedge-shaped stairs inside the station narrowing to a point where a candle flame burns over a book"
+  ],
+  "page": null
+ },
+ {
+  "name": "National Broadcasting Company",
+  "type": "organisation",
+  "aka": [
+   "NBC",
+   "National Broadcasting Company",
+   "WNBC",
+   "WNBC New York City",
+   "the National Broadcasting Company"
+  ],
+  "eps": {
+   "amv_45": [
+    "16:40",
+    "27:21"
+   ],
+   "amv_whisperpraymakeroomlive": [
+    "03:33",
+    "64:30",
+    "64:38"
+   ]
+  },
+  "notes": [
+   "amv_45: Named in the old radio introduction and station identification",
+   "amv_whisperpraymakeroomlive: The station ident heard around King's show"
+  ],
+  "page": null
+ },
+ {
+  "name": "the forbidden woods",
+  "type": "place",
+  "aka": [
+   "the forbidden woods",
+   "the forest beyond the forest",
+   "the infinite forest"
+  ],
+  "eps": {
+   "amv_45": [
+    "02:59",
+    "03:35",
+    "06:04"
+   ]
+  },
+  "notes": [
+   "amv_45: Woods beyond the creek that the mother claimed went on forever"
+  ],
+  "page": null
+ },
+ {
+  "name": "Fit for human consumption",
+  "type": "thing",
+  "aka": [
+   "Fit for human consumption",
+   "the dog food"
+  ],
+  "eps": {
+   "amv_46": [
+    "15:51",
+    "29:16",
+    "29:43"
+   ]
+  },
+  "notes": [
+   "amv_46: Mattress-sized bag of charcoal dog food whose label shows old people and dogs saying 'Fit for human consumption'; tastes of bone and spoiled bacon"
+  ],
+  "page": null
+ },
+ {
+  "name": "In fact, it's easier when it's harder",
+  "type": "concept",
+  "aka": [
+   "In fact, it's easier when it's harder",
+   "some things become easier when they get harder"
+  ],
+  "eps": {
+   "amv_46": [
+    "09:52",
+    "16:25",
+    "17:00"
+   ]
+  },
+  "notes": [
+   "amv_46: Bim's maxim, said under the dog-food bag, which Sherwin goes to Goose Hollow to test"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Food Hangar",
+  "type": "place",
+  "aka": [
+   "the Food Hangar"
+  ],
+  "eps": {
+   "amv_46": [
+    "10:17",
+    "13:43",
+    "15:43"
+   ]
+  },
+  "notes": [
+   "amv_46: Large local grocery whose sign shows a biplane made of fruit, vegetables, a milk carton and cracker wings"
+  ],
+  "page": null
+ },
+ {
+  "name": "the gatekeeper's cabin",
+  "type": "place",
+  "aka": [
+   "the gatehouse",
+   "the gatekeeper's cabin"
+  ],
+  "eps": {
+   "amv_46": [
+    "18:06",
+    "18:35",
+    "28:38"
+   ]
+  },
+  "notes": [
+   "amv_46: Emma's home with plastic grass, blackened tiki torches, floodlights and the zipline hitch"
+  ],
+  "page": null
+ },
+ {
+  "name": "the zipline",
+  "type": "thing",
+  "aka": [
+   "the zipline"
+  ],
+  "eps": {
+   "amv_46": [
+    "18:00",
+    "25:38",
+    "30:35"
+   ]
+  },
+  "notes": [
+   "amv_46: Wire from the tower to the gatehouse, once ridden by a visiting child to light the bonfire, now by Emma or Bim"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Allnuts",
+  "type": "character",
+  "aka": [
+   "Mr. Allnut",
+   "the Allnuts"
+  ],
+  "eps": {
+   "amv_47": [
+    "21:39",
+    "21:53",
+    "28:24"
+   ]
+  },
+  "notes": [
+   "amv_47: Live in a half-built house 200 yards down the hill; Mr. Allnut reports no flashlights for two hours"
+  ],
+  "page": null
+ },
+ {
+  "name": "the black bus boys",
+  "type": "organisation",
+  "aka": [
+   "the black bus boys",
+   "the pointy haired boys"
+  ],
+  "eps": {
+   "amv_47": [
+    "01:57",
+    "02:17",
+    "02:46"
+   ]
+  },
+  "notes": [
+   "amv_47: Touring club of operatic teenage boys who travel in a black-painted bus handing out free mystery tickets"
+  ],
+  "page": null
+ },
+ {
+  "name": "the blue house on the hill",
+  "type": "place",
+  "aka": [
+   "a little blue house on a hill",
+   "the blue house on the hill",
+   "the little blue bonnet-house"
+  ],
+  "eps": {
+   "amv_47": [
+    "10:12",
+    "12:52",
+    "13:52"
+   ]
+  },
+  "notes": [
+   "amv_47: The Jaspers' knobless, lockless house, 'a maze of emptiness' of four rooms"
+  ],
+  "page": null
+ },
+ {
+  "name": "the can",
+  "type": "thing",
+  "aka": [
+   "the can",
+   "the tin can telephone"
+  ],
+  "eps": {
+   "amv_47": [
+    "22:11",
+    "27:56",
+    "28:16"
+   ]
+  },
+  "notes": [
+   "amv_47: Tin-can telephone on a sound-conducting wire linking the Jaspers' wall to the Allnuts"
+  ],
+  "page": null
+ },
+ {
+  "name": "the local high school",
+  "type": "place",
+  "aka": [
+   "the local high school"
+  ],
+  "eps": {
+   "amv_47": [
+    "01:25",
+    "02:40",
+    "03:26"
+   ]
+  },
+  "notes": [
+   "amv_47: Its basketball court hosts the concert; Sheriff Ray guards the cafeteria vending machines"
+  ],
+  "page": null
+ },
+ {
+  "name": "the sheriff's cruiser",
+  "type": "thing",
+  "aka": [
+   "the police car",
+   "the sheriff's cruiser"
+  ],
+  "eps": {
+   "amv_47": [
+    "10:06",
+    "28:48",
+    "30:48"
+   ]
+  },
+  "notes": [
+   "amv_47: Drives them up the back-hill roads to the Jaspers"
+  ],
+  "page": null
+ },
+ {
+  "name": "the sneak attack madrigal",
+  "type": "event",
+  "aka": [
+   "the boys' concert",
+   "the sneak attack madrigal"
+  ],
+  "eps": {
+   "amv_47": [
+    "01:25",
+    "02:12",
+    "02:59"
+   ]
+  },
+  "notes": [
+   "amv_47: Mystery-ticket concert at the local high school where Chesskers was invented"
+  ],
+  "page": null
+ },
+ {
+  "name": "Avis Hearne's chicken coop",
+  "type": "thing",
+  "aka": [
+   "Avis Hearne's chicken coop"
+  ],
+  "eps": {
+   "amv_48": [
+    "18:05",
+    "18:13",
+    "24:18"
+   ]
+  },
+  "notes": [
+   "amv_48: Burned by accident; the police are investigating because she insured it through several agencies"
+  ],
+  "page": null
+ },
+ {
+  "name": "Helen Eleanor's chairs",
+  "type": "thing",
+  "aka": [
+   "Helen Eleanor's chairs",
+   "the homemade chairs"
+  ],
+  "eps": {
+   "amv_48": [
+    "27:33",
+    "27:49",
+    "28:01"
+   ]
+  },
+  "notes": [
+   "amv_48: Rough pine and birch chairs and benches left around the forest; two on Sherwin's mountain, one near the Paradox summit"
+  ],
+  "page": null
+ },
+ {
+  "name": "Helen Eleanor's painting",
+  "type": "work",
+  "aka": [
+   "Helen Eleanor's painting"
+  ],
+  "eps": {
+   "amv_48": [
+    "39:47",
+    "43:16",
+    "44:00"
+   ]
+  },
+  "notes": [
+   "amv_48: Painting of the promontory tree and sleeping figure with a red spot on its forehead that looks exactly like a bullet hole"
+  ],
+  "page": null
+ },
+ {
+  "name": "the L-shaped gun",
+  "type": "thing",
+  "aka": [
+   "the L-shaped gun",
+   "the murder weapon"
+  ],
+  "eps": {
+   "amv_48": [
+    "45:39",
+    "46:19",
+    "49:16"
+   ]
+  },
+  "notes": [
+   "amv_48: Gun Sherwin kicks near Avis's body and keeps hold of"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Mensen fields",
+  "type": "place",
+  "aka": [
+   "Mensen's pansy field",
+   "a field of pansies",
+   "the Mensen fields"
+  ],
+  "eps": {
+   "amv_48": [
+    "07:38",
+    "22:37",
+    "25:43"
+   ]
+  },
+  "notes": [
+   "amv_48: Pansy field where Sherwin found a years-old whippoorwill clock showing 79 amid hunters' gunfire"
+  ],
+  "page": null
+ },
+ {
+  "name": "the witch-like enthusiasts",
+  "type": "organisation",
+  "aka": [
+   "the witch-like enthusiasts",
+   "the witches and wizards"
+  ],
+  "eps": {
+   "amv_48": [
+    "05:18",
+    "06:03",
+    "09:39"
+   ]
+  },
+  "notes": [
+   "amv_48: Oddly dressed strangers in robes and funny hats who seek out the clocks and keep their secret"
+  ],
+  "page": null
+ },
+ {
+  "name": "the artisans' cooperative",
+  "type": "place",
+  "aka": [
+   "the artisans' cooperative",
+   "the cooperative"
+  ],
+  "eps": {
+   "amv_49": [
+    "21:26",
+    "21:35",
+    "24:19"
+   ]
+  },
+  "notes": [
+   "amv_49: Lemon shop that sells Moxley boxes; Sherwin buys the last one"
+  ],
+  "page": null
+ },
+ {
+  "name": "the bonfire",
+  "type": "event",
+  "aka": [
+   "the bonfire",
+   "the burning of the boxes"
+  ],
+  "eps": {
+   "amv_49": [
+    "36:24",
+    "37:14",
+    "38:03"
+   ]
+  },
+  "notes": [
+   "amv_49: Fire on a hill outside Lemon where townspeople burn their money boxes"
+  ],
+  "page": null
+ },
+ {
+  "name": "the cranesman",
+  "type": "character",
+  "aka": [
+   "the cranesman",
+   "the dissident",
+   "the original Redmond Moxley"
+  ],
+  "eps": {
+   "amv_49": [
+    "40:35",
+    "42:15",
+    "45:35"
+   ]
+  },
+  "notes": [
+   "amv_49: Dock worker immune to the boy foreman's charm, with a stick, no hat or gloves and contempt for money; beaten to death by the auto-men; his name was Redmond Moxley"
+  ],
+  "page": null
+ },
+ {
+  "name": "the docks",
+  "type": "place",
+  "aka": [
+   "the docks",
+   "the wharf"
+  ],
+  "eps": {
+   "amv_49": [
+    "39:46",
+    "43:37",
+    "46:08"
+   ]
+  },
+  "notes": [
+   "amv_49: Where Moxley was a foreman at twelve and had his men kill the cranesman at fourteen"
+  ],
+  "page": null
+ },
+ {
+  "name": "the hardware store",
+  "type": "place",
+  "aka": [
+   "the hardware store"
+  ],
+  "eps": {
+   "amv_49": [
+    "23:30"
+   ],
+   "amv_55": [
+    "13:36"
+   ]
+  },
+  "notes": [
+   "amv_49: Begins to stock ham radios during the craze",
+   "amv_55: Dudgeon offloaded trucks behind it"
+  ],
+  "page": null
+ }
+]

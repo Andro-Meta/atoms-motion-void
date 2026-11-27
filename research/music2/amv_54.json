@@ -1,0 +1,111 @@
+[
+ {
+  "narration_end": 222.6,
+  "narration_resume": null,
+  "music_start": 222.6,
+  "music_end": 273,
+  "sung": true,
+  "lyrics_start": 223.0,
+  "lyrics_end": 271.75,
+  "label": null,
+  "script_times": [
+   217,
+   274
+  ],
+  "music_db": -17.7,
+  "skip": [
+   223.6,
+   271.5
+  ],
+  "skip_check": [
+   "clear",
+   "minds.",
+   "Let's",
+   "pause",
+   "clear",
+   "minds."
+  ]
+ },
+ {
+  "narration_end": 902.94,
+  "narration_resume": null,
+  "music_start": 902.94,
+  "music_end": 1002,
+  "sung": true,
+  "lyrics_start": 903.0,
+  "lyrics_end": 997.25,
+  "label": null,
+  "script_times": [
+   900,
+   1003
+  ],
+  "music_db": -19.3,
+  "skip": [
+   903.94,
+   1000.5
+  ],
+  "skip_check": [
+   "like",
+   "call"
+  ]
+ },
+ {
+  "narration_end": 1411.02,
+  "narration_resume": 1625.06,
+  "music_start": 1411.02,
+  "music_end": 1625.06,
+  "sung": true,
+  "lyrics_start": 1411.5,
+  "lyrics_end": 1620.0,
+  "label": null,
+  "script_times": [
+   1402,
+   1625
+  ],
+  "music_db": -18.3,
+  "skip": [
+   1412.02,
+   1623.56
+  ],
+  "skip_check": [
+   "something",
+   "something"
+  ]
+ },
+ {
+  "narration_end": 2492.2,
+  "narration_resume": null,
+  "music_start": 2492.2,
+  "music_end": 2545,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   2486,
+   2546
+  ],
+  "music_db": -12.3,
+  "skip": [
+   2493.2,
+   2543.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 2567.48,
+  "narration_resume": null,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   2546,
+   2567
+  ],
+  "music_db": -53.7,
+  "skip": null
+ }
+]

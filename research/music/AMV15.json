@@ -1,0 +1,93 @@
+[
+ {
+  "narration_end": 0.0,
+  "lyrics_start": 30.0,
+  "lyrics_end": 58.48,
+  "narration_resume": 57.12,
+  "sung": true,
+  "label": "Kenny Baker, \"Wait & See\"",
+  "gap_db": -23.7,
+  "script_times": [
+   null,
+   60
+  ]
+ },
+ {
+  "narration_end": 66.8,
+  "lyrics_start": 67.0,
+  "lyrics_end": 95.0,
+  "narration_resume": 100.26,
+  "sung": true,
+  "label": null,
+  "gap_db": -24.4,
+  "script_times": [
+   60,
+   101
+  ]
+ },
+ {
+  "narration_end": 612.0,
+  "lyrics_start": 616.0,
+  "lyrics_end": 755.22,
+  "narration_resume": 773.4,
+  "sung": true,
+  "label": "Lisa Germano, \"Too Much Space\"",
+  "gap_db": -17.7,
+  "script_times": [
+   609,
+   773
+  ]
+ },
+ {
+  "narration_end": 1011.56,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -17.7,
+  "script_times": [
+   1009,
+   1203
+  ]
+ },
+ {
+  "narration_end": 1222.96,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 1223.36,
+  "sung": false,
+  "label": null,
+  "gap_db": -19.4,
+  "script_times": [
+   1203,
+   1223
+  ]
+ },
+ {
+  "narration_end": 1489.62,
+  "lyrics_start": 1489.0,
+  "lyrics_end": 1519.8,
+  "narration_resume": 1643.54,
+  "sung": true,
+  "label": "David Byrne, \"The Other Side of Life\"",
+  "gap_db": -14.1,
+  "script_times": [
+   1486,
+   1644
+  ]
+ },
+ {
+  "narration_end": 1910.46,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 1971.36,
+  "sung": false,
+  "label": null,
+  "gap_db": -22.7,
+  "script_times": [
+   1908,
+   1972
+  ]
+ }
+]

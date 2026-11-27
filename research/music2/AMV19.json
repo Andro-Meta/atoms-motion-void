@@ -1,0 +1,114 @@
+[
+ {
+  "narration_end": 0.0,
+  "narration_resume": 50.34,
+  "music_start": 0.0,
+  "music_end": 50.34,
+  "sung": true,
+  "lyrics_start": 3.75,
+  "lyrics_end": 50.25,
+  "label": "Danny Kaye, \"Accentuate the Positive\"",
+  "script_times": [
+   null,
+   51
+  ],
+  "music_db": -15.6,
+  "skip": [
+   1.0,
+   48.84
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 64.8,
+  "narration_resume": null,
+  "music_start": 64.8,
+  "music_end": 80,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   51,
+   81
+  ],
+  "music_db": -23.9,
+  "skip": [
+   65.8,
+   78.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 93.18,
+  "narration_resume": 94.28,
+  "music_start": 93.18,
+  "music_end": 94.28,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   81,
+   93
+  ],
+  "music_db": -24.0,
+  "skip": null
+ },
+ {
+  "narration_end": 644.16,
+  "narration_resume": 785.02,
+  "music_start": 644.16,
+  "music_end": 785.02,
+  "sung": true,
+  "lyrics_start": 736.5,
+  "lyrics_end": 783.5,
+  "label": "Eddie Cantor, \"Laff It Off!\"",
+  "script_times": [
+   641,
+   785
+  ],
+  "music_db": -22.6,
+  "skip": [
+   645.16,
+   783.52
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1511.48,
+  "narration_resume": null,
+  "music_start": 1514.5,
+  "music_end": 1521.5,
+  "sung": true,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": "Danny Kaye, \"I've Got a Lovely Bunch of Cocoanuts\"",
+  "script_times": [
+   1507,
+   1611
+  ],
+  "music_db": -44.0,
+  "skip": [
+   1515.5,
+   1520.0
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1627.02,
+  "narration_resume": 1627.24,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1611,
+   1627
+  ],
+  "music_db": -52.3,
+  "skip": null
+ }
+]

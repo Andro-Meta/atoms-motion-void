@@ -1,0 +1,155 @@
+[
+ {
+  "narration_end": 0.0,
+  "narration_resume": null,
+  "music_start": 0.0,
+  "music_end": 214,
+  "sung": true,
+  "lyrics_start": 0.5,
+  "lyrics_end": 209.5,
+  "label": "The Dubliners, \"Seven Drunken Nights\"",
+  "script_times": [
+   null,
+   215
+  ],
+  "music_db": -22.2,
+  "skip": [
+   1.0,
+   212.5
+  ],
+  "skip_check": [
+   "you're",
+   "you're",
+   "you're",
+   "you're"
+  ]
+ },
+ {
+  "narration_end": 231.58,
+  "narration_resume": null,
+  "music_start": 239.75,
+  "music_end": 244,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   215,
+   245
+  ],
+  "music_db": -29.1,
+  "skip": null
+ },
+ {
+  "narration_end": 788.54,
+  "narration_resume": null,
+  "music_start": 788.54,
+  "music_end": 850,
+  "sung": true,
+  "lyrics_start": 788.75,
+  "lyrics_end": 849.75,
+  "label": "Soul Coughing",
+  "script_times": [
+   780,
+   851
+  ],
+  "music_db": -15.4,
+  "skip": [
+   789.54,
+   848.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 880.52,
+  "narration_resume": 880.94,
+  "music_start": 880.52,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   851,
+   880
+  ],
+  "music_db": -56.0,
+  "skip": null
+ },
+ {
+  "narration_end": 1090.3,
+  "narration_resume": null,
+  "music_start": 1090.3,
+  "music_end": 1193,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1089,
+   1194
+  ],
+  "music_db": -22.6,
+  "skip": [
+   1091.3,
+   1191.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1220.24,
+  "narration_resume": null,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1194,
+   1221
+  ],
+  "music_db": -54.3,
+  "skip": null
+ },
+ {
+  "narration_end": 1452.82,
+  "narration_resume": 1531.74,
+  "music_start": 1452.82,
+  "music_end": 1531.74,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1451,
+   1526
+  ],
+  "music_db": -22.0,
+  "skip": [
+   1453.82,
+   1530.24
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": null,
+  "narration_resume": 1931.1,
+  "music_start": 1813.77,
+  "music_end": 1931.1,
+  "sung": true,
+  "lyrics_start": 1815.75,
+  "lyrics_end": 1844.25,
+  "label": null,
+  "script_times": [
+   1812,
+   1932
+  ],
+  "music_db": -12.6,
+  "skip": [
+   1814.77,
+   1929.6
+  ],
+  "skip_check": []
+ }
+]

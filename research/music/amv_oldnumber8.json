@@ -1,0 +1,132 @@
+[
+ {
+  "narration_end": 528.0,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 540.66,
+  "sung": false,
+  "label": null,
+  "gap_db": -36.0,
+  "script_times": [
+   526,
+   540
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 562.02,
+  "sung": false,
+  "label": null,
+  "gap_db": -32.5,
+  "script_times": [
+   540,
+   562
+  ]
+ },
+ {
+  "narration_end": 565.46,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -27.6,
+  "script_times": [
+   563,
+   596
+  ]
+ },
+ {
+  "narration_end": 699.42,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -30.8,
+  "script_times": [
+   697,
+   708
+  ]
+ },
+ {
+  "narration_end": 747.96,
+  "lyrics_start": 747.0,
+  "lyrics_end": 772.0,
+  "narration_resume": 771.38,
+  "sung": true,
+  "label": "Sherwin, song for David",
+  "gap_db": -25.5,
+  "script_times": [
+   745,
+   771
+  ]
+ },
+ {
+  "narration_end": 776.96,
+  "lyrics_start": 777.38,
+  "lyrics_end": 782.92,
+  "narration_resume": 786.54,
+  "sung": true,
+  "label": null,
+  "gap_db": -23.7,
+  "script_times": [
+   773,
+   782
+  ]
+ },
+ {
+  "narration_end": 948.46,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 959.04,
+  "sung": false,
+  "label": null,
+  "gap_db": -38.5,
+  "script_times": [
+   946,
+   959
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": 1006.0,
+  "lyrics_end": 1036.86,
+  "narration_resume": 1038.08,
+  "sung": true,
+  "label": "Sherwin, song for the Blowhard",
+  "gap_db": -24.7,
+  "script_times": [
+   1004,
+   1037
+  ]
+ },
+ {
+  "narration_end": 1210.36,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 1218.5,
+  "sung": false,
+  "label": null,
+  "gap_db": -48.5,
+  "script_times": [
+   1208,
+   1219
+  ]
+ },
+ {
+  "narration_end": 1271.0,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 1271.0,
+  "sung": false,
+  "label": null,
+  "gap_db": -34.0,
+  "script_times": [
+   1256,
+   1271
+  ]
+ }
+]

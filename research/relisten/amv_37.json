@@ -1,0 +1,19 @@
+[
+ {
+  "kind": "unclear",
+  "start": 2223,
+  "end": 2236,
+  "line": 289,
+  "old": "Just keep going back. Blanket, [unclear], candle for reading, matches in the tin on the shelf.",
+  "prev": "He nodded toward the wall. Should be water in the jug, but you let me know if there's not. A cot there in the darkness.",
+  "next": "He used his own cell to illustrate the layout of mine. I nodded. Welcome to the Sangre di Cristo, the sheriff said.",
+  "heard": [
+   {
+    "start": 2223.0,
+    "end": 2236.0,
+    "text": "He used his own cell to illustrate the",
+    "no_speech": 0.01
+   }
+  ]
+ }
+]

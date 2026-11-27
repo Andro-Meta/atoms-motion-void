@@ -1,0 +1,50 @@
+[
+ {
+  "line": 9,
+  "time": "01:29",
+  "next_time": "01:46",
+  "text": "I have devoted myself recently,",
+  "next": "and of a sudden to a curious and private project,",
+  "vocal_share": 0.83,
+  "between": "",
+  "heard": "I have devoted myself recently, and of a sudden, to a curious and private project, which I have dubbed the Thirteenification of Cor-",
+  "segments": [
+   [
+    "01:42",
+    "I have devoted myself recently, and of a sudden, to a curious and private project, which I have dubbed the Thirteenification of Cor-"
+   ]
+  ]
+ },
+ {
+  "line": 369,
+  "time": "23:37",
+  "next_time": "25:03",
+  "text": "down a tree-lined hill: Rammage Road.",
+  "next": "I was standing in front of Number 7, Rammage Road,",
+  "vocal_share": 0.86,
+  "between": "Thank you. Thank you.",
+  "heard": "down a tree-lined hill, Ramage Road. Thank you. Thank you. I was standing in front of No. 7 Ramage Road in the town of Lemon. It was a small yellow cottage.",
+  "segments": [
+   [
+    "23:34",
+    "down a tree-lined hill, Ramage Road."
+   ],
+   [
+    "24:08",
+    "Thank you."
+   ],
+   [
+    "24:42",
+    "Thank you."
+   ],
+   [
+    "25:03",
+    "I was standing in front of No. 7 Ramage Road in the town of Lemon."
+   ],
+   [
+    "25:08",
+    "It was a small yellow cottage."
+   ]
+  ]
+ }
+]

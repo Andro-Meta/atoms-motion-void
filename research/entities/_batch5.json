@@ -1,0 +1,1347 @@
+[
+ {
+  "name": "middle-aged Carl",
+  "type": "character",
+  "aka": [
+   "another Carl Overton",
+   "middle-aged Carl",
+   "middle-aged Dr. Carl Overton"
+  ],
+  "eps": {
+   "amv_62": [
+    "37:46",
+    "38:37",
+    "39:05"
+   ]
+  },
+  "notes": [
+   "amv_62: Robed man who rows across the lake and plants flowers at the welcome sign; the population rises from 23 to 24"
+  ],
+  "page": null
+ },
+ {
+  "name": "the 1964 Volkswagen Beetlebug",
+  "type": "thing",
+  "aka": [
+   "the 1964 Volkswagen Beetlebug",
+   "the Beetle bug",
+   "the bug"
+  ],
+  "eps": {
+   "amv_62": [
+    "03:47",
+    "05:02",
+    "17:04"
+   ]
+  },
+  "notes": [
+   "amv_62: The narrator's restored grey-on-blue VW, the last of some 30 bugs he restored and sold"
+  ],
+  "page": null
+ },
+ {
+  "name": "the arriving tree",
+  "type": "concept",
+  "aka": [
+   "that car accident feeling",
+   "the arriving tree"
+  ],
+  "eps": {
+   "amv_62": [
+    "35:13",
+    "46:09",
+    "49:25"
+   ]
+  },
+  "notes": [
+   "amv_62: The narrator's image for being pulled into the unavoidable: off the road but not yet hit the tree"
+  ],
+  "page": null
+ },
+ {
+  "name": "the narrator (the burier)",
+  "type": "character",
+  "aka": [
+   "I",
+   "the narrator (the burier)"
+  ],
+  "eps": {
+   "amv_62": [
+    "01:59",
+    "10:08",
+    "35:01"
+   ]
+  },
+  "notes": [
+   "amv_62: Sean's narrator, who buries people with no one to bury them; drives Dr. Overton's body 900 miles in a VW, finds the body gone, and ends lying in the grave himself"
+  ],
+  "page": null
+ },
+ {
+  "name": "the old Dr. Overton",
+  "type": "character",
+  "aka": [
+   "the old Dr. Overton",
+   "the white-haired man"
+  ],
+  "eps": {
+   "amv_62": [
+    "33:32",
+    "34:29",
+    "35:30"
+   ]
+  },
+  "notes": [
+   "amv_62: Barefoot, white-haired smiling man in a dark suit who buys a train ticket at the Two-Bit and says it's a good day to be alive and on our way home"
+  ],
+  "page": null
+ },
+ {
+  "name": "the old man in the cellar",
+  "type": "character",
+  "aka": [
+   "the man from up the street",
+   "the old man in the cellar"
+  ],
+  "eps": {
+   "amv_62": [
+    "49:51",
+    "50:19",
+    "51:17"
+   ]
+  },
+  "notes": [
+   "amv_62: Former resident who stripped and played Old Farmer in the narrator's cellar one night before dying there"
+  ],
+  "page": null
+ },
+ {
+  "name": "Annie Robbins",
+  "type": "character",
+  "aka": [
+   "Annie",
+   "Annie Robbins"
+  ],
+  "eps": {
+   "amv_7": [
+    "17:08",
+    "17:27",
+    "19:22"
+   ]
+  },
+  "notes": [
+   "amv_7: Girl in the room next to Winchester whose favourite colour is red; first subject of a mourner's companion; later gone from her room"
+  ],
+  "page": null
+ },
+ {
+  "name": "Kevin Stevens",
+  "type": "character",
+  "aka": [
+   "Kevin",
+   "Kevin Stevens"
+  ],
+  "eps": {
+   "amv_7": [
+    "22:57",
+    "23:10",
+    "24:42"
+   ]
+  },
+  "notes": [
+   "amv_7: Child whose favourite food was cheese noodles; read a mourner's companion"
+  ],
+  "page": null
+ },
+ {
+  "name": "St. James Hospital",
+  "type": "place",
+  "aka": [
+   "St. James",
+   "St. James Hospital"
+  ],
+  "eps": {
+   "amv_7": [
+    "09:02",
+    "10:17",
+    "11:50"
+   ]
+  },
+  "notes": [
+   "amv_7: Hospital with road-wide halls and dice-sized tiles; its third floor is a tonsils and adenoid wing"
+  ],
+  "page": null
+ },
+ {
+  "name": "Arano",
+  "type": "character",
+  "aka": [
+   "Arano"
+  ],
+  "eps": {
+   "amv_8": [
+    "08:01",
+    "08:31",
+    "15:41"
+   ]
+  },
+  "notes": [
+   "amv_8: Winchester's black mare with a grey mane, first glimpsed through the water as a dinosaur"
+  ],
+  "page": null
+ },
+ {
+  "name": "Winchester's hat and coat",
+  "type": "thing",
+  "aka": [
+   "Winchester's hat and coat"
+  ],
+  "eps": {
+   "amv_8": [
+    "14:47",
+    "15:16",
+    "17:34"
+   ]
+  },
+  "notes": [
+   "amv_8: Cloth pile hat weighing thirty pounds and a heavy heaping coat Winchester leaves behind so he can hover away; together about a hundred pounds"
+  ],
+  "page": null
+ },
+ {
+  "name": "Winchester's tea",
+  "type": "thing",
+  "aka": [
+   "Winchester's tea",
+   "homemade tea",
+   "the tea-bag"
+  ],
+  "eps": {
+   "amv_8": [
+    "09:51",
+    "10:05",
+    "11:48"
+   ]
+  },
+  "notes": [
+   "amv_8: Herbal remedy smelling of mint, manure and bay leaf that treats lumbago and asthma and restores pep, but can cause its ailments if misused; Sherwin brews it to carry the hat and coat"
+  ],
+  "page": null
+ },
+ {
+  "name": "the four horsemen",
+  "type": "character",
+  "aka": [
+   "four men on horses",
+   "the four horsemen",
+   "the night horsemen"
+  ],
+  "eps": {
+   "amv_8": [
+    "09:08",
+    "17:19",
+    "24:11"
+   ]
+  },
+  "notes": [
+   "amv_8: Four riders with hounds and rifles pursuing Winchester; they shoot at him on the promontory, then leave Sherwin alone"
+  ],
+  "page": null
+ },
+ {
+  "name": "the promontory",
+  "type": "place",
+  "aka": [
+   "the promontory",
+   "the rocky promontory",
+   "the triangular basin"
+  ],
+  "eps": {
+   "amv_8": [
+    "04:09",
+    "04:37",
+    "26:09"
+   ]
+  },
+  "notes": [
+   "amv_8: Craggy escarpment a hundred yards west of Sherwin's cabin with a triangular rain pool where both men lie under a rock"
+  ],
+  "page": null
+ },
+ {
+  "name": "Def Leppard tickets",
+  "type": "thing",
+  "aka": [
+   "Def Leppard tickets"
+  ],
+  "eps": {
+   "amv_oldnumber10": [
+    "25:33",
+    "26:03",
+    "26:19"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber10: Mock giveaway for the show of August 4th, 1987, Capital Center"
+  ],
+  "page": null
+ },
+ {
+  "name": "Die Hard with a Vengeance",
+  "type": "work",
+  "aka": [
+   "Die Hard",
+   "Die Hard with a Vengeance"
+  ],
+  "eps": {
+   "amv_oldnumber10": [
+    "05:07",
+    "05:19",
+    "11:33"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber10: Film the interviewer saw; its villain is Jeremy Irons"
+  ],
+  "page": null
+ },
+ {
+  "name": "Gacy Wing",
+  "type": "thing",
+  "aka": [
+   "Gacy Wing"
+  ],
+  "eps": {
+   "amv_oldnumber10": [
+    "22:36",
+    "22:46",
+    "22:54"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber10: Called off in a phone call to Bob; claimed to be an experimental airplane"
+  ],
+  "page": null
+ },
+ {
+  "name": "The Love Boat",
+  "type": "work",
+  "aka": [
+   "Love Boat",
+   "The Love Boat"
+  ],
+  "eps": {
+   "amv_oldnumber10": [
+    "30:07",
+    "30:17",
+    "30:27"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber10: Joked that The Prestige is edited from Love Boat outtakes; said to be shot poorly"
+  ],
+  "page": null
+ },
+ {
+  "name": "The Queen",
+  "type": "work",
+  "aka": [
+   "Queen Elizabeth II",
+   "The Queen",
+   "the Queen"
+  ],
+  "eps": {
+   "amv_oldnumber10": [
+    "15:42",
+    "16:02"
+   ],
+   "amv_oldnumber8": [
+    "02:33",
+    "03:10"
+   ],
+   "amv_oldnumber9": [
+    "08:58"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber10: Film in which the royals take the boys 'stalking'",
+   "amv_oldnumber8: Film Sherwin saw the night before, about the Queen's handling of Princess Diana's death",
+   "amv_oldnumber8: Portrayed in The Queen handling or mishandling Diana's death",
+   "amv_oldnumber9: British film Sherwin saw before the Bond film"
+  ],
+  "page": null
+ },
+ {
+  "name": "Yoda",
+  "type": "character",
+  "aka": [
+   "Yoda"
+  ],
+  "eps": {
+   "amv_oldnumber10": [
+    "27:56",
+    "28:20",
+    "28:44"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber10: Sherwin dislikes catching himself in 'accidental Yodas'"
+  ],
+  "page": null
+ },
+ {
+  "name": "the boy that types my letters",
+  "type": "character",
+  "aka": [
+   "a fellow over there",
+   "the boy that types my letters"
+  ],
+  "eps": {
+   "amv_oldnumber10": [
+    "07:32",
+    "07:54",
+    "08:06"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber10: Sherwin dictates letters to him; told that 'et cetera, et cetera' means kindest regards"
+  ],
+  "page": null
+ },
+ {
+  "name": "the interviewer",
+  "type": "character",
+  "aka": [
+   "the interviewer"
+  ],
+  "eps": {
+   "amv_oldnumber10": [
+    "00:00",
+    "05:01",
+    "11:12"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber10: Unnamed second voice who chats with Sherwin and ends the recording"
+  ],
+  "page": null
+ },
+ {
+  "name": "the uncle's goose farm",
+  "type": "place",
+  "aka": [
+   "my uncle had a farm",
+   "the uncle's goose farm"
+  ],
+  "eps": {
+   "amv_oldnumber10": [
+    "13:53",
+    "14:02",
+    "14:31"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber10: Where visitors strangled and ate their own goose; closed down the first day"
+  ],
+  "page": null
+ },
+ {
+  "name": "Dr. Know",
+  "type": "organisation",
+  "aka": [
+   "Dr. Know"
+  ],
+  "eps": {
+   "amv_oldnumber7": [
+    "29:33",
+    "29:46",
+    "32:13"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber7: Brandon Cruz's hardcore punk band"
+  ],
+  "page": null
+ },
+ {
+  "name": "Mr. Appleton",
+  "type": "character",
+  "aka": [
+   "Clarence",
+   "Mother",
+   "Mr. Appleton",
+   "Mrs. Appleton",
+   "Sarah's mother",
+   "mother"
+  ],
+  "eps": {
+   "amv_oldnumber7": [
+    "21:24",
+    "22:11"
+   ],
+   "amv_thebellwetherdispatch6": [
+    "19:01"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber7: Sitting Pretty's gossiping neighbour who lives with and tries to please his mother",
+   "amv_oldnumber7: Mr. Appleton's mother in Sitting Pretty, 'a harridan in a wheelchair'",
+   "amv_thebellwetherdispatch6: Sarah says she will not ask 'of mother' yet"
+  ],
+  "page": null
+ },
+ {
+  "name": "Mr. Belvedere",
+  "type": "character",
+  "aka": [
+   "Belvedere",
+   "Lynn Belvedere",
+   "Mr. Belvedere"
+  ],
+  "eps": {
+   "amv_oldnumber7": [
+    "14:23",
+    "16:13",
+    "18:20"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber7: Sitting Pretty's cruel, brilliant live-in 'genius', expected to be a woman; Sherwin calls him an abomination"
+  ],
+  "page": null
+ },
+ {
+  "name": "Ocean Dance",
+  "type": "work",
+  "aka": [
+   "Ocean Dance"
+  ],
+  "eps": {
+   "amv_oldnumber7": [
+    "36:28",
+    "36:57",
+    "38:04"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber7: Fez Paul's original song, played into the silence"
+  ],
+  "page": null
+ },
+ {
+  "name": "The Brady Bunch",
+  "type": "work",
+  "aka": [
+   "Bobby Brady",
+   "Mr. Brady",
+   "The Brady Bunch"
+  ],
+  "eps": {
+   "amv_oldnumber7": [
+    "27:18",
+    "29:06",
+    "29:11"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber7: Compared to The Courtship of Eddie's Father"
+  ],
+  "page": null
+ },
+ {
+  "name": "The Courtship of Eddie's Father",
+  "type": "work",
+  "aka": [
+   "The Courtship of Eddie's Father"
+  ],
+  "eps": {
+   "amv_oldnumber7": [
+    "26:40",
+    "27:16",
+    "27:35"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber7: TV show Sherwin remembers from around 1973, with Bill Bixby and a Harry Nilsson theme"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Harry Kings",
+  "type": "character",
+  "aka": [
+   "Dr. Steve",
+   "Mr. King",
+   "Mrs. King",
+   "Stephen",
+   "Steve",
+   "Steve King",
+   "the Harry Kings",
+   "the Sledgehammer"
+  ],
+  "eps": {
+   "amv_oldnumber7": [
+    "16:27",
+    "16:34",
+    "21:36"
+   ],
+   "amv_whisperpraymakeroomlive": [
+    "19:26",
+    "65:20",
+    "67:26"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber7: The family Mr. Belvedere works for in Sitting Pretty",
+   "amv_whisperpraymakeroomlive: Diabolical New York radio talk show host doing his final Christmas Eve broadcast; once homeless, once a pianist with a small record deal; diagnosed with terminal pancreatic cancer",
+   "amv_whisperpraymakeroomlive: King's doctor, who calls in with the diagnosis: widespread pancreatic cancer, weeks or days to live, hospice recommended"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Blowhard",
+  "type": "character",
+  "aka": [
+   "Brooklyn Blowhard",
+   "song for the Blowhard",
+   "the Blowhard"
+  ],
+  "eps": {
+   "amv_oldnumber8": [
+    "16:26",
+    "16:46",
+    "17:35"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber8: Person who asked Sherwin to cover a Donovan song; prefers things from the 60s and 70s to modern ones",
+   "amv_oldnumber8: Unfinished catalogue song Sherwin started for the Blowhard"
+  ],
+  "page": null
+ },
+ {
+  "name": "the orange cat",
+  "type": "character",
+  "aka": [
+   "snow walker",
+   "the orange cat"
+  ],
+  "eps": {
+   "amv_oldnumber8": [
+    "07:07",
+    "07:11",
+    "07:26"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber8: Wild orange cat that lives outside and walks the deep snow; Sherwin is a little afraid of him"
+  ],
+  "page": null
+ },
+ {
+  "name": "Asia Minor",
+  "type": "place",
+  "aka": [
+   "Asia Minor"
+  ],
+  "eps": {
+   "amv_oldnumber9": [
+    "11:46",
+    "17:10",
+    "19:31"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber9: Where Sherwin playfully pretends the walk is taking place, like the Bond film's travels"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Bond film with Daniel Craig",
+  "type": "work",
+  "aka": [
+   "James Bond",
+   "the Bond film with Daniel Craig"
+  ],
+  "eps": {
+   "amv_oldnumber9": [
+    "04:25",
+    "05:02",
+    "11:35"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber9: Recently seen, very long film whose villain weeps blood; Sherwin finds Bond cold and sociopathic"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Jeff Foxworthys",
+  "type": "concept",
+  "aka": [
+   "the Jeff Foxworthys"
+  ],
+  "eps": {
+   "amv_oldnumber9": [
+    "02:05",
+    "02:08",
+    "16:08"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber9: Sherwin's name for the hundreds of tall, slender, mustached cross-country skiers"
+  ],
+  "page": null
+ },
+ {
+  "name": "the crying baby",
+  "type": "character",
+  "aka": [
+   "the crying baby"
+  ],
+  "eps": {
+   "amv_oldnumber9": [
+    "00:23",
+    "04:08",
+    "17:16"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber9: A real baby audible during the recording"
+  ],
+  "page": null
+ },
+ {
+  "name": "the local ski resort",
+  "type": "place",
+  "aka": [
+   "the Nordic",
+   "the local ski resort"
+  ],
+  "eps": {
+   "amv_oldnumber9": [
+    "00:58",
+    "01:22",
+    "16:04"
+   ]
+  },
+  "notes": [
+   "amv_oldnumber9: Resort ten minutes away with downhill and groomed cross-country Nordic trails full of tall mustached men"
+  ],
+  "page": null
+ },
+ {
+  "name": "Candy Lemon Company",
+  "type": "organisation",
+  "aka": [
+   "Candy Lemon",
+   "Candy Lemon Company"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "51:26",
+    "51:43",
+    "52:15"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: World's leading lemon drop maker at the turn of the century, employing nearly 5,000 and owning their homes; closed about fifty years ago"
+  ],
+  "page": null
+ },
+ {
+  "name": "Candy Lemon District",
+  "type": "place",
+  "aka": [
+   "Candy Lemon District",
+   "Candy Lemon district",
+   "Sneezy Town",
+   "the district"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "50:50",
+    "53:11",
+    "54:47"
+   ],
+   "amv_onefellswoopchapters58": [
+    "25:01",
+    "83:16",
+    "86:36"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: Part of the city of candy-coloured stone apartments built by the Candy Lemon Company; once called Sneezy Town for the lemon scent",
+   "amv_onefellswoopchapters58: Alistair's district; its police uniforms reflect its lemon drop history"
+  ],
+  "page": null
+ },
+ {
+  "name": "Candy Lemon lemon drops",
+  "type": "thing",
+  "aka": [
+   "Candy Lemon lemon drops"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "51:04",
+    "51:24",
+    "58:38"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: Lemon drops sold in yellow tins etched with a wild-haired puckering girl"
+  ],
+  "page": null
+ },
+ {
+  "name": "Earl Grey",
+  "type": "thing",
+  "aka": [
+   "Earl Breakfast",
+   "Earl Grey",
+   "English Grey",
+   "English breakfast",
+   "Mrs Grey"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "73:28"
+   ],
+   "amv_onefellswoopchapters58": [
+    "67:30",
+    "67:40",
+    "68:52"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: Tea Richie makes; its lavender note was the scent the crow detected",
+   "amv_onefellswoopchapters58: Detective Anne identifies the tea as Earl Grey; H.L. guesses English breakfast, then a mix"
+  ],
+  "page": null
+ },
+ {
+  "name": "Fort Knox",
+  "type": "place",
+  "aka": [
+   "Fort Knox"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "29:01",
+    "30:14",
+    "30:27"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: Where Ashbery's team stood holding two thirty-pound gold bars each before his heart attack"
+  ],
+  "page": null
+ },
+ {
+  "name": "Goodwin-Ghostberry",
+  "type": "place",
+  "aka": [
+   "Goodwin-Ghostberry",
+   "the Goodwin-Ghostberry facility"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "31:17",
+    "31:51",
+    "33:12"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: Old military prison on a rocky island far out to sea where Ashbery is held; the crow brings him golden foil"
+  ],
+  "page": null
+ },
+ {
+  "name": "Miriam's silver watch",
+  "type": "thing",
+  "aka": [
+   "Miriam's silver watch"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "40:24",
+    "62:48",
+    "64:33"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: Band of silver with a tiny face on Miriam's wrist, removed by the returning killer"
+  ],
+  "page": null
+ },
+ {
+  "name": "Second World War",
+  "type": "event",
+  "aka": [
+   "Second World War",
+   "the Second World War"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "58:38"
+   ],
+   "amv_whisperpraymakeroomlive": [
+    "50:03",
+    "51:33"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: After it, lemon drop consumption collapsed with the arrival of the chocolate bar",
+   "amv_whisperpraymakeroomlive: 'And we lose the Second World War' when the submarine floods in the film"
+  ],
+  "page": null
+ },
+ {
+  "name": "Seventeen Ways In",
+  "type": "work",
+  "aka": [
+   "Seventeen Ways In"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "18:05",
+    "28:23",
+    "30:49"
+   ],
+   "amv_onefellswoopchapters58": [
+    "22:34"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: Edward Ashbery's book of ways to enter a locked room, a guide for break-in artists; the crow stole a copy and knows two of the ways",
+   "amv_onefellswoopchapters58: Edward Ashbery's work whose first line is 'How you do things is what they are'"
+  ],
+  "page": null
+ },
+ {
+  "name": "The Eighteenth Way",
+  "type": "work",
+  "aka": [
+   "The Eighteenth Way"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "30:08",
+    "30:33",
+    "34:00"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: Ashbery's follow-up book on how he got into Fort Knox, to be vetted by Fort Knox officials first"
+  ],
+  "page": null
+ },
+ {
+  "name": "Three Ways Out",
+  "type": "concept",
+  "aka": [
+   "Three Ways Out"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "51:11",
+    "57:08",
+    "57:47"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: Front door, back door, roof: the exits the crow watches; he imagines a companion book to Seventeen Ways In"
+  ],
+  "page": null
+ },
+ {
+  "name": "the candy lemon factory",
+  "type": "place",
+  "aka": [
+   "Candy Lemon Factory",
+   "Candy Lemon chimneys",
+   "the candy lemon factory",
+   "the old abandoned candy lemon factory"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "42:30",
+    "50:57"
+   ],
+   "amv_onefellswoopchapters58": [
+    "24:07",
+    "24:21"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: Abandoned factory with yellow chimneys where the crow breaks panes for pleasure",
+   "amv_onefellswoopchapters58: Factory that hasn't made a lemon drop in decades; something rises from its chimneys"
+  ],
+  "page": null
+ },
+ {
+  "name": "the cat clock",
+  "type": "thing",
+  "aka": [
+   "the cat clock",
+   "the time-cat"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "01:35",
+    "40:31",
+    "62:24"
+   ],
+   "amv_onefellswoopchapters58": [
+    "13:49",
+    "18:51",
+    "20:06"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: Miriam's cat-shaped clock with a swinging tail; found unplugged at 11:10/11:11, plugged back in by the killer and later by Richie",
+   "amv_onefellswoopchapters58: Ticking cat-shaped wall clock that bewitches Mister; Alistair unplugs it"
+  ],
+  "page": null
+ },
+ {
+  "name": "the crow detective",
+  "type": "character",
+  "aka": [
+   "the crow detective",
+   "the narrator",
+   "the raven detective"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "07:03",
+    "17:56",
+    "38:09"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: Narrating raven/crow with an exceptional sense of smell who investigates murders, breaks glass to get in, faints and then 'paints' the scene in memory, and leaves a feather at intense places"
+  ],
+  "page": null
+ },
+ {
+  "name": "the crow's feather",
+  "type": "thing",
+  "aka": [
+   "the crow's feather"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "42:59",
+    "43:20",
+    "44:43"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: Worn feather the crow lays on Miriam's shoulder as promise and blessing; he leaves feathers at all places of intensity"
+  ],
+  "page": null
+ },
+ {
+  "name": "the knifed old man",
+  "type": "character",
+  "aka": [
+   "the knifed old man",
+   "the old guy"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "10:08",
+    "10:22",
+    "24:25"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: Earlier victim, stabbed by his best friend Carl after an argument about collecting bottle caps"
+  ],
+  "page": null
+ },
+ {
+  "name": "the old lady with the dog",
+  "type": "character",
+  "aka": [
+   "the old lady with the dog"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters1through4": [
+    "10:49",
+    "11:36",
+    "12:16"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters1through4: Found the old man's phone on the sidewalk and, prompted by a know-it-all in a suit, gave it to a police officer"
+  ],
+  "page": null
+ },
+ {
+  "name": "Box",
+  "type": "character",
+  "aka": [
+   "Box",
+   "Officer Box",
+   "Sub-Detective Box"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "58:39",
+    "58:49",
+    "93:07"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Bejewelled pocketless sub-detective who is pushed from the Buttercup roof, says 'Burt' (bird) to Alistair as she falls, and dies; her notebook and pen are missing"
+  ],
+  "page": null
+ },
+ {
+  "name": "DCI Johns Brook",
+  "type": "character",
+  "aka": [
+   "DCI Johns Brook"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "12:16",
+    "12:53",
+    "13:40"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Too young, too handsome TV detective who tastes poisons"
+  ],
+  "page": null
+ },
+ {
+  "name": "Donald",
+  "type": "character",
+  "aka": [
+   "Donald",
+   "the Moon Man"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "77:20",
+    "77:48",
+    "90:24"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Medical examiner in a white boiler suit"
+  ],
+  "page": null
+ },
+ {
+  "name": "H.L.",
+  "type": "character",
+  "aka": [
+   "Detective Sergeant Pierre-Henri Laurent",
+   "H.L."
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "55:16",
+    "57:31",
+    "62:02"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Huge, foolish detective sergeant who follows his gut, licks the poisoned tea and is sickened, and fails to catch the falling Box"
+  ],
+  "page": null
+ },
+ {
+  "name": "Inspector Jack Finland",
+  "type": "character",
+  "aka": [
+   "Inspector Finland",
+   "Inspector Jack Finland"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "12:16",
+    "12:45",
+    "13:31"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Crinkle-suited TV detective who tastes poisons without ill effect"
+  ],
+  "page": null
+ },
+ {
+  "name": "Jacob Marley",
+  "type": "character",
+  "aka": [
+   "Jacob Marley"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "03:52"
+   ],
+   "amv_thefingerprintsofthefallendown1montminny": [
+    "01:35"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: The Royal Star's cats dragged their chains like him",
+   "amv_thefingerprintsofthefallendown1montminny: Every word in old novels is like a stone added to Marley's chains"
+  ],
+  "page": null
+ },
+ {
+  "name": "Juergen (whale)",
+  "type": "character",
+  "aka": [
+   "Juergen",
+   "Juergen (whale)"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "85:21",
+    "85:50",
+    "86:06"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Old female blue whale, Alistair's ally: he cleans barnacles from her harpoon scar, she keeps sharks off him"
+  ],
+  "page": null
+ },
+ {
+  "name": "Mister",
+  "type": "character",
+  "aka": [
+   "Mister",
+   "the monster under the bed",
+   "the one-eyed cat"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "00:43",
+    "04:41",
+    "14:33"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Old one-eyed black cat, an occasionally rhyming refugee of the Royal Star, enthralled by the cat clock; does not live in the apartment; ends curled with Lady Regina on the roof"
+  ],
+  "page": null
+ },
+ {
+  "name": "Mr. Mitchell",
+  "type": "character",
+  "aka": [
+   "Mr. Mitchell"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "43:43",
+    "47:13",
+    "48:40"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Overalled building supervisor who secretly smokes odd black cigarettes on the front steps; says he heard one shot and pounding"
+  ],
+  "page": null
+ },
+ {
+  "name": "Rebecca Ashbery",
+  "type": "character",
+  "aka": [
+   "Rebecca",
+   "Rebecca Ashbery"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "30:22",
+    "32:29",
+    "33:11"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Edward's wife, who named the crow's body Alistair and sends love letters by him"
+  ],
+  "page": null
+ },
+ {
+  "name": "Roderick's Neck",
+  "type": "place",
+  "aka": [
+   "Roderick's Neck"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "83:59",
+    "84:19",
+    "87:27"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Rocky promontory with a miniature brick lighthouse, three miles out; where Alistair always ditches into the sea"
+  ],
+  "page": null
+ },
+ {
+  "name": "Royal Star teacup",
+  "type": "thing",
+  "aka": [
+   "Royal Star teacup"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "08:01",
+    "21:42",
+    "40:25"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: White cup with a ship silhouette holding Lady Regina's poisoned tea; later smashed by the killer"
+  ],
+  "page": null
+ },
+ {
+  "name": "St. Patrick's",
+  "type": "place",
+  "aka": [
+   "St. Patrick's",
+   "St. Patrick's belfry"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "27:14",
+    "27:45",
+    "83:10"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Abandoned church in Lemon Park; Alistair's aerie in its spire, where he tolls the bell once a week at golden hour"
+  ],
+  "page": null
+ },
+ {
+  "name": "Terry",
+  "type": "character",
+  "aka": [
+   "Terry"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "58:39",
+    "59:25",
+    "62:40"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: One of H.L.'s sub-detective 'wives'; Japanese, possibly still a teenager"
+  ],
+  "page": null
+ }
+]

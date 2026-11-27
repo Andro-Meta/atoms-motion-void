@@ -1,0 +1,87 @@
+[
+ {
+  "kind": "unclear",
+  "start": 98,
+  "end": 111,
+  "line": 10,
+  "old": "nearby names, yet I am not alone in my [unclear] as far as his denomination.",
+  "prev": "This could be a series of other different gentlemen, unknown to me, making use of the",
+  "next": "I have heard others remark, that lunatic Russ Taylor, or Truss Tyler, or whatever it is,",
+  "heard": [
+   {
+    "start": 98.0,
+    "end": 111.0,
+    "text": "I have heard others remark, that lunatic.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 402,
+  "end": 417,
+  "line": 67,
+  "old": "They are also deemed ugly, malignant, demonic, [unclear], useless, snake-oil, and to a small",
+  "prev": "oracular, a fundamental discovery, a way forward.",
+  "next": "contingent, somehow pornographic.",
+  "heard": [
+   {
+    "start": 402.0,
+    "end": 417.0,
+    "text": "nd to a small contingent, somehow pornographic.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 596,
+  "end": 606,
+  "line": 102,
+  "old": "79 confounded [unclear].",
+  "prev": "For if the 79 was not personal, not meant for me, what could it otherwise mean?",
+  "next": "As Russ Taylor was unavailable due to travelling marbles, I knew at once that I would have",
+  "heard": [
+   {
+    "start": 596.0,
+    "end": 606.0,
+    "text": "what's. As Russ Traynor was unavailable due to",
+    "no_speech": 0.01
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 904,
+  "end": 915,
+  "line": 137,
+  "old": "of freshly baked [unclear]. But I can get no confirmation.",
+  "prev": "Over the years I've casually remarked to various grandees of her sweet school-mom's smell",
+  "next": "\"Smells of pencils,\" I might say leadingly.",
+  "heard": [
+   {
+    "start": 904.0,
+    "end": 915.0,
+    "text": "Smells of pencils.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 2842,
+  "end": 2851,
+  "line": 571,
+  "old": "\"[unclear] It's Avis Hearne?\" I said,",
+  "prev": "I stood into my bones more solidly.",
+  "next": "happy to see the old chicken owner before me.",
+  "heard": [
+   {
+    "start": 2842.0,
+    "end": 2851.0,
+    "text": "happy to see the old chicken.",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

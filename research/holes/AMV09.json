@@ -1,0 +1,162 @@
+[
+ {
+  "line": 80,
+  "time": "10:36",
+  "next_time": "11:06",
+  "text": "Cancel, cancel, cancel.",
+  "next": "Cancel, cancel, cancel.",
+  "vocal_share": 0.59,
+  "between": null,
+  "heard": "Cancel. Cancel. Cancel. Thank you.",
+  "segments": [
+   [
+    "10:37",
+    "Cancel. Cancel. Cancel."
+   ],
+   [
+    "11:11",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 81,
+  "time": "11:06",
+  "next_time": "11:36",
+  "text": "Cancel, cancel, cancel.",
+  "next": "I'm keeping my distance. Get out of here.",
+  "vocal_share": 0.0,
+  "between": null,
+  "heard": "Thank you for watching! Thank you.",
+  "segments": [
+   [
+    "11:17",
+    "Thank you for watching!"
+   ],
+   [
+    "11:42",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 89,
+  "time": "12:12",
+  "next_time": "12:26",
+  "text": "I'm keeping my distance.",
+  "next": "The big one.",
+  "vocal_share": 0.45,
+  "between": null,
+  "heard": "We're moving out to the base.",
+  "segments": [
+   [
+    "12:15",
+    "We're moving out to the base."
+   ]
+  ]
+ },
+ {
+  "line": 91,
+  "time": "12:30",
+  "next_time": "12:54",
+  "text": "The first one.",
+  "next": "There was scant detail on my upcoming patrol, as my CO had termed it, but I attempted to",
+  "vocal_share": 0.25,
+  "between": null,
+  "heard": "Bangalore Square. Big outflow. The first one. Go ahead, ladies. Big outflow towards Bangalore and towards Orlov. 013, I'm Brest. 013, I'm Brest. Hey, what's up?",
+  "segments": [
+   [
+    "12:27",
+    "Bangalore Square. Big outflow."
+   ],
+   [
+    "12:30",
+    "The first one. Go ahead, ladies."
+   ],
+   [
+    "12:31",
+    "Big outflow towards Bangalore and towards Orlov."
+   ],
+   [
+    "12:52",
+    "013, I'm Brest. 013, I'm Brest."
+   ],
+   [
+    "12:58",
+    "Hey, what's up?"
+   ]
+  ]
+ },
+ {
+  "line": 92,
+  "time": "12:54",
+  "next_time": "13:19",
+  "text": "There was scant detail on my upcoming patrol, as my CO had termed it, but I attempted to",
+  "next": "I tried to put what meager details I had into a helpful treatment, if only to distract myself from the hoodlum nothingness about me.",
+  "vocal_share": 0.75,
+  "between": null,
+  "heard": "I'm keeping my distance. into a helpful treatment if only to distract myself from the hoodlum nothingness about me",
+  "segments": [
+   [
+    "12:51",
+    "I'm keeping my distance."
+   ],
+   [
+    "13:21",
+    "into a helpful treatment if only to distract myself from the hoodlum nothingness about me"
+   ]
+  ]
+ },
+ {
+  "line": 220,
+  "time": "25:25",
+  "next_time": "26:34",
+  "text": "I followed after her.",
+  "next": "We were standing inside Westbrook on the uppermost deck of an enormous cylinder.",
+  "vocal_share": 0.14,
+  "between": null,
+  "heard": "I followed after her. . . .",
+  "segments": [
+   [
+    "25:22",
+    "I followed after her."
+   ],
+   [
+    "26:01",
+    "."
+   ],
+   [
+    "26:16",
+    "."
+   ],
+   [
+    "26:29",
+    "."
+   ]
+  ]
+ },
+ {
+  "line": 221,
+  "time": "26:34",
+  "next_time": "26:58",
+  "text": "We were standing inside Westbrook on the uppermost deck of an enormous cylinder.",
+  "next": "We walked around the curving gut walk, more to the purpose that I get used to the idea",
+  "vocal_share": 0.49,
+  "between": null,
+  "heard": "To be continued... that I get used to the idea of my new home as Errol shortly swept us back around.",
+  "segments": [
+   [
+    "26:42",
+    "To be continued..."
+   ],
+   [
+    "27:01",
+    "that I get used to the idea of my new home"
+   ],
+   [
+    "27:03",
+    "as Errol shortly swept us back around."
+   ]
+  ]
+ }
+]

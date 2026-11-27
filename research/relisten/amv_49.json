@@ -1,0 +1,111 @@
+[
+ {
+  "kind": "unclear",
+  "start": 181,
+  "end": 195,
+  "line": 21,
+  "old": "[unclear] and Down. Part Two. Yes, I know it's been two years, but this is a metaphysical murder",
+  "prev": "♪ That's it!",
+  "next": "mystery, and such things take time. Part Two. The Moxley Box.",
+  "heard": [
+   {
+    "start": 181.0,
+    "end": 195.0,
+    "text": "mystery, and such things don't happen.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 956,
+  "end": 976,
+  "line": 190,
+  "old": "[unclear]",
+  "prev": "whose all-consuming abrasion is somehow so generalized",
+  "next": "The Moxley Boxes are somehow so generalized",
+  "heard": [
+   {
+    "start": 956.0,
+    "end": 962.6,
+    "text": "There are good people in Lemon and bad, of course, as anywhere. And then there are those who are simply odious, whose all-consuming abrasion is somehow so generalized shapes, styles, images, actual useaces, beautiful faces, tap",
+    "no_speech": 0.0
+   },
+   {
+    "start": 962.6,
+    "end": 964.1,
+    "text": "Therefore, I hope that you enjoyed this short course of art morals students at Amazon,",
+    "no_speech": 0.0
+   },
+   {
+    "start": 964.1,
+    "end": 968.5,
+    "text": "best of all, and received this as an act of consideration.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 968.5,
+    "end": 971.3,
+    "text": "Until my next video, and as requested.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 971.3,
+    "end": 975.3,
+    "text": "LSU",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1635,
+  "end": 1648,
+  "line": 388,
+  "old": "Civil War [unclear]",
+  "prev": "And soon inside my box I had built a fine",
+  "next": "I had built a fine civil war regimen",
+  "heard": [
+   {
+    "start": 1635.0,
+    "end": 1648.0,
+    "text": "regimen of",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 2694,
+  "end": 2703,
+  "line": 641,
+  "old": "I wanted all, [unclear].",
+  "prev": "He paused and held my eyes.",
+  "next": "I wanted the whole place.",
+  "heard": [
+   {
+    "start": 2694.0,
+    "end": 2703.0,
+    "text": "I wanted the whole place.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 2935,
+  "end": 2948,
+  "line": 687,
+  "old": "The smoke that rose was a greenish grey and fragments of [unclear] floated up burning as with",
+  "prev": "It was all boxes, all burning money.",
+  "next": "the desire to be spent before they went to ash.",
+  "heard": [
+   {
+    "start": 2935.0,
+    "end": 2947.9,
+    "text": "the desire to be spent before they went to.",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

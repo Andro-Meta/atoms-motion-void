@@ -1,0 +1,71 @@
+[
+ {
+  "kind": "unclear",
+  "start": 183,
+  "end": 196,
+  "line": 14,
+  "old": "In the far corner of his office, he keeps a large, [unclear] flower, hibiscus.",
+  "prev": "You can't go in one without seeing its managers laying about on the phones or staring at their terminals.",
+  "next": "And here and there, on the random table, stand other ornamental plants, all shiny plastic forgeries.",
+  "heard": [
+   {
+    "start": 183.0,
+    "end": 196.0,
+    "text": "And here and there, on the random table, he's got a bunch of flowers.",
+    "no_speech": 0.01
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 2158,
+  "end": 2250,
+  "line": 124,
+  "old": "And I had no doubt seeing the image that it was me.",
+  "prev": "And there he was in a grainy picture in the lower right hand margin of the page. A thin dark bearded man with longish hair and round spectacles standing at one end of the dining car, lifting his champagne glass.",
+  "next": "Beneath the photograph of Captain Sherwin Sleeves, Lemon Times had placed a snippet of his apparently powerful speech.",
+  "heard": [
+   {
+    "start": 2158.0,
+    "end": 2162.9,
+    "text": "And I had no doubt seeing the image that it was me.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 2188.0,
+    "end": 2218.0,
+    "text": "© BF-WATCH TV 2021",
+    "no_speech": 0.84
+   },
+   {
+    "start": 2218.0,
+    "end": 2248.0,
+    "text": "© BF-WATCH TV 2021",
+    "no_speech": 0.76
+   },
+   {
+    "start": 2248.0,
+    "end": 2250.1,
+    "text": "you",
+    "no_speech": 0.8
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 2727,
+  "end": 2751,
+  "line": 151,
+  "old": "There was an encircling row of plush violet [unclear] chairs running the entire cabin and a kind of old-fashioned dim yellow lighting. I took a seat near the front and gazed out the high windows at the silver tracks rising toward the trestle.",
+  "prev": "We surely didn't expect you, Harry Balfour said as he followed me up the stairs and I stepped into the warmth of the observation car.",
+  "next": "You'll find everything you need right there, Harry Balfour gestured to a garment bag hanging from a ceiling hook. Without another word he disappeared into the next car.",
+  "heard": [
+   {
+    "start": 2727.0,
+    "end": 2751.0,
+    "text": "You'll find everything you need right here.",
+    "no_speech": 0.01
+   }
+  ]
+ }
+]

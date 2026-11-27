@@ -1,0 +1,90 @@
+[
+ {
+  "line": 190,
+  "time": "16:49",
+  "next_time": "20:03",
+  "text": "I think you know already how it starts.",
+  "next": "I watched over Tristam for some time.",
+  "vocal_share": 0.19,
+  "between": null,
+  "heard": "I think you know already how it starts. Amen. Thank you. Thank you. Thank you. Thank you. © transcript Emily Beynon",
+  "segments": [
+   [
+    "16:46",
+    "I think you know already how it starts."
+   ],
+   [
+    "17:17",
+    "Amen."
+   ],
+   [
+    "17:50",
+    "Thank you."
+   ],
+   [
+    "18:22",
+    "Thank you."
+   ],
+   [
+    "19:02",
+    "Thank you."
+   ],
+   [
+    "19:16",
+    "Thank you."
+   ],
+   [
+    "20:05",
+    "© transcript Emily Beynon"
+   ]
+  ]
+ },
+ {
+  "line": 191,
+  "time": "20:03",
+  "next_time": "20:23",
+  "text": "I watched over Tristam for some time.",
+  "next": "There was something perplexingly unfixed in her face, as though I could not quite get a handle on its lines.",
+  "vocal_share": 0.79,
+  "between": null,
+  "heard": "Streamlines of the Futurist ever wide or narrow.",
+  "segments": [
+   [
+    "20:03",
+    "Streamlines of the Futurist"
+   ],
+   [
+    "20:30",
+    "ever wide or narrow."
+   ]
+  ]
+ },
+ {
+  "line": 325,
+  "time": "31:48",
+  "next_time": "32:52",
+  "text": "In fact, quite the opposite.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "vocal_share": 0.67,
+  "between": null,
+  "heard": "In fact, quite the opposite. . To be continued... Thank you.",
+  "segments": [
+   [
+    "31:45",
+    "In fact, quite the opposite."
+   ],
+   [
+    "32:27",
+    "."
+   ],
+   [
+    "32:53",
+    "To be continued..."
+   ],
+   [
+    "32:58",
+    "Thank you."
+   ]
+  ]
+ }
+]

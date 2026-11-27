@@ -1,0 +1,19 @@
+[
+ {
+  "kind": "unclear",
+  "start": 1011,
+  "end": 1023,
+  "line": 248,
+  "old": "before setting the whole schlock down onto my head, a comfortable fit, however much a [unclear] cap.",
+  "prev": "wet it at the top and then packed it like a mortar into the base of the bowl",
+  "next": "And thus I ran out of the cabin and into the ice storm, protected primarily by the impromptu bread hat",
+  "heard": [
+   {
+    "start": 1011.0,
+    "end": 1023.0,
+    "text": "And thus I ran out of the cabin and went to the kitchen.",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

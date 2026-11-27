@@ -1,0 +1,90 @@
+[
+ {
+  "line": 11,
+  "time": "01:11",
+  "next_time": "01:41",
+  "text": "You're listening to Atoms, Motion & the Void.",
+  "next": "There is an old map of Lemon pinned to the bathroom wall of my cabin,",
+  "vocal_share": 0.47,
+  "between": null,
+  "heard": "But still I listen for hours and hours. You're listening to Atoms, Motion & the Void. Thank you. Thank you.",
+  "segments": [
+   [
+    "01:08",
+    "But still I listen for hours and hours. You're listening to Atoms, Motion & the Void."
+   ],
+   [
+    "01:26",
+    "Thank you."
+   ],
+   [
+    "01:48",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 12,
+  "time": "01:41",
+  "next_time": "02:03",
+  "text": "There is an old map of Lemon pinned to the bathroom wall of my cabin,",
+  "next": "and it was there when I moved in.",
+  "vocal_share": 0.79,
+  "between": "",
+  "heard": "There is an old map of Lemon pinned to the bathroom wall of my cabin, and it was there when I moved in. It shows the contours of the local ranges and the trickling valley streams.",
+  "segments": [
+   [
+    "01:59",
+    "There is an old map of Lemon pinned to the bathroom wall of my cabin, and it was there when I moved in."
+   ],
+   [
+    "02:05",
+    "It shows the contours of the local ranges and the trickling valley streams."
+   ]
+  ]
+ },
+ {
+  "line": 71,
+  "time": "06:12",
+  "next_time": "06:42",
+  "text": "As I began to make my way into the forest.",
+  "next": "The further along I followed the cord, the harder the travel became.",
+  "vocal_share": 0.77,
+  "between": null,
+  "heard": "As I began to make my way into the forest. You",
+  "segments": [
+   [
+    "06:09",
+    "As I began to make my way into the forest."
+   ],
+   [
+    "06:39",
+    "You"
+   ]
+  ]
+ },
+ {
+  "line": 293,
+  "time": "23:48",
+  "next_time": "24:13",
+  "text": "We were in the trailer altogether,",
+  "next": "The woman continued,",
+  "vocal_share": 0.75,
+  "between": "all together.",
+  "heard": "We were in the trailer, all together. The woman continued, it was me and my brother Dil and then my best friend Anna moved in and we were all close.",
+  "segments": [
+   [
+    "24:10",
+    "We were in the trailer, all together."
+   ],
+   [
+    "24:13",
+    "The woman continued, it was me and my brother Dil and then my best friend Anna moved in"
+   ],
+   [
+    "24:19",
+    "and we were all close."
+   ]
+  ]
+ }
+]

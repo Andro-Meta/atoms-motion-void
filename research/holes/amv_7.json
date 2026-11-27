@@ -1,0 +1,118 @@
+[
+ {
+  "line": 11,
+  "time": "01:02",
+  "next_time": "01:21",
+  "text": "You're listening to Atoms, Motion & the Void.",
+  "next": "I spend a little bit of time at a local bog. It might be considered geologically or geographically a pond, as it seems wet enough for a large enough space to so qualify.",
+  "vocal_share": 0.52,
+  "between": null,
+  "heard": "If you're not busy, Aunt Rosemary and I would like to come out. You're listening to Atoms, Motion & the Void.",
+  "segments": [
+   [
+    "00:59",
+    "If you're not busy, Aunt Rosemary and I would like to come out."
+   ],
+   [
+    "01:02",
+    "You're listening to Atoms, Motion & the Void."
+   ]
+  ]
+ },
+ {
+  "line": 93,
+  "time": "09:31",
+  "next_time": "10:17",
+  "text": "And Winchester came as quick as he could toward me, arms still wide, and I won't say what happened next.",
+  "next": "I did not make it to St. James the following day.",
+  "vocal_share": 0.48,
+  "between": null,
+  "heard": "And Winchester came as quick as he could toward me, arms still wide, and I won't say what happened next. .",
+  "segments": [
+   [
+    "09:28",
+    "And Winchester came as quick as he could toward me, arms still wide, and I won't say what happened next."
+   ],
+   [
+    "10:08",
+    "."
+   ]
+  ]
+ },
+ {
+  "line": 94,
+  "time": "10:17",
+  "next_time": "10:46",
+  "text": "I did not make it to St. James the following day.",
+  "next": "In fact, I had in the night decided on a different course, a reasonable course.",
+  "vocal_share": 0.75,
+  "between": "",
+  "heard": "© transcript Emily Beynon I did not make it to St. James the following day. In fact, I had in the night decided on a different course. A reasonable course. I called a local doctor.",
+  "segments": [
+   [
+    "10:42",
+    "© transcript Emily Beynon"
+   ],
+   [
+    "10:44",
+    "I did not make it to St. James the following day."
+   ],
+   [
+    "10:46",
+    "In fact, I had in the night decided on a different course."
+   ],
+   [
+    "10:50",
+    "A reasonable course."
+   ],
+   [
+    "10:52",
+    "I called a local doctor."
+   ]
+  ]
+ },
+ {
+  "line": 158,
+  "time": "17:38",
+  "next_time": "18:06",
+  "text": "[unclear]",
+  "next": "When I returned the following afternoon, I was surprised to find a quiet hall,",
+  "vocal_share": 0.54,
+  "between": null,
+  "heard": "Annie Robbins. Thank you.",
+  "segments": [
+   [
+    "17:35",
+    "Annie Robbins."
+   ],
+   [
+    "18:12",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 159,
+  "time": "18:06",
+  "next_time": "18:35",
+  "text": "When I returned the following afternoon, I was surprised to find a quiet hall,",
+  "next": "the bald, bandaged children were not up and about, but Winchester was.",
+  "vocal_share": 0.95,
+  "between": "",
+  "heard": "When I returned the following afternoon, noon, I was surprised to find a quiet hall. The bald bandaged children were not up and about, but Winchester was. He was already outside his door, near",
+  "segments": [
+   [
+    "18:29",
+    "When I returned the following afternoon,"
+   ],
+   [
+    "18:32",
+    "noon, I was surprised to find a quiet hall. The bald bandaged children were not up and"
+   ],
+   [
+    "18:38",
+    "about, but Winchester was. He was already outside his door, near"
+   ]
+  ]
+ }
+]

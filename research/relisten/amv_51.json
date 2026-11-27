@@ -1,0 +1,19 @@
+[
+ {
+  "kind": "unclear",
+  "start": 1066,
+  "end": 1080,
+  "line": 148,
+  "old": "It felt a foreign element, the [unclear], as though wanting it too much might soon deliver me back to my cabin,",
+  "prev": "It was only when the dreams of the girl ceased that a desire to make her acquaintance made its way inside me.",
+  "next": "where I'd be liable to plug my Dundee in, buy a new toaster, and once more sleep in my old bed.",
+  "heard": [
+   {
+    "start": 1066.0,
+    "end": 1080.0,
+    "text": "where I'd be liable to plug in the TV.",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

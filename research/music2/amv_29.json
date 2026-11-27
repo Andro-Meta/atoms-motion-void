@@ -1,0 +1,133 @@
+[
+ {
+  "narration_end": 0.0,
+  "narration_resume": 78.52,
+  "music_start": 0.0,
+  "music_end": 78.52,
+  "sung": true,
+  "lyrics_start": 24.0,
+  "lyrics_end": 78.25,
+  "label": null,
+  "script_times": [
+   null,
+   84
+  ],
+  "music_db": -10.5,
+  "skip": [
+   1.0,
+   77.02
+  ],
+  "skip_check": [
+   "you're"
+  ]
+ },
+ {
+  "narration_end": 91.32,
+  "narration_resume": 138.74,
+  "music_start": 91.32,
+  "music_end": 138.74,
+  "sung": true,
+  "lyrics_start": 97.0,
+  "lyrics_end": 138.25,
+  "label": null,
+  "script_times": [
+   84,
+   139
+  ],
+  "music_db": -17.6,
+  "skip": [
+   92.32,
+   137.24
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 452.08,
+  "narration_resume": 589.88,
+  "music_start": 452.08,
+  "music_end": 589.88,
+  "sung": true,
+  "lyrics_start": 453.5,
+  "lyrics_end": 584.25,
+  "label": null,
+  "script_times": [
+   436,
+   582
+  ],
+  "music_db": -10.6,
+  "skip": [
+   453.08,
+   588.38
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1078.38,
+  "narration_resume": 1265.6,
+  "music_start": 1078.38,
+  "music_end": 1265.6,
+  "sung": true,
+  "lyrics_start": 1081.75,
+  "lyrics_end": 1256.75,
+  "label": null,
+  "script_times": [
+   1061,
+   1262
+  ],
+  "music_db": -11.2,
+  "skip": [
+   1079.38,
+   1264.1
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1701.74,
+  "narration_resume": 1841.54,
+  "music_start": 1705.25,
+  "music_end": 1841.54,
+  "sung": true,
+  "lyrics_start": 1702.0,
+  "lyrics_end": 1841.25,
+  "label": null,
+  "script_times": [
+   1696,
+   1842
+  ],
+  "music_db": -12.3,
+  "skip": [
+   1706.25,
+   1840.04
+  ],
+  "skip_check": [
+   "speed",
+   "speed.",
+   "racing",
+   "racing",
+   "speed",
+   "racing",
+   "racing",
+   "speed."
+  ]
+ },
+ {
+  "narration_end": 2362.44,
+  "narration_resume": null,
+  "music_start": 2362.44,
+  "music_end": 2519,
+  "sung": true,
+  "lyrics_start": 2362.75,
+  "lyrics_end": 2518.75,
+  "label": null,
+  "script_times": [
+   2359,
+   2520
+  ],
+  "music_db": -16.8,
+  "skip": [
+   2363.44,
+   2517.5
+  ],
+  "skip_check": []
+ }
+]

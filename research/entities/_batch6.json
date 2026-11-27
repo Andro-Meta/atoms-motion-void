@@ -1,0 +1,1354 @@
+[
+ {
+  "name": "Treaty of the Fields",
+  "type": "concept",
+  "aka": [
+   "Treaty of the Fields"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "86:21",
+    "86:57",
+    "92:51"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Bird law Alistair breaks by talking to humans; punished by being driven out to sea"
+  ],
+  "page": null
+ },
+ {
+  "name": "golden hour",
+  "type": "concept",
+  "aka": [
+   "golden hour"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "25:59",
+    "26:14",
+    "30:07"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Five to six o'clock on Friday evenings, when Alistair lets revellers feed and stroke him"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Royal Star",
+  "type": "thing",
+  "aka": [
+   "the Royal Star"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "03:22",
+    "03:28",
+    "08:01"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Great ship that sank; kept chained slave cats in its galley to rid it of rats"
+  ],
+  "page": null
+ },
+ {
+  "name": "the killer",
+  "type": "character",
+  "aka": [
+   "black boots",
+   "the killer"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "03:12",
+    "17:09",
+    "19:24"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Unseen murderer in black boots who climbs the fire ladder, poisons tea and stages the room to frame Lady Regina"
+  ],
+  "page": null
+ },
+ {
+  "name": "the ravens",
+  "type": "character",
+  "aka": [
+   "the murder",
+   "the ravens"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "80:40",
+    "81:19",
+    "87:11"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Two nameless ravens watching to see that Alistair does not communicate with humans"
+  ],
+  "page": null
+ },
+ {
+  "name": "the white crow",
+  "type": "character",
+  "aka": [
+   "the white crow"
+  ],
+  "eps": {
+   "amv_onefellswoopchapters58": [
+    "30:22",
+    "30:37",
+    "82:06"
+   ]
+  },
+  "notes": [
+   "amv_onefellswoopchapters58: Flightless white crow who can only soar; lives in the lighthouse cap on Roderick's Neck"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Bellwether Dispatch reenactment",
+  "type": "event",
+  "aka": [
+   "the Bellwether Dispatch reenactment"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch1": [
+    "02:12",
+    "02:31",
+    "03:31"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch1: Lemon's reenactment, every other Sunday for eight weeks, to raise money for rebuilding the old town hall through (free) subscriptions"
+  ],
+  "page": null
+ },
+ {
+  "name": "the crutch mill",
+  "type": "place",
+  "aka": [
+   "abandoned mill",
+   "the abandoned mill",
+   "the crutch factory",
+   "the crutch mill",
+   "the main mill floor",
+   "the mill",
+   "the old mill"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch1": [
+    "00:51",
+    "01:11",
+    "13:37"
+   ],
+   "amv_thebellwetherdispatch2": [
+    "01:31",
+    "15:54",
+    "16:14"
+   ],
+   "amv_thebellwetherdispatch3": [
+    "01:19",
+    "02:18",
+    "07:32"
+   ],
+   "amv_thebellwetherdispatch4": [
+    "01:02",
+    "01:53",
+    "02:52"
+   ],
+   "amv_thebellwetherdispatch5": [
+    "01:46",
+    "03:53",
+    "08:49"
+   ],
+   "amv_thebellwetherdispatch6": [
+    "18:43"
+   ],
+   "amv_thebellwetherdispatch7": [
+    "28:52"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch1: Abandoned crutch mill beside a frosted river, full of crutches and old machines, where the report is typed at dawn",
+   "amv_thebellwetherdispatch2: Ronald Vinegar's abandoned mill by the river, on no map, rumoured to have been a rocket factory; holds his desk and typewriter",
+   "amv_thebellwetherdispatch3: The Vinegar family mill, turned into an auditorium for Ronald's lecture; the Dispatch delivery ends there",
+   "amv_thebellwetherdispatch4: Abandoned mill with holes in roof and floor where Sherwin waits at an old desk for the weather report",
+   "amv_thebellwetherdispatch5: Where the Dispatch is received; houses the Cottis and old crutches",
+   "amv_thebellwetherdispatch6: Lies somewhere above the underground room",
+   "amv_thebellwetherdispatch7: Moonfellow 3's cavern lies beneath it; Sherwin watches the launch from a precipice above"
+  ],
+  "page": null
+ },
+ {
+  "name": "the fairy-tale gentlemen postcard",
+  "type": "thing",
+  "aka": [
+   "the fairy-tale gentlemen postcard"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch1": [
+    "06:20",
+    "14:38",
+    "15:00"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch1: Replica of Vinegar's postcard showing three fairy-tale gentlemen around a fire-filled bucket below a smiling moon"
+  ],
+  "page": null
+ },
+ {
+  "name": "the innocent bystander",
+  "type": "character",
+  "aka": [
+   "good samaritan",
+   "innocent bystander",
+   "the innocent bystander",
+   "the mute bystander",
+   "the mute young woman"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch1": [
+    "05:46",
+    "13:58",
+    "14:32"
+   ],
+   "amv_thebellwetherdispatch3": [
+    "27:11",
+    "27:25",
+    "27:37"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch1: Unrecognisable woman who never speaks and seems not from Lemon; writes down the janitor's whispers and hands them to Sherwin",
+   "amv_thebellwetherdispatch3: Adventure-seeking out-of-towner who wrote down the dying sweep's whispers with numb fingers and took them to the mill"
+  ],
+  "page": null
+ },
+ {
+  "name": "Antigone Hall",
+  "type": "place",
+  "aka": [
+   "Antigone Hall"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch2": [
+    "02:22",
+    "03:23",
+    "11:19"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch2: Two-storey brick building that houses the Lemon Times"
+  ],
+  "page": null
+ },
+ {
+  "name": "Dear Judy from Timbuktu",
+  "type": "concept",
+  "aka": [
+   "Dear Judies",
+   "Dear Judy from Timbuktu"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch2": [
+    "06:01",
+    "06:14",
+    "06:51"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch2: Ackers's grandmother's slang for postcards, which he assumes was common a century ago"
+  ],
+  "page": null
+ },
+ {
+  "name": "Grassell family field",
+  "type": "place",
+  "aka": [
+   "Grassell family field",
+   "the grassland field"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch2": [
+    "01:38",
+    "11:55"
+   ],
+   "amv_thebellwetherdispatch3": [
+    "25:17"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch2: Hundred-acre field between the mill and Main Street",
+   "amv_thebellwetherdispatch3: Field on the route from the library to the mill"
+  ],
+  "page": null
+ },
+ {
+  "name": "Ronald Vinegar's moon rocket",
+  "type": "thing",
+  "aka": [
+   "Ronald Vinegar's moon rocket",
+   "wooden rocket"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch2": [
+    "13:50",
+    "14:12",
+    "15:54"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch2: Rocket he drunkenly claimed to be building from crutch-mill wood; Lemonites jest that he flew it to the moon"
+  ],
+  "page": null
+ },
+ {
+  "name": "the subscriber list",
+  "type": "thing",
+  "aka": [
+   "the subscriber list"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch2": [
+    "17:45",
+    "18:54",
+    "21:27"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch2: Scroll nailed to the mill door with a few hundred residents' names plus strangers from out of town"
+  ],
+  "page": null
+ },
+ {
+  "name": "Fairytale Gentleman postcards",
+  "type": "thing",
+  "aka": [
+   "Fairytale Gentleman postcards",
+   "fairy-tale postcards"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch3": [
+    "07:14",
+    "09:29",
+    "12:19"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch3: Postcards Ronald used for his lecture invitation, his apology and later series"
+  ],
+  "page": null
+ },
+ {
+  "name": "I will not go out until out is in",
+  "type": "concept",
+  "aka": [
+   "I will not go out until out is in"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch3": [
+    "16:59",
+    "17:57",
+    "18:05"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch3: Mary Bellwether's famous phrase, still used in Lemon for resisting a paradoxical force"
+  ],
+  "page": null
+ },
+ {
+  "name": "Ronald Vinegar's lecture",
+  "type": "event",
+  "aka": [
+   "Ronald Vinegar's lecture",
+   "the unattended lecture"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch3": [
+    "04:54",
+    "07:02",
+    "07:57"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch3: Summer 1914 lecture at the old crutch factory that nobody attended; he drank the beer barrel, picked fights, and was arrested"
+  ],
+  "page": null
+ },
+ {
+  "name": "Widow Agnes Keller",
+  "type": "character",
+  "aka": [
+   "Agnes Keller",
+   "Widow Agnes Keller",
+   "the Widow Keller"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch3": [
+    "09:55",
+    "10:11",
+    "10:55"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch3: Cheerful old widow who asked Ronald for weekly postcards; died early 1915"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Vinegars",
+  "type": "character",
+  "aka": [
+   "Ronald Vinegar's parents",
+   "the Vinegars"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch3": [
+    "01:57",
+    "02:18",
+    "02:50"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch3: Ronald's family, who made matches, then crutches, then strange double-handled baseball bats at the mill; his parents died or disappeared"
+  ],
+  "page": null
+ },
+ {
+  "name": "the calligraph",
+  "type": "thing",
+  "aka": [
+   "calligraph",
+   "the calligraph",
+   "the old typewriter"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch3": [
+    "24:21",
+    "24:37",
+    "28:10"
+   ],
+   "amv_thebellwetherdispatch4": [
+    "18:01",
+    "19:11"
+   ],
+   "amv_thebellwetherdispatch5": [
+    "19:10",
+    "20:20",
+    "20:43"
+   ],
+   "amv_thebellwetherdispatch6": [
+    "18:08"
+   ],
+   "amv_thebellwetherdispatch7": [
+    "06:12",
+    "34:09"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch3: Oily typewriter forerunner that lacks a letter Q and hides the text behind bars",
+   "amv_thebellwetherdispatch4: Sarah Bellwether's machine for typing the Bellwether Dispatch",
+   "amv_thebellwetherdispatch5: Old self-typing machine cabled to the light panel on a walnut table; it types out the next Dispatch verse",
+   "amv_thebellwetherdispatch6: Another calligraph sits on the writing desk in Moonfellow 3",
+   "amv_thebellwetherdispatch7: Typing machine by which Ronald's Moonfellow 1 messages reached Sarah's household every Sunday at 6 a.m.; will carry Minor Planet questions"
+  ],
+  "page": null
+ },
+ {
+  "name": "the old church sweep",
+  "type": "character",
+  "aka": [
+   "near-dead elder",
+   "the frail old man who swept the church",
+   "the old church sweep"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch3": [
+    "26:38",
+    "26:42",
+    "27:04"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch3: Fell in the snow carrying the message and died after whispering it to a stranger"
+  ],
+  "page": null
+ },
+ {
+  "name": "the vicar",
+  "type": "character",
+  "aka": [
+   "lazy parish priest",
+   "the local pastor",
+   "the vicar"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch3": [
+    "25:54",
+    "26:20",
+    "29:03"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch3: Extremely helpful and terribly lazy; passed the report to the church sweep"
+  ],
+  "page": null
+ },
+ {
+  "name": "the bear pile",
+  "type": "thing",
+  "aka": [
+   "the bear pile"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch4": [
+    "12:07",
+    "12:50",
+    "21:39"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch4: Stuffed bears Sherwin hopes lie at the bottom of the Cottis; his dropped candle sets them alight"
+  ],
+  "page": null
+ },
+ {
+  "name": "the monster at the centre of the earth",
+  "type": "character",
+  "aka": [
+   "the eternally inhaling monster",
+   "the monster at the centre of the earth"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch4": [
+    "06:43",
+    "07:06",
+    "15:50"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch4: Children's explanation for the wind drawing into the Cottis"
+  ],
+  "page": null
+ },
+ {
+  "name": "What in heaven",
+  "type": "concept",
+  "aka": [
+   "What in heaven"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch5": [
+    "02:50",
+    "03:09",
+    "16:49"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch5: The woman's exclamation, which Sherwin adopts as sonar in the tunnels"
+  ],
+  "page": null
+ },
+ {
+  "name": "the burning of the bears",
+  "type": "event",
+  "aka": [
+   "the bears",
+   "the burning of the bears"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch5": [
+    "01:23",
+    "02:15",
+    "12:16"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch5: A week earlier Sherwin set fire to teddy bears in the Cottis; he lands on more burning bears in his fall"
+  ],
+  "page": null
+ },
+ {
+  "name": "the crutches",
+  "type": "thing",
+  "aka": [
+   "the crutches"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch5": [
+    "08:49",
+    "09:23",
+    "13:47"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch5: Old crutches from the mill floor; one lodges in the ladder rung, then both carry Sherwin on his hurt ankle"
+  ],
+  "page": null
+ },
+ {
+  "name": "the woman in the hole",
+  "type": "character",
+  "aka": [
+   "the mysterious woman",
+   "the woman in the hole"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch5": [
+    "02:40",
+    "02:50",
+    "22:14"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch5: Unseen woman who put out last week's fire crying 'What in heaven?'; appears with a candle asking if Sherwin is Ronald come home"
+  ],
+  "page": null
+ },
+ {
+  "name": "the subterranean laboratory",
+  "type": "place",
+  "aka": [
+   "the cavern",
+   "the subterranean laboratory",
+   "the underworld"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch6": [
+    "03:18",
+    "15:51",
+    "17:40"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch6: Underground space beneath the mill where Sarah finds Sherwin"
+  ],
+  "page": null
+ },
+ {
+  "name": "casting",
+  "type": "concept",
+  "aka": [
+   "cast",
+   "casting"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch7": [
+    "06:55",
+    "07:14",
+    "08:06"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch7: Ability to command the energies of people, creatures and machines; passed from Mary to Sarah, and from Sarah to Sherwin"
+  ],
+  "page": null
+ },
+ {
+  "name": "the blue force",
+  "type": "concept",
+  "aka": [
+   "the blue force"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch7": [
+    "12:48",
+    "13:11",
+    "14:07"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch7: Energy a caster absorbs from nearby people and things and must discharge, making church bells peal and lights burn"
+  ],
+  "page": null
+ },
+ {
+  "name": "the orchard",
+  "type": "thing",
+  "aka": [
+   "grove and orchard",
+   "the orchard"
+  ],
+  "eps": {
+   "amv_thebellwetherdispatch7": [
+    "10:45",
+    "11:03",
+    "11:19"
+   ]
+  },
+  "notes": [
+   "amv_thebellwetherdispatch7: Apple tree Sarah drags aboard, with blueberries, a banana tree and an orange 'grove' of one tree below decks"
+  ],
+  "page": null
+ },
+ {
+  "name": "New York City",
+  "type": "place",
+  "aka": [
+   "New York",
+   "New York City"
+  ],
+  "eps": {
+   "amv_thefingerprintsofthefallendown1montminny": [
+    "12:50",
+    "39:58",
+    "40:43"
+   ],
+   "amv_whisperpraymakeroomlive": [
+    "03:33",
+    "04:11",
+    "82:23"
+   ]
+  },
+  "notes": [
+   "amv_thefingerprintsofthefallendown1montminny: Where Montminny became a hat model; no one in Lemon knows how to get there",
+   "amv_whisperpraymakeroomlive: Where King broadcasts; Catherine moved back there about 15 years ago"
+  ],
+  "page": null
+ },
+ {
+  "name": "fish wood",
+  "type": "concept",
+  "aka": [
+   "fish wood",
+   "fishwood"
+  ],
+  "eps": {
+   "amv_thefingerprintsofthefallendown1montminny": [
+    "21:31",
+    "21:40",
+    "36:04"
+   ]
+  },
+  "notes": [
+   "amv_thefingerprintsofthefallendown1montminny: Montminny's word for his root vegetables, swimming in the sea of soil; later the narrator's word for the town's buried love"
+  ],
+  "page": null
+ },
+ {
+  "name": "the corkboard speech",
+  "type": "work",
+  "aka": [
+   "Montminny's corkboard",
+   "the cork approval board",
+   "the corkboard speech"
+  ],
+  "eps": {
+   "amv_thefingerprintsofthefallendown1montminny": [
+    "28:37",
+    "28:48",
+    "30:53"
+   ]
+  },
+  "notes": [
+   "amv_thefingerprintsofthefallendown1montminny: Montminny's approval board of every resident's name in the newspaper kiosk, and his speech promising to leave if voted out, which townsfolk can still recite"
+  ],
+  "page": null
+ },
+ {
+  "name": "the hat-arm",
+  "type": "concept",
+  "aka": [
+   "the $100 reward",
+   "the hat-arm"
+  ],
+  "eps": {
+   "amv_thefingerprintsofthefallendown1montminny": [
+    "15:05",
+    "16:02",
+    "16:40"
+   ]
+  },
+  "notes": [
+   "amv_thefingerprintsofthefallendown1montminny: Montminny's arm clamped over his hat in the wind; he offered $100 for proof he did it hatless, or snored or talked to himself, prompting townsfolk to photograph him seemingly floating"
+  ],
+  "page": null
+ },
+ {
+  "name": "the hat-model magazines",
+  "type": "thing",
+  "aka": [
+   "perfumed slippery magazines",
+   "the hat-model magazines"
+  ],
+  "eps": {
+   "amv_thefingerprintsofthefallendown1montminny": [
+    "27:02",
+    "33:25",
+    "34:48"
+   ]
+  },
+  "notes": [
+   "amv_thefingerprintsofthefallendown1montminny: Glossy magazines with Montminny in old-fashioned hats on their back covers"
+  ],
+  "page": null
+ },
+ {
+  "name": "the horse barn on Road Lane",
+  "type": "place",
+  "aka": [
+   "Horse Barn on Road Lane in Lemon",
+   "Road Lane",
+   "the horse barn on Road Lane"
+  ],
+  "eps": {
+   "amv_thefingerprintsofthefallendown1montminny": [
+    "05:20",
+    "05:33",
+    "08:06"
+   ]
+  },
+  "notes": [
+   "amv_thefingerprintsofthefallendown1montminny: The narrator's mailless home at the end of a road that exists only on the town map and a lone street sign in a thicket"
+  ],
+  "page": null
+ },
+ {
+  "name": "the narrator's path",
+  "type": "place",
+  "aka": [
+   "the narrator's path",
+   "the resembling path"
+  ],
+  "eps": {
+   "amv_thefingerprintsofthefallendown1montminny": [
+    "06:09",
+    "07:22",
+    "09:32"
+   ]
+  },
+  "notes": [
+   "amv_thefingerprintsofthefallendown1montminny: Quarter-mile crooked path worn by his own feet, which vanishes for ten feet over a crumbled wall; he wonders if it looks like him"
+  ],
+  "page": null
+ },
+ {
+  "name": "Carl's hat",
+  "type": "thing",
+  "aka": [
+   "Carl's hat",
+   "the road hat",
+   "the run-over hat"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "26:13",
+    "87:41",
+    "142:06"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Cap Mary Lou digs out of the ground by the pump; Carl lets her keep it, and she sets it on his head at the end"
+  ],
+  "page": null
+ },
+ {
+  "name": "Carl's mule",
+  "type": "character",
+  "aka": [
+   "Carl's mule",
+   "the mule"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "105:00",
+    "106:18",
+    "141:52"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Small gray mule kept in an outhouse that hates roads and sounds and must be led blind across the highway"
+  ],
+  "page": null
+ },
+ {
+  "name": "Carl's route",
+  "type": "concept",
+  "aka": [
+   "Carl's route",
+   "his list",
+   "the route"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "53:02",
+    "62:27",
+    "109:03"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Carl's rounds of the farmhouses, leaving a dry food and a liquid at each door, which Mary Lou takes over"
+  ],
+  "page": null
+ },
+ {
+  "name": "Emmeline's house",
+  "type": "place",
+  "aka": [
+   "Emmeline's house"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "73:22",
+    "84:42",
+    "89:54"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Burned as a pyre, its phone still ringing inside"
+  ],
+  "page": null
+ },
+ {
+  "name": "Jesse",
+  "type": "character",
+  "aka": [
+   "Jesse"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "98:15",
+    "99:15",
+    "108:21"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Emmeline's husband, buried a year earlier; wanted her buried beside him"
+  ],
+  "page": null
+ },
+ {
+  "name": "Jesse and Emmeline's stone",
+  "type": "thing",
+  "aka": [
+   "Jesse and Emmeline's stone"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "99:23",
+    "105:07",
+    "108:13"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Gravestone bearing both names, set on the graves by Carl and Mary Lou"
+  ],
+  "page": null
+ },
+ {
+  "name": "Mary Lou's wallet",
+  "type": "thing",
+  "aka": [
+   "Mary Lou's wallet"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "13:53",
+    "14:35",
+    "160:18"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Buried roadside under the Miller High Life can; found later in dead Carl's left hand"
+  ],
+  "page": null
+ },
+ {
+  "name": "Mr. Lee's goat",
+  "type": "character",
+  "aka": [
+   "Mr. Lee's goat",
+   "the goat"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "110:16",
+    "122:56",
+    "123:11"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Goat mowing the grass around Mr. Lee's chair"
+  ],
+  "page": null
+ },
+ {
+  "name": "Swiftie",
+  "type": "character",
+  "aka": [
+   "Swiftie"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "17:57",
+    "18:12",
+    "18:50"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: From Walter's dog-race saying 'There goes Swiftie', an invitation to hope"
+  ],
+  "page": null
+ },
+ {
+  "name": "flat on the page",
+  "type": "concept",
+  "aka": [
+   "flat on the page"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "91:01",
+    "91:52",
+    "92:47"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Gail's phrase for Carl as a man who only follows rules, 'the drawing of myself'"
+  ],
+  "page": null
+ },
+ {
+  "name": "the big call",
+  "type": "concept",
+  "aka": [
+   "the big call"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "70:40",
+    "70:47",
+    "71:13"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Roll-call to 80 numbers; a phone that keeps ringing shows who has died"
+  ],
+  "page": null
+ },
+ {
+  "name": "the dry river",
+  "type": "place",
+  "aka": [
+   "the dry river"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "136:57",
+    "140:26",
+    "161:17"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Sand-and-buck-rock channel, a river in flood season, where Mary Lou sets Carl against a tree as the rain starts it running"
+  ],
+  "page": null
+ },
+ {
+  "name": "the figure in the Valiant",
+  "type": "character",
+  "aka": [
+   "the figure in the Valiant"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "37:57",
+    "40:32",
+    "41:53"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Shadowy, breathing figure behind the Valiant's wheel whom Mary Lou suspects is herself"
+  ],
+  "page": null
+ },
+ {
+  "name": "the good old rope",
+  "type": "thing",
+  "aka": [
+   "the good old rope"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "63:26",
+    "63:47",
+    "64:33"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Sailor's rope strung tree to tree between Old Frederick's and Alice's houses"
+  ],
+  "page": null
+ },
+ {
+  "name": "the letter from the hospital",
+  "type": "thing",
+  "aka": [
+   "the letter from the hospital"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "01:47",
+    "05:53",
+    "159:04"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Letter with 'the indictment and cancellation of her life', left for Walter; she finds it in the typewriter in the field"
+  ],
+  "page": null
+ },
+ {
+  "name": "the orchestra",
+  "type": "organisation",
+  "aka": [
+   "the hall",
+   "the orchestra"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "113:41",
+    "114:21",
+    "119:03"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Where Mr. Lee played trumpet"
+  ],
+  "page": null
+ },
+ {
+  "name": "the typewriter",
+  "type": "thing",
+  "aka": [
+   "antique valise",
+   "the typewriter",
+   "the typewriter case"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "09:23",
+    "30:18",
+    "150:26"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: The only luggage Mary Lou takes; left in the field, where the officer and later Charlie type at it"
+  ],
+  "page": null
+ },
+ {
+  "name": "the woman in the bubble car",
+  "type": "character",
+  "aka": [
+   "the woman in the bubble car"
+  ],
+  "eps": {
+   "amv_thestarlightexpress": [
+    "32:08",
+    "40:13",
+    "157:14"
+   ]
+  },
+  "notes": [
+   "amv_thestarlightexpress: Woman in a maintenance jumpsuit and braids who buys gas; at the end she passes the station repeatedly and pushes her car to the pump"
+  ],
+  "page": null
+ },
+ {
+  "name": "77 is to 27, as 48 is to 44",
+  "type": "concept",
+  "aka": [
+   "77 is to 27, as 48 is to 44"
+  ],
+  "eps": {
+   "amv_whisperpraymakeroomlive": [
+    "50:51",
+    "53:26",
+    "56:28"
+   ]
+  },
+  "notes": [
+   "amv_whisperpraymakeroomlive: The film's decryption, whispered by Catherine to King; he signed every note to her with it"
+  ],
+  "page": null
+ },
+ {
+  "name": "Gary in Brooklyn",
+  "type": "character",
+  "aka": [
+   "Gary",
+   "Gary from Brooklyn",
+   "Gary in Brooklyn"
+  ],
+  "eps": {
+   "amv_whisperpraymakeroomlive": [
+    "26:55",
+    "30:22",
+    "37:40"
+   ]
+  },
+  "notes": [
+   "amv_whisperpraymakeroomlive: Caller who reveals King was once homeless; says he carried King off the street, nursed him and gave him a job at his store"
+  ],
+  "page": null
+ },
+ {
+  "name": "Gary's Market",
+  "type": "place",
+  "aka": [
+   "Gary's Market"
+  ],
+  "eps": {
+   "amv_whisperpraymakeroomlive": [
+    "37:59",
+    "38:04",
+    "39:13"
+   ]
+  },
+  "notes": [
+   "amv_whisperpraymakeroomlive: Gary's store in Brooklyn where King worked and played piano in the stockroom"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Christmas lala song",
+  "type": "work",
+  "aka": [
+   "that Christmas song",
+   "the Christmas lala song"
+  ],
+  "eps": {
+   "amv_whisperpraymakeroomlive": [
+    "40:15",
+    "54:37",
+    "83:27"
+   ]
+  },
+  "notes": [
+   "amv_whisperpraymakeroomlive: Christmas song King wrote for the town hall but never finished the lyrics of; Catherine asks him to play it"
+  ],
+  "page": null
+ },
+ {
+  "name": "the caller who is King",
+  "type": "character",
+  "aka": [
+   "Steve in New York",
+   "the caller who is King"
+  ],
+  "eps": {
+   "amv_whisperpraymakeroomlive": [
+    "20:24",
+    "20:41",
+    "21:06"
+   ]
+  },
+  "notes": [
+   "amv_whisperpraymakeroomlive: Mysterious caller who says 'You will receive three phone calls' and 'I am you'; 'Whisper, pray, make room. Your time is nearly done'"
+  ],
+  "page": null
+ },
+ {
+  "name": "the homeless rant",
+  "type": "concept",
+  "aka": [
+   "Operation Vagabond Vacation",
+   "my modest proposal",
+   "the homeless rant"
+  ],
+  "eps": {
+   "amv_whisperpraymakeroomlive": [
+    "27:07",
+    "28:18",
+    "29:48"
+   ]
+  },
+  "notes": [
+   "amv_whisperpraymakeroomlive: King's famous rant proposing to parachute a million homeless people from C-130s into Afghanistan"
+  ],
+  "page": null
+ },
+ {
+  "name": "the lost and found",
+  "type": "concept",
+  "aka": [
+   "the lost and found",
+   "the lost and found church"
+  ],
+  "eps": {
+   "amv_whisperpraymakeroomlive": [
+    "72:55",
+    "73:51",
+    "74:37"
+   ]
+  },
+  "notes": [
+   "amv_whisperpraymakeroomlive: Boyhood King's idea of where lost things, and his sister, end up; 'Time to head off for the lost and found'"
+  ],
+  "page": null
+ },
+ {
+  "name": "the medicine bottle",
+  "type": "thing",
+  "aka": [
+   "the medicine bottle",
+   "these pills I can't open"
+  ],
+  "eps": {
+   "amv_whisperpraymakeroomlive": [
+    "04:59",
+    "19:37",
+    "65:20"
+   ]
+  },
+  "notes": [
+   "amv_whisperpraymakeroomlive: Pill bottles King cannot get open throughout the broadcast"
+  ],
+  "page": null
+ },
+ {
+  "name": "the railroad shack",
+  "type": "place",
+  "aka": [
+   "the old train shack",
+   "the railroad shack"
+  ],
+  "eps": {
+   "amv_whisperpraymakeroomlive": [
+    "43:27",
+    "54:13",
+    "55:52"
+   ]
+  },
+  "notes": [
+   "amv_whisperpraymakeroomlive: Twice-burned train shack by the black smokestacks at the top of the hill where Catherine lived"
+  ],
+  "page": null
+ },
+ {
+  "name": "the submarine code breaker",
+  "type": "work",
+  "aka": [
+   "Burt Lancaster picture",
+   "the submarine code breaker"
+  ],
+  "eps": {
+   "amv_whisperpraymakeroomlive": [
+    "49:27",
+    "50:33",
+    "51:33"
+   ]
+  },
+  "notes": [
+   "amv_whisperpraymakeroomlive: Film where Burt Lancaster, alone in a sunken submarine, cracks the Enigma code but drowns before sending it"
+  ],
+  "page": null
+ }
+]

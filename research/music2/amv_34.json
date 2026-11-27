@@ -1,0 +1,272 @@
+[
+ {
+  "narration_end": 0.0,
+  "narration_resume": 65.56,
+  "music_start": 3.25,
+  "music_end": 65.56,
+  "sung": true,
+  "lyrics_start": 8.0,
+  "lyrics_end": 62.0,
+  "label": null,
+  "script_times": [
+   null,
+   63
+  ],
+  "music_db": -15.8,
+  "skip": [
+   4.25,
+   64.06
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 75.22,
+  "narration_resume": null,
+  "music_start": 75.22,
+  "music_end": 137,
+  "sung": true,
+  "lyrics_start": 77.75,
+  "lyrics_end": 132.75,
+  "label": null,
+  "script_times": [
+   63,
+   138
+  ],
+  "music_db": -16.4,
+  "skip": [
+   76.22,
+   135.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 440.92,
+  "narration_resume": 536.78,
+  "music_start": 440.92,
+  "music_end": 536.78,
+  "sung": true,
+  "lyrics_start": 441.75,
+  "lyrics_end": 536.5,
+  "label": "The Ink Spots, \"My Echo, My Shadow and Me\"",
+  "script_times": [
+   430,
+   537
+  ],
+  "music_db": -17.6,
+  "skip": [
+   441.92,
+   535.28
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 958.76,
+  "narration_resume": 1038.32,
+  "music_start": 958.76,
+  "music_end": 1038.32,
+  "sung": true,
+  "lyrics_start": 960.5,
+  "lyrics_end": 1033.5,
+  "label": null,
+  "script_times": [
+   934,
+   1038
+  ],
+  "music_db": -15.9,
+  "skip": [
+   959.76,
+   1036.82
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1294.32,
+  "narration_resume": 1350.92,
+  "music_start": 1294.32,
+  "music_end": 1350.92,
+  "sung": true,
+  "lyrics_start": 1297.75,
+  "lyrics_end": 1343.5,
+  "label": null,
+  "script_times": [
+   1280,
+   1344
+  ],
+  "music_db": -20.5,
+  "skip": [
+   1295.32,
+   1349.42
+  ],
+  "skip_check": [
+   "words"
+  ]
+ },
+ {
+  "narration_end": 1368.8,
+  "narration_resume": null,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1344,
+   1369
+  ],
+  "music_db": -68.9,
+  "skip": null
+ },
+ {
+  "narration_end": 1560.06,
+  "narration_resume": 1705.56,
+  "music_start": 1560.06,
+  "music_end": 1705.56,
+  "sung": true,
+  "lyrics_start": 1575.5,
+  "lyrics_end": 1705.0,
+  "label": "David Byrne, \"Glass, Concrete & Stone\"",
+  "script_times": [
+   1533,
+   1707
+  ],
+  "music_db": -11.7,
+  "skip": [
+   1561.06,
+   1704.06
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1710.8,
+  "narration_resume": 1725.7,
+  "music_start": 1710.8,
+  "music_end": 1725.7,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1707,
+   1726
+  ],
+  "music_db": -26.7,
+  "skip": [
+   1711.8,
+   1724.2
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1734.76,
+  "narration_resume": null,
+  "music_start": 1734.76,
+  "music_end": 1742,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1726,
+   1743
+  ],
+  "music_db": -14.9,
+  "skip": [
+   1735.76,
+   1740.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 2064.02,
+  "narration_resume": 2064.52,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   2039,
+   2064
+  ],
+  "music_db": -64.3,
+  "skip": null
+ },
+ {
+  "narration_end": 2162.96,
+  "narration_resume": 2250.12,
+  "music_start": 2162.96,
+  "music_end": 2246.25,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   2158,
+   2248
+  ],
+  "music_db": -18.4,
+  "skip": [
+   2163.96,
+   2244.75
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 2548.1,
+  "narration_resume": 2647.38,
+  "music_start": 2548.1,
+  "music_end": 2644.75,
+  "sung": true,
+  "lyrics_start": 2550.75,
+  "lyrics_end": 2646.25,
+  "label": null,
+  "script_times": [
+   2525,
+   2645
+  ],
+  "music_db": -16.5,
+  "skip": [
+   2549.1,
+   2643.25
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 3270.46,
+  "narration_resume": null,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   3248,
+   3270
+  ],
+  "music_db": -62.6,
+  "skip": null
+ },
+ {
+  "narration_end": 3314.14,
+  "narration_resume": 3431.74,
+  "music_start": 3314.14,
+  "music_end": 3431.74,
+  "sung": true,
+  "lyrics_start": 3319.25,
+  "lyrics_end": 3431.5,
+  "label": "Elizabeth Cotten, \"Freight Train\"",
+  "script_times": [
+   3288,
+   3431
+  ],
+  "music_db": -16.4,
+  "skip": [
+   3315.14,
+   3430.24
+  ],
+  "skip_check": []
+ }
+]

@@ -1,0 +1,21 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin", "the old man"], "times": ["01:46", "03:07", "17:04", "38:25", "42:38"], "note": "The old narrator, unseen like a ghost, meets his five-year-old self, carries him home to 57 Washington Street and becomes Captain Atomic to him"},
+ {"name": "young Sherwin Sleeves", "type": "character", "aka": ["the boy", "my namesake", "the little boy, Sherwin Sleeves"], "times": ["01:00", "06:22", "16:19", "17:21", "33:31"], "note": "Five-year-old who cannot see the narrator and insists 'My name is Sherwin Sleeves'; collects rocks and acorns"},
+ {"name": "Stalwarts", "type": "organisation", "aka": [], "times": [], "note": "Named only in the blurb: this is part 5 of 6 of the unreleased 'Stalwarts' series (AMV 40 to 45)"},
+ {"name": "the station", "type": "place", "aka": [], "times": ["04:52", "10:08", "10:36", "12:04"], "note": "Structure with a catwalk, heavy door and metal stairs down to an ice lake, where the narrator meets the boy"},
+ {"name": "the storybook stairs", "type": "place", "aka": ["the bottom of the well"], "times": ["10:08", "11:26", "12:04", "14:05"], "note": "Wedge-shaped stairs inside the station narrowing to a point where a candle flame burns over a book"},
+ {"name": "The Book of Privy Counsel", "type": "work", "aka": ["the flame-warmed book", "the book"], "times": ["13:42", "14:23", "15:14", "25:29", "34:26"], "note": "Lead-covered book of well-thumbed, erased pages with a pencil; writing in it ends the narrator's pain (named in the episode title)"},
+ {"name": "Spinny", "type": "thing", "aka": ["my main treasure"], "times": ["16:44", "17:56", "18:25"], "note": "Young Sherwin's favourite blue rock, which can spin; later lost and replaced"},
+ {"name": "57 Washington Street", "type": "place", "aka": ["Washington Street", "No. 57"], "times": ["16:19", "26:43", "27:01", "27:24"], "note": "Young Sherwin's blue house with a great wooden bird feeder, a willow and a creek behind"},
+ {"name": "the lake", "type": "place", "aka": ["the ice"], "times": ["08:27", "20:53", "21:36", "22:56"], "note": "Frozen lake below the station that melts as the narrator wades after the boy"},
+ {"name": "the old boat", "type": "thing", "aka": [], "times": ["23:15", "24:47", "25:29"], "note": "Drifting wooden boat that carries the narrator, and the sleeping boy, to shore"},
+ {"name": "Antioch mansion", "type": "place", "aka": [], "times": ["26:07"], "note": "With its sentinel trees, among the familiar sights on the way to Washington Street"},
+ {"name": "Scott Wood", "type": "character", "aka": [], "times": ["27:44"], "note": "The family photograph in the boy's room is from Scott Wood's parlor"},
+ {"name": "the narrator's father", "type": "character", "aka": ["my father"], "times": ["27:44"], "note": "His bowling trophy sits on the boy's shelf"},
+ {"name": "the narrator's parents", "type": "character", "aka": ["my parents", "my mother"], "times": ["29:50", "31:32", "32:18"], "note": "Moved the radio to the plastic-covered living room after finding the boy asleep beside it"},
+ {"name": "the cathedral radio", "type": "thing", "aka": ["the radio"], "times": ["28:54", "29:50", "31:32", "33:43"], "note": "Old-fashioned radio briefly kept in young Sherwin's room, allowed one 30-minute session a night"},
+ {"name": "Captain Atomic", "type": "work", "aka": [], "times": ["28:54", "30:20", "34:51", "38:25", "39:00"], "note": "Sherwin's favourite childhood radio programme about an abandoned astronaut trying to get home; he realises he invented it, and plays Captain Atomic to the boy"},
+ {"name": "N-11", "type": "thing", "aka": [], "times": ["29:24", "34:51", "39:00", "41:04"], "note": "Captain Atomic's cantankerous, lightly ironic talking spaceship"},
+ {"name": "Always merry and bright", "type": "concept", "aka": [], "times": ["41:47"], "note": "The pledge the narrator and the boy exchange as Captain Atomic's mission begins"},
+ {"name": "Sherwin's cabin", "type": "place", "aka": ["my cabin on the mountain"], "times": ["12:48"], "note": "Where candlelight has been the narrator's companion in isolation"}
+]

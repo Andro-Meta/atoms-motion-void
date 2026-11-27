@@ -1,0 +1,146 @@
+[
+ {
+  "line": 219,
+  "time": "22:50",
+  "next_time": "23:12",
+  "text": "I mounted over my last ditch legs, weak as a ghost town and just as teetering.",
+  "next": "The compass rolled from my frozen cupped hand and I loomed and lurched toward the light.",
+  "vocal_share": 0.52,
+  "between": "",
+  "heard": "Make it more and more. I mounted over my last ditched legs, weak as a ghost town and just as teetering. The compass rolled from my frozen cupped hand, and I loomed and lurched toward the light.",
+  "segments": [
+   [
+    "22:47",
+    "Make it more and more."
+   ],
+   [
+    "23:05",
+    "I mounted over my last ditched legs, weak as a ghost town and just as teetering."
+   ],
+   [
+    "23:12",
+    "The compass rolled from my frozen cupped hand, and I loomed and lurched toward the light."
+   ]
+  ]
+ },
+ {
+  "line": 247,
+  "time": "28:45",
+  "next_time": "29:12",
+  "text": "The reed and grumble of an old machine rousing,",
+  "next": "of subterranean switch boxes coming online as of old sailors calling out their ready reports by means of hammers.",
+  "vocal_share": 0.55,
+  "between": "rousing",
+  "heard": "The read and grumble of an old man. The read and grumble of an old man. The read and grumble of an old man. The read and grumble of an old man. The read and grumble of an old man. The read and grumble of an old man. The read and grumble of an old man. The read and grumble of an old man. The read and grumble of an old man.      machine rousing of subterranean switch boxes coming online as of old sailors calling out their ready",
+  "segments": [
+   [
+    "28:57",
+    "The read and grumble of an old man."
+   ],
+   [
+    "28:58",
+    "The read and grumble of an old man."
+   ],
+   [
+    "29:01",
+    "The read and grumble of an old man."
+   ],
+   [
+    "29:04",
+    "The read and grumble of an old man."
+   ],
+   [
+    "29:05",
+    "The read and grumble of an old man."
+   ],
+   [
+    "29:06",
+    "The read and grumble of an old man."
+   ],
+   [
+    "29:07",
+    "The read and grumble of an old man."
+   ],
+   [
+    "29:08",
+    "The read and grumble of an old man."
+   ],
+   [
+    "29:09",
+    "The read and grumble of an old man."
+   ],
+   [
+    "29:11",
+    ""
+   ],
+   [
+    "29:11",
+    ""
+   ],
+   [
+    "29:11",
+    ""
+   ],
+   [
+    "29:11",
+    ""
+   ],
+   [
+    "29:11",
+    ""
+   ],
+   [
+    "29:11",
+    "machine rousing of subterranean switch boxes coming online as of old sailors calling out"
+   ],
+   [
+    "29:19",
+    "their ready"
+   ]
+  ]
+ },
+ {
+  "line": 319,
+  "time": "39:36",
+  "next_time": "40:25",
+  "text": "I took one small step toward him. Hello there, I said at last.",
+  "next": "I was so happy to see him again.",
+  "vocal_share": 0.24,
+  "between": null,
+  "heard": "I took one small step toward him, hello there, I said at last. Thank you.",
+  "segments": [
+   [
+    "39:33",
+    "I took one small step toward him, hello there, I said at last."
+   ],
+   [
+    "40:16",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 320,
+  "time": "40:25",
+  "next_time": "41:19",
+  "text": "I was so happy to see him again.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "vocal_share": 0.08,
+  "between": null,
+  "heard": "Hello there, I said at last. Thank you. You've been listening to Atoms Motion and Devoid.",
+  "segments": [
+   [
+    "40:49",
+    "Hello there, I said at last."
+   ],
+   [
+    "41:01",
+    "Thank you."
+   ],
+   [
+    "41:22",
+    "You've been listening to Atoms Motion and Devoid."
+   ]
+  ]
+ }
+]

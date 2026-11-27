@@ -1,0 +1,48 @@
+[
+ {
+  "kind": "unclear",
+  "start": 390,
+  "end": 403,
+  "line": 53,
+  "old": "[unclear] large and clouds slow, Dudgeon was the sort of uncertain type who seemed to be",
+  "prev": "and then he would find you.",
+  "next": "lagging behind himself somehow, his baby's face and stem-like blonde hair,",
+  "heard": [
+   {
+    "start": 390.0,
+    "end": 403.0,
+    "text": "lagging behind in the middle of the night.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 1002,
+  "end": 1085,
+  "line": 160,
+  "old": "To not strike anyone down or some such although this entreaty was never delivered to me.",
+  "prev": "our need to welcome those around us or to be kind to certain someones in ways we weren't.",
+  "next": "What can be done about Dudgeon Lurie? Was an unwritten item on the agenda of every town",
+  "heard": [
+   {
+    "start": 1002.0,
+    "end": 1009.0,
+    "text": "To not strike anyone down or some such although this entreaty was never delivered to me.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 1032.0,
+    "end": 1062.0,
+    "text": "Thank you.",
+    "no_speech": 0.89
+   },
+   {
+    "start": 1062.0,
+    "end": 1085.0,
+    "text": "What can be done about it?",
+    "no_speech": 0.07
+   }
+  ]
+ }
+]

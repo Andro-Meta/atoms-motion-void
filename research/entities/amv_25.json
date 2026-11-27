@@ -1,0 +1,15 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": [], "times": ["03:12", "11:28"], "note": "Narrator; recalls arriving in Lemon freshly retired from forty years on the stage"},
+ {"name": "Ford Clumpster", "type": "thing", "aka": ["Clumpster", "the old Ford", "the farm truck"], "times": ["03:57", "04:04", "06:05", "15:57", "29:19"], "note": "Old broken-down Ford farm truck in Sherwin's meadow, named for the raised lettering 'Clumpster' on its door; its rust seems to have turned to stone"},
+ {"name": "Model T", "type": "thing", "aka": [], "times": ["03:31"], "note": "The Clumpster has the overdressed look of the early Model Ts"},
+ {"name": "Petipan field", "type": "place", "aka": [], "times": ["04:00", "06:22", "09:16", "23:17", "28:16"], "note": "The useless mountain meadow where the Ford Clumpster rests"},
+ {"name": "Lemon", "type": "place", "aka": ["Lemon, New Hampshire"], "times": ["05:42", "11:28"], "note": "Village Sherwin moved to after retiring; he had a view of it from his cabin"},
+ {"name": "Lemon newspaper", "type": "thing", "aka": [], "times": ["05:42"], "note": "Local paper in which Sherwin read an armchair science article on rust jacking"},
+ {"name": "Marked Mountain", "type": "place", "aka": [], "times": ["11:35"], "note": "Site of the beautiful, rundown cabin Sherwin found, with cliffs and a mountain brook"},
+ {"name": "Sherwin's cabin", "type": "place", "aka": [], "times": ["11:35", "11:52"], "note": "Its roof had a great hole where the cupola had blown off when the hailstorm came"},
+ {"name": "the hailstorm", "type": "event", "aka": ["A Plague of Ice"], "times": ["11:45", "13:00", "14:05", "28:50"], "note": "Hailstorm in Sherwin's first week on Marked Mountain; he ran into it wearing a batter-bowl helmet packed with bread"},
+ {"name": "the furry bag creature", "type": "character", "aka": [], "times": ["15:32", "16:09", "19:20", "26:14", "29:11"], "note": "Unidentifiable brown and white animal tearing around the field in the hail; Sherwin carries it into the Clumpster and it is gone afterward"},
+ {"name": "the farmer", "type": "character", "aka": [], "times": ["07:03", "08:54"], "note": "Imagined original driver of the Clumpster, 'some old sporty head case from 1923'"},
+ {"name": "the girl in the Clumpster", "type": "character", "aka": [], "times": ["26:39", "27:42", "28:10"], "note": "Barefoot young woman of 19 or 20 in a heavy dress who appears in the passenger seat in Sherwin's daydream, fearing her father"},
+ {"name": "the girl's father", "type": "character", "aka": [], "times": ["26:58", "28:01", "28:17", "29:53"], "note": "Man in the daydream who stalks across the field and drives a pick through the Clumpster roof"}
+]

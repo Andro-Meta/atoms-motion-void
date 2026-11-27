@@ -1,0 +1,138 @@
+[
+ {
+  "narration_end": 15.22,
+  "narration_resume": null,
+  "music_start": 15.22,
+  "music_end": 14,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   0,
+   15
+  ],
+  "music_db": -50.8,
+  "skip": null
+ },
+ {
+  "narration_end": 27.92,
+  "narration_resume": 42.02,
+  "music_start": 27.92,
+  "music_end": 36.0,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   23,
+   42
+  ],
+  "music_db": -31.9,
+  "skip": [
+   28.92,
+   34.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 770.2,
+  "narration_resume": 857.76,
+  "music_start": 770.2,
+  "music_end": 857.76,
+  "sung": true,
+  "lyrics_start": 771.5,
+  "lyrics_end": 856.75,
+  "label": null,
+  "script_times": [
+   763,
+   931
+  ],
+  "music_db": -18.8,
+  "skip": [
+   771.2,
+   856.26
+  ],
+  "skip_check": [
+   "life",
+   "Riley",
+   "life"
+  ]
+ },
+ {
+  "narration_end": 956.66,
+  "narration_resume": 969.12,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   956,
+   967
+  ],
+  "music_db": -46.0,
+  "skip": [
+   957.66,
+   967.62
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1603.0,
+  "narration_resume": 1793.72,
+  "music_start": 1603.0,
+  "music_end": 1793.72,
+  "sung": true,
+  "lyrics_start": 1611.5,
+  "lyrics_end": 1788.0,
+  "label": null,
+  "script_times": [
+   1594,
+   1794
+  ],
+  "music_db": -17.0,
+  "skip": [
+   1604.0,
+   1792.22
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 2006.32,
+  "narration_resume": null,
+  "music_start": 2006.32,
+  "music_end": 2047,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1996,
+   2048
+  ],
+  "music_db": -11.3,
+  "skip": [
+   2007.32,
+   2045.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 2076.68,
+  "narration_resume": null,
+  "music_start": 2076.68,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   2048,
+   2077
+  ],
+  "music_db": -38.1,
+  "skip": null
+ }
+]

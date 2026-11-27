@@ -1,0 +1,128 @@
+[
+ {
+  "narration_end": 52.3,
+  "narration_resume": 71.7,
+  "music_start": 52.3,
+  "music_end": 71.7,
+  "sung": true,
+  "lyrics_start": 52.75,
+  "lyrics_end": 71.5,
+  "label": null,
+  "script_times": [
+   50,
+   72
+  ],
+  "music_db": -22.1,
+  "skip": [
+   53.3,
+   70.2
+  ],
+  "skip_check": [
+   "Keds,",
+   "Keds,",
+   "Keds",
+   "Keds,",
+   "Keds,",
+   "Keds",
+   "Keds,"
+  ]
+ },
+ {
+  "narration_end": 664.48,
+  "narration_resume": null,
+  "music_start": 664.48,
+  "music_end": 668,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   639,
+   669
+  ],
+  "music_db": -24.3,
+  "skip": null
+ },
+ {
+  "narration_end": 692.78,
+  "narration_resume": null,
+  "music_start": 692.78,
+  "music_end": 692,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   669,
+   693
+  ],
+  "music_db": -29.3,
+  "skip": null
+ },
+ {
+  "narration_end": 785.68,
+  "narration_resume": 870.12,
+  "music_start": 785.68,
+  "music_end": 847.25,
+  "sung": true,
+  "lyrics_start": 787.0,
+  "lyrics_end": 868.5,
+  "label": null,
+  "script_times": [
+   764,
+   869
+  ],
+  "music_db": -19.4,
+  "skip": [
+   786.68,
+   845.75
+  ],
+  "skip_check": [
+   "sick"
+  ]
+ },
+ {
+  "narration_end": 1060.18,
+  "narration_resume": 1126.72,
+  "music_start": 1060.18,
+  "music_end": 1120.0,
+  "sung": true,
+  "lyrics_start": 1060.5,
+  "lyrics_end": 1125.75,
+  "label": null,
+  "script_times": [
+   1056,
+   1126
+  ],
+  "music_db": -21.6,
+  "skip": [
+   1061.18,
+   1118.5
+  ],
+  "skip_check": [
+   "suppress",
+   "can't",
+   "suppress."
+  ]
+ },
+ {
+  "narration_end": 1318.8,
+  "narration_resume": null,
+  "music_start": 1318.8,
+  "music_end": 1330,
+  "sung": true,
+  "lyrics_start": 1319.25,
+  "lyrics_end": 1329.25,
+  "label": null,
+  "script_times": [
+   1298,
+   1331
+  ],
+  "music_db": -23.0,
+  "skip": [
+   1319.8,
+   1328.5
+  ],
+  "skip_check": []
+ }
+]

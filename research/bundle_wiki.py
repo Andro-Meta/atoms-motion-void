@@ -1,0 +1,72 @@
+"""Put the wiki inside the app (assets/wiki/) and the per-episode song lists in assets/music.json.
+Run after research/wiki.py:  python research/bundle_wiki.py
+- assets/wiki/index.html  = research/wiki/index.html, loading marked.min.js and data.js locally (works offline)
+- assets/wiki/data.js     = window.WIKI_DATA = <research/wiki/data.json>
+- assets/music.json       = {"amv:14": [["Erik Satie", "Gnossienne No. 4"], ["Feist", null], ...], ...}  (app ids)"""
+import json, os, re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+APP = os.path.join(HERE, "..")
+OUT = os.path.join(APP, "assets", "wiki")
+
+
+COMMON = set("""The A An And Old New Little Great Big Good Bad Mister Mr Mrs Miss Lady Lord Home Black White Green Blue Red
+Grey Gray Water Snow Fire Moon Star Stars Sun Night Day Time Box Hat Coat Bear Bird Dog Cat Horse Tree Trees House Room
+Cave Pond Lake River Road Street Field Farm Shed Bench Benches Clock Key Lamp Radio Rock Cabin Park Town Church School
+Station Store Shop Mill Hall Library Island Mountain Woods Forest Bridge Trestle Door Window Father Mother Brother
+Sister Boy Girl Man Woman Children Sean""".split())
+
+COMMON |= {"Atoms", "Motion", "Void"}   # the show's title, said at the top of every episode ("You're listening to Atoms, Motion & the Void")
+
+def wiki_links(data):
+    """[name, page id] pairs for highlighting names in the app's scripts: the in-story pages (characters, places,
+    things, groups, stories), by their name and other names. Longest first; generic words left out."""
+    pairs = {}
+    for p in data["pages"]:
+        if p.get("type") not in ("character", "place", "thing", "organisation", "story"): continue
+        for n in [p.get("name", "")] + list(p.get("aka") or []):
+            n = (n or "").strip().strip('"')
+            n = re.sub(r"^(the|The) ", "", n) if p.get("type") != "story" else n
+            if len(n) < 4 or not n[0].isupper() or n in COMMON or "…" in n: continue
+            if " " not in n and n.lower() in ("lemon", "sherwin"): pass   # the town and the man: worth linking
+            pairs.setdefault(n, p["id"])
+    title = {p["id"]: p.get("name", "") for p in data["pages"]}   # third field: the page's own title, for chips in the player
+    return sorted(([n, i, title.get(i, n)] for n, i in pairs.items()), key=lambda x: -len(x[0]))
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    page = open(os.path.join(HERE, "wiki", "index.html"), encoding="utf-8").read()
+    import shutil as _sh, subprocess, tempfile   # the page's script must parse (a stray comment once swallowed half a line)
+    if _sh.which("node"):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as f: f.write(page[page.rindex("<script>") + 8:page.rindex("</script>")])
+        r = subprocess.run(["node", "--check", f.name], capture_output=True, text=True); os.unlink(f.name)
+        assert r.returncode == 0, "index.html script does not parse: " + r.stderr[-800:]
+    cdn = re.search(r'<script src="https://cdn\.jsdelivr\.net/npm/marked@[^"]+"></script>', page)
+    assert cdn, "marked CDN tag not found"
+    page = page.replace(cdn.group(0), '<script src="marked.min.js"></script>\n<script src="data.js"></script>')
+    # the fonts too: assets/wiki/fonts holds the Latin woff2 files and fonts.css (downloaded once from Google Fonts)
+    page, n = re.subn(r'<link[^>]+href="https://fonts\.googleapis\.com/[^"]+"[^>]*>', '<link rel="stylesheet" href="fonts/fonts.css">', page)
+    assert n == 1 and os.path.exists(os.path.join(OUT, "fonts", "fonts.css")), "Google Fonts link or assets/wiki/fonts missing"
+    page = re.sub(r'<link[^>]+href="https://fonts\.gstatic\.com"[^>]*>\s*', "", page)   # its preconnect hint
+    assert "https://" not in re.sub(r"(href|src)=\"https://(radioghost|www\.atomsmotion|atomsmotion)[^\"]*\"", "", page.split("<script>")[0]), "page head still loads something online"
+    open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(page)
+    import shutil, explore_data   # explore features: script lines, sayings, map (research/wiki/explore.js)
+    explore_data.main(); shutil.copy(os.path.join(HERE, "wiki", "explore.js"), os.path.join(OUT, "explore.js"))
+    data = json.load(open(os.path.join(HERE, "wiki", "data.json"), encoding="utf-8"))
+    with open(os.path.join(OUT, "data.js"), "w", encoding="utf-8") as f:
+        f.write("window.WIKI_DATA = "); json.dump(data, f, ensure_ascii=False); f.write(";\n")
+    assert os.path.exists(os.path.join(OUT, "marked.min.js")), "assets/wiki/marked.min.js missing"
+    music = {}
+    for e in data["episodes"]:
+        if e.get("missing") or not e.get("music"): continue
+        music["amv:" + e["id"][4:]] = [[c["artist"], c.get("song")] for c in e["music"]]
+    json.dump(music, open(os.path.join(APP, "assets", "music.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    links = wiki_links(data)
+    json.dump(links, open(os.path.join(APP, "assets", "wikilinks.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    print("wikilinks.json: %d names" % len(links))
+    print("assets/wiki: %d pages, data.js %d KB; music.json: %d shows" % (
+        len(data["pages"]), os.path.getsize(os.path.join(OUT, "data.js")) // 1024, len(music)))
+
+
+if __name__ == "__main__":
+    main()

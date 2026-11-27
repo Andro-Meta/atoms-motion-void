@@ -1,0 +1,155 @@
+[
+ {
+  "narration_end": 16.9,
+  "narration_resume": null,
+  "music_start": 16.9,
+  "music_end": 140,
+  "sung": true,
+  "lyrics_start": 24.25,
+  "lyrics_end": 134.0,
+  "label": "Sherwin Sleeves, \"Grave Versions\"",
+  "script_times": [
+   0,
+   141
+  ],
+  "music_db": -17.5,
+  "skip": [
+   17.9,
+   138.5
+  ],
+  "skip_check": [
+   "through"
+  ]
+ },
+ {
+  "narration_end": 156.82,
+  "narration_resume": 157.22,
+  "music_start": 156.82,
+  "music_end": 157.22,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   141,
+   157
+  ],
+  "music_db": -29.2,
+  "skip": null
+ },
+ {
+  "narration_end": 616.66,
+  "narration_resume": null,
+  "music_start": 616.66,
+  "music_end": 732,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   613,
+   733
+  ],
+  "music_db": -9.3,
+  "skip": [
+   617.66,
+   730.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 761.92,
+  "narration_resume": 762.36,
+  "music_start": 761.92,
+  "music_end": 762.36,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   733,
+   762
+  ],
+  "music_db": -27.6,
+  "skip": null
+ },
+ {
+  "narration_end": 1133.12,
+  "narration_resume": null,
+  "music_start": 1133.25,
+  "music_end": 1197,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1124,
+   1198
+  ],
+  "music_db": -16.7,
+  "skip": [
+   1134.25,
+   1195.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1214.84,
+  "narration_resume": null,
+  "music_start": 1214.84,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1198,
+   1215
+  ],
+  "music_db": -62.1,
+  "skip": null
+ },
+ {
+  "narration_end": 1807.86,
+  "narration_resume": null,
+  "music_start": 1807.86,
+  "music_end": 1843,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1800,
+   1844
+  ],
+  "music_db": -15.2,
+  "skip": [
+   1808.86,
+   1841.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": null,
+  "narration_resume": 2152.24,
+  "music_start": 1845.77,
+  "music_end": 2152.24,
+  "sung": true,
+  "lyrics_start": 1854.0,
+  "lyrics_end": 2148.0,
+  "label": "Big Black, \"Kerosene\"",
+  "script_times": [
+   1844,
+   2147
+  ],
+  "music_db": -14.0,
+  "skip": [
+   1846.77,
+   2150.74
+  ],
+  "skip_check": [
+   "home.",
+   "home."
+  ]
+ }
+]

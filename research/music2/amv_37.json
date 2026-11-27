@@ -1,0 +1,165 @@
+[
+ {
+  "narration_end": 0.0,
+  "narration_resume": 101.74,
+  "music_start": 1.25,
+  "music_end": 101.74,
+  "sung": true,
+  "lyrics_start": 0.25,
+  "lyrics_end": 101.0,
+  "label": null,
+  "script_times": [
+   null,
+   102
+  ],
+  "music_db": -18.7,
+  "skip": [
+   2.25,
+   100.24
+  ],
+  "skip_check": [
+   "This"
+  ]
+ },
+ {
+  "narration_end": 529.48,
+  "narration_resume": 761.03,
+  "music_start": 530.75,
+  "music_end": 761.03,
+  "sung": true,
+  "lyrics_start": 529.75,
+  "lyrics_end": 758.75,
+  "label": null,
+  "script_times": [
+   522,
+   761
+  ],
+  "music_db": -25.5,
+  "skip": [
+   531.75,
+   759.53
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1106.78,
+  "narration_resume": 1307.48,
+  "music_start": 1106.78,
+  "music_end": 1307.48,
+  "sung": true,
+  "lyrics_start": 1111.25,
+  "lyrics_end": 1300.75,
+  "label": null,
+  "script_times": [
+   1105,
+   1307
+  ],
+  "music_db": -20.2,
+  "skip": [
+   1107.78,
+   1305.98
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1746.84,
+  "narration_resume": 2053.36,
+  "music_start": 1746.84,
+  "music_end": 2053.36,
+  "sung": true,
+  "lyrics_start": 1747.75,
+  "lyrics_end": 2052.5,
+  "label": null,
+  "script_times": [
+   1735,
+   2053
+  ],
+  "music_db": -22.3,
+  "skip": [
+   1747.84,
+   2051.86
+  ],
+  "skip_check": [
+   "little",
+   "little",
+   "little",
+   "little"
+  ]
+ },
+ {
+  "narration_end": 2315.06,
+  "narration_resume": 2595.24,
+  "music_start": 2315.06,
+  "music_end": 2595.24,
+  "sung": true,
+  "lyrics_start": 2316.75,
+  "lyrics_end": 2595.0,
+  "label": null,
+  "script_times": [
+   2308,
+   2594
+  ],
+  "music_db": -20.7,
+  "skip": [
+   2316.06,
+   2593.74
+  ],
+  "skip_check": [
+   "Well",
+   "thanks"
+  ]
+ },
+ {
+  "narration_end": 3231.58,
+  "narration_resume": 3232.18,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   3208,
+   3232
+  ],
+  "music_db": -71.4,
+  "skip": null
+ },
+ {
+  "narration_end": 3470.1,
+  "narration_resume": null,
+  "music_start": 3470.1,
+  "music_end": 3695,
+  "sung": true,
+  "lyrics_start": 3483.5,
+  "lyrics_end": 3694.5,
+  "label": null,
+  "script_times": [
+   3466,
+   3696
+  ],
+  "music_db": -19.5,
+  "skip": [
+   3471.1,
+   3693.5
+  ],
+  "skip_check": [
+   "trail,",
+   "loving",
+   "trail",
+   "song",
+   "goodnight",
+   "trail,",
+   "loving",
+   "trail",
+   "goodnight",
+   "trail",
+   "loving",
+   "trail",
+   "goodnight",
+   "trail,",
+   "loving",
+   "trail"
+  ]
+ }
+]

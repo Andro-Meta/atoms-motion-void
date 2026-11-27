@@ -1,0 +1,210 @@
+[
+ {
+  "narration_end": 0.0,
+  "lyrics_start": 0.0,
+  "lyrics_end": 72.38,
+  "narration_resume": 88.54,
+  "sung": true,
+  "label": "James Cagney, \"Yankee Doodle Dandy\"",
+  "gap_db": -17.3,
+  "script_times": [
+   null,
+   88
+  ]
+ },
+ {
+  "narration_end": 97.4,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 119.22,
+  "sung": false,
+  "label": null,
+  "gap_db": -15.9,
+  "script_times": [
+   88,
+   119
+  ]
+ },
+ {
+  "narration_end": 536.78,
+  "lyrics_start": 557.0,
+  "lyrics_end": 691.48,
+  "narration_resume": null,
+  "sung": true,
+  "label": null,
+  "gap_db": -18.4,
+  "script_times": [
+   527,
+   697
+  ]
+ },
+ {
+  "narration_end": 715.72,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 716.54,
+  "sung": false,
+  "label": null,
+  "gap_db": -17.1,
+  "script_times": [
+   697,
+   717
+  ]
+ },
+ {
+  "narration_end": 1089.16,
+  "lyrics_start": 1095.0,
+  "lyrics_end": 1238.7,
+  "narration_resume": null,
+  "sung": true,
+  "label": null,
+  "gap_db": -14.4,
+  "script_times": [
+   1084,
+   1259
+  ]
+ },
+ {
+  "narration_end": 1282.68,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 1283.54,
+  "sung": false,
+  "label": null,
+  "gap_db": -30.8,
+  "script_times": [
+   1259,
+   1283
+  ]
+ },
+ {
+  "narration_end": 1696.62,
+  "lyrics_start": 1716.08,
+  "lyrics_end": 1828.6,
+  "narration_resume": 1838.04,
+  "sung": true,
+  "label": null,
+  "gap_db": -13.9,
+  "script_times": [
+   1692,
+   1879
+  ]
+ },
+ {
+  "narration_end": 1891.66,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 1892.66,
+  "sung": false,
+  "label": null,
+  "gap_db": -25.6,
+  "script_times": [
+   1879,
+   1892
+  ]
+ },
+ {
+  "narration_end": 1906.72,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 1935.0,
+  "sung": false,
+  "label": null,
+  "gap_db": -19.5,
+  "script_times": [
+   1905,
+   1935
+  ]
+ },
+ {
+  "narration_end": 2292.26,
+  "lyrics_start": 2321.42,
+  "lyrics_end": 2424.7,
+  "narration_resume": null,
+  "sung": true,
+  "label": null,
+  "gap_db": -14.3,
+  "script_times": [
+   2291,
+   2476
+  ]
+ },
+ {
+  "narration_end": 2501.86,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 2502.38,
+  "sung": false,
+  "label": null,
+  "gap_db": -16.2,
+  "script_times": [
+   2476,
+   2502
+  ]
+ },
+ {
+  "narration_end": 2896.82,
+  "lyrics_start": 2918.0,
+  "lyrics_end": 2915.84,
+  "narration_resume": null,
+  "sung": true,
+  "label": null,
+  "gap_db": -15.4,
+  "script_times": [
+   2883,
+   2966
+  ]
+ },
+ {
+  "narration_end": 2992.38,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 2993.58,
+  "sung": false,
+  "label": null,
+  "gap_db": -32.9,
+  "script_times": [
+   2966,
+   2993
+  ]
+ },
+ {
+  "narration_end": 3153.88,
+  "lyrics_start": 3153.88,
+  "lyrics_end": 3347.0,
+  "narration_resume": 3361.96,
+  "sung": true,
+  "label": null,
+  "gap_db": -13.1,
+  "script_times": [
+   3126,
+   3361
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 3390.64,
+  "sung": false,
+  "label": null,
+  "gap_db": -15.6,
+  "script_times": [
+   3372,
+   3390
+  ]
+ },
+ {
+  "narration_end": 3415.98,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 3415.28,
+  "sung": false,
+  "label": null,
+  "gap_db": -16.0,
+  "script_times": [
+   3396,
+   3416
+  ]
+ }
+]

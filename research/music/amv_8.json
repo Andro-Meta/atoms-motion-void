@@ -1,0 +1,106 @@
+[
+ {
+  "narration_end": 0.0,
+  "lyrics_start": 0.0,
+  "lyrics_end": 42.1,
+  "narration_resume": null,
+  "sung": true,
+  "label": "The Dubliners, \"Seven Drunken Nights\"",
+  "gap_db": -19.8,
+  "script_times": [
+   null,
+   215
+  ]
+ },
+ {
+  "narration_end": 231.58,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 245.04,
+  "sung": false,
+  "label": null,
+  "gap_db": -33.3,
+  "script_times": [
+   215,
+   245
+  ]
+ },
+ {
+  "narration_end": 788.64,
+  "lyrics_start": 804.0,
+  "lyrics_end": 838.66,
+  "narration_resume": null,
+  "sung": true,
+  "label": "Soul Coughing",
+  "gap_db": -12.7,
+  "script_times": [
+   780,
+   851
+  ]
+ },
+ {
+  "narration_end": 880.5,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 880.86,
+  "sung": false,
+  "label": null,
+  "gap_db": -20.7,
+  "script_times": [
+   851,
+   880
+  ]
+ },
+ {
+  "narration_end": 1090.22,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -24.4,
+  "script_times": [
+   1089,
+   1194
+  ]
+ },
+ {
+  "narration_end": 1223.98,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -21.0,
+  "script_times": [
+   1194,
+   1221
+  ]
+ },
+ {
+  "narration_end": 1452.88,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 1531.74,
+  "sung": false,
+  "label": null,
+  "gap_db": -22.7,
+  "script_times": [
+   1451,
+   1526
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": 1839.0,
+  "lyrics_end": 1843.0,
+  "narration_resume": 1932.0,
+  "sung": true,
+  "label": null,
+  "gap_db": -11.1,
+  "script_times": [
+   1812,
+   1932
+  ]
+ }
+]

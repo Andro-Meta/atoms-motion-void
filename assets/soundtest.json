@@ -1,0 +1,174 @@
+[
+{
+"kind": "loud",
+"ep": "amv:whisperpraymakeroomlive",
+"at": 784,
+"title": "Whisper, Pray, Make Room - Live 13:12",
+"note": "was 12 dB over his voice; now turned down"
+},
+{
+"kind": "loud",
+"ep": "amv:49",
+"at": 54,
+"title": "AMV 49: The Moxley Box 1:02",
+"note": "was 12 dB over his voice; now turned down"
+},
+{
+"kind": "loud",
+"ep": "amv:49",
+"at": 3170,
+"title": "AMV 49: The Moxley Box 52:58",
+"note": "was 12 dB over his voice; now turned down"
+},
+{
+"kind": "loud",
+"ep": "amv:49",
+"at": 3238,
+"title": "AMV 49: The Moxley Box 54:06",
+"note": "was 12 dB over his voice; now turned down"
+},
+{
+"kind": "loud",
+"ep": "amv:44",
+"at": 2578,
+"title": "AMV 44: The Book of Privy Counsel 43:06",
+"note": "was 12 dB over his voice; now turned down"
+},
+{
+"kind": "loud",
+"ep": "amv:43",
+"at": 699,
+"title": "AMV 43: The Exponent of Westbrook, Part 3 11:47",
+"note": "was 11 dB over his voice; now turned down"
+},
+{
+"kind": "loud",
+"ep": "amv:20",
+"at": 908,
+"title": "AMV 20: The Bildeberg Silka 15:16",
+"note": "was 11 dB over his voice; now turned down"
+},
+{
+"kind": "loud",
+"ep": "amv:31",
+"at": 1670,
+"title": "AMV 31: Happenstance/Drillwork 27:58",
+"note": "was 11 dB over his voice; now turned down"
+},
+{
+"kind": "loud",
+"ep": "amv:40",
+"at": 1976,
+"title": "AMV 40: The Three Benches 33:04",
+"note": "was 11 dB over his voice; now turned down"
+},
+{
+"kind": "loud",
+"ep": "amv:44",
+"at": 378,
+"title": "AMV 44: The Book of Privy Counsel 6:26",
+"note": "was 11 dB over his voice; now turned down"
+},
+{
+"kind": "skip",
+"ep": "amv:17",
+"at": 1318.7,
+"title": "AMV 17: Something Occurred & Just Went Back 22:06",
+"note": "jumps 22:06 → 31:00"
+},
+{
+"kind": "skip",
+"ep": "amv:oldnumber7",
+"at": 2223.0,
+"title": "Old Number 7 37:11",
+"note": "jumps 37:11 → 43:17"
+},
+{
+"kind": "skip",
+"ep": "amv:14",
+"at": 1486.4,
+"title": "AMV 14: The Advanced Disappearance of Sherwin Sleeves 24:54",
+"note": "jumps 24:54 → 30:16"
+},
+{
+"kind": "skip",
+"ep": "amv:20",
+"at": 909.3,
+"title": "AMV 20: The Bildeberg Silka 15:17",
+"note": "jumps 15:17 → 20:22"
+},
+{
+"kind": "skip",
+"ep": "amv:37",
+"at": 1739.8,
+"title": "AMV 37: The Orwell Storyteller Part 2 29:07",
+"note": "jumps 29:07 → 34:11"
+},
+{
+"kind": "skip",
+"ep": "amv:11",
+"at": 963.0,
+"title": "AMV 11: Bringing Lumpy to the Lamppost 16:11",
+"note": "jumps 16:11 → 19:47"
+},
+{
+"kind": "skip",
+"ep": "amv:12",
+"at": 12.0,
+"title": "AMV 12: Streamlines of the Futurist 0:20",
+"note": "jumps 0:20 → 0:59"
+},
+{
+"kind": "skip",
+"ep": "amv:12",
+"at": 674.2,
+"title": "AMV 12: Streamlines of the Futurist 11:22",
+"note": "jumps 11:22 → 11:59"
+},
+{
+"kind": "skip",
+"ep": "amv:13",
+"at": 23.0,
+"title": "AMV 13: Unputdownable 0:31",
+"note": "jumps 0:31 → 0:55"
+},
+{
+"kind": "skip",
+"ep": "amv:14",
+"at": 366.6,
+"title": "AMV 14: The Advanced Disappearance of Sherwin Sleeves 6:14",
+"note": "jumps 6:14 → 8:55"
+},
+{
+"kind": "who",
+"ep": "amv:29",
+"at": 451.5,
+"block": 2,
+"title": "AMV 29: The Race Car Robber - Part 2 7:33",
+"note": "match 0.28 (cut 0.33): currently counted as not Sherwin"
+},
+{
+"kind": "who",
+"ep": "amv:42",
+"at": 2240.75,
+"block": 9,
+"title": "AMV 42: The Numbers Station 37:22",
+"note": "match 0.35 (cut 0.33): currently counted as Sherwin"
+},
+{
+"kind": "who",
+"ep": "amv:51",
+"at": 404.0,
+"block": 3,
+"title": "AMV 51: The Girl in the Sack Cloth 6:46",
+"note": "match 0.31 (cut 0.33): currently counted as not Sherwin"
+},
+{
+"kind": "who",
+"ep": "amv:58",
+"at": 1763.0,
+"block": 7,
+"title": "AMV 58: All Things Fall Back Into the Star 29:25",
+"note": "match 0.37 (cut 0.33): currently counted as Sherwin"
+}
+]

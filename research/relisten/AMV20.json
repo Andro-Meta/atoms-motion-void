@@ -1,0 +1,79 @@
+[
+ {
+  "kind": "gap",
+  "start": 2010,
+  "end": 2255,
+  "line": 379,
+  "old": "As our bodies went to sleep.",
+  "prev": "As two guns were raised towards two sleeping faces.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "heard": [
+   {
+    "start": 2010.0,
+    "end": 2040.0,
+    "text": "As we were instantly plastered and iced over with snow.",
+    "no_speech": 0.15
+   },
+   {
+    "start": 2040.0,
+    "end": 2070.0,
+    "text": "Thank you.",
+    "no_speech": 0.85
+   },
+   {
+    "start": 2070.0,
+    "end": 2100.0,
+    "text": "Thank you.",
+    "no_speech": 0.91
+   },
+   {
+    "start": 2100.0,
+    "end": 2130.0,
+    "text": "Thank you.",
+    "no_speech": 0.9
+   },
+   {
+    "start": 2130.0,
+    "end": 2135.9,
+    "text": "Deutsch",
+    "no_speech": 0.56
+   },
+   {
+    "start": 2143.3,
+    "end": 2144.8,
+    "text": "I'm in a dead place",
+    "no_speech": 0.56
+   },
+   {
+    "start": 2144.9,
+    "end": 2146.0,
+    "text": "A horrible disease",
+    "no_speech": 0.56
+   },
+   {
+    "start": 2146.1,
+    "end": 2147.5,
+    "text": "I have no solution",
+    "no_speech": 0.56
+   },
+   {
+    "start": 2147.6,
+    "end": 2149.0,
+    "text": "Unless I don't leave",
+    "no_speech": 0.56
+   },
+   {
+    "start": 2160.0,
+    "end": 2190.0,
+    "text": "guitar solo",
+    "no_speech": 0.89
+   },
+   {
+    "start": 2250.0,
+    "end": 2255.0,
+    "text": "Yeah!",
+    "no_speech": 0.71
+   }
+  ]
+ }
+]

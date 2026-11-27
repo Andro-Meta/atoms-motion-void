@@ -1,0 +1,1891 @@
+{
+ "threshold": 0.328,
+ "sherwin_known": [
+  0.427,
+  0.571,
+  0.625,
+  0.677,
+  0.698
+ ],
+ "others_known": [
+  -0.029,
+  -0.025,
+  -0.016,
+  -0.0,
+  0.011,
+  0.017,
+  0.021,
+  0.022,
+  0.022,
+  0.023,
+  0.026,
+  0.035,
+  0.037,
+  0.049,
+  0.052,
+  0.055,
+  0.059,
+  0.079,
+  0.081,
+  0.086,
+  0.093,
+  0.1,
+  0.11,
+  0.111,
+  0.118,
+  0.122,
+  0.126,
+  0.137,
+  0.14,
+  0.148,
+  0.152,
+  0.157,
+  0.177,
+  0.179,
+  0.192,
+  0.229
+ ],
+ "songs": [
+  {
+   "ep": "AMV09",
+   "block": 7,
+   "label": null,
+   "sim": 0.604,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "AMV09",
+   "block": 11,
+   "label": null,
+   "sim": 0.102,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV10",
+   "block": 2,
+   "label": null,
+   "sim": 0.113,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV10",
+   "block": 4,
+   "label": null,
+   "sim": 0.075,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV11",
+   "block": 2,
+   "label": "Gilbert & Sullivan, \"Modern Major-General\"",
+   "sim": 0.111,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV11",
+   "block": 5,
+   "label": "Belle & Sebastian, \"Fox in the Snow\"",
+   "sim": 0.026,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV11",
+   "block": 9,
+   "label": "The Corries, \"The Bricklayer's Song\"",
+   "sim": 0.157,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV11",
+   "block": 11,
+   "label": "Mum, \"Green Grass of Tunnel\"",
+   "sim": 0.035,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV12",
+   "block": 2,
+   "label": null,
+   "sim": 0.464,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "AMV12",
+   "block": 3,
+   "label": null,
+   "sim": 0.665,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "AMV13",
+   "block": 5,
+   "label": null,
+   "sim": 0.539,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "AMV14",
+   "block": 2,
+   "label": null,
+   "sim": 0.164,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV14",
+   "block": 3,
+   "label": "Feist, \"Tout Doucement\"",
+   "sim": 0.011,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV14",
+   "block": 5,
+   "label": null,
+   "sim": 0.075,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV15",
+   "block": 0,
+   "label": "Kenny Baker, \"Wait & See\"",
+   "sim": -0.0,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV15",
+   "block": 2,
+   "label": "Lisa Germano, \"Too Much Space\"",
+   "sim": -0.025,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV15",
+   "block": 5,
+   "label": "David Byrne, \"The Other Side of Life\"",
+   "sim": 0.126,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV16",
+   "block": 4,
+   "label": "Francis Lai, \"Ninna Nonna\"",
+   "sim": 0.079,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV16",
+   "block": 5,
+   "label": "Richard Thompson, \"Remember O Thou Man\"",
+   "sim": 0.14,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV16",
+   "block": 7,
+   "label": "Beck, \"Nobody's Fault But My Own\"",
+   "sim": 0.148,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV17",
+   "block": 0,
+   "label": "Joanna Newsom, \"Emily\"",
+   "sim": 0.017,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV17",
+   "block": 4,
+   "label": "Sinead O'Connor, \"Thank You for Hearing Me\"",
+   "sim": 0.055,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV18",
+   "block": 2,
+   "label": "My Brightest Diamond, \"Disappear\"",
+   "sim": 0.022,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV18",
+   "block": 3,
+   "label": null,
+   "sim": 0.046,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV19",
+   "block": 0,
+   "label": "Danny Kaye, \"Accentuate the Positive\"",
+   "sim": 0.179,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV19",
+   "block": 3,
+   "label": "Eddie Cantor, \"Laff It Off!\"",
+   "sim": 0.177,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV20",
+   "block": 0,
+   "label": "Edith Piaf, \"Hymn to Love\"",
+   "sim": 0.059,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV20",
+   "block": 1,
+   "label": null,
+   "sim": 0.031,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV20",
+   "block": 3,
+   "label": "Edith Piaf, \"Hymn to Love\"",
+   "sim": 0.022,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV20",
+   "block": 4,
+   "label": "Radiohead, \"How to Disappear Completely\"",
+   "sim": -0.029,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV21",
+   "block": 0,
+   "label": "Sherwin Sleeves, \"Grave Versions\"",
+   "sim": 0.427,
+   "known": true,
+   "sherwin": true
+  },
+  {
+   "ep": "AMV21",
+   "block": 7,
+   "label": "Big Black, \"Kerosene\"",
+   "sim": 0.122,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV22",
+   "block": 0,
+   "label": "The Ink Spots, \"Someone's Rocking My Dreamboat\"",
+   "sim": 0.229,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV22",
+   "block": 2,
+   "label": "The Raconteurs, \"Intimate Secretary\"",
+   "sim": 0.11,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV22",
+   "block": 3,
+   "label": "Rammstein, \"Rosenrot\"",
+   "sim": 0.081,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "AMV22",
+   "block": 4,
+   "label": "Sleeves, \"Lullaby for Liechtenstein\"",
+   "sim": 0.571,
+   "known": true,
+   "sherwin": true
+  },
+  {
+   "ep": "AMV22",
+   "block": 5,
+   "label": "The Pixies, \"Where Is My Mind?\"",
+   "sim": 0.037,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_1",
+   "block": 1,
+   "label": null,
+   "sim": 0.055,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_1",
+   "block": 7,
+   "label": null,
+   "sim": 0.079,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_1",
+   "block": 8,
+   "label": null,
+   "sim": 0.133,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_1",
+   "block": 10,
+   "label": null,
+   "sim": 0.094,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_2",
+   "block": 1,
+   "label": null,
+   "sim": 0.571,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_2",
+   "block": 2,
+   "label": null,
+   "sim": 0.02,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_2",
+   "block": 3,
+   "label": null,
+   "sim": 0.036,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_2",
+   "block": 4,
+   "label": null,
+   "sim": 0.194,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_2",
+   "block": 5,
+   "label": null,
+   "sim": 0.078,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_2",
+   "block": 8,
+   "label": null,
+   "sim": 0.074,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_25",
+   "block": 0,
+   "label": null,
+   "sim": 0.21,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_25",
+   "block": 1,
+   "label": null,
+   "sim": 0.14,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_25",
+   "block": 2,
+   "label": null,
+   "sim": 0.604,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_25",
+   "block": 3,
+   "label": null,
+   "sim": 0.069,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_25",
+   "block": 5,
+   "label": null,
+   "sim": 0.19,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_26",
+   "block": 0,
+   "label": null,
+   "sim": 0.187,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_26",
+   "block": 3,
+   "label": null,
+   "sim": -0.026,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_26",
+   "block": 8,
+   "label": null,
+   "sim": 0.187,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_26",
+   "block": 9,
+   "label": null,
+   "sim": -0.022,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_27",
+   "block": 0,
+   "label": null,
+   "sim": 0.023,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_27",
+   "block": 5,
+   "label": null,
+   "sim": 0.092,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_27",
+   "block": 6,
+   "label": null,
+   "sim": 0.158,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_27",
+   "block": 8,
+   "label": null,
+   "sim": 0.059,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_27",
+   "block": 9,
+   "label": null,
+   "sim": 0.133,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_27",
+   "block": 10,
+   "label": null,
+   "sim": -0.02,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_28",
+   "block": 0,
+   "label": null,
+   "sim": 0.137,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_28",
+   "block": 3,
+   "label": null,
+   "sim": 0.648,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_28",
+   "block": 4,
+   "label": null,
+   "sim": 0.032,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_28",
+   "block": 5,
+   "label": null,
+   "sim": 0.108,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_29",
+   "block": 0,
+   "label": null,
+   "sim": 0.07,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_29",
+   "block": 1,
+   "label": null,
+   "sim": 0.097,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_29",
+   "block": 2,
+   "label": null,
+   "sim": 0.285,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_29",
+   "block": 3,
+   "label": null,
+   "sim": 0.076,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_29",
+   "block": 4,
+   "label": null,
+   "sim": 0.155,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_29",
+   "block": 5,
+   "label": null,
+   "sim": 0.154,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_3",
+   "block": 1,
+   "label": null,
+   "sim": 0.713,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_3",
+   "block": 2,
+   "label": null,
+   "sim": 0.531,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_3",
+   "block": 3,
+   "label": null,
+   "sim": 0.575,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_30",
+   "block": 0,
+   "label": null,
+   "sim": 0.608,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_30",
+   "block": 2,
+   "label": null,
+   "sim": 0.66,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_30",
+   "block": 3,
+   "label": null,
+   "sim": 0.655,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_30",
+   "block": 4,
+   "label": null,
+   "sim": 0.62,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_30",
+   "block": 5,
+   "label": null,
+   "sim": 0.588,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_30",
+   "block": 6,
+   "label": null,
+   "sim": 0.728,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_31",
+   "block": 2,
+   "label": null,
+   "sim": 0.049,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_31",
+   "block": 6,
+   "label": null,
+   "sim": 0.008,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_31",
+   "block": 7,
+   "label": null,
+   "sim": 0.308,
+   "known": null,
+   "sherwin": true,
+   "why": "same song as AMV 34 ('we close our eyes'), which credits Sherwin Sleeves"
+  },
+  {
+   "ep": "amv_32",
+   "block": 0,
+   "label": "James Cagney, \"Yankee Doodle Dandy\"",
+   "sim": 0.093,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_32",
+   "block": 2,
+   "label": null,
+   "sim": 0.012,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_32",
+   "block": 4,
+   "label": null,
+   "sim": 0.166,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_32",
+   "block": 6,
+   "label": null,
+   "sim": 0.033,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_32",
+   "block": 9,
+   "label": null,
+   "sim": 0.085,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_32",
+   "block": 11,
+   "label": null,
+   "sim": 0.123,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_32",
+   "block": 13,
+   "label": null,
+   "sim": 0.032,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_33",
+   "block": 0,
+   "label": null,
+   "sim": 0.624,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_33",
+   "block": 1,
+   "label": null,
+   "sim": 0.574,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_33",
+   "block": 5,
+   "label": null,
+   "sim": -0.012,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_33",
+   "block": 8,
+   "label": null,
+   "sim": 0.102,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_33",
+   "block": 12,
+   "label": null,
+   "sim": 0.045,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_33",
+   "block": 16,
+   "label": null,
+   "sim": 0.803,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_34",
+   "block": 0,
+   "label": null,
+   "sim": 0.62,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_34",
+   "block": 1,
+   "label": null,
+   "sim": 0.568,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_34",
+   "block": 2,
+   "label": "The Ink Spots, \"My Echo, My Shadow and Me\"",
+   "sim": 0.021,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_34",
+   "block": 3,
+   "label": null,
+   "sim": 0.107,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_34",
+   "block": 4,
+   "label": null,
+   "sim": 0.02,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_34",
+   "block": 6,
+   "label": "David Byrne, \"Glass, Concrete & Stone\"",
+   "sim": 0.118,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_34",
+   "block": 11,
+   "label": null,
+   "sim": 0.302,
+   "known": null,
+   "sherwin": true,
+   "why": "AMV 34 credits Sherwin Sleeves; same song as AMV 31"
+  },
+  {
+   "ep": "amv_34",
+   "block": 13,
+   "label": "Elizabeth Cotten, \"Freight Train\"",
+   "sim": -0.016,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_35",
+   "block": 4,
+   "label": null,
+   "sim": 0.111,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_35",
+   "block": 5,
+   "label": null,
+   "sim": 0.128,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_35",
+   "block": 7,
+   "label": null,
+   "sim": 0.818,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_36",
+   "block": 0,
+   "label": null,
+   "sim": 0.739,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_36",
+   "block": 2,
+   "label": null,
+   "sim": 0.095,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_36",
+   "block": 4,
+   "label": null,
+   "sim": 0.113,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_36",
+   "block": 6,
+   "label": null,
+   "sim": 0.111,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_36",
+   "block": 8,
+   "label": null,
+   "sim": 0.207,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_37",
+   "block": 0,
+   "label": null,
+   "sim": 0.693,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_37",
+   "block": 1,
+   "label": null,
+   "sim": 0.034,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_37",
+   "block": 2,
+   "label": null,
+   "sim": -0.013,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_37",
+   "block": 3,
+   "label": null,
+   "sim": 0.062,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_37",
+   "block": 4,
+   "label": null,
+   "sim": 0.012,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_37",
+   "block": 6,
+   "label": null,
+   "sim": -0.007,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_4",
+   "block": 3,
+   "label": null,
+   "sim": 0.592,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_4",
+   "block": 4,
+   "label": null,
+   "sim": 0.535,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_40",
+   "block": 2,
+   "label": null,
+   "sim": 0.687,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_40",
+   "block": 4,
+   "label": null,
+   "sim": 0.692,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_41",
+   "block": 2,
+   "label": null,
+   "sim": 0.683,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_41",
+   "block": 3,
+   "label": null,
+   "sim": 0.682,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_41",
+   "block": 4,
+   "label": null,
+   "sim": 0.534,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_42",
+   "block": 2,
+   "label": null,
+   "sim": 0.506,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_42",
+   "block": 7,
+   "label": null,
+   "sim": 0.625,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_42",
+   "block": 9,
+   "label": null,
+   "sim": 0.346,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_43",
+   "block": 2,
+   "label": null,
+   "sim": 0.47,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_43",
+   "block": 3,
+   "label": null,
+   "sim": 0.461,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_43",
+   "block": 5,
+   "label": null,
+   "sim": 0.597,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_44",
+   "block": 2,
+   "label": null,
+   "sim": 0.237,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_44",
+   "block": 3,
+   "label": null,
+   "sim": 0.502,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_44",
+   "block": 5,
+   "label": null,
+   "sim": 0.738,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_44",
+   "block": 7,
+   "label": null,
+   "sim": 0.612,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_45",
+   "block": 3,
+   "label": null,
+   "sim": 0.346,
+   "known": null,
+   "sherwin": true,
+   "why": "lyrics match Sean's 'Holy Daydream'"
+  },
+  {
+   "ep": "amv_45",
+   "block": 8,
+   "label": null,
+   "sim": 0.255,
+   "known": null,
+   "sherwin": true,
+   "why": "Captain Atomic's song 'Rocketing the Void'; AMV 45 credits Sherwin Sleeves"
+  },
+  {
+   "ep": "amv_45",
+   "block": 13,
+   "label": null,
+   "sim": 0.135,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_45",
+   "block": 15,
+   "label": null,
+   "sim": 0.586,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_45",
+   "block": 17,
+   "label": null,
+   "sim": 0.462,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_46",
+   "block": 3,
+   "label": null,
+   "sim": 0.503,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_46",
+   "block": 4,
+   "label": null,
+   "sim": 0.642,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_47",
+   "block": 2,
+   "label": null,
+   "sim": 0.614,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_47",
+   "block": 3,
+   "label": null,
+   "sim": 0.66,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_47",
+   "block": 4,
+   "label": "music",
+   "sim": 0.512,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_48",
+   "block": 1,
+   "label": null,
+   "sim": -0.058,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_48",
+   "block": 2,
+   "label": null,
+   "sim": -0.043,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_48",
+   "block": 3,
+   "label": null,
+   "sim": 0.605,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_49",
+   "block": 0,
+   "label": null,
+   "sim": 0.631,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_49",
+   "block": 1,
+   "label": null,
+   "sim": 0.628,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_49",
+   "block": 3,
+   "label": null,
+   "sim": 0.406,
+   "known": null,
+   "sherwin": true,
+   "why": "AMV 49 credits Sherwin Sleeves and Roy Harter (Little Round Faces)"
+  },
+  {
+   "ep": "amv_49",
+   "block": 5,
+   "label": null,
+   "sim": 0.593,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_49",
+   "block": 7,
+   "label": null,
+   "sim": 0.459,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_49",
+   "block": 9,
+   "label": null,
+   "sim": 0.479,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_49",
+   "block": 11,
+   "label": null,
+   "sim": 0.484,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_49",
+   "block": 12,
+   "label": null,
+   "sim": 0.483,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_5",
+   "block": 0,
+   "label": null,
+   "sim": 0.016,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_50",
+   "block": 1,
+   "label": null,
+   "sim": 0.463,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_50",
+   "block": 2,
+   "label": null,
+   "sim": 0.577,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_50",
+   "block": 3,
+   "label": null,
+   "sim": 0.645,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_50",
+   "block": 4,
+   "label": null,
+   "sim": 0.408,
+   "known": null,
+   "sherwin": true,
+   "why": "lyrics match Sean's 'I Am the Ocean'"
+  },
+  {
+   "ep": "amv_51",
+   "block": 2,
+   "label": null,
+   "sim": 0.652,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_51",
+   "block": 3,
+   "label": null,
+   "sim": 0.314,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_51",
+   "block": 4,
+   "label": null,
+   "sim": 0.512,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_51",
+   "block": 5,
+   "label": null,
+   "sim": 0.742,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_52",
+   "block": 1,
+   "label": null,
+   "sim": 0.698,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_53",
+   "block": 2,
+   "label": null,
+   "sim": 0.451,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_53",
+   "block": 4,
+   "label": null,
+   "sim": 0.626,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_54",
+   "block": 0,
+   "label": null,
+   "sim": 0.642,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_54",
+   "block": 1,
+   "label": null,
+   "sim": 0.659,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_54",
+   "block": 2,
+   "label": null,
+   "sim": 0.301,
+   "known": null,
+   "sherwin": true,
+   "why": "lyrics match Sean's 'Run Jane Run'; AMV 54 credits Sherwin Sleeves"
+  },
+  {
+   "ep": "amv_57",
+   "block": 0,
+   "label": null,
+   "sim": 0.34,
+   "known": null,
+   "sherwin": false,
+   "why": "the Keds shoe jingle, a vintage advert"
+  },
+  {
+   "ep": "amv_57",
+   "block": 3,
+   "label": null,
+   "sim": 0.607,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_57",
+   "block": 4,
+   "label": null,
+   "sim": 0.544,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_57",
+   "block": 5,
+   "label": null,
+   "sim": 0.596,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_58",
+   "block": 2,
+   "label": null,
+   "sim": 0.551,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_58",
+   "block": 4,
+   "label": null,
+   "sim": 0.506,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_58",
+   "block": 6,
+   "label": null,
+   "sim": 0.598,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_58",
+   "block": 7,
+   "label": null,
+   "sim": 0.367,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_59",
+   "block": 1,
+   "label": null,
+   "sim": 0.808,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_6",
+   "block": 0,
+   "label": "Pete Seeger, \"Little Boxes\"",
+   "sim": 0.086,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_6",
+   "block": 2,
+   "label": null,
+   "sim": 0.193,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_6",
+   "block": 3,
+   "label": null,
+   "sim": 0.109,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_7",
+   "block": 6,
+   "label": null,
+   "sim": 0.682,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_7",
+   "block": 7,
+   "label": null,
+   "sim": 0.464,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_7",
+   "block": 8,
+   "label": null,
+   "sim": 0.677,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_8",
+   "block": 0,
+   "label": "The Dubliners, \"Seven Drunken Nights\"",
+   "sim": 0.137,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_8",
+   "block": 2,
+   "label": "Soul Coughing",
+   "sim": 0.192,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_8",
+   "block": 7,
+   "label": null,
+   "sim": -0.037,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_captainatomic",
+   "block": 2,
+   "label": null,
+   "sim": 0.226,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_captainatomic",
+   "block": 6,
+   "label": null,
+   "sim": 0.287,
+   "known": null,
+   "sherwin": false,
+   "why": "the Old Spice jingle, a vintage advert"
+  },
+  {
+   "ep": "amv_captainatomic",
+   "block": 8,
+   "label": "unclear",
+   "sim": 0.008,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_oldnumber12",
+   "block": 22,
+   "label": null,
+   "sim": 0.53,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_oldnumber7",
+   "block": 0,
+   "label": "The Folk Implosion, \"Natural One\"",
+   "sim": 0.052,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_oldnumber7",
+   "block": 2,
+   "label": "Lou Barlow, \"Pearl\" (rough cut)",
+   "sim": 0.152,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_oldnumber7",
+   "block": 6,
+   "label": null,
+   "sim": 0.102,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_oldnumber7",
+   "block": 11,
+   "label": "Harry Nilsson, \"Best Friend\"",
+   "sim": 0.1,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_oldnumber7",
+   "block": 12,
+   "label": "Dr. Know",
+   "sim": 0.049,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_oldnumber7",
+   "block": 14,
+   "label": "Fez Paul, \"Ocean Dance\"",
+   "sim": 0.023,
+   "known": false,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_oldnumber8",
+   "block": 4,
+   "label": "Sherwin, song for David",
+   "sim": 0.625,
+   "known": true,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_oldnumber8",
+   "block": 5,
+   "label": null,
+   "sim": 0.5,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_oldnumber8",
+   "block": 7,
+   "label": "Sherwin, song for the Blowhard",
+   "sim": 0.677,
+   "known": true,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_oldnumber9",
+   "block": 4,
+   "label": "Sherwin, \"the Arctic song\"",
+   "sim": 0.698,
+   "known": true,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_thebellwetherdispatch3",
+   "block": 6,
+   "label": null,
+   "sim": 0.547,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_thebellwetherdispatch3",
+   "block": 7,
+   "label": null,
+   "sim": 0.554,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_thebellwetherdispatch4",
+   "block": 0,
+   "label": null,
+   "sim": 0.169,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_thebellwetherdispatch5",
+   "block": 0,
+   "label": null,
+   "sim": 0.089,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_thebellwetherdispatch5",
+   "block": 5,
+   "label": null,
+   "sim": 0.563,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_thebellwetherdispatch6",
+   "block": 0,
+   "label": null,
+   "sim": -0.074,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_thebellwetherdispatch7",
+   "block": 0,
+   "label": null,
+   "sim": 0.007,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_thefingerprintsofthefallendown1montminny",
+   "block": 1,
+   "label": null,
+   "sim": 0.519,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 0,
+   "label": null,
+   "sim": 0.136,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 1,
+   "label": null,
+   "sim": 0.595,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 3,
+   "label": null,
+   "sim": 0.638,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 5,
+   "label": null,
+   "sim": 0.584,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 6,
+   "label": null,
+   "sim": 0.596,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 7,
+   "label": null,
+   "sim": 0.671,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 11,
+   "label": null,
+   "sim": 0.627,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 25,
+   "label": null,
+   "sim": 0.722,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 31,
+   "label": null,
+   "sim": 0.831,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 33,
+   "label": null,
+   "sim": 0.208,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 34,
+   "label": null,
+   "sim": 0.247,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 35,
+   "label": null,
+   "sim": 0.18,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 36,
+   "label": null,
+   "sim": 0.165,
+   "known": null,
+   "sherwin": false
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 38,
+   "label": null,
+   "sim": 0.762,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 39,
+   "label": null,
+   "sim": 0.604,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 42,
+   "label": null,
+   "sim": 0.633,
+   "known": null,
+   "sherwin": true
+  },
+  {
+   "ep": "amv_whisperpraymakeroomlive",
+   "block": 44,
+   "label": null,
+   "sim": 0.667,
+   "known": null,
+   "sherwin": true
+  }
+ ]
+}

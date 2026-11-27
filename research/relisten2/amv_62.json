@@ -1,0 +1,57 @@
+[
+ {
+  "line": 313,
+  "time": "26:41",
+  "text": "An old black [unclear] fan spins out streamers from atop an antique Coca-Cola machine.",
+  "prev": "The store is neat as a pin, as quaint as a wooden button.",
+  "next": "Dewy glass bottles inside.",
+  "candidates": [
+   ""
+  ],
+  "heard": "An old black reporter fan spins out streamers from atop an antique Coca-Cola machine. Dewy glass bottles inside. side. I might grab one of those just for the novelty of using the old gadget. I seem to remember you had to yank the bottles pretty hard to snap them from their sleeve."
+ },
+ {
+  "line": 545,
+  "time": "45:08",
+  "text": "[unclear], a long and difficult hike.",
+  "prev": "And why? If he used the getaway house, wouldn't he just take the strange train to and from?",
+  "next": "Maybe he kept a car in the meadow and drove it into town.",
+  "candidates": [
+   null
+  ],
+  "heard": "Why choose a long and difficult hike? Maybe he kept a car in the meadow and drove it into town, but why when he had that train? It occurs to me then that maybe he made the trail, but maybe he made it for me."
+ },
+ {
+  "line": 606,
+  "time": "51:53",
+  "text": "There's a [unclear] of leaves pushing through the slots and an earthen pail to catch the drops, he said.",
+  "prev": "As he played the game and named the things he saw in the fancy way that made the game fun and his eyes roved around the cellar, I looked to find them too.",
+  "next": "There are small close closets against the wall like small old boats going to sea.",
+  "candidates": [
+   "mail"
+  ],
+  "heard": "As he played the game and named the things he saw in the fancy way that made the game fun and his eyes roved around the cellar, I looked to find them too. There's a mail of leaves pushing through the slots and an earthen pail to catch the drops, he said. There are small closed closets against the wall like small old boats going to sea. I believe he knew what he was saying and doing, and knew it wasn't right to go into someone's house in the middle of the night."
+ },
+ {
+  "line": 646,
+  "time": "57:41",
+  "text": "as the [unclear] and the cabin and the rocks and trees were still making their way toward me and me toward all of them.",
+  "prev": "I hadn't heard these sounds before, and it was like my senses had been slowly rousing,",
+  "next": "I unclipped the belt of my rucksack and let it fall to the floor.",
+  "candidates": [
+   ""
+  ],
+  "heard": "as though the grotto and the cabin and the rocks and trees were still making their way toward me and me toward all of them. I unclip the belt of my rucksack and let it fall to the floor. I gather the black bag and the shovel, touch my pockets to confirm the shapes of the wallet, watch and ring, touch the other pocket to feel the sleeve of"
+ },
+ {
+  "line": 708,
+  "time": "63:58",
+  "text": "before he went away and left behind his [unclear], like a tired wind in an old hole,",
+  "prev": "the way the whispers of the man who lived here once had reached across it,",
+  "next": "but he left in the hole when he left.",
+  "candidates": [
+   "lack"
+  ],
+  "heard": "before he went away and left behind his lack like a tired wind in an old hole which he left in the hole when he left. Alice tucked the wallet in beside me, and slipped a ring upon my finger, and strapped the watch around my wrist, where I could hear it tick."
+ }
+]

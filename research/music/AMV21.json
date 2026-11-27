@@ -1,0 +1,106 @@
+[
+ {
+  "narration_end": 16.84,
+  "lyrics_start": 30.0,
+  "lyrics_end": 58.0,
+  "narration_resume": null,
+  "sung": true,
+  "label": "Sherwin Sleeves, \"Grave Versions\"",
+  "gap_db": -14.7,
+  "script_times": [
+   0,
+   141
+  ]
+ },
+ {
+  "narration_end": 156.82,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 157.3,
+  "sung": false,
+  "label": null,
+  "gap_db": -20.9,
+  "script_times": [
+   141,
+   157
+  ]
+ },
+ {
+  "narration_end": 616.62,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -8.9,
+  "script_times": [
+   613,
+   733
+  ]
+ },
+ {
+  "narration_end": 761.9,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 762.36,
+  "sung": false,
+  "label": null,
+  "gap_db": -18.6,
+  "script_times": [
+   733,
+   762
+  ]
+ },
+ {
+  "narration_end": 1133.1,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -15.8,
+  "script_times": [
+   1124,
+   1198
+  ]
+ },
+ {
+  "narration_end": 1214.82,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 1215.52,
+  "sung": false,
+  "label": null,
+  "gap_db": -19.9,
+  "script_times": [
+   1198,
+   1215
+  ]
+ },
+ {
+  "narration_end": 1807.82,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -13.3,
+  "script_times": [
+   1800,
+   1844
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": 1864.0,
+  "lyrics_end": 1972.14,
+  "narration_resume": 2151.86,
+  "sung": true,
+  "label": "Big Black, \"Kerosene\"",
+  "gap_db": -13.1,
+  "script_times": [
+   1844,
+   2147
+  ]
+ }
+]

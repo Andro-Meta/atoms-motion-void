@@ -1,0 +1,19 @@
+[
+ {
+  "kind": "unclear",
+  "start": 689,
+  "end": 701,
+  "line": 116,
+  "old": "It was not the momentous event as Barrel-Bain was trying to make out with his long [unclear].",
+  "prev": "I was firm in my belief that it was a casual encounter.",
+  "next": "Finally, he raised his gloved hand and began to pat at the window pane.",
+  "heard": [
+   {
+    "start": 689.0,
+    "end": 701.0,
+    "text": "Finally, he raised his gloved hand and began to talk.",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

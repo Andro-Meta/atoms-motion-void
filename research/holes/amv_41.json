@@ -1,0 +1,22 @@
+[
+ {
+  "line": 306,
+  "time": "33:42",
+  "next_time": "34:12",
+  "text": "home at last.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "vocal_share": 0.4,
+  "between": null,
+  "heard": "home at last. Thank you.",
+  "segments": [
+   [
+    "33:39",
+    "home at last."
+   ],
+   [
+    "34:18",
+    "Thank you."
+   ]
+  ]
+ }
+]

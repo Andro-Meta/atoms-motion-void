@@ -1,0 +1,86 @@
+[
+ {
+  "line": 44,
+  "time": "06:01",
+  "next_time": "06:20",
+  "text": "actions I call these, which I am loathe and yet herewith confess.",
+  "next": "I am an inveterate clone, a natural mimic. I thought that I'd put such reproductions behind",
+  "vocal_share": 0.83,
+  "between": "",
+  "heard": "actions, I call these, which I am loath and yet herewith confess. I am an inveterate clone, a natural mimic. I thought that I'd put such reproductions behind me.",
+  "segments": [
+   [
+    "05:58",
+    "actions, I call these, which I am loath and yet herewith confess."
+   ],
+   [
+    "06:20",
+    "I am an inveterate clone, a natural mimic."
+   ],
+   [
+    "06:24",
+    "I thought that I'd put such reproductions behind me."
+   ]
+  ]
+ },
+ {
+  "line": 190,
+  "time": "15:59",
+  "next_time": "16:13",
+  "text": "[unclear]",
+  "next": "The Moxley Boxes are somehow so generalized",
+  "vocal_share": 0.81,
+  "between": null,
+  "heard": "that there's not any one thing anyone could ever really point to and say, there, there",
+  "segments": [
+   [
+    "16:10",
+    "that there's not any one thing anyone could ever really point to and say, there, there"
+   ]
+  ]
+ },
+ {
+  "line": 368,
+  "time": "25:44",
+  "next_time": "26:01",
+  "text": "I desperately would prefer to say that I participated",
+  "next": "in this frenzy to expose the fraud.",
+  "vocal_share": 0.52,
+  "between": "",
+  "heard": "You almost heard called the we of the tree broke the stick of the bird. I desperately would prefer to say that I participated in this frenzy to expose the fraud, but I was the first fool at the fair.",
+  "segments": [
+   [
+    "25:41",
+    "You almost heard called the we of the tree broke the stick of the bird."
+   ],
+   [
+    "25:57",
+    "I desperately would prefer to say that I participated in this frenzy to expose the fraud, but I was the first fool at the fair."
+   ]
+  ]
+ },
+ {
+  "line": 533,
+  "time": "35:37",
+  "next_time": "36:02",
+  "text": "A cold day, freshly falling snow.",
+  "next": "I came swiftly along the frosted train tracks, just in time to see Moxley, creeping out his",
+  "vocal_share": 0.29,
+  "between": "",
+  "heard": "A cold day, freshly falling snow. I came swiftly along the frosted train tracks, just in time to see Moxley creeping out his front door.",
+  "segments": [
+   [
+    "35:57",
+    "A cold day, freshly falling snow."
+   ],
+   [
+    "36:01",
+    "I came swiftly along the frosted train tracks, just in time to see Moxley creeping out his"
+   ],
+   [
+    "36:09",
+    "front door."
+   ]
+  ]
+ }
+]

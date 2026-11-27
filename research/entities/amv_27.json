@@ -1,0 +1,23 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": [], "times": ["01:41", "09:50", "29:01", "37:30"], "note": "Narrator; follows a power cord to Minishing Lake and is taken by the moonshiner for a spirit guide summoned by her fire"},
+ {"name": "the Moonshiner of Minishing Lake", "type": "character", "aka": ["the woman", "the lady moonshiner"], "times": ["09:26", "12:26", "13:46", "15:41", "33:58"], "note": "Unnamed woman in her fifties living on a peninsula of the lake under many vows, including no names; burned a spirit fire to summon help against her urge to kill Dill and Anna"},
+ {"name": "Dill", "type": "character", "aka": [], "times": ["14:13", "15:41", "24:13", "37:21"], "note": "The moonshiner's brother, whose lottery number won; he and Anna left with the money and live in a glass house"},
+ {"name": "Anna", "type": "character", "aka": [], "times": ["14:17", "24:13", "37:21"], "note": "The moonshiner's former best friend, now Dill's partner"},
+ {"name": "Minishing Lake", "type": "place", "aka": ["the M-shaped lake"], "times": ["02:15", "02:58", "05:36", "07:53"], "note": "Unfindable M-shaped lake on the old map at the northern edge of Lemon, half a mile in from the Turnpike"},
+ {"name": "Lemon", "type": "place", "aka": [], "times": ["01:41", "02:22"], "note": "Town shown on the old map in Sherwin's bathroom, with seven lakes"},
+ {"name": "the old map of Lemon", "type": "thing", "aka": [], "times": ["01:41", "03:06"], "note": "Crumbling map pinned to Sherwin's bathroom wall, there when he moved in"},
+ {"name": "Sherwin's cabin", "type": "place", "aka": [], "times": ["01:41"], "note": "Where the map hangs in the bathroom"},
+ {"name": "the Turnpike", "type": "place", "aka": [], "times": ["02:22"], "note": "Largely disused road threading north to Canada"},
+ {"name": "Canada", "type": "place", "aka": [], "times": ["02:29"], "note": "Where the Turnpike leads"},
+ {"name": "the abandoned trailer", "type": "place", "aka": ["the trailer"], "times": ["03:36", "04:02", "05:21", "14:26", "23:48"], "note": "Mould-spattered trailer home whose live outlet powers the extension cord running to the lake; where the moonshiner once lived with Dill and Anna"},
+ {"name": "the black extension cord", "type": "thing", "aka": [], "times": ["03:33", "05:02", "06:06"], "note": "Hose-like cord across the road that Sherwin follows through the woods to the lake"},
+ {"name": "Signalling for Guidance: A Guide to the Wise Use of Spirit Fire", "type": "work", "aka": ["Signalling for Guidance"], "times": ["09:05", "09:07"], "note": "Dilapidated twine-bound book left on the log beside the fire"},
+ {"name": "spirit fire", "type": "concept", "aka": ["fire spirit"], "times": ["09:10", "15:17", "18:46"], "note": "Ritual fire of things that feel like oneself, built where one feels weak, to summon a spirit guide; the moonshiner's uses pine branches and blue jay feathers"},
+ {"name": "the moonshiner's cabin", "type": "place", "aka": ["the log home"], "times": ["08:24", "10:20", "16:37"], "note": "Small brown log home at the tip of the peninsula with a canoe and dock, and a soundless television in the window"},
+ {"name": "the blue jay", "type": "character", "aka": [], "times": ["18:14", "18:48", "32:55", "36:48"], "note": "The moonshiner's bird spirit; lands on Sherwin's pointing finger, leads them to Dill and Anna's home and turns briefly into a knife"},
+ {"name": "the bear", "type": "character", "aka": [], "times": ["31:23", "31:29", "35:43", "37:16"], "note": "Bear that appears at the fire and leads the procession through the woods; unseen by the moonshiner at first"},
+ {"name": "the deer", "type": "character", "aka": [], "times": ["19:04"], "note": "An earlier spirit messenger that showed the moonshiner no fear"},
+ {"name": "the lotto", "type": "event", "aka": ["the lottery"], "times": ["15:41", "25:01"], "note": "Dill's number won; the moonshiner says she placed and picked up the ticket"},
+ {"name": "the glass house", "type": "place", "aka": [], "times": ["35:47", "36:08"], "note": "Estate of exotic trees and fountains where Dill and Anna watch the same baseball game on a large television"},
+ {"name": "vow of poverty", "type": "concept", "aka": ["the vows"], "times": ["12:26", "13:46", "15:45"], "note": "First of the moonshiner's long list of vows, taken when Dill won the lotto"}
+]

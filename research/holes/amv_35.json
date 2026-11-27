@@ -1,0 +1,34 @@
+[
+ {
+  "line": 11,
+  "time": "00:47",
+  "next_time": "02:25",
+  "text": "Without enemies for that matter, a fragmentary being, hardly alive to begin with, he swung",
+  "next": "My name is Sherwin Sleeves, and I live a little north of here, in the town of Lemon.",
+  "vocal_share": 0.24,
+  "between": "the bronze beam of his flashlight over the dark, grey orchards, her famous white building. Amen. You're listening to Atoms, Motion, and the Void.",
+  "heard": "Without enemies, for that matter, a fragmentary being, hardly alive to begin with, he swung the bronze beam of his flashlight over the dark, grey orchards, her famous white building. Amen. You're listening to Atoms, Motion, and the Void. My name is Sherwin Sleeves, and I live a little north of here.",
+  "segments": [
+   [
+    "00:47",
+    "Without enemies, for that matter, a fragmentary being, hardly alive to begin with, he swung"
+   ],
+   [
+    "00:54",
+    "the bronze beam of his flashlight over the dark, grey orchards, her famous white building."
+   ],
+   [
+    "01:21",
+    "Amen."
+   ],
+   [
+    "01:49",
+    "You're listening to Atoms, Motion, and the Void."
+   ],
+   [
+    "02:27",
+    "My name is Sherwin Sleeves, and I live a little north of here."
+   ]
+  ]
+ }
+]

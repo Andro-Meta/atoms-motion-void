@@ -1,0 +1,67 @@
+[
+ {
+  "narration_end": 0.0,
+  "lyrics_start": 0.0,
+  "lyrics_end": 112.3,
+  "narration_resume": 111.34,
+  "sung": true,
+  "label": "Joanna Newsom, \"Emily\"",
+  "gap_db": -15.3,
+  "script_times": [
+   null,
+   116
+  ]
+ },
+ {
+  "narration_end": 154.68,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 155.38,
+  "sung": false,
+  "label": null,
+  "gap_db": -19.8,
+  "script_times": [
+   125,
+   153
+  ]
+ },
+ {
+  "narration_end": 707.2,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -17.5,
+  "script_times": [
+   687,
+   897
+  ]
+ },
+ {
+  "narration_end": 925.44,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 925.44,
+  "sung": false,
+  "label": null,
+  "gap_db": -18.6,
+  "script_times": [
+   897,
+   926
+  ]
+ },
+ {
+  "narration_end": 1323.78,
+  "lyrics_start": 1337.0,
+  "lyrics_end": 1540.16,
+  "narration_resume": 1867.54,
+  "sung": true,
+  "label": "Sinead O'Connor, \"Thank You for Hearing Me\"",
+  "gap_db": -18.6,
+  "script_times": [
+   1307,
+   1867
+  ]
+ }
+]

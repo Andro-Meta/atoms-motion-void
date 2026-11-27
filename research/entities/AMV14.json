@@ -1,0 +1,11 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin"], "times": ["02:05", "03:42", "09:27", "20:43", "22:16"], "note": "Narrator; agrees to trade lives with Artur Barrel-Bain and goes to live as him at Claridge House"},
+ {"name": "Artur Barrel-Bain", "type": "character", "aka": ["Barrel-Bain", "B.B."], "times": ["01:30", "04:01", "12:21", "20:24", "24:11"], "note": "Wealthy, highly esteemed playwright, about 15 years Sherwin's junior, who proposes they swap identities as in his play Mistrigial"},
+ {"name": "Mistrigial", "type": "work", "aka": [], "times": ["01:52"], "note": "Barrel-Bain's play, whose plotline involves a place-trading; Barrel-Bain offers to take over Sherwin's role in it"},
+ {"name": "The Prince and the Pauper", "type": "work", "aka": [], "times": ["01:52"], "note": "Cited as the model for Barrel-Bain's proposed exchange of places"},
+ {"name": "the Alley", "type": "place", "aka": [], "times": ["01:46", "05:26"], "note": "Where Sherwin met Barrel-Bain that night; a place he expects to come to know over the coming years"},
+ {"name": "Claridge House", "type": "place", "aka": [], "times": ["03:02", "13:07", "14:41", "15:00"], "note": "Barrel-Bain's residence at 70 Windsor Street; he lives in the tenth-floor penthouse suite, reached by a keyed elevator"},
+ {"name": "Windsor Street", "type": "place", "aka": ["70 Windsor Street"], "times": ["03:02", "13:44"], "note": "Street of Claridge House, in the priciest part of town"},
+ {"name": "the woman at Barrel-Bain's door", "type": "character", "aka": ["the groupie girl"], "times": ["15:45", "18:18", "20:09", "22:51", "24:00"], "note": "Woman found asleep by the penthouse door with flowers and a silk-wrapped wine bottle; later found slumped by the stair rails, in her early fifties"},
+ {"name": "the top-hatted doorman", "type": "character", "aka": [], "times": ["15:00"], "note": "Occupies the Claridge House sign-in desk during the day"}
+]

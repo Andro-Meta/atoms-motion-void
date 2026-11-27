@@ -1,0 +1,157 @@
+[
+ {
+  "kind": "unclear",
+  "start": 133,
+  "end": 143,
+  "line": 11,
+  "old": "There was a [unclear] breathlessness to my efforts.",
+  "prev": "left in its steel belly, a pile of blankets in case of hazard.",
+  "next": "I was anxious to depart and treated my supplies like weak recruits, as though they might prove",
+  "heard": [
+   {
+    "start": 133.0,
+    "end": 148.0,
+    "text": "I was anxious to depart and treated to a",
+    "no_speech": 0.01
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 527,
+  "end": 542,
+  "line": 91,
+  "old": "My great fear was that I would [unclear] an accidental retreat and end up once more back at the island.",
+  "prev": "bisection.",
+  "next": "But the clouds waged over me their downward battle of dust and the wind exploded all around",
+  "heard": [
+   {
+    "start": 527.0,
+    "end": 542.0,
+    "text": "But the clouds waged over me their downfall, and I was not alone.",
+    "no_speech": 0.01
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 883,
+  "end": 894,
+  "line": 148,
+  "old": "I walked over the uneven deck and leaned into the [unclear].",
+  "prev": "like touching one's toes in the cold water in advance of diving in.",
+  "next": "All was spindrift, all fogged over with the illusion of ice curling into the snow",
+  "heard": [
+   {
+    "start": 883.0,
+    "end": 883.2,
+    "text": "with solace ware-edomatron. jumped-out . I slipped into thericane coach- القbbства sacb façon Soberão comaguinha sobre ascacareca Primal ℍ emergency cunning enchirada The",
+    "no_speech": 0.0
+   },
+   {
+    "start": 883.2,
+    "end": 894.0,
+    "text": "goal was spin-driven, and a",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 923,
+  "end": 934,
+  "line": 154,
+  "old": "I slapped the [unclear] in recognition and ran back over the tipping stern",
+  "prev": "I had to move away from the rescuing tool before I recognized its existence.",
+  "next": "and burst into the wheelhouse and smiled as I saw it.",
+  "heard": [
+   {
+    "start": 923.0,
+    "end": 934.0,
+    "text": "and burst into the wheel.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 2215,
+  "end": 2250,
+  "line": 307,
+  "old": "And then, odd disturbance from somewhere. There was nothing more I felt capable of tolerating and yet a fresh terror split my spine as far below, down deep in the [unclear] well, an animal-like report, a scurry of random scratchings, and then quickly a typewriter tapping up the curling well of stairs, tat tat tat.",
+  "prev": "The relief of civilization in the expression of a grated metal floor, the human architecture, the childlike geometry of our constructions, flats and verticals, ups and downs, windows and doors.",
+  "next": "The beating charge of footsteps and the small bird-like huffing of breath. For someone was coming as quickly as they could up those terrible storybook stairs.",
+  "heard": [
+   {
+    "start": 2215.0,
+    "end": 2245.0,
+    "text": "And then, as the elevator minder efters, this mine hasps",
+    "no_speech": 0.01
+   },
+   {
+    "start": 2245.0,
+    "end": 2247.3,
+    "text": "of stairs, tat, tat, tat.",
+    "no_speech": 0.26
+   },
+   {
+    "start": 2248.2,
+    "end": 2248.9,
+    "text": "The beating",
+    "no_speech": 0.26
+   },
+   {
+    "start": 2248.9,
+    "end": 2250.0,
+    "text": "charge of",
+    "no_speech": 0.26
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 2376,
+  "end": 2427,
+  "line": 319,
+  "old": "I took one small step toward him. Hello there, I said at last.",
+  "prev": "He was weeping to himself in the bewildering circumstance of nothing left to do, the sorrow of dead ends of too smallness.",
+  "next": "I was so happy to see him again.",
+  "heard": [
+   {
+    "start": 2376.0,
+    "end": 2383.0,
+    "text": "I took one small step toward him. Hello there, I said at last.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 2406.0,
+    "end": 2427.0,
+    "text": "Thank you.",
+    "no_speech": 0.28
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 2425,
+  "end": 2481,
+  "line": 320,
+  "old": "I was so happy to see him again.",
+  "prev": "I took one small step toward him. Hello there, I said at last.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "heard": [
+   {
+    "start": 2425.0,
+    "end": 2455.0,
+    "text": "I was so happy to see him again.",
+    "no_speech": 0.06
+   },
+   {
+    "start": 2455.0,
+    "end": 2485.0,
+    "text": "Thank you.",
+    "no_speech": 0.35
+   }
+  ]
+ }
+]

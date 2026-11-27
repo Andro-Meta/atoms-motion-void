@@ -1,0 +1,160 @@
+---
+id: music
+type: topic
+name: Music in the shows
+episodes: []
+related: [sherwin-sleeves, a-z-works]
+summary: Every song heard in the shows, who made it, and where it plays.
+---
+
+Every song heard in the shows, by who made it, with the episode and minute where it plays. A minute is given where the script marks the song; otherwise the song is credited to that episode.
+
+
+## Sherwin's own songs
+
+- **Another One Here**: [[AMV 42]] 06:49; [[AMV 46]] 22:44
+- **the Arctic song**: [[amv_oldnumber9|Old Number 9]] 18:24
+- **Ask For You**: [[AMV 46]] 34:31
+- **The Christmas Skater Theme Song**: [[AMV 30]]
+- **The Fingerprints of the Fallen Down**: [[amv_thefingerprintsofthefallendown1montminny|The Fingerprints of the Fallen Down #1:  Montminny]] 02:40
+- **The Fireman's Waiting**: [[AMV 12]] 15:54
+- **From Once Upon a Time Until the End**: [[AMV 7]] 34:03
+- **The Girl in the Sack Cloth**: [[AMV 51]] 19:56; [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 46:11
+- **Grave Versions**: [[AMV 21]] 00:30
+- **Hence I Lied**: [[AMV 33]] 55:23; [[AMV 59]] 12:29; [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 60:14
+- **Holy Daydream**: [[AMV 45]]
+- **House in Eden**: [[AMV 33]] 00:38; [[AMV 34]] 00:38; [[AMV 36]] 00:30; [[AMV 37]] 00:30; [[AMV 47]] 10:42
+- **I Am the Ocean**: [[AMV 7]] 31:56; [[AMV 45]] 36:06; [[AMV 50]] 16:36
+- **I Christmas Thee**: [[AMV 30]] 10:58
+- **The Life of Riley**: [[AMV 53]]
+- **Little Round Faces**: [[AMV 49]] 01:27
+- **Little Sparrow**: [[AMV 40]]
+- **Lost & Found**: [[AMV 30]] 19:41; [[AMV 47]] 23:26; [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 75:45
+- **Lullaby for Liechtenstein**: [[AMV 22]] 28:40
+- **Moonlight of a Sin**: [[AMV 7]] 33:45
+- **On the Winning of a Wild Bed**: [[AMV 41]] 26:25
+- **Run Jane Run**: [[AMV 54]] 25:58
+- **song for the Blowhard**: [[amv_oldnumber8|Old Number 8]] 16:46
+- **song for David**: [[amv_oldnumber8|Old Number 8]] 12:27
+- **Whisper, Pray, Make Room**: [[AMV 25]] 10:37; [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 25:07
+
+## Other artists
+
+- **A Produce**, "Rhyolite": [[AMV 9]]; [[AMV 20]]
+- **Amina**, "Fjarskanistan": [[AMV 20]]
+- **Anton Karas**: [[AMV 10]]
+- **Arvo Part**, "Spiegel Im Spiegel, Fur Alina": [[AMV 24]]
+- **Azure Ray**: [[AMV 33]]
+- **Beck**, "Nobody's Fault But My Own": [[AMV 16]] 30:02
+- **Beethoven**, "String Quartet, No. 9": [[AMV 22]]
+- **Belle & Sebastian**, "Fox in the Snow": [[AMV 11]] 16:31
+- **Big Black**, "Kerosene": [[AMV 21]] 31:04
+- **Bing Crosby**: [[AMV 32]]
+- **Biosphere**
+  - "Disparu": [[AMV 19]]
+  - "Inverse": [[AMV 16]]
+  - "Rotation": [[AMV 15]]; [[AMV 32]]
+- **Breathe Owl Breathe**: [[AMV 32]]
+- **British Sea Power**: [[AMV 34]]
+- **Burial**, "Night Bus": [[AMV 24]]
+- **Carly Comando**: [[AMV 13]]
+- **Charles Mingus**, "Meditation on Inner Peace": [[AMV 15]]
+- **The Corries**, "The Bricklayer's Song": [[AMV 11]] 25:02
+- **Corrina Repp**: [[AMV 13]]; [[AMV 32]]
+- **Danny Kaye**
+  - "Accentuate the Positive": [[AMV 7]]; [[AMV 19]] 00:00
+  - "I've Got a Lovely Bunch of Cocoanuts": [[AMV 19]] 25:52
+- **David Byrne**
+  - "Glass, Concrete & Stone": [[AMV 34]] 26:03
+  - "The Other Side of Life": [[AMV 15]] 24:49; [[AMV 34]]
+- **Dianogah**: [[AMV 12]]
+- **Dick Haymes**: [[AMV 10]]
+- **Dino Pacifici**, "The Currents of Space": [[AMV 24]]
+- **Dr. Know**: [[amv_oldnumber7|Old Number 7]] 32:13
+- **Drowsy**, "Bed of Pyre and Wood": [[AMV 7]]; [[AMV 14]]
+- **The Dubliners**, "Seven Drunken Nights": [[AMV 8]] 00:00
+- **Eddie Cantor**, "Laff it Off!": [[AMV 6]]; [[AMV 12]]; [[AMV 19]] 11:25
+- **Edith Piaf**, "Hymn to Love": [[AMV 20]] 00:00, 10:09
+- **The Eels**: [[AMV 34]]
+- **Elizabeth Cotten**, "Freight Train": [[AMV 34]] 55:18
+- **Eluvium & Drowsy**: [[AMV 33]]
+- **Enya**: [[AMV 7]]
+- **Erik Satie**, "Gnossienne No. 4": [[AMV 14]]
+- **Faun Fables**: [[AMV 33]]
+- **Feist**, "Tout Doucement": [[AMV 14]] 16:39
+- **Feodor Chaliapin**: [[AMV 9]]
+- **Fez Paul**, "Ocean Dance": [[amv_oldnumber7|Old Number 7]] 38:04
+- **The Folk Implosion**, "Natural One": [[amv_oldnumber7|Old Number 7]] 00:00
+- **Francis Lai**, "Ninna Nonna": [[AMV 16]] 15:00
+- **Gilbert & Sullivan**, "Modern Major General": [[AMV 11]] 05:08
+- **Glenn Gray**: [[AMV 12]]
+- **Godspeed You Black Emperor**: [[AMV 6]]; [[AMV 7]]
+- **Grey Area**, "Amphibia": [[AMV 23]]
+- **Harold Budd**: [[AMV 46]]
+- **Harold Budd & Brian Eno**, "Still Return": [[AMV 8]]; [[AMV 17]]
+- **Harry Nilsson**, "Best Friend": [[amv_oldnumber7|Old Number 7]] 30:03
+- **Ingram Marshall**, "Fog Tropes": [[AMV 23]]
+- **The Ink Spots**
+  - "My Echo, My Shadow and Me": [[AMV 34]] 07:21
+  - "Someone's Rocking My Dreamboat": [[AMV 22]] 00:00; [[AMV 34]]
+- **James Cagney**, "Yankee Doodle Dandy": [[AMV 32]] 00:00
+- **Joan as Policewoman**: [[AMV 32]]
+- **Joanna Newsom**, "Emily": [[AMV 17]] 00:00; [[AMV 32]]
+- **Johann Johannsson**: [[AMV 34]]
+- **John Adams**, "Light Over Water": [[AMV 23]]
+- **John Cage**, "Imaginary Landscape #1": [[AMV 18]]
+- **John Williams**: [[AMV 10]]
+- **June Tabor**: [[AMV 9]]
+- **Keiji Haino**: [[AMV 9]]
+- **Kenny Baker**, "Wait & See": [[AMV 9]]; [[AMV 15]] 00:30
+- **Kraftwerk**, "Franz Schubert": [[AMV 16]]
+- **Labradford**: [[AMV 6]]
+- **Lid Emba**, "Tubby's Tabloid": [[AMV 11]]
+- **Lisa Germano**, "Too Much Space": [[AMV 15]] 10:16
+- **Low**: [[AMV 6]]
+- **Mark Kozelek & Elizabeth Cotten**: [[AMV 34]]
+- **Max Richter**: [[AMV 32]]
+- **The Mills Brothers**: [[AMV 10]]
+- **Mum**, "Green Grass of Tunnel": [[AMV 11]] 34:10
+- **My Brightest Diamond**, "Disappear": [[AMV 10]]; [[AMV 18]] 09:42
+- **Napoli 23**, "Weeping Rock": [[AMV 18]]
+- **O Yuki Conjugate**, "Dirty Roads": [[AMV 12]]; [[AMV 15]]; [[AMV 17]]
+- **Olivier Messiaen**: [[AMV 13]]
+- **Perry Como**: [[AMV 12]]
+- **Pete Seeger**, "Little Boxes": [[AMV 6]] 00:00
+- **Philip Glass**, "Pruit Igoe": [[AMV 17]]; [[AMV 33]]
+- **Philip Glass & Sigur Ros**: [[AMV 8]]
+- **Piano Magic**, "Son De Mar": [[AMV 11]]; [[AMV 21]]
+- **Pink Floyd**, "One of these Days": [[AMV 20]]
+- **Piotr Ilyich Tchaikovsky**: [[AMV 32]]
+- **The Pixies**, "Where is My Mind": [[AMV 22]] 35:43
+- **Polyphonic Spree**: [[AMV 9]]
+- **The Raconteurs**, "Intimate Secretary": [[AMV 22]] 14:27
+- **Radiohead**, "How to Disappear Completely": [[AMV 20]] 15:26; [[AMV 32]]
+- **Rammstein**
+  - "Reise Reise": [[AMV 23]]
+  - "Rosenrot": [[AMV 22]] 19:48
+- **Redwing Blackbird**: [[AMV 35]]
+- **Richard Thompson**, "Remember O Thou Man": [[AMV 16]] 21:55
+- **Robert Rich**, "Beyond Part 1": [[AMV 20]]
+- **Roy Harter**: [[AMV 46]]
+- **Sam Amidon**: [[AMV 32]]
+- **Sergey Cheremisinov**: [[AMV 55]]
+- **Sigur Ros**, "Haffsol": [[AMV 18]]
+- **Sinead O'Connor**, "Thank You for Hearing Me": [[AMV 13]]; [[AMV 17]] 22:17
+- **Skip Gorman**: [[AMV 37]]
+- **Somei Sato**, "Birds in Warped Time": [[AMV 24]]
+- **Soul Coughing**: [[AMV 8]] 13:24
+- **Stan Richardson**: [[AMV 17]]
+- **Stars of the Lid**: [[AMV 6]]; [[AMV 10]]
+- **Sufjan Stevens**: [[AMV 12]]
+- **Tim Hecker**
+  - "Harmony in Blue, Chimera": [[AMV 21]]
+  - "Stags, Aircraft, Kings": [[AMV 22]]
+- **Tom Waits**: [[AMV 6]]
+- **UNKLE**, "Never Never Land": [[AMV 18]]
+- **Velvet Underground**: [[AMV 12]]
+- **Vienna Teng**: [[AMV 7]]
+- **The Waterboys**: [[AMV 7]]
+- **William Basinski & Richard Chartier**, "Untitled 2": [[AMV 19]]
+- **Yo La Tengo**, "Everyday": [[AMV 14]]

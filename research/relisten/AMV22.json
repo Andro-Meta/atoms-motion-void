@@ -1,0 +1,19 @@
+[
+ {
+  "kind": "unclear",
+  "start": 646,
+  "end": 659,
+  "line": 118,
+  "old": "I sat at the window for a moment and watched the [unclear] falcons hovering down over some distant prey.",
+  "prev": "I had tea and scones, hot with butter and sugar.",
+  "next": "Then they swooped and disappeared in the pines to consume their breakfast.",
+  "heard": [
+   {
+    "start": 646.0,
+    "end": 659.0,
+    "text": "Then they swooped and disappeared in the pines to get to the bottom of the river.",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

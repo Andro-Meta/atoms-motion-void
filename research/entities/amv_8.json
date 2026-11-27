@@ -1,0 +1,16 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin"], "times": ["04:05", "08:01", "09:08", "28:48"], "note": "Narrator; just out of hospital, tests whether he breathes by sinking under a rock in a mountain pool; carries Winchester's hat and coat after him through the forest"},
+ {"name": "Winchester", "type": "character", "aka": ["Mr. Winchester", "the Demon of Lemon", "the Demon of Lemon of Repulsive Addition"], "times": ["06:41", "09:08", "11:55", "13:00", "26:09"], "note": "Long-haired former water witch and maker of herbal tea, Sherwin's friend from the hospital, hunted by four horsemen who think him a dark figure; can hover"},
+ {"name": "the Winchesters", "type": "organisation", "aka": [], "times": ["09:27"], "note": "Winchester's family, dowsers back through time"},
+ {"name": "Arano", "type": "character", "aka": [], "times": ["08:01", "08:31", "15:41", "16:39", "29:16"], "note": "Winchester's black mare with a grey mane, first glimpsed through the water as a dinosaur"},
+ {"name": "the four horsemen", "type": "character", "aka": ["four men on horses", "the night horsemen"], "times": ["09:08", "17:19", "24:11", "26:57", "29:10"], "note": "Four riders with hounds and rifles pursuing Winchester; they shoot at him on the promontory, then leave Sherwin alone"},
+ {"name": "Demon of Lemon", "type": "concept", "aka": ["the dark man", "Demon of Lemon of Repulsive Addition"], "times": ["11:55", "13:00"], "note": "Rumoured dark figure in Lemon whom the hunters believe Winchester to be"},
+ {"name": "Winchester's tea", "type": "thing", "aka": ["homemade tea", "the tea-bag"], "times": ["09:51", "10:05", "11:48", "17:54"], "note": "Herbal remedy smelling of mint, manure and bay leaf that treats lumbago and asthma and restores pep, but can cause its ailments if misused; Sherwin brews it to carry the hat and coat"},
+ {"name": "Winchester's hat and coat", "type": "thing", "aka": [], "times": ["14:47", "15:16", "17:34", "20:21", "28:15"], "note": "Cloth pile hat weighing thirty pounds and a heavy heaping coat Winchester leaves behind so he can hover away; together about a hundred pounds"},
+ {"name": "the promontory", "type": "place", "aka": ["the rocky promontory", "the triangular basin"], "times": ["04:09", "04:37", "26:09", "29:23"], "note": "Craggy escarpment a hundred yards west of Sherwin's cabin with a triangular rain pool where both men lie under a rock"},
+ {"name": "Marked Mountain", "type": "place", "aka": [], "times": ["05:40", "29:16"], "note": "Mountain where Sherwin's cabin stands; a trail leads up it to the promontory"},
+ {"name": "Sherwin's cabin", "type": "place", "aka": ["the cabin"], "times": ["04:13", "08:31", "26:09"], "note": "Cabin on Marked Mountain where the chase begins and ends"},
+ {"name": "Lemon", "type": "place", "aka": [], "times": ["11:55"], "note": "'Our little town', where the Demon of Lemon rumour arose"},
+ {"name": "Linney Pond", "type": "place", "aka": [], "times": ["06:41"], "note": "Place associated with Sherwin's friendship with Winchester, alongside the hospital"},
+ {"name": "the hospital", "type": "place", "aka": [], "times": ["04:05", "06:41"], "note": "Where Sherwin was just released from and met Winchester; its doctors proposed then dropped the rock-breathing test"}
+]

@@ -1,0 +1,19 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin", "Tractor Boy", "the dirty old cornmonger"], "times": ["05:21", "11:28", "13:02", "26:49"], "note": "Narrator, 79 years old; burned in a fire at 13, never married; claims he has not spent his entire life on this planet"},
+ {"name": "the meese", "type": "character", "aka": ["meese", "moose"], "times": ["01:24", "02:33", "03:32", "04:48", "05:04"], "note": "A pair of moose that charged the boy Sherwin at the sand pits and backed off after smelling the tractor tire he had urinated on"},
+ {"name": "meese", "type": "concept", "aka": [], "times": ["01:44", "01:50", "02:08"], "note": "Sherwin's insisted plural of moose, backed by his lexicographers and 'linguineers'"},
+ {"name": "the sand pits", "type": "place", "aka": ["the pits"], "times": ["02:48", "03:59"], "note": "Sherwin's boyhood 'place of worship', with mud puddles and a giant yellow industrial tractor"},
+ {"name": "the Sandpit Tractor", "type": "thing", "aka": ["the tractor", "giant yellow industrial tractor"], "times": ["03:02", "03:47", "04:28", "05:53", "05:59"], "note": "The tractor Sherwin hid behind from the meese; 'Get to the tractor!' became his motto in bad times"},
+ {"name": "Tractor Boy", "type": "concept", "aka": [], "times": ["05:21"], "note": "Sherwin's self-image as the tractor's lure, 'the whipped-out flagellate of the Sandpit Tractor'"},
+ {"name": "the White Pin", "type": "place", "aka": ["Bowl-a-mat", "Bowl-a-drome laundromat"], "times": ["08:55", "09:01"], "note": "Combination candlepin bowling alley and laundromat; slogan 'Wash your things while bowling strings'"},
+ {"name": "the disorganized face", "type": "character", "aka": ["the looney tune"], "times": ["08:55", "09:49", "10:56", "12:59"], "note": "A deranged woman at the White Pin who accuses Sherwin of watching her and calls him a dirty old cornmonger"},
+ {"name": "the woman in a housecoat", "type": "character", "aka": [], "times": ["12:43"], "note": "Bowler who rolled a ball and left a whole candy bar hanging from her mouth like a cigar"},
+ {"name": "The Adventures of Superman", "type": "work", "aka": [], "times": ["16:52", "17:36"], "note": "TV show Sherwin loved in its 1953 second season because Clark Kent, like him, was an alien"},
+ {"name": "Superman", "type": "character", "aka": ["Clark Kent"], "times": ["17:09", "17:23", "17:48"], "note": "Sherwin identifies with Clark Kent's isolation as a stranger from another planet"},
+ {"name": "The Face and the Voice", "type": "work", "aka": [], "times": ["18:09"], "note": "Superman episode Sherwin thinks of almost daily, about a villain surgically made to look like Superman"},
+ {"name": "Boulder", "type": "character", "aka": [], "times": ["18:13", "18:50"], "note": "Villain in The Face and the Voice who trains his voice with the line 'I look like Superman! Why don't I talk like Superman?'"},
+ {"name": "Boxcar Willie", "type": "real-person", "aka": [], "times": ["05:04"], "note": "Sherwin compares the meese's legs to 'Boxcar Willie legs'"},
+ {"name": "Dick Tracy", "type": "work", "aka": [], "times": ["18:30"], "note": "Boulder is 'of the old Dick Tracy school of bad guy'"},
+ {"name": "Jimmy Cagney", "type": "real-person", "aka": [], "times": ["18:35"], "note": "Boulder has 'a mouthful of Jimmy Cagney nails'"},
+ {"name": "the fire", "type": "event", "aka": ["house fire"], "times": ["26:12", "26:49"], "note": "Fire Sherwin was in at 13; accounts for his burned voice and for never marrying"}
+]

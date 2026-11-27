@@ -1,0 +1,79 @@
+{
+ "note": "Look-alikes reviewed by hand (26 Nov 2026): both spellings are right where they appear. names_check.py skips these.",
+ "pairs": [
+  [
+   "Albert",
+   "Alert"
+  ],
+  [
+   "Mighty",
+   "Might"
+  ],
+  [
+   "Walter",
+   "Water"
+  ],
+  [
+   "Neve",
+   "Never"
+  ],
+  [
+   "Alistair",
+   "Alastair"
+  ],
+  [
+   "Branson",
+   "Brandon"
+  ],
+  [
+   "Mister",
+   "Minister"
+  ],
+  [
+   "Pennbennies",
+   "Pennbenny's"
+  ],
+  [
+   "Pennbenny",
+   "Pennbennies'"
+  ],
+  [
+   "Russ Taylor",
+   "Truss Raylor"
+  ],
+  [
+   "The Two-Bit",
+   "Either Two-Bit"
+  ],
+  [
+   "The Wheatley Grassley",
+   "Stars Wheatley Grassley"
+  ],
+  [
+   "The Wheatley Grassley",
+   "Star's Wheatley Grassley"
+  ],
+  [
+   "Gary in Brooklyn",
+   "Market in Brooklyn"
+  ],
+  [
+   "Gary in Brooklyn",
+   "Gary from Brooklyn"
+  ],
+  [
+   "Main Street",
+   "Pine Street"
+  ],
+  [
+   "The Flying Yankee",
+   "LRC Flying Yankee"
+  ]
+ ],
+ "why": {
+  "Truss Raylor": "Sherwin's joke about how people mangle Russ Taylor's name (AMV 48 01:23)",
+  "Alastair": "the crow's second name, on purpose (One Fell Swoop 5-8 32:29)",
+  "Brandon": "Brandon Cruz, the actor (Old Number 7)",
+  "Pine Street": "a different street (AMV 10)"
+ }
+}

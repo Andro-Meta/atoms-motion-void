@@ -1,0 +1,121 @@
+[
+ {
+  "narration_end": 0.0,
+  "narration_resume": null,
+  "music_start": 0.0,
+  "music_end": 29,
+  "sung": true,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": "music",
+  "script_times": [
+   null,
+   30
+  ],
+  "music_db": -11.1,
+  "skip": [
+   1.0,
+   27.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 59.34,
+  "narration_resume": null,
+  "music_start": 59.34,
+  "music_end": 58,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   30,
+   59
+  ],
+  "music_db": -36.8,
+  "skip": null
+ },
+ {
+  "narration_end": 616.28,
+  "narration_resume": 744.12,
+  "music_start": 617.5,
+  "music_end": 744.12,
+  "sung": true,
+  "lyrics_start": 616.5,
+  "lyrics_end": 741.0,
+  "label": null,
+  "script_times": [
+   612,
+   744
+  ],
+  "music_db": -18.6,
+  "skip": [
+   618.5,
+   742.62
+  ],
+  "skip_check": [
+   "house",
+   "house"
+  ]
+ },
+ {
+  "narration_end": 1362.96,
+  "narration_resume": 1523.78,
+  "music_start": 1362.96,
+  "music_end": 1523.78,
+  "sung": true,
+  "lyrics_start": 1368.75,
+  "lyrics_end": 1514.0,
+  "label": null,
+  "script_times": [
+   1356,
+   1522
+  ],
+  "music_db": -16.3,
+  "skip": [
+   1363.96,
+   1522.28
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 2056.62,
+  "narration_resume": 2280.92,
+  "music_start": 2056.62,
+  "music_end": 2280.92,
+  "sung": true,
+  "lyrics_start": 2075.5,
+  "lyrics_end": 2275.75,
+  "label": "music",
+  "script_times": [
+   2052,
+   2277
+  ],
+  "music_db": -15.1,
+  "skip": [
+   2057.62,
+   2279.42
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": null,
+  "narration_resume": null,
+  "music_start": 2292.69,
+  "music_end": 2299.25,
+  "sung": true,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": "music",
+  "script_times": [
+   2289,
+   null
+  ],
+  "music_db": -32.2,
+  "skip": [
+   2293.69,
+   2297.75
+  ],
+  "skip_check": []
+ }
+]

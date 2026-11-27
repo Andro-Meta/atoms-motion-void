@@ -1,0 +1,36 @@
+[
+ {
+  "kind": "unclear",
+  "start": 2012,
+  "end": 2026,
+  "line": 282,
+  "old": "into the fallen loose hay, and went bursting along the sundered path her renegade car had [unclear]",
+  "prev": "without a thought I angled toward the keyhole she'd formed in the rail and followed her",
+  "next": "I was then bouncing and sliding down a steep rock-mogled hill, at the bottom of which I",
+  "heard": [
+   {
+    "start": 2012.0,
+    "end": 2026.0,
+    "text": "made. I was then bouncing and sliding down the",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 2107,
+  "end": 2119,
+  "line": 297,
+  "old": "What's with the cop? she asked. I cupped [unclear] hands to my mouth.",
+  "prev": "she began to rush way toward me.",
+  "next": "Someone stole a car! I called. She shook her head violently, a smirking smile on her face.",
+  "heard": [
+   {
+    "start": 2107.0,
+    "end": 2118.9,
+    "text": "Someone stole a car, I called.",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

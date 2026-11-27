@@ -1,0 +1,132 @@
+[
+ {
+  "narration_end": 0.0,
+  "lyrics_start": 0.0,
+  "lyrics_end": 72.0,
+  "narration_resume": 70.24,
+  "sung": true,
+  "label": null,
+  "gap_db": -19.1,
+  "script_times": [
+   null,
+   70
+  ]
+ },
+ {
+  "narration_end": 77.5,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -18.2,
+  "script_times": [
+   70,
+   130
+  ]
+ },
+ {
+  "narration_end": 177.52,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 178.0,
+  "sung": false,
+  "label": null,
+  "gap_db": -18.2,
+  "script_times": [
+   160,
+   181
+  ]
+ },
+ {
+  "narration_end": 593.46,
+  "lyrics_start": 618.0,
+  "lyrics_end": 646.38,
+  "narration_resume": null,
+  "sung": true,
+  "label": null,
+  "gap_db": -14.8,
+  "script_times": [
+   588,
+   704
+  ]
+ },
+ {
+  "narration_end": 733.72,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 734.28,
+  "sung": false,
+  "label": null,
+  "gap_db": -16.5,
+  "script_times": [
+   719,
+   750
+  ]
+ },
+ {
+  "narration_end": 1006.2,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 1006.58,
+  "sung": false,
+  "label": null,
+  "gap_db": -13.7,
+  "script_times": [
+   992,
+   1013
+  ]
+ },
+ {
+  "narration_end": 1300.08,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -18.2,
+  "script_times": [
+   1295,
+   1352
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 1370.16,
+  "sung": false,
+  "label": null,
+  "gap_db": -19.7,
+  "script_times": [
+   1352,
+   1369
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": 1711.06,
+  "lyrics_end": 1771.98,
+  "narration_resume": 1855.54,
+  "sung": true,
+  "label": null,
+  "gap_db": -16.7,
+  "script_times": [
+   1709,
+   1858
+  ]
+ },
+ {
+  "narration_end": 2169.22,
+  "lyrics_start": 2208.72,
+  "lyrics_end": 2205.26,
+  "narration_resume": 2358.52,
+  "sung": true,
+  "label": null,
+  "gap_db": -19.8,
+  "script_times": [
+   2164,
+   2358
+  ]
+ }
+]

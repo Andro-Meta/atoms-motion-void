@@ -1,0 +1,328 @@
+package com.sherwinsleeves.amv;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.media.AudioAttributes;
+import android.media.MediaPlayer;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Looper;
+import android.os.PowerManager;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Plays one show at a time with a MediaPlayer, in the foreground (a notification with -15 / play-pause / +30), so it keeps
+ * going with the screen off. Remembers where each show stopped (every few seconds) and which ones were heard; at the end of
+ * one, the next in the same list (episodes / specials) starts.
+ */
+public final class PlayerService extends Service implements MediaPlayer.OnPreparedListener, MediaPlayer.OnCompletionListener, MediaPlayer.OnErrorListener {
+    static final String TOGGLE = "toggle", BACK = "back", FWD = "fwd", PREV = "prev", NEXT = "next";
+    static PlayerService current;          // the activity talks to this directly (same process)
+    static Runnable onChange;              // the activity's redraw, run on the main thread when anything changes
+
+    final Handler ui = new Handler(Looper.getMainLooper());
+    MediaPlayer mp;
+    List<Episode> queue = new ArrayList<>();
+    int at = -1;
+    boolean prepared, wantPlay;
+    float speed = 1f;
+    SharedPreferences prefs;
+    android.media.session.MediaSession session;   // lock screen, Bluetooth and headphone buttons
+
+    @Override public void onCreate() {
+        super.onCreate();
+        current = this;
+        prefs = getSharedPreferences("amv", MODE_PRIVATE);
+        session = new android.media.session.MediaSession(this, "amv");
+        session.setCallback(new android.media.session.MediaSession.Callback() {
+            @Override public void onPlay() { if (!playing()) toggle(); }
+            @Override public void onPause() { if (playing()) toggle(); }
+            @Override public void onSkipToNext() { skip(1); }
+            @Override public void onSkipToPrevious() { skip(-1); }
+            @Override public void onFastForward() { seekBy(30); }
+            @Override public void onRewind() { seekBy(-15); }
+            @Override public void onCustomAction(String a, android.os.Bundle b) { if (BACK.equals(a)) seekBy(-15); else if (FWD.equals(a)) seekBy(30); }
+            @Override public void onSeekTo(long ms) { seekTo((int) ms); }
+        });
+        session.setActive(true);
+        registerReceiver(noisy, new android.content.IntentFilter(android.media.AudioManager.ACTION_AUDIO_BECOMING_NOISY));
+        ui.post(tick);
+        ui.post(soundTick);
+    }
+
+    @Override public IBinder onBind(Intent i) { return null; }
+
+    @Override public int onStartCommand(Intent i, int flags, int id) {
+        foreground();
+        String a = i == null ? null : i.getAction();
+        if (TOGGLE.equals(a)) toggle();
+        else if (BACK.equals(a)) seekBy(-15);
+        else if (FWD.equals(a)) seekBy(30);
+        else if (PREV.equals(a)) skip(-1);
+        else if (NEXT.equals(a)) skip(1);
+        return START_NOT_STICKY;
+    }
+
+    Episode now() { return at >= 0 && at < queue.size() ? queue.get(at) : null; }
+    boolean playing() { return mp != null && prepared && mp.isPlaying(); }
+    int pos() { return mp != null && prepared ? mp.getCurrentPosition() : (now() == null ? 0 : savedPos(now())); }
+    int dur() { return mp != null && prepared ? mp.getDuration() : (now() == null ? 0 : now().dur * 1000); }
+
+    /** Changes when a show is heard or started (so the list redraws then, not every second). */
+    static int heardCount(android.content.Context c) { return c.getSharedPreferences("amv", MODE_PRIVATE).getAll().size(); }
+
+    int savedPos(Episode e) { return prefs.getInt("pos_" + e.id, 0); }
+    boolean heard(Episode e) { return prefs.getBoolean("done_" + e.id, false); }
+
+    /** Play list[index], from where it last stopped. */
+    void play(List<Episode> list, int index) {
+        save();
+        queue = new ArrayList<>(list);
+        at = index;
+        start();
+    }
+
+    /** Play list[index] from a given second (the Sound test spots). */
+    void playAt(List<Episode> list, int index, int sec) {
+        save();
+        queue = new ArrayList<>(list);
+        at = index;
+        prefs.edit().putInt("pos_" + now().id, Math.max(1, sec) * 1000).apply();
+        start();
+    }
+
+    void start() {
+        Episode e = now();
+        if (e == null) return;
+        if (mp != null) { mp.release(); mp = null; }
+        if (boost != null) { try { boost.release(); } catch (Exception ignored) {} boost = null; }
+        prepared = false; wantPlay = true; fading = 0; lastSec = -1; userSeek = -1;
+        mp = new MediaPlayer();
+        mp.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
+        mp.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK);
+        mp.setOnPreparedListener(this); mp.setOnCompletionListener(this); mp.setOnErrorListener(this);
+        java.io.File f = Downloads.local(this, e);   // offline copy when there is one
+        try { mp.setDataSource(f != null ? f.getPath() : e.audio); mp.prepareAsync(); } catch (Exception x) { onError(mp, 0, 0); return; }
+        prefs.edit().putString("last", e.id).apply();
+        foreground();
+        changed();
+    }
+
+    @Override public void onPrepared(MediaPlayer m) {
+        prepared = true;
+        Episode e = now();
+        int p = e == null ? 0 : savedPos(e);
+        if (p > 0 && p < m.getDuration() - 15000) m.seekTo(p);
+        applySpeed();
+        vol = baseVolume(); m.setVolume(vol, vol);
+        if (wantPlay && focus()) m.start();
+        foreground(); changed();
+    }
+
+    @Override public void onCompletion(MediaPlayer m) {
+        Episode e = now();
+        if (e != null) prefs.edit().putBoolean("done_" + e.id, true).remove("pos_" + e.id).apply();
+        if (at + 1 < queue.size()) { at++; start(); }
+        else { prepared = false; changed(); stopForeground(STOP_FOREGROUND_DETACH); }
+    }
+
+    @Override public boolean onError(MediaPlayer m, int what, int extra) {
+        prepared = false; wantPlay = false;
+        ui.post(() -> android.widget.Toast.makeText(this, now() == null || Downloads.local(this, now()) == null ? "Couldn't play this show - check the internet connection, or download it for offline listening." : "Couldn't play the downloaded copy.", android.widget.Toast.LENGTH_LONG).show());
+        changed();
+        return true;
+    }
+
+    void toggle() {
+        resumeAfterCall = false;
+        if (mp == null || !prepared) { if (now() != null && mp == null) start(); return; }
+        if (mp.isPlaying()) { mp.pause(); save(); dropFocus(); } else if (focus()) { mp.start(); applySpeed(); }
+        foreground(); changed();
+    }
+
+    // ---- Sharing the speaker with calls, videos and other apps (audio focus) ----
+    // A call or alarm (brief loss): pause, then carry on from 5 s back when it ends. Another app taking over for good
+    // (YouTube, music): pause and stay paused, place saved. A navigation voice or notification: ignored, the show
+    // carries on at full volume (Michael's choice).
+    // Headphones or Bluetooth disconnecting: pause. A screen that's off changes nothing.
+    android.media.AudioFocusRequest focusReq;
+    boolean resumeAfterCall;
+
+    final android.media.AudioManager.OnAudioFocusChangeListener onFocus = change -> ui.post(() -> {
+        if (change == android.media.AudioManager.AUDIOFOCUS_LOSS) {
+            resumeAfterCall = false;
+            if (playing()) { mp.pause(); save(); foreground(); changed(); }
+            dropFocus();
+        } else if (change == android.media.AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) {
+            if (playing()) { mp.pause(); save(); resumeAfterCall = true; foreground(); changed(); }
+        } else if (change == android.media.AudioManager.AUDIOFOCUS_GAIN) {
+            if (resumeAfterCall && mp != null && prepared) {
+                resumeAfterCall = false;
+                mp.seekTo(Math.max(0, mp.getCurrentPosition() - 5000));   // a few seconds back, to pick the thread up again
+                mp.start(); applySpeed(); foreground(); changed();
+            }
+        }
+    });
+
+    boolean focus() {
+        android.media.AudioManager am = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
+        if (focusReq == null) focusReq = new android.media.AudioFocusRequest.Builder(android.media.AudioManager.AUDIOFOCUS_GAIN)
+                .setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+                // true: Android passes "duck for a navigation voice" to us instead of lowering the volume itself, and we ignore it
+                .setWillPauseWhenDucked(true).setOnAudioFocusChangeListener(onFocus, ui).build();
+        return am.requestAudioFocus(focusReq) == android.media.AudioManager.AUDIOFOCUS_REQUEST_GRANTED;
+    }
+    void dropFocus() { if (focusReq != null) ((android.media.AudioManager) getSystemService(AUDIO_SERVICE)).abandonAudioFocusRequest(focusReq); }
+
+    final android.content.BroadcastReceiver noisy = new android.content.BroadcastReceiver() {
+        @Override public void onReceive(android.content.Context c, Intent i) { if (playing()) { resumeAfterCall = false; mp.pause(); save(); foreground(); changed(); } }
+    };
+
+    void seekBy(int sec) { if (mp != null && prepared) { int ms = Math.max(0, Math.min(mp.getDuration() - 1000, mp.getCurrentPosition() + sec * 1000)); mp.seekTo(ms); userSeek = ms / 1000.0; save(); foreground(); changed(); } }
+    void seekTo(int ms) { if (mp != null && prepared) { mp.seekTo(ms); userSeek = ms / 1000.0; save(); foreground(); changed(); } }
+    void skip(int d) { int n = at + d; if (n >= 0 && n < queue.size()) { save(); at = n; start(); } }
+
+    void setSpeed(float s) { speed = s; applySpeed(); changed(); }
+    void applySpeed() {
+        if (mp == null || !prepared) return;
+        try { boolean was = mp.isPlaying(); mp.setPlaybackParams(mp.getPlaybackParams().setSpeed(speed)); if (!was) mp.pause(); } catch (Exception ignored) {}
+    }
+
+    /** Where it stopped; near the end counts as heard. */
+    void save() {
+        Episode e = now();
+        if (e == null || mp == null || !prepared) return;
+        int p = mp.getCurrentPosition(), d = mp.getDuration();
+        SharedPreferences.Editor ed = prefs.edit();
+        if (d > 0 && p > d - 30000) ed.putBoolean("done_" + e.id, true).remove("pos_" + e.id);
+        else if (p > 5000) ed.putInt("pos_" + e.id, p);
+        ed.apply();
+    }
+
+    final Runnable tick = new Runnable() { public void run() { if (playing()) { save(); changed(); } ui.postDelayed(this, 1000); } };
+
+    // ---- Sound (sleep listening): assets/sound.json, built by research/make_sound.py ----
+    // per episode: g = dB that brings Sherwin's voice to the same level in every episode; m = music stretches
+    // [start s, end s, skipFrom s, skipTo s (-1 = can't skip), sung 0/1, Sherwin sings 0/1, turn-down dB]
+    static final int PLAY_ALL = 0, SKIP_ALL = 1, SKIP_SUNG = 2, SKIP_OTHERS = 3;   // prefs "music_mode"
+    static final String[] MUSIC_MODES = {"Play all music, turned down to Sherwin's voice", "Skip all music", "Skip songs with singing", "Skip songs not sung by Sherwin"};
+    org.json.JSONObject sound;
+    android.media.audiofx.LoudnessEnhancer boost;
+    float vol = 1f; int fading;            // fading: 0 none, >0 ticks left fading out before the jump
+    double jumpTo = -1, lastSec = -1, userSeek = -1;
+    long settle;                           // just after a jump the player can still report the old position for a moment   // userSeek: where you last jumped to yourself (that song is left alone)
+
+    org.json.JSONObject soundFor(Episode e) {
+        try {
+            if (sound == null) try (java.io.InputStream in = getAssets().open("sound.json")) { sound = new org.json.JSONObject(new String(Episode.read(in), "UTF-8")); }
+            return e == null || prefs.getBoolean("sound_off", false) ? null : sound.optJSONObject(e.id);   // sound_off: the test screen's "as published" comparison
+        } catch (Exception x) { sound = new org.json.JSONObject(); return null; }
+    }
+    int musicMode() { return prefs.getInt("music_mode", PLAY_ALL); }
+    boolean evenVolume() { return prefs.getBoolean("even_volume", true); }
+
+    /** This episode's level: quiet ones boosted (LoudnessEnhancer), loud ones cut (player volume). */
+    float baseVolume() {
+        org.json.JSONObject s = soundFor(now());
+        double g = s == null || !evenVolume() ? 0 : s.optDouble("g", 0);
+        try {
+            if (boost == null && mp != null && prepared) boost = new android.media.audiofx.LoudnessEnhancer(mp.getAudioSessionId());
+            if (boost != null) { boost.setTargetGain((int) Math.round(Math.max(0, g) * 100)); boost.setEnabled(g > 0); }
+        } catch (Exception ignored) {}
+        return (float) Math.pow(10, Math.min(0, g) / 20);
+    }
+
+    /** Every 200 ms while playing: turn music down, or fade out and jump over it, as the Sound menu says. */
+    final Runnable soundTick = new Runnable() { public void run() {
+        try { if (playing()) follow(); } catch (Exception ignored) {}
+        ui.postDelayed(this, 200);
+    } };
+
+    void follow() {
+        double t = mp.getCurrentPosition() / 1000.0, prev = lastSec; lastSec = t;
+        float base = baseVolume(), target = base;
+        if (fading > 0) {                                   // fading out (1 s), then jump, then fade back in
+            if (--fading == 0) { mp.seekTo((int) (jumpTo * 1000)); lastSec = jumpTo; vol = 0f; settle = System.currentTimeMillis() + 1500; }
+            else { vol = base * fading / 5f; mp.setVolume(vol, vol); return; }
+        }
+        org.json.JSONObject s = soundFor(now());
+        org.json.JSONArray m = s == null ? null : s.optJSONArray("m");
+        int mode = musicMode();
+        for (int i = 0; m != null && i < m.length(); i++) {
+            org.json.JSONArray r = m.optJSONArray(i);
+            double a = r.optDouble(0), z = r.optDouble(1), from = r.optDouble(2), to = r.optDouble(3);
+            boolean sung = r.optInt(4) == 1, his = r.optInt(5) == 1;
+            boolean skip = from >= 0 && (mode == SKIP_ALL || mode == SKIP_SUNG && sung || mode == SKIP_OTHERS && sung && !his);
+            // only when playback runs into the skip by itself: a jump you make into a song is left alone
+            // skip whenever playback is inside a skippable stretch (also when you resume there or switch the setting on
+            // mid-song), unless you jumped into this stretch yourself
+            if (skip && t >= from && t < to - 2 && !(userSeek >= a - 2 && userSeek < z) && System.currentTimeMillis() > settle) { android.util.Log.i("amvsound", "skip " + now().id + " " + t + " -> " + to); jumpTo = to; fading = 5; return; }
+            if (t >= a - 2 && t < z) target = base * (float) Math.pow(10, -r.optDouble(6, 0) / 20);   // 2 s early, to meet a loud start
+        }
+        vol += (target - vol) * (target < vol ? 0.35f : 0.15f);   // down in about a second, back up in about two
+        mp.setVolume(vol, vol);
+    }
+    int ticks;
+
+    void changed() { if (onChange != null) ui.post(onChange); }
+
+    void foreground() {
+        NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        nm.createNotificationChannel(new NotificationChannel("play", "Playing", NotificationManager.IMPORTANCE_LOW));
+        Episode e = now();
+        session.setPlaybackState(new android.media.session.PlaybackState.Builder()
+                .setActions(android.media.session.PlaybackState.ACTION_PLAY | android.media.session.PlaybackState.ACTION_PAUSE | android.media.session.PlaybackState.ACTION_PLAY_PAUSE
+                        | android.media.session.PlaybackState.ACTION_SKIP_TO_NEXT | android.media.session.PlaybackState.ACTION_SKIP_TO_PREVIOUS | android.media.session.PlaybackState.ACTION_SEEK_TO
+                        | android.media.session.PlaybackState.ACTION_FAST_FORWARD | android.media.session.PlaybackState.ACTION_REWIND)
+                // Android 13+ builds the shade / lock-screen player from the session: prev, play, next + these two
+                .addCustomAction(new android.media.session.PlaybackState.CustomAction.Builder(BACK, "Back 15 s", android.R.drawable.ic_media_rew).build())
+                .addCustomAction(new android.media.session.PlaybackState.CustomAction.Builder(FWD, "Forward 30 s", android.R.drawable.ic_media_ff).build())
+                .setState(playing() ? android.media.session.PlaybackState.STATE_PLAYING : android.media.session.PlaybackState.STATE_PAUSED, pos(), playing() ? speed : 0f).build());
+        if (e != null) session.setMetadata(new android.media.MediaMetadata.Builder()
+                .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, e.label())
+                .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, "Atoms, Motion & the Void")
+                .putLong(android.media.MediaMetadata.METADATA_KEY_DURATION, dur()).build());
+        PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
+        Notification n = new Notification.Builder(this, "play")
+                .setSmallIcon(android.R.drawable.ic_media_play)
+                .setContentTitle(e == null ? "Atoms, Motion & the Void" : e.title)
+                .setContentText("Atoms, Motion & the Void")
+                .setContentIntent(open).setOngoing(playing())
+                .addAction(action(android.R.drawable.ic_media_previous, "Previous", PREV, 4))
+                .addAction(action(android.R.drawable.ic_media_rew, "Back 15 s", BACK, 1))
+                .addAction(action(playing() ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play, playing() ? "Pause" : "Play", TOGGLE, 2))
+                .addAction(action(android.R.drawable.ic_media_ff, "Forward 30 s", FWD, 3))
+                .addAction(action(android.R.drawable.ic_media_next, "Next", NEXT, 5))
+                .setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(1, 2, 3))
+                .build();
+        if (android.os.Build.VERSION.SDK_INT >= 29) startForeground(1, n, android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+        else startForeground(1, n);
+        if (!playing()) stopForeground(STOP_FOREGROUND_DETACH);   // paused: the notification stays, but can be swiped away
+    }
+
+    Notification.Action action(int icon, String label, String a, int code) {
+        return new Notification.Action.Builder(android.graphics.drawable.Icon.createWithResource(this, icon), label, act(a, code)).build();
+    }
+
+    PendingIntent act(String a, int code) {
+        return PendingIntent.getService(this, code, new Intent(this, PlayerService.class).setAction(a), PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    @Override public void onDestroy() {
+        save();
+        ui.removeCallbacks(tick);
+        try { unregisterReceiver(noisy); } catch (Exception ignored) {}
+        dropFocus();
+        if (mp != null) mp.release();
+        session.release();
+        if (current == this) current = null;
+        super.onDestroy();
+    }
+}

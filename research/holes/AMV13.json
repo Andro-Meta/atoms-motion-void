@@ -1,0 +1,110 @@
+[
+ {
+  "line": 146,
+  "time": "12:07",
+  "next_time": "14:31",
+  "text": "I would not be capable of refusing.",
+  "next": "Barrel-Bain continued.",
+  "vocal_share": 0.17,
+  "between": null,
+  "heard": "I would not be capable of refusing. Thank you. Thank you. Thank you. Thank you.",
+  "segments": [
+   [
+    "12:04",
+    "I would not be capable of refusing."
+   ],
+   [
+    "12:42",
+    "Thank you."
+   ],
+   [
+    "13:10",
+    "Thank you."
+   ],
+   [
+    "14:14",
+    "Thank you."
+   ],
+   [
+    "14:37",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 147,
+  "time": "14:31",
+  "next_time": "14:52",
+  "text": "Barrel-Bain continued.",
+  "next": "My play, as almost every piece of art, is a lie.",
+  "vocal_share": 0.6,
+  "between": null,
+  "heard": "To be continued... A reverse? What does realism mean?",
+  "segments": [
+   [
+    "14:28",
+    "To be continued..."
+   ],
+   [
+    "14:58",
+    "A reverse? What does realism mean?"
+   ]
+  ]
+ },
+ {
+  "line": 249,
+  "time": "21:08",
+  "next_time": "23:02",
+  "text": "Oh, it need never end, Artur Barrel-Bain said.",
+  "next": "We had left for the evening.",
+  "vocal_share": 0.11,
+  "between": null,
+  "heard": "And when, I asked, would it end? Oh, it need never end, Artur Barrel-Bain said. Thank you. Okay. Thank you.",
+  "segments": [
+   [
+    "21:05",
+    "And when, I asked, would it end?"
+   ],
+   [
+    "21:07",
+    "Oh, it need never end, Artur Barrel-Bain said."
+   ],
+   [
+    "21:47",
+    "Thank you."
+   ],
+   [
+    "22:07",
+    "Okay."
+   ],
+   [
+    "22:45",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 250,
+  "time": "23:02",
+  "next_time": "23:17",
+  "text": "We had left for the evening.",
+  "next": "B.B. suggested drinks at a place he called The Alley.",
+  "vocal_share": 0.51,
+  "between": "",
+  "heard": "We had left for the evening. B.B. suggested drinks at a place he called The Alley. They serve grog, he said, and other old-fashioned drinks from hundreds of years.",
+  "segments": [
+   [
+    "23:14",
+    "We had left for the evening."
+   ],
+   [
+    "23:16",
+    "B.B. suggested drinks at a place he called The Alley."
+   ],
+   [
+    "23:20",
+    "They serve grog, he said, and other old-fashioned drinks from hundreds of years."
+   ]
+  ]
+ }
+]

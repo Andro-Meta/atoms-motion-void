@@ -1,0 +1,82 @@
+[
+ {
+  "line": 38,
+  "time": "04:32",
+  "next_time": "04:53",
+  "text": "of a bird that I just drew. It's not much, but please, enjoy it at your leisure.",
+  "next": "Dear Parkman, Man in the Park. Thank you for the bird. I enjoyed it at my leisure as I considered",
+  "vocal_share": 0.48,
+  "between": "You're listening to Atoms, Motion & the",
+  "heard": "of a bird that I just drew. It's not much but please, enjoy it at your leisure. You're listening to Atoms, Motion & the Void. Dear Pac-Man",
+  "segments": [
+   [
+    "04:29",
+    "of a bird that I just drew. It's not much but please, enjoy it at your leisure. You're listening to Atoms, Motion & the Void."
+   ],
+   [
+    "04:58",
+    "Dear Pac-Man"
+   ]
+  ]
+ },
+ {
+  "line": 231,
+  "time": "28:40",
+  "next_time": "29:02",
+  "text": "So",
+  "next": "it was that very shift in civilization, dear Parkman, man in the park, that puts you on the bad end",
+  "vocal_share": 0.55,
+  "between": null,
+  "heard": "It was that very shift in civilization, dear Parkman, that puts you on the bad end of the stick.",
+  "segments": [
+   [
+    "29:00",
+    "It was that very shift in civilization, dear Parkman,"
+   ],
+   [
+    "29:07",
+    "that puts you on the bad end of the stick."
+   ]
+  ]
+ },
+ {
+  "line": 271,
+  "time": "33:57",
+  "next_time": "34:39",
+  "text": "everywhere.",
+  "next": "So",
+  "vocal_share": 0.15,
+  "between": null,
+  "heard": "everywhere. Thank you.",
+  "segments": [
+   [
+    "33:54",
+    "everywhere."
+   ],
+   [
+    "34:34",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 273,
+  "time": "34:49",
+  "next_time": "35:04",
+  "text": "So",
+  "next": "Now, I certainly don't have all the answers. In fact, I suppose I don't have a single one.",
+  "vocal_share": 0.5,
+  "between": null,
+  "heard": "now I certainly don't have all the answers. In fact, I suppose I don't have a single one. I supply them.",
+  "segments": [
+   [
+    "35:04",
+    "now I certainly don't have all the answers. In fact, I suppose I don't have a single one."
+   ],
+   [
+    "35:10",
+    "I supply them."
+   ]
+  ]
+ }
+]

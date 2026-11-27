@@ -1,0 +1,31 @@
+[
+ {
+  "kind": "gap",
+  "start": 3117,
+  "end": 3213,
+  "line": 528,
+  "old": "that we can together pretend to love him now with all our hearts and our hearts blown wide.",
+  "prev": "and how it is here that even though we have all forgotten and will only forget even more,",
+  "next": "You've been listening to The Fingerprints of the Fallen Down.",
+  "heard": [
+   {
+    "start": 3117.0,
+    "end": 3126.2,
+    "text": "and our hearts blown wide.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 3177.0,
+    "end": 3207.0,
+    "text": "Thank you.",
+    "no_speech": 0.49
+   },
+   {
+    "start": 3207.0,
+    "end": 3213.0,
+    "text": "You've been listening to The Fingerprint.",
+    "no_speech": 0.12
+   }
+  ]
+ }
+]

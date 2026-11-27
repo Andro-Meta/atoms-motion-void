@@ -1,0 +1,60 @@
+[
+ {
+  "kind": "unclear",
+  "start": 2452,
+  "end": 2465,
+  "line": 375,
+  "old": "lower half [unclear], and as I turned to look down, hoping to find my shoe and perhaps transport it",
+  "prev": "somber old car went off, and the wild, nonsensical parade with it. My upper half had been carved, my",
+  "next": "back onto my foot using the long-dormant telekinetic power I continued to believe lurked",
+  "heard": [
+   {
+    "start": 2452.0,
+    "end": 2453.4,
+    "text": "back on to my foot using the longo-barrer Hinteratorio half",
+    "no_speech": 0.0
+   },
+   {
+    "start": 2453.4,
+    "end": 2454.1,
+    "text": "sätt stata achervada.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 2454.1,
+    "end": 2479.7,
+    "text": "I took a flat-bank sadness and a",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 2486,
+  "end": 2548,
+  "line": 379,
+  "old": "he slipped his naked foot into my lone left shoe, \"if it isn't Gruel McGee.\"",
+  "prev": "white bathing towel or diaper with a great bold skull of a pale head. \"Well,\" Fortinbras said, as",
+  "next": "You've been listening to Atoms, Motion & the Void. For more information on the show, please visit my",
+  "heard": [
+   {
+    "start": 2486.0,
+    "end": 2493.0,
+    "text": ".\"",
+    "no_speech": 0.01
+   },
+   {
+    "start": 2516.0,
+    "end": 2546.0,
+    "text": "Thank you.",
+    "no_speech": 0.54
+   },
+   {
+    "start": 2546.0,
+    "end": 2548.1,
+    "text": "you",
+    "no_speech": 0.77
+   }
+  ]
+ }
+]

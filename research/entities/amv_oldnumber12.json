@@ -1,0 +1,11 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": [], "times": ["00:00", "05:24", "08:20", "13:31"], "note": "Narrates a night walk on an icy path into the woods to nap in the snow under a dead oak, until a barking dog unsettles him"},
+ {"name": "the North Star", "type": "place", "aka": [], "times": ["01:11", "02:54"], "note": "Sherwin supposes the bright light he sees is the North Star, or Venus"},
+ {"name": "Venus", "type": "place", "aka": [], "times": ["02:54"], "note": "Named as the possible bright star or planet on the walk"},
+ {"name": "the great dead oak", "type": "place", "aka": [], "times": ["09:18", "16:26"], "note": "Massive dead oak, like a statue of a tree, where Sherwin lies down to nap in the snow"},
+ {"name": "the snowman suit", "type": "thing", "aka": ["ten layers of sheep and science"], "times": ["10:29", "11:49"], "note": "Sherwin's big ten-layer suit that keeps him warm napping in the snow"},
+ {"name": "Sleep Number bed", "type": "thing", "aka": [], "times": ["11:17"], "note": "Sherwin calls a foot of fresh snow the Earth's version of the Sleep Number bed"},
+ {"name": "the diner", "type": "place", "aka": [], "times": ["11:24"], "note": "Where Sherwin imagines he could never admit to napping in the woods at night"},
+ {"name": "the madman on the loose", "type": "character", "aka": [], "times": ["15:58", "16:05"], "note": "Imagined man who snapped at home and runs past the dogs into the woods, onto the sleeping Sherwin"},
+ {"name": "the trickling ice river", "type": "place", "aka": [], "times": ["01:54", "01:59"], "note": "River Sherwin walks past, water running over ice"}
+]

@@ -1,0 +1,23 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin", "Mr. Barrel-Bain (as addressed by Cassidy)"], "times": ["04:20", "08:04", "18:57", "21:22", "24:58"], "note": "Narrator; living as Artur Barrel-Bain, he shadows his impersonator home in his Honolican and sees himself as he really is"},
+ {"name": "Artur Barrel-Bain", "type": "character", "aka": ["Artur", "Barrel-Bain", "the impostor", "Sherwin Sleeves (the impersonator)"], "times": ["04:32", "08:04", "09:07", "10:07", "12:41"], "note": "Playwright of Mistrigial who now plays Sherwin, wearing his clothes and replicating his nightly walk; hunched from disintegrating vertebrae"},
+ {"name": "Tristam Barrel-Bain", "type": "character", "aka": [], "times": ["02:25"], "note": "His mandate of silence has kept Sherwin from speaking for some time"},
+ {"name": "Gresham Park", "type": "place", "aka": [], "times": ["02:09", "06:39", "08:55", "15:33"], "note": "Park across from the Pontiac Vindago Theatre, running westerly along 4th Street"},
+ {"name": "Pontiac Vindago Theatre", "type": "place", "aka": ["Pontiac Vindago"], "times": ["02:09", "04:27"], "note": "Theatre whose marquee advertises Artur Barrel-Bain's Mistrigial, with Sherwin Sleeves in small letters"},
+ {"name": "Mistrigial", "type": "work", "aka": [], "times": ["04:32"], "note": "Artur Barrel-Bain's play, playing nightly at the Pontiac Vindago"},
+ {"name": "Honolican", "type": "thing", "aka": [], "times": ["02:14", "14:00"], "note": "Sherwin's black Stalwart camouflage, which keeps him warm in the cold"},
+ {"name": "Stalwarts", "type": "organisation", "aka": ["Stalwart"], "times": ["03:53", "21:36"], "note": "The secret organization; Cassidy is one of them"},
+ {"name": "Cassidy", "type": "character", "aka": ["Mr. Cassidy"], "times": ["06:59", "21:40", "21:49", "28:49"], "note": "A barely discernible Stalwart who logs the impostor's exact nightly routine and keeps Sherwin from making contact"},
+ {"name": "4th Street", "type": "place", "aka": ["Fourth Street"], "times": ["08:50", "15:33"], "note": "Street the impostor walks down on his nine-block trek home"},
+ {"name": "the jewelry store Christmas village", "type": "thing", "aka": ["Christmas window", "model village"], "times": ["09:51", "10:10", "11:14", "20:51"], "note": "Window display of a snowy mountain village with a diamond ring in an open present; Sherwin had forgotten he stops there nightly"},
+ {"name": "Ninna Nanna", "type": "work", "aka": ["the Russian lullaby"], "times": ["12:26", "12:46"], "note": "Lullaby Sherwin first heard aged eight or nine, sung through the window by a Russian grandmother; the impostor sings it"},
+ {"name": "the Russian grandmother", "type": "character", "aka": ["old woman in a red hat and red scarf"], "times": ["13:01", "13:12"], "note": "From a Russian family up the street in Sherwin's boyhood; sang Ninna Nanna through the window until his father shooed her away"},
+ {"name": "Sherwin's father", "type": "character", "aka": [], "times": ["13:28"], "note": "Pounded the window and shooed the caroling grandmother away"},
+ {"name": "Hollowing Avenue", "type": "place", "aka": ["Hollowing"], "times": ["15:33", "15:55", "20:51"], "note": "Increasingly residential, impoverished avenue the impostor walks down"},
+ {"name": "183 Hollowing", "type": "place", "aka": ["183"], "times": ["16:24", "16:30", "20:51"], "note": "Residence of a young libertarian couple who dance about undressed; Sherwin peeps there from a hidden stepladder"},
+ {"name": "the libertarian couple", "type": "character", "aka": ["the young free thinkers"], "times": ["16:36", "17:24"], "note": "Couple at 183 Hollowing who wander around unclothed in a bright first-floor room"},
+ {"name": "pocket telescope", "type": "thing", "aka": ["small child's telescope"], "times": ["17:48", "20:51"], "note": "Pen-like child's telescope Sherwin keeps in his coat for window-peeping"},
+ {"name": "William Pines rooming house", "type": "place", "aka": ["the William Pines"], "times": ["23:42", "25:32"], "note": "Sherwin's old rooming house where the impostor now sleeps"},
+ {"name": "volunteer whiskey", "type": "thing", "aka": [], "times": ["26:11"], "note": "Cheap whiskey Sherwin buys at the corner store, which the impostor drinks"},
+ {"name": "Allied Contraption", "type": "concept", "aka": ["an allied contraption of truth and lies"], "times": ["25:14"], "note": "Sherwin's term for his self-image, a coldly self-loving portrait of truth and lies"}
+]

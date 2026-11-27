@@ -1,0 +1,114 @@
+[
+ {
+  "line": 104,
+  "time": "28:27",
+  "next_time": "28:46",
+  "text": "The dinner in the dark will continue in a moment.",
+  "next": "You're listening to Atoms, Motion & the Void on New Hampshire Public Radio.",
+  "vocal_share": 0.88,
+  "between": "",
+  "heard": "Brick Radio, part two of the Dinner in the Dark, will continue in a moment. you're listening to atoms motion and the void on new hampshire public",
+  "segments": [
+   [
+    "28:24",
+    "Brick Radio, part two of the Dinner in the Dark, will continue in a moment."
+   ],
+   [
+    "28:45",
+    "you're listening to atoms motion and the void on new hampshire public"
+   ]
+  ]
+ },
+ {
+  "line": 105,
+  "time": "28:46",
+  "next_time": "29:03",
+  "text": "You're listening to Atoms, Motion & the Void on New Hampshire Public Radio.",
+  "next": "There are two stretches along Main Street which bump over the rails, one right in the center of town and then once again where things start getting wild. Crossing these tracks on foot, one can see the rails alive and bright with seeming use.",
+  "vocal_share": 0.74,
+  "between": "",
+  "heard": "You're listening to Atoms, Motion, and the Void, on New Hampshire Public Radio. There are two stretchers along Main Street which bump over the rails. One right in the center of town.",
+  "segments": [
+   [
+    "28:45",
+    "You're listening to Atoms, Motion, and the Void, on New Hampshire Public Radio."
+   ],
+   [
+    "29:03",
+    "There are two stretchers along Main Street which bump over the rails. One right in the center of town."
+   ]
+  ]
+ },
+ {
+  "line": 121,
+  "time": "34:47",
+  "next_time": "35:13",
+  "text": "The city council's ruling.",
+  "next": "In this tunnel and in this train 50 years ago, by candlelight, the people of Lemon shuffled along to the dining car and had their Thanksgiving dinner in the dark. A meal which began with a brief toast given by a conductor hired out of New York, a man the Lemon Times identified as Captain Sherwin Sleeves.",
+  "vocal_share": 1.0,
+  "between": "",
+  "heard": "And on the day just before Thanksgiving in 1958, as the Maine demolition crew began to rig the tunnel up with their charges, 30 local families climbed aboard the flying Yankee and rode out into the condemned and incomplete tunnel as a sign of their trust in it and to protest the city council's ruling. In this tunnel, and in this train, fifty years ago, by candlelight, the people of Lemon",
+  "segments": [
+   [
+    "34:44",
+    "And on the day just before Thanksgiving in 1958, as the Maine demolition crew began to rig the tunnel up with their charges, 30 local families climbed aboard the flying Yankee and rode out into the condemned and incomplete tunnel as a sign of their trust in it and to protest the city council's ruling."
+   ],
+   [
+    "35:12",
+    "In this tunnel, and in this train, fifty years ago, by candlelight, the people of Lemon"
+   ]
+  ]
+ },
+ {
+  "line": 124,
+  "time": "35:58",
+  "next_time": "37:28",
+  "text": "And I had no doubt seeing the image that it was me.",
+  "next": "Beneath the photograph of Captain Sherwin Sleeves, Lemon Times had placed a snippet of his apparently powerful speech.",
+  "vocal_share": 0.51,
+  "between": "Thank you. Thank you.",
+  "heard": "And I had no doubt, seeing the image, that it was me. Thank you. Thank you. Beneath the photograph of Captain Sherwin Sleeves, Lemon Times had placed",
+  "segments": [
+   [
+    "35:55",
+    "And I had no doubt, seeing the image, that it was me."
+   ],
+   [
+    "36:31",
+    "Thank you."
+   ],
+   [
+    "37:08",
+    "Thank you."
+   ],
+   [
+    "37:30",
+    "Beneath the photograph of Captain Sherwin Sleeves, Lemon Times had placed"
+   ]
+  ]
+ },
+ {
+  "line": 125,
+  "time": "37:28",
+  "next_time": "37:58",
+  "text": "Beneath the photograph of Captain Sherwin Sleeves, Lemon Times had placed a snippet of his apparently powerful speech.",
+  "next": "The smallest, mildest scene. A not important and never yet considered span of hours in my life. According to the math, I would have been 29 years old when I went out to Lemon to do this particular chore.",
+  "vocal_share": 1.0,
+  "between": "I run trains for a living, the speech began. That's what I do, and I'm not good at much else, and I don't know if I'm good at this. It was with these words, finally, that reality struck, as there, unfurling in my consciousness, was",
+  "heard": "Beneath the photograph of Captain Sherwin Sleeves, the Lemon Times had placed a snippet of his apparently powerful speech. I run trains for a living, the speech began. That's what I do, and I'm not good at much else, and I don't know if I'm good at this. It was with these words, finally, that reality struck, as there, unfurling in my consciousness, was the smallest, mildest scene, a not important and never yet considered span of hours in my life.",
+  "segments": [
+   [
+    "37:30",
+    "Beneath the photograph of Captain Sherwin Sleeves, the Lemon Times had placed a snippet of his apparently powerful speech."
+   ],
+   [
+    "37:39",
+    "I run trains for a living, the speech began. That's what I do, and I'm not good at much else, and I don't know if I'm good at this."
+   ],
+   [
+    "37:49",
+    "It was with these words, finally, that reality struck, as there, unfurling in my consciousness, was the smallest, mildest scene, a not important and never yet considered span of hours in my life."
+   ]
+  ]
+ }
+]

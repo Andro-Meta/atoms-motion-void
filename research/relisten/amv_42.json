@@ -1,0 +1,59 @@
+[
+ {
+  "kind": "unclear",
+  "start": 192,
+  "end": 205,
+  "line": 22,
+  "old": "I wrestled along in the piled jungle, [unclear] in the shields and swords of the leaves and",
+  "prev": "did not bear out.",
+  "next": "sticks with my eyes being poked and all manner of injury scouring my exposed skin, to the",
+  "heard": [
+   {
+    "start": 192.0,
+    "end": 211.9,
+    "text": "sticks, with my eyes being poked and",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 1301,
+  "end": 1355,
+  "line": 158,
+  "old": "The programme that was waiting for me.",
+  "prev": "It was not I who was waiting for the programme to begin. It was the programme that was waiting for me.",
+  "next": "Two intersecting challenges, two connecting mysteries, swam in the air around me.",
+  "heard": [
+   {
+    "start": 1301.0,
+    "end": 1331.0,
+    "text": "The programme that was waiting for me.",
+    "no_speech": 0.1
+   },
+   {
+    "start": 1331.0,
+    "end": 1354.9,
+    "text": "Two inches.",
+    "no_speech": 0.32
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1775,
+  "end": 1791,
+  "line": 205,
+  "old": "I chanced between the elements, the snowstorm and the mounting bands, the [unclear] disc of the sun, and then the [unclear] of the midnight sky.",
+  "prev": "I ceased to breathe upon such a vision and stared upward at the splinters of space between the clouds, at the purest nighttime stars, embedded in black.",
+  "next": "Could any phenomenon of clouds, I wondered, account for such a vision?",
+  "heard": [
+   {
+    "start": 1775.0,
+    "end": 1794.9,
+    "text": "Could any phenomenon of",
+    "no_speech": 0.01
+   }
+  ]
+ }
+]

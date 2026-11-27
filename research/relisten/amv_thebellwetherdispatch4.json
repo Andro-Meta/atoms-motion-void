@@ -1,0 +1,77 @@
+[
+ {
+  "kind": "gap",
+  "start": 567,
+  "end": 636,
+  "line": 89,
+  "old": "his sword and readying himself for the great battle to come.",
+  "prev": "and zooming with all Teddy speed into the arms of the forever falling girl and drawing",
+  "next": "And so now, of course, finding this Cottis has become the main, if temporary, ambition",
+  "heard": [
+   {
+    "start": 567.0,
+    "end": 574.0,
+    "text": "ooking down into the snow at our feet watching inside ourselves at this little dream of friendly Geronimo Teddy scanning the darkness with his telescope and zooming with all Teddy speed into the arms of the forever falling girl and drawing his sword and readying himself for the great battle to come.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 597.0,
+    "end": 627.0,
+    "text": "Thank you.",
+    "no_speech": 0.79
+   },
+   {
+    "start": 627.0,
+    "end": 657.0,
+    "text": "Thank you.",
+    "no_speech": 0.63
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 800,
+  "end": 862,
+  "line": 118,
+  "old": "of my life will be found in the impressions I have left upon thee.",
+  "prev": "of my life shall be this, that I shall forever reach out and try to touch thee and the meaning",
+  "next": "My second reason for being so earnest is this.",
+  "heard": [
+   {
+    "start": 800.0,
+    "end": 805.0,
+    "text": ".\"",
+    "no_speech": 0.01
+   },
+   {
+    "start": 830.0,
+    "end": 860.0,
+    "text": "Thank you.",
+    "no_speech": 0.74
+   },
+   {
+    "start": 860.0,
+    "end": 862.1,
+    "text": "you",
+    "no_speech": 0.81
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1167,
+  "end": 1181,
+  "line": 164,
+  "old": "tugging over me like a [unclear], whooshing up behind me as a net and pulling me as best it can",
+  "prev": "I do not wonder of the impossibility of this but instead am chilled by the monster breath",
+  "next": "down and in, down and in, a coldish wettest grip of air that feels as nearly solid as",
+  "heard": [
+   {
+    "start": 1167.0,
+    "end": 1181.0,
+    "text": "down and in.",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "kind": "unclear",
+  "start": 18,
+  "end": 27,
+  "line": 1,
+  "old": "[unclear] the Dispatch.",
+  "prev": "The Bellwether Dispatch.",
+  "next": "Week one.",
+  "heard": [
+   {
+    "start": 18.0,
+    "end": 22.3,
+    "text": "The Bellwether Dispatch.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 23.3,
+    "end": 24.8,
+    "text": "Week 1.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 448,
+  "end": 460,
+  "line": 71,
+  "old": "So even if they are not there, I believe they are, which is the [unclear] way of the world",
+  "prev": "fragrance of postcards.",
+  "next": "in any event, despite promises to the contrary.",
+  "heard": [
+   {
+    "start": 448.0,
+    "end": 460.0,
+    "text": "in any event, despite promises to the cosmic gods.",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

@@ -1,0 +1,21 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin", "Mr. Lady"], "times": ["01:34", "05:21", "16:07", "19:03", "33:16"], "note": "Called 'Mr. Lady' by Mrs. Lady; plans to trap the sackcloth girl with chickens; in the dream, in the girl's body, switches Mrs. Lady on and then off before the wave"},
+ {"name": "Mrs. Lady", "type": "character", "aka": ["Mrs. Sleeves"], "times": ["01:34", "02:24", "08:22", "19:54", "23:52"], "note": "Woman living in a corn hut for a month who shares the island dream; there she is an old switched-off television monitor with wires for a body"},
+ {"name": "the girl in the sackcloth", "type": "character", "aka": ["sackcloth girl", "necklighted girl"], "times": ["01:53", "02:45", "16:30", "19:10"], "note": "Sherwin's monitor, with a green light in her neck; in the dream he inhabits her body"},
+ {"name": "the boy in a dirty sheet", "type": "character", "aka": [], "times": ["01:41", "02:24", "04:15"], "note": "Mrs. Lady's monitor, with a red light in his eye"},
+ {"name": "Mrs. Lady's chickens", "type": "thing", "aka": ["Charlie Winrums", "Franklin Henrys"], "times": ["02:53", "07:34", "16:44", "17:05"], "note": "Light-loving chickens Sherwin hopes will subdue the sackcloth girl; he imagines 'dong dong Charlie Winrums' and 'pink legged Franklin Henrys'"},
+ {"name": "the corn hut", "type": "place", "aka": ["corn-house", "wigwam"], "times": ["03:12", "08:22", "08:54", "30:02"], "note": "Mrs. Lady's cornfield home, which unfastens every night"},
+ {"name": "the cave", "type": "place", "aka": ["my cave"], "times": ["08:32", "09:09", "16:15", "29:54"], "note": "Where Sherwin now lives, near a berry patch, a silver stream and a talus field; he says a dream told him to move there"},
+ {"name": "the island", "type": "place", "aka": ["the trash island", "garbage island"], "times": ["04:36", "10:48", "17:18", "33:00"], "note": "Shared dream island of electronic junk where Sherwin and Mrs. Lady both appear each night"},
+ {"name": "David Titan", "type": "thing", "aka": ["the wave", "the Titan"], "times": ["12:35", "17:43", "20:31", "24:19", "26:34"], "note": "The enormous wave that crashes over the island at the end of each dream"},
+ {"name": "the sea wall", "type": "place", "aka": ["the wall"], "times": ["23:06", "23:31", "24:00"], "note": "Vast lightly pink stone wall in the dream sea, an almost exact replica of the wall around Glister Hall"},
+ {"name": "Goodwin Sand", "type": "character", "aka": ["Mr. Goodwin Sand"], "times": ["23:52", "24:26", "30:46", "31:28", "33:16"], "note": "Owner of Glister Hall, unseen for years; rumoured dead, or his brother is, or both are one person"},
+ {"name": "Goodwin Sand's brother", "type": "character", "aka": [], "times": ["31:28"], "note": "Rumoured, with Goodwin, to be dead or the same person"},
+ {"name": "Glister Hall", "type": "place", "aka": [], "times": ["24:00", "24:26", "30:41", "32:05", "33:16"], "note": "Goodwin Sand's estate inside a ten-foot wall; Mrs. Lady sends Sherwin there to ask where her body is"},
+ {"name": "the wall sheet", "type": "thing", "aka": [], "times": ["32:05", "32:20"], "note": "Cloth section of Glister Hall's wall taken down for cleaning on this one day"},
+ {"name": "the journal of a hand", "type": "concept", "aka": [], "times": ["09:32", "18:23"], "note": "In the dream Sherwin writes in 'my journal of a hand with the pen of my finger'"},
+ {"name": "the life of Riley", "type": "concept", "aka": [], "times": ["10:41", "11:34", "16:15"], "note": "Mrs. Lady's taunt for Sherwin's easy cave life"},
+ {"name": "Night Stories", "type": "work", "aka": [], "times": ["00:00"], "note": "Program framing the episode: 'Chapter Four, Mr. Lady and Mrs. Sleeves'"},
+ {"name": "Lemon", "type": "place", "aka": [], "times": ["34:43"], "note": "Named in the sign-off with Marked Mountain"},
+ {"name": "Marked Mountain", "type": "place", "aka": [], "times": ["34:43"], "note": "Named in the sign-off as where Sherwin can be found"}
+]

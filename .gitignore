@@ -1,0 +1,13 @@
+# never public: the signing key and its password (updates must be signed with this key; keep a private backup)
+release.jks
+release.pass
+# audio cut from the episodes, a downloaded speech model, build output
+clips/
+.cache/
+out/
+*.apk
+*.idsig
+# personal working notes
+research/answers_log*.json
+research/*.stackdump
+__pycache__/

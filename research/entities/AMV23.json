@@ -1,0 +1,21 @@
+[
+ {"name": "Mr. Grave", "type": "character", "aka": ["Grave"], "times": ["03:02", "06:37", "19:16", "27:50", "30:57"], "note": "Sherwin's disembodied self rides inside him on the journey north; he phones Errol McCluskey claiming to be Sherwin, survives being thrown 80 feet from the balcony"},
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin"], "times": ["03:21", "08:39", "24:51", "27:50", "29:03"], "note": "The narrator, occupying Mr. Grave's body, tries to seize it to stop him killing Errol McCluskey"},
+ {"name": "Errol McCluskey", "type": "character", "aka": ["Errol"], "times": ["03:44", "05:51", "08:39", "24:51", "27:42"], "note": "Sherwin's predecessor at Westbrook, now nearly an old woman; she lets 'Sherwin' in by the direct line"},
+ {"name": "Westbrook Station", "type": "place", "aka": ["Westbrook", "the Westbrook station", "the station"], "times": ["05:43", "16:16", "17:47", "24:45", "28:17"], "note": "Arctic station reached by a frost-feathered stairwell up an ice wall; Sherwin replaced Errol there nearly 30 years ago"},
+ {"name": "the coming end of days", "type": "event", "aka": ["the world ending", "the end of time"], "times": ["03:12", "05:43", "19:23"], "note": "Mr. Grave's apocalyptic briefing; he heads to Westbrook as the world ends"},
+ {"name": "the capsule", "type": "thing", "aka": ["the strange capsule"], "times": ["05:51"], "note": "Sherwin suspects Mr. Grave wants a Bilderberg to be the only one aboard it as the world goes into a hot dust"},
+ {"name": "the Bilderberg children", "type": "character", "aka": ["the children", "the young people", "a Bilderberg"], "times": ["05:51", "15:25", "17:12", "19:16", "23:33"], "note": "About a hundred cheerful young men and women travelling with Mr. Grave; left waiting in the snow cruisers nine miles out"},
+ {"name": "the dungeon", "type": "concept", "aka": ["the dungeon floor"], "times": ["03:22", "04:21", "16:07", "18:20"], "note": "Inner place Sherwin drops back into whenever he loses his indifference"},
+ {"name": "the haggard sailor", "type": "character", "aka": ["the sailor", "the smoking wrinkled sailor"], "times": ["06:00", "06:39", "14:42"], "note": "Crevassed-faced sailor who says they go as far as Rudolf Island, nine hours away"},
+ {"name": "the boat to Rudolf Island", "type": "thing", "aka": ["the ship"], "times": ["02:35", "07:55", "15:10"], "note": "Ship carrying Mr. Grave and the young people north"},
+ {"name": "Franz Josef Land", "type": "place", "aka": [], "times": ["06:39", "07:08"], "note": "Packet of islands north of Siberia"},
+ {"name": "Rudolf Island", "type": "place", "aka": [], "times": ["06:40", "07:15", "16:56"], "note": "On the edge of the Arctic ice shelf; where the boat stops and the passengers disembark"},
+ {"name": "Siberia", "type": "place", "aka": [], "times": ["07:08"], "note": "Franz Josef Land lies north of it"},
+ {"name": "the Arctic ice shelf", "type": "place", "aka": ["the Arctic Ocean", "the Arctic shelf"], "times": ["07:15", "16:56", "17:56"], "note": "Permanent ice the snow cruisers cross"},
+ {"name": "Fort Alert", "type": "place", "aka": [], "times": ["07:28"], "note": "Sherwin's long-ago time there taught him northern geography"},
+ {"name": "Ellesmere Island", "type": "place", "aka": [], "times": ["07:28"], "note": "Location of Fort Alert"},
+ {"name": "snow cruisers", "type": "thing", "aka": ["the snow cruiser"], "times": ["18:07", "19:03", "22:09", "23:26"], "note": "Ten or twelve large black vehicles with enormous wheels carrying the party toward Westbrook"},
+ {"name": "the snow cruiser driver", "type": "character", "aka": ["the driver"], "times": ["22:15", "22:36"], "note": "Stops at 'the margin', nine miles out, and kits Mr. Grave in a battery-heated snowsuit"},
+ {"name": "the fishing shack", "type": "place", "aka": ["the shack"], "times": ["26:15", "26:28", "28:04"], "note": "Where Sherwin first met Errol McCluskey; has a gas heater, cans of chicken soup and a direct line to the station"}
+]

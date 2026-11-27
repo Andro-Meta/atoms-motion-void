@@ -1,0 +1,25 @@
+[
+ {
+  "line": 0,
+  "time": "00:00",
+  "text": "♪ I'm [unclear], [unclear], for men both brave and bold.",
+  "prev": "",
+  "next": "♪ It warms my heart to serve them all the ale with Brewers Gold.",
+  "candidates": [
+   "Klondike, Pete Ike, and the bar",
+   "Klondike, Pete Ike, and the bar"
+  ],
+  "heard": "I'm Klondike, Pete Ike, and the bar for men both brave and bold. It warms my heart to serve them all the ale with Brewer's Gold. Enjoy that golden flavor, true ale flavor, all the ale with Brewer's Gold."
+ },
+ {
+  "line": 5,
+  "time": "00:24",
+  "text": "♪ They brew it into Valentine for flavored [unclear].",
+  "prev": "♪ Brewmasters know this Brewers Gold, the best cup from the vine.",
+  "next": "♪ It's got that golden flavor, true ale flavor.",
+  "candidates": [
+   "flavor genuine."
+  ],
+  "heard": "They brew it into valentine for flavor genuine. It's got that golden flavor, true ale flavor. Oh, look at you, Catherine Bell."
+ }
+]

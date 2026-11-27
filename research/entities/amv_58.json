@@ -1,0 +1,19 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin"], "times": ["01:28", "13:43", "21:54", "30:51", "37:25"], "note": "Opens a misdelivered package, whittles a figurine with the knife inside, and goes to Henry Ronald Jones's door hoping to keep it; never married nor had children"},
+ {"name": "Henry Ronald Jones", "type": "character", "aka": ["Henry Ronald", "Henry", "the old fire-spitter"], "times": ["02:19", "14:30", "15:39", "17:27", "31:12"], "note": "Old ragged 83-year-old (as Sherwin imagines him) of Seventeen Sherwin Lane, beside the barber shop; the intended recipient of the knife"},
+ {"name": "Seventeen Sherwin Lane", "type": "place", "aka": ["Sherwin Lane", "number seventeen"], "times": ["14:30", "15:39", "30:51"], "note": "Henry Ronald Jones's small attached apartment beside the barber shop; the street shares Sherwin's first name"},
+ {"name": "the barber shop", "type": "place", "aka": ["the barber pole"], "times": ["14:43", "30:58", "38:19"], "note": "Beside Henry Ronald's apartment; its pole spins in the snowy night"},
+ {"name": "Canterbury Stars Wheatley Grassley treasure hunter supreme", "type": "thing", "aka": ["the Wheatley Grassley", "the whittling knife", "Henry Ronald Jones's knife"], "times": ["21:04", "21:39", "23:20", "26:26", "29:11"], "note": "Hand-made carbon-tipped whittling knife in a black silk bag with pearl-tipped strap, guaranteed to last two lifetimes; Sherwin borrows it to whittle"},
+ {"name": "J. Wheatley Grassley", "type": "character", "aka": [], "times": ["21:18"], "note": "Maker of the knife, who signs the enclosed card"},
+ {"name": "the block of wood", "type": "thing", "aka": ["the whittled figurine", "a brightly whitened tooth of wood", "mysterious cherub"], "times": ["02:59", "03:28", "13:28", "27:08", "35:49"], "note": "Dusty block found on Sherwin's cabin floor, which he whittles into a small hollow abstract figure he wishes to keep"},
+ {"name": "the diamond ring", "type": "thing", "aka": ["old ring"], "times": ["05:23", "05:41", "09:09", "27:50"], "note": "Probably a stranger's wedding ring, left on the windowsill when Sherwin moved in; he has never touched it"},
+ {"name": "the metal car", "type": "thing", "aka": ["rotting car"], "times": ["09:16", "09:59", "27:57"], "note": "Shapeless toy car found in river mud; the same model as one Sherwin had as a boy"},
+ {"name": "the windowsill collection", "type": "thing", "aka": ["special window sill collection", "ancient magic triumvirate"], "times": ["05:23", "13:28", "28:04", "36:10"], "note": "Ring, car and (Sherwin hopes) the whittled wood on the sill above his sink, telling 'the story of what did not happen'"},
+ {"name": "the book of poems", "type": "work", "aka": [], "times": ["15:24", "18:39", "37:44"], "note": "Book Sherwin ordered; he imagines it misdelivered to Henry Ronald, who reads it"},
+ {"name": "All things fall back into the star", "type": "concept", "aka": [], "times": ["01:00", "10:52", "18:57", "29:18", "38:47"], "note": "Recurring refrain of the episode"},
+ {"name": "the inside of things", "type": "concept", "aka": ["dabber boxes", "trifle chain", "ties of beams"], "times": ["03:55", "04:28", "28:49"], "note": "Sherwin's invented names for the hidden underparts of furniture, the 'language of the turvid side of things'"},
+ {"name": "the cabin", "type": "place", "aka": [], "times": ["02:59", "13:54"], "note": "Sherwin's home where the wood block is found"},
+ {"name": "Bigfoot", "type": "concept", "aka": [], "times": ["22:19"], "note": "Whittling seemed to Sherwin as mythical as Bigfoot"},
+ {"name": "Loch Ness Monster", "type": "concept", "aka": [], "times": ["22:19"], "note": "Paired with Bigfoot as a myth"},
+ {"name": "Scrooge", "type": "character", "aka": [], "times": ["33:22"], "note": "Sherwin likens himself to a Scrooge whose ghost would show he was hardly born"}
+]

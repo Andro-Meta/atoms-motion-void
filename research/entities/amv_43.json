@@ -1,0 +1,10 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": [], "times": ["01:00", "25:53"], "note": "Narrator; crosses the frozen lake from his island to Westbrook Station"},
+ {"name": "Westbrook Station", "type": "place", "aka": ["Westbrook", "the station"], "times": ["01:39", "02:52", "03:32", "25:50", "31:37"], "note": "Station on a cliff due north across the lake, reached by an iron stairwell; a grated circular catwalk inside feels like a half-remembered childhood home"},
+ {"name": "Westbrook Lantern", "type": "thing", "aka": ["the Westbrook lamp", "the station light"], "times": ["04:18", "05:26", "07:31", "20:46", "24:06"], "note": "Swinging lamp atop the station that Sherwin steers by; he burns his fingers stilling it"},
+ {"name": "the Void", "type": "place", "aka": ["the lake", "the frozen lake"], "times": ["01:52", "02:52", "33:09"], "note": "Nickname of the frozen lake wasteland between Sherwin's island and Westbrook"},
+ {"name": "the island", "type": "place", "aka": ["my island"], "times": ["08:50", "33:09"], "note": "Sherwin's island in the middle of the lake, seen as a small dark cutting from the station"},
+ {"name": "the imposter shack", "type": "place", "aka": ["the cabin"], "times": ["01:56", "03:32"], "note": "Sherwin's cabin on the island, which he feels he will not return to"},
+ {"name": "the derelict trawler", "type": "thing", "aka": ["the boat"], "times": ["09:56", "10:21", "13:07", "15:36", "18:31"], "note": "Fishing trawler frozen half-sunk in the lake ice, with smashed gauges; Sherwin finds a compass on its console"},
+ {"name": "the small boy at Westbrook", "type": "character", "aka": [], "times": ["37:41", "38:13", "39:00", "39:36", "40:25"], "note": "Small boy who runs up the station stairs and weeps at the dead ends; Sherwin greets him and is 'so happy to see him again'"}
+]

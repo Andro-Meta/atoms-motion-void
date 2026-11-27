@@ -1,0 +1,6 @@
+character pages: 160
+pages missing episodes they are mentioned in: 44
+character pages under 150 words: 1
+unlinked candidates (2+ episodes, no page): 156
+untagged spoilers (no {AMV n} tag) in character pages: 450
+wrote D:\Tools\BraviaDebloat\amv-app\research\chars_index.json

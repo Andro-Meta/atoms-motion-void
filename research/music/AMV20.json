@@ -1,0 +1,93 @@
+[
+ {
+  "narration_end": 0.0,
+  "lyrics_start": 0.0,
+  "lyrics_end": 42.48,
+  "narration_resume": 40.7,
+  "sung": true,
+  "label": "Edith Piaf, \"Hymn to Love\"",
+  "gap_db": -16.6,
+  "script_times": [
+   null,
+   47
+  ]
+ },
+ {
+  "narration_end": 53.98,
+  "lyrics_start": 51.78,
+  "lyrics_end": 73.0,
+  "narration_resume": 47.0,
+  "sung": true,
+  "label": null,
+  "gap_db": -18.1,
+  "script_times": [
+   47,
+   99
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 127.8,
+  "sung": false,
+  "label": null,
+  "gap_db": -19.2,
+  "script_times": [
+   99,
+   129
+  ]
+ },
+ {
+  "narration_end": 600.38,
+  "lyrics_start": 609.0,
+  "lyrics_end": 651.0,
+  "narration_resume": null,
+  "sung": true,
+  "label": "Edith Piaf, \"Hymn to Love\"",
+  "gap_db": -21.1,
+  "script_times": [
+   592,
+   654
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": 926.0,
+  "lyrics_end": 976.5,
+  "narration_resume": 1224.5,
+  "sung": true,
+  "label": "Radiohead, \"How to Disappear Completely\"",
+  "gap_db": -11.5,
+  "script_times": [
+   913,
+   1224
+  ]
+ },
+ {
+  "narration_end": 1974.14,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -19.0,
+  "script_times": [
+   1969,
+   1987
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -11.1,
+  "script_times": [
+   2010,
+   2253
+  ]
+ }
+]

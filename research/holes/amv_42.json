@@ -1,0 +1,194 @@
+[
+ {
+  "line": 128,
+  "time": "16:08",
+  "next_time": "16:38",
+  "text": "And then came the announcement.",
+  "next": "I regarded the rather prominent clock on the desk. It was two minutes to ten in the morning.",
+  "vocal_share": 0.73,
+  "between": null,
+  "heard": "And then came the announcement. smooth. Thank you.",
+  "segments": [
+   [
+    "16:05",
+    "And then came the announcement."
+   ],
+   [
+    "16:11",
+    "smooth."
+   ],
+   [
+    "16:44",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 157,
+  "time": "21:11",
+  "next_time": "21:41",
+  "text": "It was not I who was waiting for the programme to begin. It was the programme that was waiting for me.",
+  "next": "The programme that was waiting for me.",
+  "vocal_share": 0.3,
+  "between": null,
+  "heard": "It was not I who was waiting for the programme to begin. It was the programme that was waiting for me. Thank you.",
+  "segments": [
+   [
+    "21:08",
+    "It was not I who was waiting for the programme to begin."
+   ],
+   [
+    "21:16",
+    "It was the programme that was waiting for me."
+   ],
+   [
+    "21:47",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 158,
+  "time": "21:41",
+  "next_time": "22:33",
+  "text": "The programme that was waiting for me.",
+  "next": "Two intersecting challenges, two connecting mysteries, swam in the air around me.",
+  "vocal_share": 0.35,
+  "between": null,
+  "heard": "It was the programme that was waiting for me. Thank you. trees swam in the air around me.",
+  "segments": [
+   [
+    "22:07",
+    "It was the programme that was waiting for me."
+   ],
+   [
+    "22:21",
+    "Thank you."
+   ],
+   [
+    "22:38",
+    "trees swam in the air around me."
+   ]
+  ]
+ },
+ {
+  "line": 230,
+  "time": "34:17",
+  "next_time": "34:37",
+  "text": "The microphone glowed green, I leaned toward the rusty flange, toward its cold mouthpiece, and waited for the announcer's introduction.",
+  "next": "My lips touched the microphone and backed away.",
+  "vocal_share": 0.95,
+  "between": "You're listening to Atoms, Motion & the",
+  "heard": "The microphone glowed green. I leaned toward the rusty flange, toward its cold mouthpiece, and waited for the announcer's introduction. You're listening to Atoms, Motion & the Void. My lips touched at the microphone and backed away. I inhaled a deep breath and began to read the numbers.",
+  "segments": [
+   [
+    "34:14",
+    "The microphone glowed green."
+   ],
+   [
+    "34:19",
+    "I leaned toward the rusty flange, toward its cold mouthpiece, and waited for the announcer's"
+   ],
+   [
+    "34:26",
+    "introduction."
+   ],
+   [
+    "34:30",
+    "You're listening to Atoms, Motion & the Void."
+   ],
+   [
+    "34:36",
+    "My lips touched at the microphone and backed away."
+   ],
+   [
+    "34:40",
+    "I inhaled a deep breath and began to read the numbers."
+   ]
+  ]
+ },
+ {
+  "line": 232,
+  "time": "34:41",
+  "next_time": "35:11",
+  "text": "I inhaled a deep breath and began to read the numbers off in a dry, strange voice that I suspected was only partly my own.",
+  "next": "42.",
+  "vocal_share": 0.91,
+  "between": "Four. Eight. Fifteen. Sixteen. Twenty-three. Forty-two. Four. Eight. Fifteen. Sixteen. 16, 23,",
+  "heard": "I inhaled a deep breath, and began to read the numbers off, in a dry, strange voice that I suspected was only partly my own. Four. Eight. Fifteen. Sixteen. Twenty-three. Forty-two. Four. Eight. Fifteen. Sixteen.      16, 23, 42, 4.",
+  "segments": [
+   [
+    "34:38",
+    "I inhaled a deep breath, and began to read the numbers off, in a dry, strange voice that"
+   ],
+   [
+    "34:48",
+    "I suspected was only partly my own."
+   ],
+   [
+    "34:52",
+    "Four."
+   ],
+   [
+    "34:54",
+    "Eight."
+   ],
+   [
+    "34:56",
+    "Fifteen."
+   ],
+   [
+    "34:58",
+    "Sixteen."
+   ],
+   [
+    "34:59",
+    "Twenty-three."
+   ],
+   [
+    "35:01",
+    "Forty-two."
+   ],
+   [
+    "35:03",
+    "Four."
+   ],
+   [
+    "35:05",
+    "Eight."
+   ],
+   [
+    "35:07",
+    "Fifteen."
+   ],
+   [
+    "35:07",
+    "Sixteen."
+   ],
+   [
+    "35:07",
+    ""
+   ],
+   [
+    "35:07",
+    ""
+   ],
+   [
+    "35:07",
+    ""
+   ],
+   [
+    "35:07",
+    ""
+   ],
+   [
+    "35:07",
+    ""
+   ],
+   [
+    "35:07",
+    "16, 23, 42, 4."
+   ]
+  ]
+ }
+]

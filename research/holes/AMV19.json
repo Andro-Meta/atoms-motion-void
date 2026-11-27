@@ -1,0 +1,78 @@
+[
+ {
+  "line": 9,
+  "time": "00:51",
+  "next_time": "01:21",
+  "text": "You're listening to Atoms, Motion & the Void.",
+  "next": "I made tea.",
+  "vocal_share": 0.51,
+  "between": null,
+  "heard": "What we're trying to say is, accentuate the positive. Gather round me, everybody. You're listening to Atoms, Motion & the Void. While I stop reviewing the attitude of doing wrong. You've got the accent You wait the positive You live Mine ain't the negative Let's jump To the affirmative Don't mess with Mr. Inbetween",
+  "segments": [
+   [
+    "00:48",
+    "What we're trying to say is, accentuate the positive."
+   ],
+   [
+    "00:51",
+    "Gather round me, everybody."
+   ],
+   [
+    "00:57",
+    "You're listening to Atoms, Motion & the Void."
+   ],
+   [
+    "01:04",
+    "While I stop reviewing the attitude of doing wrong."
+   ],
+   [
+    "01:11",
+    "You've got the accent"
+   ],
+   [
+    "01:16",
+    "You wait the positive"
+   ],
+   [
+    "01:18",
+    "You live"
+   ],
+   [
+    "01:19",
+    "Mine ain't the negative"
+   ],
+   [
+    "01:22",
+    "Let's jump"
+   ],
+   [
+    "01:24",
+    "To the affirmative"
+   ],
+   [
+    "01:25",
+    "Don't mess with Mr. Inbetween"
+   ]
+  ]
+ },
+ {
+  "line": 449,
+  "time": "26:51",
+  "next_time": "27:07",
+  "text": "Am I here?",
+  "next": "I wanted to ask.",
+  "vocal_share": 0.98,
+  "between": "",
+  "heard": "Am I here? I wanted to ask, but I fell asleep, or fell away, or fell wherever I fell, and when I woke it was to the sound of ",
+  "segments": [
+   [
+    "27:05",
+    "Am I here? I wanted to ask, but I fell asleep, or fell away, or fell wherever I fell, and when I woke it was to the sound of"
+   ],
+   [
+    "27:14",
+    ""
+   ]
+  ]
+ }
+]

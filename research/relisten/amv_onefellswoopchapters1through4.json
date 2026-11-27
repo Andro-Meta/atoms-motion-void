@@ -1,0 +1,82 @@
+[
+ {
+  "kind": "unclear",
+  "start": 1615,
+  "end": 1626,
+  "line": 415,
+  "old": "[unclear] by a crow, it will suddenly occur to you.",
+  "prev": "If you're lucky and patient, and you've done a good job, and nothing erroneous has been",
+  "next": "You forgot to pack a hat.",
+  "heard": [
+   {
+    "start": 1615.0,
+    "end": 1625.0,
+    "text": "You forgot to pack a hat.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 1625.0,
+    "end": 1626.0,
+    "text": "A hat.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 2042,
+  "end": 2050,
+  "line": 508,
+  "old": "[unclear].",
+  "prev": "He sat at a desk writing in a notebook with a pencil, working on the eighteenth way at",
+  "next": "He had a pattern of writing a few words and then rotating his hand away and gesturing",
+  "heard": [
+   {
+    "start": 2042.0,
+    "end": 2051.9,
+    "text": "to the end of the book with a pencil, working on the eighteenth way at",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 3390,
+  "end": 3397,
+  "line": 778,
+  "old": "[unclear].",
+  "prev": "As I rise into the wind, the sickly melange of the Candy Lemon District colors begin their",
+  "next": "And, with a small sense of victory, I come to understand what I'm up to before I've",
+  "heard": [
+   {
+    "start": 3390.0,
+    "end": 3391.1,
+    "text": "Seo.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 3391.1,
+    "end": 3403.7,
+    "text": "AKA",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 4426,
+  "end": 4438,
+  "line": 1005,
+  "old": "She steps to one side and opens the toaster and pulls out two brown smoking [unclear].",
+  "prev": "This is the lavender slipper I detected, the tiny purple flower of Earl Grey tea.",
+  "next": "I smelled the early smoke of the toast as a kind of bramble bush but hadn't followed",
+  "heard": [
+   {
+    "start": 4426.0,
+    "end": 4438.3,
+    "text": "l kont. I smelled the early smoke of the toast as I climbed over nook from her», with this accent each time we'd go up and down.",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

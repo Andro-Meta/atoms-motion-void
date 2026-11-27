@@ -1,0 +1,107 @@
+[
+ {
+  "narration_end": 50.88,
+  "narration_resume": null,
+  "music_start": 50.88,
+  "music_end": 88,
+  "sung": true,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   30,
+   89
+  ],
+  "music_db": -28.3,
+  "skip": [
+   51.88,
+   86.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 106.3,
+  "narration_resume": null,
+  "music_start": 106.3,
+  "music_end": 105,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   89,
+   106
+  ],
+  "music_db": -29.5,
+  "skip": null
+ },
+ {
+  "narration_end": 588.46,
+  "narration_resume": 760.48,
+  "music_start": 588.46,
+  "music_end": 759.25,
+  "sung": true,
+  "lyrics_start": 591.75,
+  "lyrics_end": 759.0,
+  "label": null,
+  "script_times": [
+   587,
+   761
+  ],
+  "music_db": -24.9,
+  "skip": [
+   589.46,
+   757.75
+  ],
+  "skip_check": [
+   "that",
+   "That",
+   "that",
+   "that",
+   "that"
+  ]
+ },
+ {
+  "narration_end": null,
+  "narration_resume": 1503.2,
+  "music_start": 1421.0,
+  "music_end": 1503.2,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1417,
+   1503
+  ],
+  "music_db": -31.4,
+  "skip": [
+   1422.0,
+   1501.7
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1964.9,
+  "narration_resume": 2219.28,
+  "music_start": 1964.9,
+  "music_end": 2218.0,
+  "sung": true,
+  "lyrics_start": 1970.25,
+  "lyrics_end": 2215.25,
+  "label": null,
+  "script_times": [
+   1960,
+   2220
+  ],
+  "music_db": -12.9,
+  "skip": [
+   1965.9,
+   2216.5
+  ],
+  "skip_check": [
+   "you've",
+   "you've"
+  ]
+ }
+]

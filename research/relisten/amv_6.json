@@ -1,0 +1,31 @@
+[
+ {
+  "kind": "gap",
+  "start": 110,
+  "end": 173,
+  "line": 8,
+  "old": "You're listening to Atoms, Motion & the Void.",
+  "prev": "♪ There's a green one and a pink one and a blue one and a yellow one and they're all made out of ticky-tacky and they all look just the same.",
+  "next": "Recording the conversations of others and selling this work for a few dollars a week quickly became more than a moonlighting second job for me.",
+  "heard": [
+   {
+    "start": 110.0,
+    "end": 124.5,
+    "text": "You're listening to Atoms, Motion & the Void.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 124.5,
+    "end": 154.5,
+    "text": "We'll be right back.",
+    "no_speech": 0.94
+   },
+   {
+    "start": 154.5,
+    "end": 173.0,
+    "text": "Recording.",
+    "no_speech": 0.27
+   }
+  ]
+ }
+]

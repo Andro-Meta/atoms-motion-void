@@ -1,0 +1,5 @@
+character pages: 160
+pages missing episodes they are mentioned in: 0
+character pages under 150 words: 0
+unlinked candidates (2+ episodes, no page): 156
+untagged spoilers (no {AMV n} tag) in character pages: 0

@@ -1,0 +1,65 @@
+[
+ {
+  "kind": "unclear",
+  "start": 115,
+  "end": 129,
+  "line": 15,
+  "old": "in the sackcloth. In fact, I said exactly this excessively roundabout, [unclear]",
+  "prev": "that she very much might be mistaken in her assessment, for she surely meant the girl",
+  "next": "I wonder, I said, if I might think to consider pointing out to you that you very much may",
+  "heard": [
+   {
+    "start": 115.0,
+    "end": 125.8,
+    "text": "and pulverized thing.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 126.4,
+    "end": 129.0,
+    "text": "I wonder, I said, if I'm not mistaken,",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1235,
+  "end": 1249,
+  "line": 171,
+  "old": "[unclear] of squeaks. Rusty. I fiddled the knob again, the little dot faded, I fiddled",
+  "prev": "screen and despite the David Titan roaring horribly all around me, I could hear the tiniest,",
+  "next": "back and the dot jumped to life. I then worked the opposing rusty dial, drawing the sound",
+  "heard": [
+   {
+    "start": 1235.0,
+    "end": 1248.9,
+    "text": "back and the dot jumped to life.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 1996,
+  "end": 2050,
+  "line": 258,
+  "old": "I drank of the stream, I ate of the berries, I headed off for Goodwin Sand and his wall at Glister Hall.",
+  "prev": "sinisterly installed by a youthful boy and girl, both of whom were unnaturally outfitted with lightbulbs.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "heard": [
+   {
+    "start": 1996.0,
+    "end": 2006.3,
+    "text": "I drank of the stream, I ate of the berries, I headed off for Goodwin Sand and his wall at Glister Hall.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 2026.0,
+    "end": 2050.0,
+    "text": "Thank you.",
+    "no_speech": 0.3
+   }
+  ]
+ }
+]

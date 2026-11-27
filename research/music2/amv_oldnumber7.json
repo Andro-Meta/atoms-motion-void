@@ -1,0 +1,288 @@
+[
+ {
+  "narration_end": 0.0,
+  "narration_resume": null,
+  "music_start": 0.0,
+  "music_end": 147,
+  "sung": true,
+  "lyrics_start": 26.75,
+  "lyrics_end": 142.75,
+  "label": "The Folk Implosion, \"Natural One\"",
+  "script_times": [
+   null,
+   148
+  ],
+  "music_db": -23.6,
+  "skip": [
+   1.0,
+   145.5
+  ],
+  "skip_check": [
+   "that's"
+  ]
+ },
+ {
+  "narration_end": 176.0,
+  "narration_resume": 177.06,
+  "music_start": 176.0,
+  "music_end": 177.06,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   148,
+   175
+  ],
+  "music_db": -43.1,
+  "skip": null
+ },
+ {
+  "narration_end": 374.14,
+  "narration_resume": 477.04,
+  "music_start": 374.14,
+  "music_end": 477.04,
+  "sung": true,
+  "lyrics_start": 377.25,
+  "lyrics_end": 476.25,
+  "label": "Lou Barlow, \"Pearl\" (rough cut)",
+  "script_times": [
+   361,
+   477
+  ],
+  "music_db": -36.7,
+  "skip": [
+   375.14,
+   475.54
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 520.02,
+  "narration_resume": 522.16,
+  "music_start": 520.02,
+  "music_end": 522.16,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   506,
+   520
+  ],
+  "music_db": -42.2,
+  "skip": null
+ },
+ {
+  "narration_end": 630.56,
+  "narration_resume": 642.66,
+  "music_start": 630.56,
+  "music_end": 642.66,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   627,
+   637
+  ],
+  "music_db": -29.9,
+  "skip": [
+   631.56,
+   641.16
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 674.02,
+  "narration_resume": null,
+  "music_start": 674.02,
+  "music_end": 676,
+  "sung": true,
+  "lyrics_start": null,
+  "lyrics_end": 674.75,
+  "label": null,
+  "script_times": [
+   671,
+   677
+  ],
+  "music_db": -33.7,
+  "skip": null
+ },
+ {
+  "narration_end": null,
+  "narration_resume": 693.88,
+  "music_start": 683.38,
+  "music_end": 693.88,
+  "sung": true,
+  "lyrics_start": 684.75,
+  "lyrics_end": 693.5,
+  "label": null,
+  "script_times": [
+   682,
+   692
+  ],
+  "music_db": -32.0,
+  "skip": [
+   684.38,
+   692.38
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 721.0,
+  "narration_resume": null,
+  "music_start": 721.0,
+  "music_end": 732,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   713,
+   733
+  ],
+  "music_db": -30.3,
+  "skip": [
+   722.0,
+   730.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 761.12,
+  "narration_resume": 774.2,
+  "music_start": 761.12,
+  "music_end": 774.2,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   759,
+   770
+  ],
+  "music_db": -36.5,
+  "skip": [
+   762.12,
+   772.7
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 973.72,
+  "narration_resume": 974.58,
+  "music_start": 973.72,
+  "music_end": 974.58,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   959,
+   973
+  ],
+  "music_db": -40.3,
+  "skip": null
+ },
+ {
+  "narration_end": 1500.0,
+  "narration_resume": 1509.78,
+  "music_start": 1500.0,
+  "music_end": 1509.78,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1495,
+   1509
+  ],
+  "music_db": -35.6,
+  "skip": [
+   1501.0,
+   1508.28
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1797.3,
+  "narration_resume": 1874.6,
+  "music_start": 1797.3,
+  "music_end": 1874.6,
+  "sung": true,
+  "lyrics_start": 1803.75,
+  "lyrics_end": 1874.5,
+  "label": "Harry Nilsson, \"Best Friend\"",
+  "script_times": [
+   1795,
+   1875
+  ],
+  "music_db": -31.0,
+  "skip": [
+   1798.3,
+   1873.1
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1926.5,
+  "narration_resume": null,
+  "music_start": 1926.5,
+  "music_end": 1958,
+  "sung": true,
+  "lyrics_start": 1941.5,
+  "lyrics_end": 1957.5,
+  "label": "Dr. Know",
+  "script_times": [
+   1923,
+   1959
+  ],
+  "music_db": -25.8,
+  "skip": [
+   1927.5,
+   1956.5
+  ],
+  "skip_check": [
+   "don't"
+  ]
+ },
+ {
+  "narration_end": 1977.32,
+  "narration_resume": 1978.28,
+  "music_start": 1977.32,
+  "music_end": 1978.28,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1963,
+   1977
+  ],
+  "music_db": -42.9,
+  "skip": null
+ },
+ {
+  "narration_end": 2230.0,
+  "narration_resume": null,
+  "music_start": 2230.0,
+  "music_end": 2599.0,
+  "sung": true,
+  "lyrics_start": 2248.5,
+  "lyrics_end": 2542.25,
+  "label": "Fez Paul, \"Ocean Dance\"",
+  "script_times": [
+   2229,
+   null
+  ],
+  "music_db": -30.6,
+  "skip": [
+   2231.0,
+   2597.5
+  ],
+  "skip_check": [
+   "Thank"
+  ]
+ }
+]

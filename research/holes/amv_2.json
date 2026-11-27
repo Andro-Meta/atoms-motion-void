@@ -1,0 +1,46 @@
+[
+ {
+  "line": 224,
+  "time": "25:18",
+  "next_time": "25:39",
+  "text": "It's all around.",
+  "next": "I had decided only to share those stories and revelations",
+  "vocal_share": 0.51,
+  "between": null,
+  "heard": "I had decided only to share those stories and revelations which, which, in the largest scheme, left the crueler.",
+  "segments": [
+   [
+    "25:37",
+    "I had decided only to share those stories and revelations which,"
+   ],
+   [
+    "25:43",
+    "which, in the largest scheme, left the crueler."
+   ]
+  ]
+ },
+ {
+  "line": 242,
+  "time": "27:08",
+  "next_time": "27:32",
+  "text": "I have lived elsewhere.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "vocal_share": 0.69,
+  "between": null,
+  "heard": "My entire life on this planet. I have lived elsewhere. Thank you for listening.",
+  "segments": [
+   [
+    "27:05",
+    "My entire life on this planet."
+   ],
+   [
+    "27:09",
+    "I have lived elsewhere."
+   ],
+   [
+    "27:35",
+    "Thank you for listening."
+   ]
+  ]
+ }
+]

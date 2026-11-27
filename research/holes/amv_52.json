@@ -1,0 +1,46 @@
+[
+ {
+  "line": 281,
+  "time": "28:32",
+  "next_time": "29:22",
+  "text": "I thought, she said, with a faint relief, that you might be the boy in the dirty sheet.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "vocal_share": 0.19,
+  "between": null,
+  "heard": "I thought, she said, with a faint relief, that you might be the boy in the dirty sheet. Thank you. Thank you.",
+  "segments": [
+   [
+    "28:29",
+    "I thought, she said, with a faint relief, that you might be the boy in the dirty sheet."
+   ],
+   [
+    "29:12",
+    "Thank you."
+   ],
+   [
+    "29:29",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 282,
+  "time": "29:22",
+  "next_time": "29:49",
+  "text": "You've been listening to Atoms, Motion & the Void.",
+  "next": "For more information on the show, please visit my website at radioghost.com. Thank you, my friends.",
+  "vocal_share": 0.28,
+  "between": "Void. and The Void.",
+  "heard": "You've been listening to Atoms, Motion & the Void. and The Void. For more information on the show, please visit my website at radioghost.com.",
+  "segments": [
+   [
+    "29:43",
+    "You've been listening to Atoms, Motion & the Void."
+   ],
+   [
+    "29:49",
+    "and The Void. For more information on the show, please visit my website at radioghost.com."
+   ]
+  ]
+ }
+]

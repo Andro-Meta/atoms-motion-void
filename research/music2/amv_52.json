@@ -1,0 +1,77 @@
+[
+ {
+  "narration_end": 28.42,
+  "narration_resume": 32.7,
+  "music_start": 28.42,
+  "music_end": 32.7,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   21,
+   33
+  ],
+  "music_db": -19.3,
+  "skip": null
+ },
+ {
+  "narration_end": 681.4,
+  "narration_resume": null,
+  "music_start": 681.4,
+  "music_end": 772,
+  "sung": true,
+  "lyrics_start": 682.75,
+  "lyrics_end": 771.75,
+  "label": null,
+  "script_times": [
+   680,
+   773
+  ],
+  "music_db": -14.3,
+  "skip": [
+   682.4,
+   770.5
+  ],
+  "skip_check": [
+   "There",
+   "there"
+  ]
+ },
+ {
+  "narration_end": 1720.14,
+  "narration_resume": null,
+  "music_start": 1720.14,
+  "music_end": 1761,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1712,
+   1762
+  ],
+  "music_db": -11.5,
+  "skip": [
+   1721.14,
+   1759.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1789.34,
+  "narration_resume": 1790.52,
+  "music_start": 1789.34,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1762,
+   1789
+  ],
+  "music_db": -38.7,
+  "skip": null
+ }
+]

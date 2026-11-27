@@ -1,0 +1,76 @@
+[
+ {
+  "kind": "unclear",
+  "start": 1431,
+  "end": 1447,
+  "line": 143,
+  "old": "And we [unclear] so we could walk farther, because that was about her favorite thing to do, go out into the woods, and just keep going.",
+  "prev": "You got a little backpack.",
+  "next": "She loved balloons, and so we often were doing things that ended up with balloons.",
+  "heard": [
+   {
+    "start": 1431.0,
+    "end": 1447.0,
+    "text": "She loved balloons, and so we often were doing a little walk in the woods.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1544,
+  "end": 1554,
+  "line": 164,
+  "old": "Sarro is so sweet, I'm sure the note would have been [unclear].",
+  "prev": "Someone must have gotten one of these notes, I thought.",
+  "next": "I'm sure if I saw a balloon coming over into the yard, and I went to it and got a note from her, I'd know it was from a special person, and I'd write back, wouldn't you?",
+  "heard": [
+   {
+    "start": 1544.0,
+    "end": 1554.0,
+    "text": "I'm sure if I saw a balloon coming over into the yard, I'd be so happy.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 2717,
+  "end": 2746,
+  "line": 262,
+  "old": "But that I had, while out walking some weeks ago in my [unclear] field, nearby the place where I had brought the basket to its final position, myself found the small wrinkled body of a balloon. It was yellow and old and torn and there was a long strip of blue vinyl tied about the knot.",
+  "prev": "I feel bad, he finally said. I could still not break the silence. I should say here that I had been holding myself onto a bit of unfortunate information, trying, in fact, to smother it away from view. Now, at the frenzy and sudden fresh start of the balloon crashing so fiercely down, I could not stop thinking about it.",
+  "next": "I had picked it up, thinking to discard it, when I felt the small shape beneath the rubber. And so I had found, perhaps, one of Sarro's notes and sent up balloons. Of course, when Andrew Lee told me his story, I had immediately recalled my discovery.",
+  "heard": [
+   {
+    "start": 2717.0,
+    "end": 2746.0,
+    "text": "I had picked it up, thinking that it was a balloon, and I had picked it up, thinking",
+    "no_speech": 0.0
+   },
+   {
+    "start": 2746.0,
+    "end": 2776.0,
+    "text": "Thank you.",
+    "no_speech": 0.95
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 3413,
+  "end": 3426,
+  "line": 301,
+  "old": "The [unclear] playing now is by Max Richter. Thank you, Max.",
+  "prev": "Corinna Repp, James Cagney, Biosphere, Joanna Newsom, Sam Amidon, Radiohead, Piotr Ilyich Tchaikovsky, Joan as Policewoman and Breathe Owl Breathe.",
+  "next": "Links to their websites and myspaces can be found on my website at www.radio-ghost.com. I thank you, my friends.",
+  "heard": [
+   {
+    "start": 3413.0,
+    "end": 3426.0,
+    "text": "Links to their websites and MySpace are in the description.",
+    "no_speech": 0.01
+   }
+  ]
+ }
+]

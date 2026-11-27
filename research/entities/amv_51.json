@@ -1,0 +1,12 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": [], "times": ["02:20", "10:02", "16:37"], "note": "Narrator; following his dreams of a girl in a sackcloth, he gives up clock, toaster, money and home to live wild in a cave"},
+ {"name": "Night Stories", "type": "work", "aka": [], "times": ["00:11"], "note": "'A wonderful program of stories and music that rivals the moon in radiance'; this is Chapter One, The Great Achievement, Part Two"},
+ {"name": "The Great Achievement", "type": "concept", "aka": ["the great achievement"], "times": ["00:21", "01:18", "02:20", "16:01", "18:06"], "note": "Sherwin's name for his dream-led withdrawal into primitive living; an achievement because it was witnessed by the girl"},
+ {"name": "the girl in the sackcloth", "type": "character", "aka": ["the girl", "a girl in a sackcloth"], "times": ["02:27", "07:41", "11:04", "14:06", "16:59"], "note": "A black-haired girl of sixteen or seventeen in a dirty sackcloth who appears in Sherwin's dreams and watches him in reality; what she does in dreams he does in life"},
+ {"name": "notes on terminology", "type": "concept", "aka": ["a note on terminology"], "times": ["00:51", "03:24", "03:32", "09:24"], "note": "Sherwin's recurring asides, accompanied by the bell he extracted from his toaster"},
+ {"name": "Mr. Postman's Perfect Toast", "type": "thing", "aka": ["Mr. Postman", "the Mr. Postman"], "times": ["05:03", "05:59", "07:05", "09:08", "15:23"], "note": "Sherwin's mailbox-shaped single-slot toaster with a bell and red flag; after it died, he stripped it and used it as a tossable cook-stove in the wood fire"},
+ {"name": "the Dundee Electric Tock Junior", "type": "thing", "aka": ["the Dundee"], "times": ["05:53", "06:37", "10:07", "17:28", "17:57"], "note": "Sherwin's bedside clock, stopped forever (possibly simply unplugged)"},
+ {"name": "Marked Mountain", "type": "place", "aka": [], "times": ["11:42"], "note": "On its western slopes is the talus field and cave from Sherwin's dream"},
+ {"name": "the cave", "type": "place", "aka": ["the talus field"], "times": ["11:42", "13:23", "13:43", "16:37"], "note": "Cave in a talus field on Marked Mountain where the dream girl slept; Sherwin finds it and comes to live there"},
+ {"name": "Sherwin's cabin", "type": "place", "aka": [], "times": ["11:23", "12:58", "17:49"], "note": "His home, which he leaves for the cave"}
+]

@@ -1,0 +1,17 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": [], "times": ["01:59", "16:23", "18:04", "45:20", "51:09"], "note": "Old and sleepless, he catches a descending hot air balloon, rides it through a storm with Andrew Lee, and finally gives him Sarro's note"},
+ {"name": "Andrew Lee", "type": "character", "aka": ["Andrew", "the balloonist", "the dead balloonist"], "times": ["08:38", "17:33", "20:59", "32:15", "50:14"], "note": "Drunk balloonist Sherwin takes for dead; drifts wherever the wind goes, searching for one of his late daughter's balloon notes"},
+ {"name": "Sarro", "type": "character", "aka": ["Sari", "Sarah Bell", "Sori-Saw"], "times": ["22:16", "23:21", "25:47", "45:43", "51:41"], "note": "Andrew Lee's daughter, who died of blood cancer at nine; she sent hundreds of helium balloons with secret notes hoping for a pen pal"},
+ {"name": "Charlie", "type": "character", "aka": [], "times": ["26:56", "27:02", "28:12"], "note": "The imagined boy who would find Sarro's balloon; Andrew Lee wrote bedtime letters from him"},
+ {"name": "Andrew Lee's balloon", "type": "thing", "aka": ["the hot air balloon", "the gondola", "the basket"], "times": ["07:13", "07:33", "16:44", "33:01", "41:57"], "note": "Dark hot air balloon with whiskey bottles hidden in the gondola walls; it crashes into a young forest"},
+ {"name": "Sarro's balloon", "type": "thing", "aka": ["the yellow balloon", "Sarro's note"], "times": ["45:20", "45:43", "46:26", "50:14", "50:30"], "note": "Old torn yellow balloon with a blue vinyl string Sherwin found in his eastern field; its note in purple ink he never read"},
+ {"name": "Sherwin's cabin", "type": "place", "aka": ["my cabin"], "times": ["03:29", "06:26", "06:39"], "note": "Where Sherwin's insomnia begins; near a cliffside field and a twenty-acre eastern field"},
+ {"name": "the eastern field", "type": "place", "aka": ["the easterly field"], "times": ["06:39", "08:07", "11:37", "45:20", "51:09"], "note": "Twenty-acre meadow east of the cabin where Sherwin brings the balloon down and earlier found Sarro's balloon"},
+ {"name": "the cliffs", "type": "place", "aka": ["the rocky field", "the open slab"], "times": ["06:26", "07:07"], "note": "Rocky field a hundred yards from the cabin overlooking the mountains, where Sherwin first sees the balloon"},
+ {"name": "the fireworks celebration", "type": "event", "aka": ["the evening's light show", "the celebrations in the valley"], "times": ["02:20", "03:37", "06:08", "12:14"], "note": "Distant fireworks in the valley on the night of Sherwin's insomnia"},
+ {"name": "Marked Mountain", "type": "place", "aka": [], "times": ["16:59"], "note": "The balloon rises ten feet over its rocky tip"},
+ {"name": "New Hampshire", "type": "place", "aka": [], "times": ["17:55"], "note": "Sherwin tells Andrew Lee where they are"},
+ {"name": "Lemon", "type": "place", "aka": ["the town of Lemon"], "times": ["17:55"], "note": "Town whose distant lights Sherwin points out from the balloon"},
+ {"name": "the big lake", "type": "place", "aka": ["the large lake"], "times": ["32:51", "34:34", "35:30", "50:45"], "note": "Lake seen from the balloon; Andrew Lee thinks they have circled back to it"},
+ {"name": "the brook", "type": "place", "aka": ["the stream", "the moving brook"], "times": ["44:04", "44:27", "49:26"], "note": "Stream in a tame young forest where Andrew Lee drinks after the crash and receives Sarro's note"}
+]

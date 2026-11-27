@@ -1,0 +1,22 @@
+[
+ {
+  "line": 307,
+  "time": "23:01",
+  "next_time": "23:17",
+  "text": "The hail hammered with greater ferocity.",
+  "next": "The cold rocks were no longer bouncing on their merry way in the Petterpan field, but",
+  "vocal_share": 0.62,
+  "between": "",
+  "heard": "The hail hammered with greater ferocity. The cold rocks were no longer bouncing on their merry way in the Petipan field, but now just rocked their loads into the earth. Thank you.",
+  "segments": [
+   [
+    "23:13",
+    "The hail hammered with greater ferocity. The cold rocks were no longer bouncing on their merry way in the Petipan field, but now just rocked their loads into the earth."
+   ],
+   [
+    "23:24",
+    "Thank you."
+   ]
+  ]
+ }
+]

@@ -1,0 +1,167 @@
+"""Data for the wiki's explore features -> research/wiki/explore.js (window.EXPLORE), bundled next to data.js.
+  scripts:  every script paragraph, for instant search and play links: {episode id: [[seconds, text], ...]}
+  sayings:  Sherwin-isms, the A-Z "sayings" (invented terms and phrases) with meaning and every place they're said
+  map:      the places of Lemon on the storybook map, positioned from what the stories say (not to scale)
+usage: python research/explore_data.py   (bundle_wiki.py copies explore.js into the app)"""
+import glob, json, os, re
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+def wiki_ep(key):
+    """'AMV09', 'amv_9', 'amv_oldnumber8' -> the wiki's episode id ('amv-9', 'amv-oldnumber8')."""
+    m = re.match(r"(?:AMV|amv[_-])0*(\d+)$", key)
+    return "amv-%s" % m.group(1) if m else "amv-" + re.sub(r"^amv[_-]", "", key)
+
+N = lambda t: re.sub(r"[^a-z0-9 ]", " ", t.lower())
+
+def secs(t):
+    p = [int(x) for x in t.split(":")]
+    return p[0] * 60 + p[1] if len(p) == 2 else p[0] * 3600 + p[1] * 60 + p[2]
+
+# x, y on a 1000 x 760 sheet, north up. Each position follows what the pages say about the place (see their summaries).
+MAP = [
+    ("marked-mountain", 260, 150), ("sherwins-shed", 300, 205), ("the-promontory", 215, 220), ("the-eastern-field", 385, 210),
+    ("the-petipan-field", 330, 250), ("the-cave", 140, 205), ("valley-transit-tunnel", 255, 285), ("the-bald-ridge", 455, 235),
+    ("maccaw-meadows", 430, 305), ("the-dunns-farmhouse", 520, 290), ("minishing-lake", 700, 80), ("paradox-mountain", 65, 330),
+    ("mrs-ladys-farm", 150, 430), ("antigone-hall", 500, 345), ("barnaby-james-book-store", 530, 372), ("the-lemon-barbershop", 548, 410),
+    ("lemon-park", 618, 440), ("the-town-square", 705, 400), ("lemon-post-office", 770, 362), ("old-town-hall", 655, 340),
+    ("lemon-library", 790, 440), ("lemon-cafe", 575, 470), ("the-territot", 455, 410), ("the-food-hangar", 410, 455),
+    ("lemon-train-depot", 690, 472), ("the-trestle", 835, 528), ("the-crutch-mill", 250, 535), ("grassell-family-field", 370, 505),
+    ("allen-woods", 320, 640), ("rammage-road", 845, 640), ("lemon-falls", 900, 600), ("the-blue-house-on-the-hill", 775, 300),
+    ("glister-hall", 905, 300), ("goose-hollow", 115, 650), ("bradleton-fair", 955, 455), ("st-patricks", 715, 540),
+]
+
+# kind (pin colour and icon, filter) and rank (1 = always labelled, 2 = from a little zoom, 3 = when zoomed in)
+KIND = {
+    "marked-mountain": ("nature", 4), "sherwins-shed": ("home", 1), "the-promontory": ("nature", 3), "the-eastern-field": ("nature", 3),
+    "the-petipan-field": ("nature", 3), "the-cave": ("nature", 2), "valley-transit-tunnel": ("outskirts", 2), "the-bald-ridge": ("nature", 3),
+    "maccaw-meadows": ("farm", 2), "the-dunns-farmhouse": ("farm", 3), "minishing-lake": ("water", 2), "paradox-mountain": ("nature", 2),
+    "mrs-ladys-farm": ("farm", 2), "antigone-hall": ("town", 3), "barnaby-james-book-store": ("town", 3), "the-lemon-barbershop": ("town", 2),
+    "lemon-park": ("town", 1), "the-town-square": ("town", 2), "lemon-post-office": ("town", 3), "old-town-hall": ("town", 2),
+    "lemon-library": ("town", 1), "lemon-cafe": ("town", 1), "the-territot": ("town", 3), "the-food-hangar": ("town", 3),
+    "lemon-train-depot": ("town", 2), "the-trestle": ("outskirts", 2), "the-crutch-mill": ("outskirts", 1), "grassell-family-field": ("farm", 3),
+    "allen-woods": ("nature", 2), "rammage-road": ("outskirts", 3), "lemon-falls": ("water", 3), "the-blue-house-on-the-hill": ("outskirts", 2),
+    "glister-hall": ("outskirts", 2), "goose-hollow": ("outskirts", 3), "bradleton-fair": ("outskirts", 2), "st-patricks": ("town", 2),
+}
+
+# More of Lemon: (id, x, y, kind, rank) on the same sheet, placed from each page's summary
+LEMON_MORE = [
+    ("sherwins-snack-park", 175, 498, "water", 3), ("the-bridle-path", 395, 268, "nature", 3), ("the-old-dunn-homestead", 498, 252, "farm", 3),
+    ("the-mensen-fields", 440, 600, "farm", 3), ("the-moonshiners-cabin", 772, 100, "home", 3), ("the-artisans-cooperative", 742, 418, "town", 3),
+    ("the-local-high-school", 860, 385, "town", 3), ("sherwin-lane", 585, 345, "town", 3), ("the-rock-by-the-birch-stand", 348, 168, "nature", 3),
+    ("the-abandoned-trailer", 412, 250, "outskirts", 3), ("the-linney", 195, 292, "water", 3), ("ancient-orange", 245, 605, "nature", 3),
+    ("beasley-orchard", 960, 250, "farm", 3),
+]
+# places inside another place: not pinned; they show in that place's card, and their own card says where they are
+INSIDE = {
+    "the-cottis": "the-crutch-mill", "the-underground-post-office": "the-crutch-mill", "the-gatekeepers-cabin": "goose-hollow",
+    "butlers-shack": "glister-hall", "the-dry-river": "the-trestle", "the-dunn-family-cemetery": "the-old-dunn-homestead",
+    "the-storybook-stairs": "westbrook", "the-buttercup-inn": "candy-lemon-district", "sangre-di-cristo": "south-dakota-badlands",
+    "the-snack-rink": "hargrove-boarding-house", "lizzy-queelfights-boarding-house": "the-strand-theatre",
+}
+def lonlat(lon, lat): return round((lon + 180) / 360 * 1000), round((90 - lat) / 180 * 500)
+WORLD = [   # (id, lon, lat, kind, rank, note)
+    ("the-strand-theatre", -122.7, 45.5, "town", 2, "Portland, Oregon, where he played King Lear. (He also played Lincoln at a Strand in Philadelphia.)"),
+    ("hargrove-boarding-house", -75.7, 45.4, "home", 2, "Ottawa, where Sherwin lived in his forties."),
+    ("south-dakota-badlands", -102.5, 43.8, "nature", 1, ""),
+    ("santa-ana-depot", -117.9, 33.7, "outskirts", 3, "A desert station; the show doesn't say exactly where. Placed by its name."),
+    ("the-castle-in-liechtenstein", 9.55, 47.15, "home", 2, "Mr. Grave's castle, though Sherwin is held there inside Grave's own mind."),
+    ("rudolf-island", 58, 81.8, "ice", 2, ""), ("fort-alert", -62.3, 82.5, "ice", 2, ""),
+    ("westbrook", -30, 88.5, "ice", 1, "Somewhere past the top of the world. In AMV 22 Mr. Grave says Antarctic instead; see the dotted pin."),
+    ("barnabys-island", -150, -12, "nature", 3, "Somewhere in the Pacific; the show doesn't say where."),
+]
+REGIONS = {"world": [("lemon", -71.6, 44.0, "Lemon, New Hampshire"), ("city", -75.2, 39.95, "The City (Philadelphia)"), ("north", -48, 70, "The Far North")]}
+GHOSTS = {"world": [("westbrook", 20, -78, "Or here? In AMV 22 Mr. Grave says he's going to an outpost in the Antarctic. Everything else in the show points north; it may be a slip, or one of Grave's lies.")]}
+CITY = [   # 1000 x 700: Windsor Street across the middle, the river and boardwalk on the right
+    ("windsor-street", 120, 330, "town", 1), ("claridge-house", 240, 312, "home", 2), ("the-white-cliffs", 700, 312, "home", 1),
+    ("the-pontiac-vindago-theatre", 500, 290, "town", 1), ("gresham-park", 500, 450, "nature", 1), ("the-william-pines", 500, 590, "home", 1),
+    ("183-hollowing", 330, 625, "home", 3), ("the-alley", 300, 455, "town", 2), ("bransons-office", 865, 215, "town", 2),
+    ("the-palisades", 760, 150, "home", 3), ("st-james-hospital", 150, 520, "town", 2), ("lake-regent", 115, 110, "water", 1),
+]
+BOYHOOD = [   # 1000 x 700: Washington Street, the creek behind it, the woods beyond, the school to the west
+    ("washington-street", 480, 330, "home", 1), ("the-antioch-house", 730, 300, "home", 1), ("the-forbidden-woods", 560, 590, "nature", 1),
+    ("the-secret-tree-in-the-pond", 205, 140, "water", 1),
+]
+NORTH = [   # 1000 x 760, looking down on the pole: Ellesmere and Greenland bottom left, Franz Josef Land top right
+    ("fort-alert", 300, 470, "ice", 1), ("westbrook", 625, 235, "ice", 1), ("the-fishing-shack", 575, 272, "ice", 2), ("rudolf-island", 830, 130, "ice", 1),
+]
+ELSEWHERE = [   # 1000 x 760: the places inside the stories Sherwin tells and the dreams he has; islands in a made-up sea
+    ("candy-lemon-district", 250, 250, "town", 1), ("rodericks-neck", 110, 345, "water", 2), ("goodwin-ghostberry", 115, 140, "outskirts", 2),
+    ("the-numbers-station", 745, 200, "home", 1), ("the-islet-of-six-trees", 640, 255, "nature", 2), ("trash-island", 560, 430, "outskirts", 1),
+    ("old-ironsides", 905, 85, "outskirts", 1), ("the-admirals-lounge", 735, 70, "town", 2), ("barnabys-island", 880, 590, "nature", 2),
+    ("the-two-bit", 170, 560, "town", 2), ("the-starlight-express-station", 300, 640, "farm", 2), ("the-railroad-shack", 95, 650, "outskirts", 2),
+    ("road-lane", 360, 545, "farm", 3), ("the-farm", 225, 700, "farm", 3), ("nathans-oak", 485, 625, "nature", 2), ("the-docks", 650, 640, "water", 2),
+    ("cansuttle-court", 430, 120, "home", 2),
+]
+ATLAS = [
+    ("world", "The world", "Where the stories reach", "Lemon is a small town, but Sherwin's life and stories travel: a polar outpost, a castle, the Badlands, the theatres he played.", 1000, 500),
+    ("lemon", "Lemon & Marked Mountain", "Home", "The town below Marked Mountain, as Sherwin describes it from his cabin.", 1000, 760),
+    ("city", "The City", "The First Account", "Philadelphia, where a young actor rents rooms, takes the Stalwarts' money and walks home through Gresham Park.", 1000, 700),
+    ("north", "The Far North", "The Exponent of Westbrook", "Fort Alert, the sea ice and the station at the top of the world.", 1000, 760),
+    ("boyhood", "Washington Street", "Sherwin's boyhood", "The street he grew up on, the gothic house down the road and the woods his mother said went on forever.", 1000, 700),
+    ("elsewhere", "Elsewhere", "Inside the stories", "Places from the stories Sherwin reads, the dreams he has and the tales other people tell him.", 1000, 760),
+]
+
+def main():
+    out = {"scripts": {}, "sayings": [], "map": []}
+    for f in sorted(glob.glob(os.path.join(HERE, "..", "assets", "scripts", "*.txt"))):
+        ep = wiki_ep(os.path.basename(f)[:-4])
+        rows = []
+        for line in open(f, encoding="utf-8").read().split("\n"):
+            m = re.match(r"^(\d+)\t(.+)$", line)
+            if m: rows.append([int(m.group(1)), m.group(2)])
+        out["scripts"][ep] = rows
+    fp = os.path.join(HERE, "sayings_times.json"); fixed = json.load(open(fp)) if os.path.exists(fp) else {}
+    pages = {p["id"]: p for p in json.load(open(os.path.join(HERE, "wiki", "data.json"), encoding="utf-8"))["pages"]}
+    for e in json.load(open(os.path.join(HERE, "entities_index.json"), encoding="utf-8")):
+        if e["type"] != "concept": continue
+        said = sorted(([wiki_ep(k), secs(t)] for k, ts in e["eps"].items() for t in ts), key=lambda x: (x[0], x[1]))
+        note = re.sub(r"^[^:]+:\s*", "", e["notes"][0]) if e.get("notes") else ""
+        first = wiki_ep(sorted(e["eps"])[0]) if e["eps"] else None
+        # literal: the phrase itself is in the script paragraph at that moment (else it's where the idea comes up)
+        key = [w for w in N(e["name"]).split() if len(w) > 3][:3] or N(e["name"]).split()[:2]
+        heard = lambda ep, t: all(k in " ".join(N(x) for st, x in out["scripts"].get(ep, []) if t - 40 <= st <= t + 5) for k in key)
+        lit = [s for s in said if heard(*s)]
+        lit = [[ep, fixed.get("%s|%s" % (ep, t), t)] for ep, t in lit]   # moved to where the phrase is heard (sayings_times.py)
+        out["sayings"].append({"name": e["name"], "meaning": note, "said": (lit or said)[:8], "literal": bool(lit), "first": first, "page": e.get("page")})
+    places = {"lemon": [(p, x, y) + KIND.get(p, ("town", 3)) for p, x, y in MAP] + LEMON_MORE, "city": CITY, "boyhood": BOYHOOD, "north": NORTH,
+              "elsewhere": ELSEWHERE, "world": [(p,) + lonlat(lo, la) + (k, r) for p, lo, la, k, r, _ in WORLD]}
+    notes = {p: n for p, lo, la, k, r, n in WORLD if n}
+    out["atlas"] = []
+    for mid, title, eyebrow, blurb, w, h in ATLAS:
+        ps = [{"id": p, "x": x, "y": y, "kind": k, "rank": r} for p, x, y, k, r in places[mid]]
+        for p in ps:
+            assert p["id"] in pages, p["id"]
+            if mid == "world" and p["id"] in notes: p["note"] = notes[p["id"]]
+        m = {"id": mid, "title": title, "eyebrow": eyebrow, "blurb": blurb, "w": w, "h": h, "places": ps}
+        m["regions"] = [{"map": r, "x": lonlat(lo, la)[0], "y": lonlat(lo, la)[1], "label": l} for r, lo, la, l in REGIONS.get(mid, [])]
+        m["ghosts"] = [{"id": g, "x": lonlat(lo, la)[0], "y": lonlat(lo, la)[1], "note": n} for g, lo, la, n in GHOSTS.get(mid, [])]
+        out["atlas"].append(m)
+    for c, par in INSIDE.items(): assert c in pages and par in pages, (c, par)
+    out["inside"] = INSIDE
+    # story beats (research/beats/batch*.json, written from the episode write-ups): {episode: [{t, text with [[page|name]] links}]}
+    out["beats"] = {}
+    for f in sorted(glob.glob(os.path.join(HERE, "beats", "batch*.json"))):
+        for ep, bs in json.load(open(f, encoding="utf-8")).items():
+            for b in bs:
+                for pid in re.findall(r"\[\[([^\]|]+)", b["text"]): assert pid in pages, (f, ep, pid)
+            # each beat lists every page it is about: its links, plus pages linked elsewhere in the episode's beats and named here
+            linked = {}
+            for b in bs:
+                for pid, shown in re.findall(r"\[\[([^\]|]+)\|?([^\]]*)\]\]", b["text"]):
+                    names = {shown or pages[pid]["name"], pages[pid]["name"]}
+                    linked.setdefault(pid, set()).update(n for n in names | {w for n in names for w in n.split() if len(w) > 3 and w[0].isupper() and w not in ("The", "Sherwin's")} if n)
+            for b in bs:
+                plain = re.sub(r"\[\[[^\]]+\]\]", " ", b["text"])
+                b["p"] = sorted({pid for pid in re.findall(r"\[\[([^\]|]+)", b["text"])} | {pid for pid, ns in linked.items() if any(re.search(r"\b" + re.escape(n) + r"\b", plain) for n in ns)})
+            out["beats"][ep] = bs
+    pinned = {p["id"] for m in out["atlas"] for p in m["places"]} | set(INSIDE)
+    out["map"] = out["atlas"][1]["places"]   # the Lemon sheet
+    left = sorted(p for p in pages if pages[p].get("type") == "place" and p not in pinned and p not in ("lemon", "main-street", "lemon-river"))
+    print("places not on any map:", left or "none")
+    js = "window.EXPLORE = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    open(os.path.join(HERE, "wiki", "explore.js"), "w", encoding="utf-8").write(js)
+    print("explore.js: %d KB, %d episodes' scripts, %d sayings, %d map pins" % (len(js.encode()) // 1024, len(out["scripts"]), len(out["sayings"]), sum(len(m["places"]) for m in out["atlas"])))
+
+if __name__ == "__main__":
+    assert wiki_ep("AMV09") == "amv-9" and wiki_ep("amv_30") == "amv-30" and wiki_ep("amv_oldnumber8") == "amv-oldnumber8" and secs("1:02:03") == 3723
+    main()

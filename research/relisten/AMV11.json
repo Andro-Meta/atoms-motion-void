@@ -1,0 +1,117 @@
+[
+ {
+  "kind": "gap",
+  "start": 0,
+  "end": 92,
+  "line": 0,
+  "old": "You're listening to Atoms, Motion & the Void.",
+  "prev": "",
+  "next": "I was sick to death of myself, sick of myself critical, bone-wearying in imperious ways.",
+  "heard": [
+   {
+    "start": 0.0,
+    "end": 26.9,
+    "text": "You're listening to Atoms, Motion & the Void.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 90.0,
+    "end": 120.0,
+    "text": "Thank you.",
+    "no_speech": 0.81
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 376,
+  "end": 389,
+  "line": 36,
+  "old": "It was the middle 1970s and I was stuck in an endless run of The Droll Foxes at the [unclear]",
+  "prev": "♪ about the square of the hypotenuse.",
+  "next": "in Houston, Texas. The Droll Foxes was a standard family farce",
+  "heard": [
+   {
+    "start": 376.0,
+    "end": 402.8,
+    "text": "study ob busted 료",
+    "no_speech": 0.06
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 589,
+  "end": 601,
+  "line": 68,
+  "old": "down on the couches in [unclear], undo their stays, loosen their ties and be treated like",
+  "prev": "and string hung from the stairs and birds would fly around and the servants would plop",
+  "next": "friends and sometimes Pumpkin herself would go and fetch them all cucumber sandwiches,",
+  "heard": [
+   {
+    "start": 589.0,
+    "end": 601.0,
+    "text": "friends and sometimes",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 736,
+  "end": 749,
+  "line": 90,
+  "old": "At any rate, Max views Lumpy initially as a pest, but this grows in exponential [unclear]",
+  "prev": "to the card, stiff penalties would be served if the covenant with Lumpy were violated.",
+  "next": "until Lumpy has become Max's chief arch-enemy on the planet Earth. Max begins to spend less",
+  "heard": [
+   {
+    "start": 736.0,
+    "end": 749.0,
+    "text": "charging until Lumpy has become Max's child.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 1902,
+  "end": 1994,
+  "line": 221,
+  "old": "And every now and then I take it out and speak the line, as though reminding myself where and how, in the great mysterious space of being, the intimacy of the uttermost self most closely and lovingly watches.",
+  "prev": "I have brought Lumpy to the lamppost, I said. Don't let it happen again, he snapped and hung up. I won't, I said. When the play finally did end its run, I allowed myself to keep a souvenir, the prop of Lumpy's card.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "heard": [
+   {
+    "start": 1902.0,
+    "end": 1902.5,
+    "text": "Lumpy's card.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 1903.2,
+    "end": 1919.6,
+    "text": "And every now and then I take it out and speak the line, as though reminding myself where and how, in the great mysterious space of being, the intimacy of the uttermost self most closely and lovingly watches.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 1932.0,
+    "end": 1962.0,
+    "text": "Thank you.",
+    "no_speech": 0.68
+   },
+   {
+    "start": 1962.0,
+    "end": 1992.0,
+    "text": "Thank you.",
+    "no_speech": 0.69
+   },
+   {
+    "start": 1992.0,
+    "end": 1994.1,
+    "text": "you",
+    "no_speech": 0.75
+   }
+  ]
+ }
+]

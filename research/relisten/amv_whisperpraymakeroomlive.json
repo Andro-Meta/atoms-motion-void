@@ -1,0 +1,72 @@
+[
+ {
+  "kind": "unclear",
+  "start": 0,
+  "end": 9,
+  "line": 0,
+  "old": "♪ I'm [unclear], [unclear], for men both brave and bold.",
+  "prev": "",
+  "next": "♪ It warms my heart to serve them all the ale with Brewers Gold.",
+  "heard": [
+   {
+    "start": 0.0,
+    "end": 9.0,
+    "text": "It wants my heart to serve them all, the ale with brewer's...",
+    "no_speech": 0.02
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 21,
+  "end": 30,
+  "line": 5,
+  "old": "♪ They brew it into Valentine for flavored [unclear].",
+  "prev": "♪ Brewmasters know this Brewers Gold, the best cup from the vine.",
+  "next": "♪ It's got that golden flavor, true ale flavor.",
+  "heard": [
+   {
+    "start": 21.0,
+    "end": 22.0,
+    "text": "Ale with Brewers Gold.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 22.0,
+    "end": 23.0,
+    "text": "Brewmasters know this Brewers Gold, the best cup from the vine.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 23.0,
+    "end": 25.0,
+    "text": "They brew it into Valentine for flavored",
+    "no_speech": 0.01
+   },
+   {
+    "start": 25.0,
+    "end": 27.0,
+    "text": "They brew it into Valentine for flavored",
+    "no_speech": 0.01
+   },
+   {
+    "start": 27.0,
+    "end": 28.0,
+    "text": "genuine.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 28.0,
+    "end": 29.0,
+    "text": "It's got that golden flavor.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 29.0,
+    "end": 30.0,
+    "text": "It's got that golden flavor.",
+    "no_speech": 0.01
+   }
+  ]
+ }
+]

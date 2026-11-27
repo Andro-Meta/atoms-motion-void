@@ -1,0 +1,38 @@
+[
+ {
+  "narration_end": 12.26,
+  "narration_resume": 14.5,
+  "music_start": 12.26,
+  "music_end": 14.5,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   0,
+   14
+  ],
+  "music_db": -29.9,
+  "skip": null
+ },
+ {
+  "narration_end": 106.04,
+  "narration_resume": null,
+  "music_start": 106.04,
+  "music_end": 113,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   95,
+   114
+  ],
+  "music_db": -29.1,
+  "skip": [
+   107.04,
+   111.5
+  ],
+  "skip_check": []
+ }
+]

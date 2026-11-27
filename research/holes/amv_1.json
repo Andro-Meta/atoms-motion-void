@@ -1,0 +1,126 @@
+[
+ {
+  "line": 46,
+  "time": "06:13",
+  "next_time": "06:43",
+  "text": "They were no longer barns, they were themselves.",
+  "next": "You're listening to Atoms, Motion & the Void.",
+  "vocal_share": 0.53,
+  "between": null,
+  "heard": "They were no longer barns, they were themselves. Thank you.",
+  "segments": [
+   [
+    "06:10",
+    "They were no longer barns, they were themselves."
+   ],
+   [
+    "06:49",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 47,
+  "time": "06:43",
+  "next_time": "07:43",
+  "text": "You're listening to Atoms, Motion & the Void.",
+  "next": "I was a prolific joke writer as a child.",
+  "vocal_share": 0.71,
+  "between": null,
+  "heard": "You're listening to Atoms, Motion & the Void. Thank you You",
+  "segments": [
+   [
+    "06:53",
+    "You're listening to Atoms, Motion & the Void."
+   ],
+   [
+    "07:20",
+    "Thank you"
+   ],
+   [
+    "07:40",
+    "You"
+   ]
+  ]
+ },
+ {
+  "line": 48,
+  "time": "07:43",
+  "next_time": "08:08",
+  "text": "I was a prolific joke writer as a child.",
+  "next": "I remember only one.",
+  "vocal_share": 0.99,
+  "between": null,
+  "heard": "Atoms, Motion & the Void Once upon a time, in a beautiful fairyland, there was a princess who was a princess.",
+  "segments": [
+   [
+    "08:08",
+    "Atoms, Motion & the Void"
+   ],
+   [
+    "08:10",
+    "Once upon a time, in a beautiful fairyland, there was a princess who was a princess."
+   ]
+  ]
+ },
+ {
+  "line": 66,
+  "time": "09:34",
+  "next_time": "10:04",
+  "text": "But let me tell you a story of my day shopping.",
+  "next": "I went to the supermarket.",
+  "vocal_share": 0.78,
+  "between": "",
+  "heard": "But let me tell you a story. Let me tell you a story of my day shopping. I went to the supermarket. As I approached, I saw the three balusters of shopping carts,",
+  "segments": [
+   [
+    "09:47",
+    "But let me tell you a story."
+   ],
+   [
+    "10:00",
+    "Let me tell you a story of my day shopping."
+   ],
+   [
+    "10:03",
+    "I went to the supermarket."
+   ],
+   [
+    "10:06",
+    "As I approached, I saw the three balusters of shopping carts,"
+   ]
+  ]
+ },
+ {
+  "line": 154,
+  "time": "26:24",
+  "next_time": "26:56",
+  "text": "She-fus.",
+  "next": "You're listening",
+  "vocal_share": 0.39,
+  "between": null,
+  "heard": "Sheefus. Sheefus. Sheefus. Sheefus. You're listening to Adam's Motion.",
+  "segments": [
+   [
+    "26:23",
+    "Sheefus."
+   ],
+   [
+    "26:27",
+    "Sheefus."
+   ],
+   [
+    "26:28",
+    "Sheefus."
+   ],
+   [
+    "26:29",
+    "Sheefus."
+   ],
+   [
+    "26:55",
+    "You're listening to Adam's Motion."
+   ]
+  ]
+ }
+]

@@ -1,0 +1,1335 @@
+[
+ {
+  "name": "the hailstorm",
+  "type": "event",
+  "aka": [
+   "A Plague of Ice",
+   "the hailstorm"
+  ],
+  "eps": {
+   "amv_25": [
+    "11:45",
+    "13:00",
+    "14:05"
+   ]
+  },
+  "notes": [
+   "amv_25: Hailstorm in Sherwin's first week on Marked Mountain; he ran into it wearing a batter-bowl helmet packed with bread"
+  ],
+  "page": null
+ },
+ {
+  "name": "Dooby dooby doo",
+  "type": "concept",
+  "aka": [
+   "Dooby dooby doo"
+  ],
+  "eps": {
+   "amv_26": [
+    "13:54",
+    "21:28",
+    "28:26"
+   ]
+  },
+  "notes": [
+   "amv_26: Budgie's siren call to guide visitors to her through the dark room"
+  ],
+  "page": null
+ },
+ {
+  "name": "Form 287-B",
+  "type": "thing",
+  "aka": [
+   "Form 287-B"
+  ],
+  "eps": {
+   "amv_26": [
+    "05:17",
+    "06:36",
+    "08:58"
+   ]
+  },
+  "notes": [
+   "amv_26: Budgie's handwritten confirmation-of-residency form asking Sherwin to list dependents including plants"
+  ],
+  "page": null
+ },
+ {
+  "name": "Mentis rei dector",
+  "type": "concept",
+  "aka": [
+   "Mentis rei dector"
+  ],
+  "eps": {
+   "amv_26": [
+    "19:09",
+    "19:55",
+    "20:04"
+   ]
+  },
+  "notes": [
+   "amv_26: Budgie's 'Latin' term meaning Sherwin's mailbox set-up is illegal"
+  ],
+  "page": null
+ },
+ {
+  "name": "the mailbox in the woods",
+  "type": "thing",
+  "aka": [
+   "Al's old mailbox",
+   "the letterbox",
+   "the mailbox in the woods"
+  ],
+  "eps": {
+   "amv_26": [
+    "02:10",
+    "18:53",
+    "23:39"
+   ]
+  },
+  "notes": [
+   "amv_26: Sherwin's post box on a birch stump about a mile from his cabin, set off into the woods; outside legal zoning"
+  ],
+  "page": null
+ },
+ {
+  "name": "the rock by the birch stand",
+  "type": "place",
+  "aka": [
+   "the rock by the birch stand"
+  ],
+  "eps": {
+   "amv_26": [
+    "32:01",
+    "32:43",
+    "34:22"
+   ]
+  },
+  "notes": [
+   "amv_26: Gerald's hidden drop under a displaced rock in the woods, where Sherwin swaps Budgie's note for his poem"
+  ],
+  "page": null
+ },
+ {
+  "name": "Anna",
+  "type": "character",
+  "aka": [
+   "Anna"
+  ],
+  "eps": {
+   "amv_27": [
+    "14:17",
+    "24:13",
+    "37:21"
+   ]
+  },
+  "notes": [
+   "amv_27: The moonshiner's former best friend, now Dill's partner"
+  ],
+  "page": null
+ },
+ {
+  "name": "Canada",
+  "type": "place",
+  "aka": [
+   "Canada",
+   "Canadia"
+  ],
+  "eps": {
+   "amv_27": [
+    "02:29"
+   ],
+   "amv_30": [
+    "18:32"
+   ],
+   "amv_62": [
+    "04:02",
+    "04:08"
+   ]
+  },
+  "notes": [
+   "amv_27: Where the Turnpike leads",
+   "amv_30: Sherwin asks a librarian for scientific papers by women in Canada named Patton",
+   "amv_62: Alice's name for Canada, where the narrator is driving"
+  ],
+  "page": null
+ },
+ {
+  "name": "Dill",
+  "type": "character",
+  "aka": [
+   "Dill"
+  ],
+  "eps": {
+   "amv_27": [
+    "14:13",
+    "15:41",
+    "24:13"
+   ]
+  },
+  "notes": [
+   "amv_27: The moonshiner's brother, whose lottery number won; he and Anna left with the money and live in a glass house"
+  ],
+  "page": null
+ },
+ {
+  "name": "the abandoned trailer",
+  "type": "place",
+  "aka": [
+   "the abandoned trailer",
+   "the trailer"
+  ],
+  "eps": {
+   "amv_27": [
+    "03:36",
+    "04:02",
+    "05:21"
+   ]
+  },
+  "notes": [
+   "amv_27: Mould-spattered trailer home whose live outlet powers the extension cord running to the lake; where the moonshiner once lived with Dill and Anna"
+  ],
+  "page": null
+ },
+ {
+  "name": "the bear",
+  "type": "character",
+  "aka": [
+   "the bear"
+  ],
+  "eps": {
+   "amv_27": [
+    "31:23",
+    "31:29",
+    "35:43"
+   ]
+  },
+  "notes": [
+   "amv_27: Bear that appears at the fire and leads the procession through the woods; unseen by the moonshiner at first"
+  ],
+  "page": null
+ },
+ {
+  "name": "the black extension cord",
+  "type": "thing",
+  "aka": [
+   "the black extension cord"
+  ],
+  "eps": {
+   "amv_27": [
+    "03:33",
+    "05:02",
+    "06:06"
+   ]
+  },
+  "notes": [
+   "amv_27: Hose-like cord across the road that Sherwin follows through the woods to the lake"
+  ],
+  "page": null
+ },
+ {
+  "name": "the blue jay",
+  "type": "character",
+  "aka": [
+   "the blue jay"
+  ],
+  "eps": {
+   "amv_27": [
+    "18:14",
+    "18:48",
+    "32:55"
+   ]
+  },
+  "notes": [
+   "amv_27: The moonshiner's bird spirit; lands on Sherwin's pointing finger, leads them to Dill and Anna's home and turns briefly into a knife"
+  ],
+  "page": null
+ },
+ {
+  "name": "the moonshiner's cabin",
+  "type": "place",
+  "aka": [
+   "the log home",
+   "the moonshiner's cabin"
+  ],
+  "eps": {
+   "amv_27": [
+    "08:24",
+    "10:20",
+    "16:37"
+   ]
+  },
+  "notes": [
+   "amv_27: Small brown log home at the tip of the peninsula with a canoe and dock, and a soundless television in the window"
+  ],
+  "page": null
+ },
+ {
+  "name": "vow of poverty",
+  "type": "concept",
+  "aka": [
+   "the vows",
+   "vow of poverty"
+  ],
+  "eps": {
+   "amv_27": [
+    "12:26",
+    "13:46",
+    "15:45"
+   ]
+  },
+  "notes": [
+   "amv_27: First of the moonshiner's long list of vows, taken when Dill won the lotto"
+  ],
+  "page": null
+ },
+ {
+  "name": "Barber One",
+  "type": "character",
+  "aka": [
+   "Barber One",
+   "my barber"
+  ],
+  "eps": {
+   "amv_28": [
+    "13:36",
+    "23:09",
+    "32:05"
+   ]
+  },
+  "notes": [
+   "amv_28: Bald barber who cuts Sherwin's hair; Sherwin leaves after one snip"
+  ],
+  "page": null
+ },
+ {
+  "name": "Barber Two",
+  "type": "character",
+  "aka": [
+   "Barber Two",
+   "the second barber"
+  ],
+  "eps": {
+   "amv_28": [
+    "13:36",
+    "29:41",
+    "32:07"
+   ]
+  },
+  "notes": [
+   "amv_28: The other bald barber; tells Sherwin Leonard's brother is the chief"
+  ],
+  "page": null
+ },
+ {
+  "name": "Boston",
+  "type": "place",
+  "aka": [
+   "Boston"
+  ],
+  "eps": {
+   "amv_28": [
+    "02:51"
+   ],
+   "amv_59": [
+    "31:31"
+   ]
+  },
+  "notes": [
+   "amv_28: Cited with New York as an 'explosive city'",
+   "amv_59: Imagined flooded in the future climate advertisement"
+  ],
+  "page": null
+ },
+ {
+  "name": "Cup Series",
+  "type": "organisation",
+  "aka": [
+   "Cup Series",
+   "the Cup Series"
+  ],
+  "eps": {
+   "amv_28": [
+    "21:27",
+    "21:40"
+   ],
+   "amv_29": [
+    "37:08"
+   ]
+  },
+  "notes": [
+   "amv_28: The racing series Leonard and Tuttle hoped to step up to if they won",
+   "amv_29: What Leonard's car was meant to qualify for"
+  ],
+  "page": null
+ },
+ {
+  "name": "Hairstyles for Men",
+  "type": "thing",
+  "aka": [
+   "Hairstyles for Men"
+  ],
+  "eps": {
+   "amv_28": [
+    "23:58",
+    "24:11",
+    "24:27"
+   ]
+  },
+  "notes": [
+   "amv_28: Barber's sheet of named cuts: the Mariner, the Gentleman, On the Town, the Woodsman, the Hunter, Father Figure, Cock of the Block, the Scientist, the Swiss Clockmaker, the Marauder"
+  ],
+  "page": null
+ },
+ {
+  "name": "Leonard's brother",
+  "type": "character",
+  "aka": [
+   "Leonard's brother",
+   "Leonard's police chief brother",
+   "the Lemon Police Chief",
+   "the chief",
+   "the police chief"
+  ],
+  "eps": {
+   "amv_28": [
+    "21:03",
+    "32:07",
+    "33:47"
+   ],
+   "amv_29": [
+    "05:27",
+    "06:29",
+    "13:40"
+   ]
+  },
+  "notes": [
+   "amv_28: Lemon's police chief; arrives at the barbershop with Leonard and Tuttle",
+   "amv_29: Tall Leonard's brother who chases Sherwin down the interstate to the fairgrounds"
+  ],
+  "page": null
+ },
+ {
+  "name": "New York",
+  "type": "place",
+  "aka": [
+   "New York",
+   "upstate New York"
+  ],
+  "eps": {
+   "amv_28": [
+    "02:51"
+   ],
+   "amv_34": [
+    "23:32",
+    "31:19",
+    "35:13"
+   ],
+   "amv_48": [
+    "26:27"
+   ],
+   "amv_59": [
+    "00:00",
+    "01:51"
+   ]
+  },
+  "notes": [
+   "amv_28: Cited as an 'explosive city' that under-uses the barber pole",
+   "amv_34: Where Sherwin lived 1957-1959; the hired conductor was believed to come from there",
+   "amv_48: State of Lily Pond",
+   "amv_59: Parkman's state"
+  ],
+  "page": null
+ },
+ {
+  "name": "Commissioner McNair",
+  "type": "character",
+  "aka": [
+   "Commissioner McNair",
+   "McNair",
+   "the Commissioner"
+  ],
+  "eps": {
+   "amv_29": [
+    "15:44",
+    "21:20",
+    "21:27"
+   ]
+  },
+  "notes": [
+   "amv_29: Stock car rally commissioner Sherwin is mistaken for; not yet arrived"
+  ],
+  "page": null
+ },
+ {
+  "name": "racing car juice",
+  "type": "thing",
+  "aka": [
+   "racing car juice",
+   "raisin juice"
+  ],
+  "eps": {
+   "amv_29": [
+    "17:28",
+    "17:41",
+    "22:51"
+   ]
+  },
+  "notes": [
+   "amv_29: Neve's raisin-sweet pulpy non-alcoholic drink from her flask"
+  ],
+  "page": null
+ },
+ {
+  "name": "the green jacket judges",
+  "type": "organisation",
+  "aka": [
+   "the green jacket judges",
+   "the judges"
+  ],
+  "eps": {
+   "amv_29": [
+    "12:05",
+    "12:45",
+    "14:58"
+   ]
+  },
+  "notes": [
+   "amv_29: Five or six stock-car judges in green jackets, white pants and styrofoam derby hats"
+  ],
+  "page": null
+ },
+ {
+  "name": "the main judge",
+  "type": "character",
+  "aka": [
+   "the lead judge",
+   "the main judge"
+  ],
+  "eps": {
+   "amv_29": [
+    "21:02",
+    "21:54",
+    "22:00"
+   ]
+  },
+  "notes": [
+   "amv_29: Lead green-jacketed judge who starts the practice laps with a checkered flag"
+  ],
+  "page": null
+ },
+ {
+  "name": "the mangy dog",
+  "type": "concept",
+  "aka": [
+   "the mangy dog"
+  ],
+  "eps": {
+   "amv_29": [
+    "03:54",
+    "04:28",
+    "05:05"
+   ]
+  },
+  "notes": [
+   "amv_29: Sherwin's self-image as a wild animal entertaining itself in the playroom of the universe, versus a trophy on the shelf"
+  ],
+  "page": null
+ },
+ {
+  "name": "the number 99 car",
+  "type": "thing",
+  "aka": [
+   "99 car",
+   "the number 99 car",
+   "the shark car"
+  ],
+  "eps": {
+   "amv_29": [
+    "14:34",
+    "22:09",
+    "25:22"
+   ]
+  },
+  "notes": [
+   "amv_29: Blue and yellow racer painted like a shark with camera mounts; the 'stolen' car, actually taken by Neve to fit cameras; ends in the pond"
+  ],
+  "page": null
+ },
+ {
+  "name": "the pond",
+  "type": "place",
+  "aka": [
+   "the pond"
+  ],
+  "eps": {
+   "amv_29": [
+    "33:49",
+    "34:22"
+   ],
+   "amv_thestarlightexpress": [
+    "119:22",
+    "120:46",
+    "121:39"
+   ]
+  },
+  "notes": [
+   "amv_29: Swampy green pond at the bottom of the hill below the track where the shark car lands",
+   "amv_thestarlightexpress: The first pond Mary Lou ever saw, which she describes to calm Mr. Lee"
+  ],
+  "page": null
+ },
+ {
+  "name": "Karen",
+  "type": "character",
+  "aka": [
+   "Karen"
+  ],
+  "eps": {
+   "amv_3": [
+    "28:46",
+    "29:17",
+    "31:05"
+   ]
+  },
+  "notes": [
+   "amv_3: Blond telephone worker for Adams Telco who climbs her own poplar for a night with a utility belt, unaware of Nathan"
+  ],
+  "page": null
+ },
+ {
+  "name": "King Lear",
+  "type": "work",
+  "aka": [
+   "King Lear",
+   "King Lear (character)",
+   "Lear"
+  ],
+  "eps": {
+   "amv_3": [
+    "01:04",
+    "10:02",
+    "10:35"
+   ]
+  },
+  "notes": [
+   "amv_3: Play in which Sherwin was playing Lear; his last performance ended when he improvised Markovits's words into Act 2 Scene 4",
+   "amv_3: Role whose lines Sherwin could not shake off; he joked he had been 'Lear'd'"
+  ],
+  "page": null
+ },
+ {
+  "name": "Lizzy Queelfight's boarding house",
+  "type": "place",
+  "aka": [
+   "Lizzy Queelfight's boarding house"
+  ],
+  "eps": {
+   "amv_3": [
+    "00:30",
+    "01:37",
+    "08:04"
+   ]
+  },
+  "notes": [
+   "amv_3: Three-storey wooden gentleman's boarding house with an iron fence and porch; Sherwin lived on the second floor"
+  ],
+  "page": null
+ },
+ {
+  "name": "Nathan's oak",
+  "type": "place",
+  "aka": [
+   "Nathan's oak"
+  ],
+  "eps": {
+   "amv_3": [
+    "19:57",
+    "24:13",
+    "24:42"
+   ]
+  },
+  "notes": [
+   "amv_3: Huge oak with pegs to the 'second floor' and branch staircase above; Nathan lives near the top"
+  ],
+  "page": null
+ },
+ {
+  "name": "Ted",
+  "type": "character",
+  "aka": [
+   "Ted"
+  ],
+  "eps": {
+   "amv_3": [
+    "20:20",
+    "27:47",
+    "31:17"
+   ]
+  },
+  "notes": [
+   "amv_3: Man Nathan hires to fill his bucket with food daily; plays a song on guitar when asked; unaware Nathan has died"
+  ],
+  "page": null
+ },
+ {
+  "name": "the bucket",
+  "type": "thing",
+  "aka": [
+   "Nathan's pail",
+   "the bucket"
+  ],
+  "eps": {
+   "amv_3": [
+    "21:30",
+    "21:51",
+    "27:53"
+   ]
+  },
+  "notes": [
+   "amv_3: Old well-style wooden pail on a climber's rope used to send Nathan his ham and pillow"
+  ],
+  "page": null
+ },
+ {
+  "name": "the people of the trees",
+  "type": "concept",
+  "aka": [
+   "the People of the Trees",
+   "the people of the trees",
+   "tree people"
+  ],
+  "eps": {
+   "amv_3": [
+    "17:40",
+    "29:54",
+    "33:34"
+   ]
+  },
+  "notes": [
+   "amv_3: Little-known outdoorsmen who climb trees and camp in them, mostly unaware of one another; Sherwin decides he has joined them"
+  ],
+  "page": null
+ },
+ {
+  "name": "Hargrove boarding-house",
+  "type": "place",
+  "aka": [
+   "Hargrove boarding-house",
+   "the rooming-house"
+  ],
+  "eps": {
+   "amv_30": [
+    "08:41",
+    "12:17",
+    "31:36"
+   ]
+  },
+  "notes": [
+   "amv_30: Miss Patton's Ottawa rooming house, in front of which the snack rink was set up"
+  ],
+  "page": null
+ },
+ {
+  "name": "Julia",
+  "type": "character",
+  "aka": [
+   "Julia"
+  ],
+  "eps": {
+   "amv_30": [
+    "23:56",
+    "24:08",
+    "24:20"
+   ]
+  },
+  "notes": [
+   "amv_30: Girl of three or four from the blue building near the sewing shop who spins in the centre of the rink and kisses Sam"
+  ],
+  "page": null
+ },
+ {
+  "name": "Sam",
+  "type": "character",
+  "aka": [
+   "Sam"
+  ],
+  "eps": {
+   "amv_30": [
+    "23:56",
+    "24:08",
+    "24:20"
+   ]
+  },
+  "notes": [
+   "amv_30: Boy of three or four from the white apartment near the bakery who circles Julia on the rink and shares a first kiss with her"
+  ],
+  "page": null
+ },
+ {
+  "name": "Sherwin's snack-park",
+  "type": "place",
+  "aka": [
+   "Sherwin's snack-park",
+   "my snack-park"
+  ],
+  "eps": {
+   "amv_30": [
+    "30:42",
+    "32:13",
+    "36:02"
+   ]
+  },
+  "notes": [
+   "amv_30: Pooling stretch of the river by a collapsed trailer home holding a ruined piano, where Sherwin ends his Christmas skate"
+  ],
+  "page": null
+ },
+ {
+  "name": "the atomic particle",
+  "type": "concept",
+  "aka": [
+   "figure of the atomic particle",
+   "the atomic particle"
+  ],
+  "eps": {
+   "amv_30": [
+    "13:52",
+    "14:42",
+    "27:12"
+   ]
+  },
+  "notes": [
+   "amv_30: Miss Patton's comparison of the spinning girl and the racing boy to nucleus and edge of an atom; Sherwin hopes to skate it with her"
+  ],
+  "page": null
+ },
+ {
+  "name": "the mountain drink",
+  "type": "thing",
+  "aka": [
+   "mountain preservative",
+   "the mountain drink"
+  ],
+  "eps": {
+   "amv_30": [
+    "12:53",
+    "15:04",
+    "37:24"
+   ]
+  },
+  "notes": [
+   "amv_30: Bitter fortified liquor Miss Patton sold in secret cups, brought by mountain folk in a cauldron on a cart"
+  ],
+  "page": null
+ },
+ {
+  "name": "the snack rink",
+  "type": "place",
+  "aka": [
+   "snack-park",
+   "the snack rink"
+  ],
+  "eps": {
+   "amv_30": [
+    "12:17",
+    "21:44",
+    "31:57"
+   ]
+  },
+  "notes": [
+   "amv_30: Yearly hose-and-boards rink with concession, brazier and tarp-covered piano set up for Ottawa's winter carnival"
+  ],
+  "page": null
+ },
+ {
+  "name": "the trailer home piano",
+  "type": "thing",
+  "aka": [
+   "the trailer home piano"
+  ],
+  "eps": {
+   "amv_30": [
+    "31:07",
+    "31:22",
+    "37:24"
+   ]
+  },
+  "notes": [
+   "amv_30: Cheap, half-dead piano in the collapsed trailer that Sherwin tunes with a wrench each Christmas"
+  ],
+  "page": null
+ },
+ {
+  "name": "winter carnival",
+  "type": "event",
+  "aka": [
+   "winter carnival"
+  ],
+  "eps": {
+   "amv_30": [
+    "08:41",
+    "12:34",
+    "13:29"
+   ]
+  },
+  "notes": [
+   "amv_30: Town-wide Ottawa winter carnival for which the snack rink was set up"
+  ],
+  "page": null
+ },
+ {
+  "name": "the bird count",
+  "type": "concept",
+  "aka": [
+   "bird count column",
+   "the bird count"
+  ],
+  "eps": {
+   "amv_31": [
+    "14:04",
+    "14:25",
+    "16:57"
+   ]
+  },
+  "notes": [
+   "amv_31: Small-town newspaper roll-call of local bird sightings reported by citizens, which Sherwin loves"
+  ],
+  "page": null
+ },
+ {
+  "name": "Andrew Lee's balloon",
+  "type": "thing",
+  "aka": [
+   "Andrew Lee's balloon",
+   "the basket",
+   "the gondola",
+   "the hot air balloon"
+  ],
+  "eps": {
+   "amv_32": [
+    "07:13",
+    "07:33",
+    "16:44"
+   ]
+  },
+  "notes": [
+   "amv_32: Dark hot air balloon with whiskey bottles hidden in the gondola walls; it crashes into a young forest"
+  ],
+  "page": null
+ },
+ {
+  "name": "New Hampshire",
+  "type": "place",
+  "aka": [
+   "New Hampshire"
+  ],
+  "eps": {
+   "amv_32": [
+    "17:55"
+   ],
+   "amv_34": [
+    "40:31"
+   ],
+   "amv_60": [
+    "02:52"
+   ],
+   "amv_thebellwetherdispatch1": [
+    "16:25"
+   ],
+   "amv_thebellwetherdispatch2": [
+    "22:50"
+   ]
+  },
+  "notes": [
+   "amv_32: Sherwin tells Andrew Lee where they are",
+   "amv_34: Where the real conductor had been hired for a one-night drive",
+   "amv_60: Barnaby returned here in 1981 after his rescue",
+   "amv_thebellwetherdispatch1: Each postcard holds clues to a small treasure hidden somewhere in the state",
+   "amv_thebellwetherdispatch2: Where the treasure is hidden"
+  ],
+  "page": null
+ },
+ {
+  "name": "the big lake",
+  "type": "place",
+  "aka": [
+   "the big lake",
+   "the large lake"
+  ],
+  "eps": {
+   "amv_32": [
+    "32:51",
+    "34:34",
+    "35:30"
+   ]
+  },
+  "notes": [
+   "amv_32: Lake seen from the balloon; Andrew Lee thinks they have circled back to it"
+  ],
+  "page": null
+ },
+ {
+  "name": "the brook",
+  "type": "place",
+  "aka": [
+   "the brook",
+   "the moving brook",
+   "the stream"
+  ],
+  "eps": {
+   "amv_32": [
+    "44:04",
+    "44:27",
+    "49:26"
+   ]
+  },
+  "notes": [
+   "amv_32: Stream in a tame young forest where Andrew Lee drinks after the crash and receives Sarro's note"
+  ],
+  "page": null
+ },
+ {
+  "name": "the eastern field",
+  "type": "place",
+  "aka": [
+   "the easterly field",
+   "the eastern field"
+  ],
+  "eps": {
+   "amv_32": [
+    "06:39",
+    "08:07",
+    "11:37"
+   ]
+  },
+  "notes": [
+   "amv_32: Twenty-acre meadow east of the cabin where Sherwin brings the balloon down and earlier found Sarro's balloon"
+  ],
+  "page": null
+ },
+ {
+  "name": "the fireworks celebration",
+  "type": "event",
+  "aka": [
+   "the celebrations in the valley",
+   "the evening's light show",
+   "the fireworks celebration"
+  ],
+  "eps": {
+   "amv_32": [
+    "02:20",
+    "03:37",
+    "06:08"
+   ]
+  },
+  "notes": [
+   "amv_32: Distant fireworks in the valley on the night of Sherwin's insomnia"
+  ],
+  "page": null
+ },
+ {
+  "name": "Halloween",
+  "type": "event",
+  "aka": [
+   "Halloween"
+  ],
+  "eps": {
+   "amv_33": [
+    "02:49",
+    "06:46",
+    "18:31"
+   ]
+  },
+  "notes": [
+   "amv_33: The episode takes place in late October, two days before Halloween"
+  ],
+  "page": null
+ },
+ {
+  "name": "T.W.D. flask",
+  "type": "thing",
+  "aka": [
+   "T.W.D. flask",
+   "Thomas Wentworth Dunn's flask",
+   "the flask"
+  ],
+  "eps": {
+   "amv_33": [
+    "26:40",
+    "31:42",
+    "34:11"
+   ]
+  },
+  "notes": [
+   "amv_33: Silver flask engraved with Thomas Wentworth Dunn's initials, also from the estate sale"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Dunn family cemetery",
+  "type": "place",
+  "aka": [
+   "the Dunn family cemetery"
+  ],
+  "eps": {
+   "amv_33": [
+    "33:16",
+    "45:28",
+    "53:45"
+   ]
+  },
+  "notes": [
+   "amv_33: Nine engraved stones among saplings by the old homestead"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Dunns' farmhouse",
+  "type": "place",
+  "aka": [
+   "the Dunns' farmhouse"
+  ],
+  "eps": {
+   "amv_33": [
+    "13:32",
+    "14:12",
+    "35:37"
+   ]
+  },
+  "notes": [
+   "amv_33: White farmhouse with a laundry drop-off on the porch, where Sherwin sleepwalking left his suit and shoes"
+  ],
+  "page": null
+ },
+ {
+  "name": "the bald ridge",
+  "type": "place",
+  "aka": [
+   "Bald Ridge",
+   "the bald ridge"
+  ],
+  "eps": {
+   "amv_33": [
+    "17:59",
+    "18:57",
+    "19:09"
+   ]
+  },
+  "notes": [
+   "amv_33: Rock ledge above the meadows where the Demon of Lemon once appeared; festival-goers stare up at it each year"
+  ],
+  "page": null
+ },
+ {
+  "name": "the bridle path",
+  "type": "place",
+  "aka": [
+   "the bridle path"
+  ],
+  "eps": {
+   "amv_33": [
+    "03:34",
+    "16:57",
+    "54:00"
+   ]
+  },
+  "notes": [
+   "amv_33: Path from the mountain to the open farmlands, crossing the river at the shoals"
+  ],
+  "page": null
+ },
+ {
+  "name": "the draft horses",
+  "type": "thing",
+  "aka": [
+   "the draft horses",
+   "the hayride"
+  ],
+  "eps": {
+   "amv_33": [
+    "18:19",
+    "18:31",
+    "50:52"
+   ]
+  },
+  "notes": [
+   "amv_33: Team that pulls the festival hayride wagons around the meadow"
+  ],
+  "page": null
+ },
+ {
+  "name": "the miner's headlamp",
+  "type": "thing",
+  "aka": [
+   "the headlamp",
+   "the miner's headlamp",
+   "the miner's lamp"
+  ],
+  "eps": {
+   "amv_33": [
+    "03:03",
+    "05:23",
+    "25:37"
+   ]
+  },
+  "notes": [
+   "amv_33: Oil-burning hat lamp smelling of train tracks that Sherwin wears on night walks"
+  ],
+  "page": null
+ },
+ {
+  "name": "the old Dunn homestead",
+  "type": "place",
+  "aka": [
+   "the old Dunn homestead",
+   "the old abandoned house",
+   "the old estate"
+  ],
+  "eps": {
+   "amv_33": [
+    "03:34",
+    "04:01",
+    "27:01"
+   ]
+  },
+  "notes": [
+   "amv_33: Overgrown fallen-down house where Dunn forebears made army boots and gentry shoes; Sherwin finds Seamus burying boxes beside it"
+  ],
+  "page": null
+ },
+ {
+  "name": "Corridell",
+  "type": "character",
+  "aka": [
+   "Corridell"
+  ],
+  "eps": {
+   "amv_34": [
+    "38:15",
+    "40:16",
+    "42:05"
+   ]
+  },
+  "notes": [
+   "amv_34: Playwright of The Dishonest Conductors"
+  ],
+  "page": null
+ },
+ {
+  "name": "Harry Balfour's conductor's cap",
+  "type": "thing",
+  "aka": [
+   "Harry Balfour's conductor's cap"
+  ],
+  "eps": {
+   "amv_34": [
+    "04:23",
+    "20:50",
+    "46:00"
+   ]
+  },
+  "notes": [
+   "amv_34: Train conductor's cap on Harry's office door, which Sherwin wears for the reenactment"
+  ],
+  "page": null
+ },
+ {
+  "name": "Harry Balfour's sketchbook",
+  "type": "thing",
+  "aka": [
+   "Harry Balfour's sketchbook",
+   "my book of trains"
+  ],
+  "eps": {
+   "amv_34": [
+    "46:40",
+    "48:55",
+    "53:50"
+   ]
+  },
+  "notes": [
+   "amv_34: Harry's boyhood book of train drawings, used as the prop for the speech"
+  ],
+  "page": null
+ },
+ {
+  "name": "Lemon town council",
+  "type": "organisation",
+  "aka": [
+   "Lemon town council",
+   "city council",
+   "the town council"
+  ],
+  "eps": {
+   "amv_34": [
+    "33:17",
+    "33:59",
+    "34:24"
+   ]
+  },
+  "notes": [
+   "amv_34: Voted at a secret midnight quorum to kill the railway project by condemning the tunnel as unsafe"
+  ],
+  "page": null
+ },
+ {
+  "name": "The Dishonest Conductors",
+  "type": "work",
+  "aka": [
+   "Corridell's speech",
+   "The Dishonest Conductors"
+  ],
+  "eps": {
+   "amv_34": [
+    "38:15",
+    "40:16",
+    "42:05"
+   ]
+  },
+  "notes": [
+   "amv_34: Corridell's play in which Sherwin played a conductor whose closing speech and boyhood sketchbook became the 1958 toast"
+  ],
+  "page": null
+ },
+ {
+  "name": "dinner in the dark",
+  "type": "event",
+  "aka": [
+   "58",
+   "dinner in the dark",
+   "the Dinner in the Dark",
+   "the great debate of 58"
+  ],
+  "eps": {
+   "amv_34": [
+    "05:43",
+    "19:10",
+    "23:06"
+   ]
+  },
+  "notes": [
+   "amv_34: Thanksgiving 1958 protest in which 30 Lemon families dined by candlelight aboard the Flying Yankee inside the condemned tunnel; reenacted fifty years later"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Lemon bank",
+  "type": "place",
+  "aka": [
+   "the Lemon bank",
+   "the bank"
+  ],
+  "eps": {
+   "amv_34": [
+    "02:18",
+    "12:43",
+    "14:00"
+   ]
+  },
+  "notes": [
+   "amv_34: Bank where Harry Balfour sits visible behind glass among fake plants"
+  ],
+  "page": null
+ }
+]

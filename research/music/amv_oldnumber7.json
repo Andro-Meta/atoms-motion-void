@@ -1,0 +1,197 @@
+[
+ {
+  "narration_end": 0.0,
+  "lyrics_start": 0.0,
+  "lyrics_end": 151.0,
+  "narration_resume": null,
+  "sung": true,
+  "label": "The Folk Implosion, \"Natural One\"",
+  "gap_db": -22.2,
+  "script_times": [
+   null,
+   148
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -21.5,
+  "script_times": [
+   148,
+   175
+  ]
+ },
+ {
+  "narration_end": 374.24,
+  "lyrics_start": 374.0,
+  "lyrics_end": 478.0,
+  "narration_resume": 477.12,
+  "sung": true,
+  "label": "Lou Barlow, \"Pearl\" (rough cut)",
+  "gap_db": -31.4,
+  "script_times": [
+   361,
+   477
+  ]
+ },
+ {
+  "narration_end": 519.04,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 521.8,
+  "sung": false,
+  "label": null,
+  "gap_db": -29.0,
+  "script_times": [
+   506,
+   520
+  ]
+ },
+ {
+  "narration_end": 630.14,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 642.56,
+  "sung": false,
+  "label": null,
+  "gap_db": -30.2,
+  "script_times": [
+   627,
+   637
+  ]
+ },
+ {
+  "narration_end": 673.54,
+  "lyrics_start": 673.0,
+  "lyrics_end": 679.0,
+  "narration_resume": null,
+  "sung": true,
+  "label": null,
+  "gap_db": -28.9,
+  "script_times": [
+   671,
+   677
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": 684.58,
+  "lyrics_end": 692.92,
+  "narration_resume": 693.82,
+  "sung": true,
+  "label": null,
+  "gap_db": -29.8,
+  "script_times": [
+   682,
+   692
+  ]
+ },
+ {
+  "narration_end": 720.82,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -28.5,
+  "script_times": [
+   713,
+   733
+  ]
+ },
+ {
+  "narration_end": 761.66,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 774.22,
+  "sung": false,
+  "label": null,
+  "gap_db": -36.6,
+  "script_times": [
+   759,
+   770
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -25.6,
+  "script_times": [
+   959,
+   973
+  ]
+ },
+ {
+  "narration_end": 1500.02,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 1509.76,
+  "sung": false,
+  "label": null,
+  "gap_db": -35.3,
+  "script_times": [
+   1495,
+   1509
+  ]
+ },
+ {
+  "narration_end": 1797.0,
+  "lyrics_start": 1803.0,
+  "lyrics_end": 1861.0,
+  "narration_resume": 1875.2,
+  "sung": true,
+  "label": "Harry Nilsson, \"Best Friend\"",
+  "gap_db": -26.8,
+  "script_times": [
+   1795,
+   1875
+  ]
+ },
+ {
+  "narration_end": 1926.06,
+  "lyrics_start": 1933.0,
+  "lyrics_end": 1937.0,
+  "narration_resume": null,
+  "sung": true,
+  "label": "Dr. Know",
+  "gap_db": -23.8,
+  "script_times": [
+   1923,
+   1959
+  ]
+ },
+ {
+  "narration_end": 1977.32,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 1978.26,
+  "sung": false,
+  "label": null,
+  "gap_db": -24.2,
+  "script_times": [
+   1963,
+   1977
+  ]
+ },
+ {
+  "narration_end": 2230.54,
+  "lyrics_start": 2284.0,
+  "lyrics_end": 2293.3,
+  "narration_resume": null,
+  "sung": true,
+  "label": "Fez Paul, \"Ocean Dance\"",
+  "gap_db": -28.0,
+  "script_times": [
+   2229,
+   null
+  ]
+ }
+]

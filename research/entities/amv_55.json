@@ -1,0 +1,19 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": [], "times": ["02:07", "11:02", "20:20", "22:01"], "note": "Narrator; searches the woods for Dudgeon Lurie's carved name and tries to recall the last two-dollar chore he set him"},
+ {"name": "Dudgeon Lurie", "type": "character", "aka": ["Douglas Lowrie", "Dudgeon"], "times": ["00:38", "07:20", "10:30", "18:03", "22:33"], "note": "Lemon town fixture who tapped shoulders for coin jobs, held the cafe door, waved at everyone and wrote his name everywhere; one day he vanished"},
+ {"name": "Lemon", "type": "place", "aka": [], "times": ["10:16"], "note": "The town; Sherwin wonders if Dudgeon's 'ancient orange' was an earlier version of it"},
+ {"name": "ancient orange", "type": "concept", "aka": [], "times": ["09:29", "10:08", "22:27", "23:31"], "note": "Dudgeon's garbled phrase for where he lived, in fact a room above a hay barn at the edge of town"},
+ {"name": "Dudgeon's hay barn", "type": "place", "aka": [], "times": ["09:56", "10:08"], "note": "Room above a hay barn at the very edge of town where Dudgeon lived"},
+ {"name": "Lemon Cafe", "type": "place", "aka": ["the cafe", "the cafe parlour"], "times": ["10:35", "14:40", "21:00", "21:21"], "note": "Where Dudgeon opened the door free each morning and played single soft notes on the decorative piano in the parlour"},
+ {"name": "Lemon Times", "type": "work", "aka": [], "times": ["19:41"], "note": "Local newspaper; Dudgeon appeared in any photo of a house fire"},
+ {"name": "the trestle", "type": "place", "aka": [], "times": ["08:02", "20:02"], "note": "Dudgeon painted his name on the rocks below it and removed it before vanishing"},
+ {"name": "the hardware store", "type": "place", "aka": [], "times": ["13:36"], "note": "Dudgeon offloaded trucks behind it"},
+ {"name": "the train station", "type": "place", "aka": [], "times": ["12:46", "13:55"], "note": "Dudgeon carried luggage to and from the train there"},
+ {"name": "the cemetery", "type": "place", "aka": [], "times": ["13:02"], "note": "Dudgeon raked leaves alone there"},
+ {"name": "Dudgeon's tree", "type": "thing", "aka": [], "times": ["04:59", "08:18", "20:20", "22:08"], "note": "Tree in the old woods Sherwin believes bears Dudgeon's carved name, where he leaves coins and debris"},
+ {"name": "the eulogy", "type": "work", "aka": ["the transcribed eulogy"], "times": ["16:13", "22:47", "23:31"], "note": "A do-gooder's entreaty to be kind to Dudgeon, passed around town; a scrap of it surfaces from Sherwin's pocket"},
+ {"name": "go-away Dudgeon money", "type": "thing", "aka": [], "times": ["21:47", "22:01"], "note": "Pocketful of coins Sherwin still carries each morning"},
+ {"name": "the town meeting", "type": "event", "aka": [], "times": ["18:03"], "note": "Every meeting had the unwritten agenda item 'What can be done about Dudgeon Lurie?'"},
+ {"name": "the tap-tap", "type": "concept", "aka": [], "times": ["00:49", "02:14", "20:45"], "note": "Dudgeon's shoulder tap that spun people in circles; townsfolk still spin at its phantom"},
+ {"name": "Dixie", "type": "work", "aka": [], "times": ["01:09"], "note": "Song Dudgeon would whistle after tapping someone"}
+]

@@ -1,0 +1,78 @@
+[
+ {
+  "narration_end": 46.88,
+  "narration_resume": null,
+  "music_start": 46.88,
+  "music_end": 116,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   30,
+   117
+  ],
+  "music_db": -13.0,
+  "skip": [
+   47.88,
+   114.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 145.1,
+  "narration_resume": null,
+  "music_start": 145.1,
+  "music_end": 144,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   117,
+   145
+  ],
+  "music_db": -30.9,
+  "skip": null
+ },
+ {
+  "narration_end": 564.32,
+  "narration_resume": 719.64,
+  "music_start": 564.32,
+  "music_end": 719.64,
+  "sung": true,
+  "lyrics_start": 564.5,
+  "lyrics_end": 697.75,
+  "label": "My Brightest Diamond, \"Disappear\"",
+  "script_times": [
+   558,
+   717
+  ],
+  "music_db": -15.2,
+  "skip": [
+   565.32,
+   718.14
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1230.82,
+  "narration_resume": null,
+  "music_start": 1230.82,
+  "music_end": 1405,
+  "sung": true,
+  "lyrics_start": 1231.0,
+  "lyrics_end": 1398.25,
+  "label": null,
+  "script_times": [
+   1224,
+   1406
+  ],
+  "music_db": -12.3,
+  "skip": [
+   1231.82,
+   1403.5
+  ],
+  "skip_check": []
+ }
+]

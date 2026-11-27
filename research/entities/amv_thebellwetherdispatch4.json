@@ -1,0 +1,19 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": [], "times": ["01:02", "18:43"], "note": "Narrator; searches the abandoned mill for the Cottis while waiting for the second weather report"},
+ {"name": "The Bellwether Dispatch", "type": "work", "aka": ["Bellwether Dispatch"], "times": ["00:45", "05:19", "19:11"], "note": "Postcard weather report service being re-enacted; this is week the second, part the second"},
+ {"name": "the mill", "type": "place", "aka": ["the abandoned mill"], "times": ["01:02", "01:53", "02:52", "11:26", "16:37"], "note": "Abandoned mill with holes in roof and floor where Sherwin waits at an old desk for the weather report"},
+ {"name": "the Cottis", "type": "place", "aka": ["Cottis"], "times": ["02:20", "02:25", "04:57", "07:00", "18:43"], "note": "Great hole in the mill floor said to move and reach the centre of the earth; children leave teddy bears at its edge to be inhaled"},
+ {"name": "Davy Moskowitz", "type": "character", "aka": ["Davy", "the emissary"], "times": ["01:40", "02:30", "05:35", "07:43", "18:43"], "note": "Ten-year-old boy sent by the town's children to warn Sherwin about the Cottis"},
+ {"name": "Anna Lee Cottis", "type": "character", "aka": [], "times": ["04:57", "05:12", "07:47", "20:24"], "note": "Girl who helped deliver the original Bellwether Dispatch; children say she fell into the Cottis after her teddy bear and is still falling"},
+ {"name": "Friendly Geronimo Teddy", "type": "character", "aka": [], "times": ["08:34", "09:11", "20:39"], "note": "Davy's Knights of the Round Table bear, sent down the Cottis with a telescope and a sword to reach Anna Lee"},
+ {"name": "the monster at the centre of the earth", "type": "character", "aka": ["the eternally inhaling monster"], "times": ["06:43", "07:06", "15:50"], "note": "Children's explanation for the wind drawing into the Cottis"},
+ {"name": "the bear pile", "type": "thing", "aka": [], "times": ["12:07", "12:50", "21:39"], "note": "Stuffed bears Sherwin hopes lie at the bottom of the Cottis; his dropped candle sets them alight"},
+ {"name": "Spellbreaker", "type": "concept", "aka": [], "times": ["07:20"], "note": "What Sherwin does not want to reveal himself as by questioning the children's game"},
+ {"name": "Knights of the Round Table", "type": "work", "aka": [], "times": ["09:00"], "note": "Friendly Geronimo Teddy is 'a Knights of the Round Table bear'"},
+ {"name": "Sarah Bellwether", "type": "character", "aka": [], "times": ["17:51", "19:11"], "note": "Should be working up her weather report at dawn; Sherwin imagines hearing her calligraph from the library basement"},
+ {"name": "calligraph", "type": "thing", "aka": [], "times": ["18:01", "19:11"], "note": "Sarah Bellwether's machine for typing the Bellwether Dispatch"},
+ {"name": "the library basement", "type": "place", "aka": [], "times": ["19:18"], "note": "Some mile from the mill, where Sarah Bellwether types the Dispatch"},
+ {"name": "Main Street (Lemon)", "type": "place", "aka": [], "times": ["01:34"], "note": "Where Davy approached Sherwin"},
+ {"name": "Amory Snow", "type": "character", "aka": [], "times": ["22:09", "22:43"], "note": "His buried treasure, resembling a bag of doubloons, is the prize of the postcard treasure hunt"},
+ {"name": "Lemon", "type": "place", "aka": ["Lemon, New Hampshire"], "times": ["23:00", "23:12"], "note": "Town running the treasure hunt and requiring photographic proof as payment"}
+]

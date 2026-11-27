@@ -1,0 +1,162 @@
+[
+ {
+  "narration_end": null,
+  "narration_resume": null,
+  "music_start": 2.25,
+  "music_end": 29,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   0,
+   30
+  ],
+  "music_db": -19.4,
+  "skip": [
+   3.25,
+   27.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 47.38,
+  "narration_resume": 68.48,
+  "music_start": 47.38,
+  "music_end": 68.48,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   30,
+   60
+  ],
+  "music_db": -19.2,
+  "skip": [
+   48.38,
+   66.98
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": null,
+  "narration_resume": 513.08,
+  "music_start": 386.85,
+  "music_end": 513.08,
+  "sung": true,
+  "lyrics_start": 387.75,
+  "lyrics_end": 507.5,
+  "label": null,
+  "script_times": [
+   382,
+   507
+  ],
+  "music_db": -17.2,
+  "skip": [
+   387.85,
+   511.58
+  ],
+  "skip_check": [
+   "sleeves.",
+   "Down",
+   "down",
+   "down"
+  ]
+ },
+ {
+  "narration_end": 1138.62,
+  "narration_resume": 1257.38,
+  "music_start": 1138.62,
+  "music_end": 1257.38,
+  "sung": true,
+  "lyrics_start": 1140.0,
+  "lyrics_end": 1252.5,
+  "label": null,
+  "script_times": [
+   1135,
+   1253
+  ],
+  "music_db": -18.9,
+  "skip": [
+   1139.62,
+   1255.88
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1764.18,
+  "narration_resume": null,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1734,
+   1764
+  ],
+  "music_db": -61.2,
+  "skip": null
+ },
+ {
+  "narration_end": 2139.34,
+  "narration_resume": 2294.12,
+  "music_start": 2139.34,
+  "music_end": 2294.12,
+  "sung": true,
+  "lyrics_start": 2141.75,
+  "lyrics_end": 2292.25,
+  "label": null,
+  "script_times": [
+   2115,
+   2294
+  ],
+  "music_db": -20.2,
+  "skip": [
+   2140.34,
+   2292.62
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 2370.0,
+  "narration_resume": null,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   2340,
+   2370
+  ],
+  "music_db": -79.4,
+  "skip": null
+ },
+ {
+  "narration_end": 2586.94,
+  "narration_resume": 2694.9,
+  "music_start": 2586.94,
+  "music_end": 2694.9,
+  "sung": true,
+  "lyrics_start": 2587.25,
+  "lyrics_end": 2689.5,
+  "label": null,
+  "script_times": [
+   2558,
+   2693
+  ],
+  "music_db": -17.5,
+  "skip": [
+   2587.94,
+   2693.4
+  ],
+  "skip_check": [
+   "every",
+   "been"
+  ]
+ }
+]

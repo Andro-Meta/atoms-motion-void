@@ -1,0 +1,20 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["the boy"], "times": ["05:41", "11:10", "12:41", "16:20", "19:03"], "note": "About twelve and feverish, he runs into the burning Antioch mansion in his space helmet, carries out the twins and falls from a window into the pool (named in the blurb)"},
+ {"name": "Abigail Antioch", "type": "character", "aka": ["Miss Antioch", "Abigail", "Miss Samaritan"], "times": ["03:01", "03:31", "05:02", "10:30", "15:10"], "note": "Single pregnant woman on the street crossing Sherwin's whose child the church declared immaculately conceived; she barricades herself in after bearing twins"},
+ {"name": "the Antioch twins", "type": "character", "aka": ["Adam and Eve"], "times": ["02:32", "06:51", "10:22", "15:30", "18:51"], "note": "Born 1950 to Abigail Antioch; the fact of twins turned opinion against the family; the episode says they were long since dead when carried from the fire"},
+ {"name": "Adam Antioch", "type": "character", "aka": ["Adam"], "times": ["06:51", "15:30"], "note": "The boy twin; his mother screams his name at the fire"},
+ {"name": "Eve Antioch", "type": "character", "aka": ["Eve"], "times": ["06:51", "15:30"], "note": "The girl twin, described as a little dark in the skin"},
+ {"name": "Antioch mansion", "type": "place", "aka": ["the gothic Antioch home", "the Antioch home"], "times": ["05:20", "09:32", "14:06"], "note": "Abigail's late parents' gothic house among great American elms, with shade-drawn gable windows"},
+ {"name": "Antioch homestead fire", "type": "event", "aka": ["the Antioch Fire"], "times": ["14:06", "14:45", "16:32", "17:36"], "note": "The mansion burns while a crowd watches; the boy Sherwin goes in for the twins"},
+ {"name": "the Antioch pool", "type": "thing", "aka": ["the inground pool"], "times": ["05:20", "06:01", "09:54", "18:37"], "note": "Inground pool built almost against the house after six elms were felled; Sherwin lands in it from the second-floor window"},
+ {"name": "Elm Street", "type": "place", "aka": [], "times": ["10:50"], "note": "Street of the Antioch home"},
+ {"name": "Abigail's church", "type": "organisation", "aka": ["the congregation", "the church council", "the Church"], "times": ["03:13", "04:22", "08:30", "09:03"], "note": "First consecrated the immaculate conception, then barred Abigail and branded the family a coven of witches"},
+ {"name": "the prayer vigils", "type": "event", "aka": ["the vigilantes"], "times": ["10:30"], "note": "Daily late-afternoon vigils outside the Antioch home at which rocks were sometimes thrown"},
+ {"name": "the local golf course", "type": "place", "aka": [], "times": ["05:41"], "note": "Where the boy lurked calling out 'Four'"},
+ {"name": "Timber and Four", "type": "concept", "aka": ["calling out warnings", "Time to deliver the mail"], "times": ["05:41", "07:44", "13:17", "15:50"], "note": "The boy's chosen careers of calling out warnings, later replaced by delivering mail, carrying messages and 'completing the loop'"},
+ {"name": "Space Ranger Promotional Department", "type": "organisation", "aka": ["Space Ranger"], "times": ["11:46"], "note": "Source of the boy's space helmet, from a radio programme he liked"},
+ {"name": "the space helmet", "type": "thing", "aka": ["the helmet"], "times": ["11:46", "12:00", "15:33", "17:42"], "note": "Glass globe, probably a modified goldfish bowl, with a breathing appendage; it melts in the fire"},
+ {"name": "the narrator's parents", "type": "character", "aka": ["my parents"], "times": ["11:46", "12:26"], "note": "Suspect the helmet is causing his illness"},
+ {"name": "the boy in the tree", "type": "character", "aka": ["the watcher in the tree"], "times": ["12:41", "12:57", "13:17", "19:14"], "note": "The shifted perspective from which the narrator watches the feverish boy from a tree and wakes him"},
+ {"name": "This is just this", "type": "concept", "aka": [], "times": ["19:22"], "note": "What the watcher tells the boy floating in the pool"}
+]

@@ -1,0 +1,353 @@
+========== charles-ledyard
+---
+id: charles-ledyard
+type: character
+name: Charles Ledyard
+aka: ["Ledyard", "the main defence attorney"]
+episodes: [amv_60]
+first: amv_60
+related: [barnaby-james, flight-19, "122", the-admirals-lounge]
+summary: The airline's chief lawyer in Barnaby James's lawsuit, who argued that Barnaby's fall was a suicide attempt.
+---
+**Charles Ledyard** is the main defence attorney for the airline when [[barnaby-james|Barnaby James]]'s brother and sister sue it over the unmarked door of [[flight-19|Flight 19]], as told in [[AMV 60]] ([[AMV 60]] 08:07–08:57). He never appears in person; Sherwin reports his arguments.
+
+## The case he made
+- Barnaby, Ledyard said, was not upset about falling to his doom but "ecstatically relieved, joyful, even celebratory" to be on his way to no longer existing ([[AMV 60]] 08:57–09:17).
+- He set out a long list of Barnaby's failures: failed marriages, failed businesses including two ice-cream shops, and certificates in selling real estate, drawing blood, designing golf courses and plumbing that Barnaby never tried to use (09:17–09:40).
+- He opened the trial with the line "This is a man who has tried and failed at everything, even dying" (09:47).
+- He added the 27 spy novels Barnaby wrote and could not get published, in pursuit of what Ledyard called his sole dream of being a world-famous author (09:57–10:14).
+- The defence also brought in stories of people throughout history who stripped naked just before death, to argue that Barnaby knew he was falling to his death and not "his life", as Sherwin puts it (12:05–12:30).
+
+## Outcome
+It seems he lost: Barnaby won several million dollars, which paid for *[[122]]* and his shop (13:07–13:31). In Chapter One of *122* Barnaby states plainly that he had no wish to die: "this was not suicide" (10:14; 11:37–12:05).
+
+## Notes
+- Without meaning to, Ledyard names the dream that Barnaby later fulfils, of being a world-famous author (09:57; 19:30–19:48).
+
+-- index (4 lines):
+amv_60 08:57 Barnaby was not, as Charles Ledyard, the main defence attorney, stated, up in arms, over falling to his doom, but ecstatically relieved, joyful, even celebratory, to be so finally close and on his undeniable way to no longer existing.
+amv_60 09:17 Ledyard further enlarged upon this during a lengthy expose of Barnaby's many, many failures throughout life.
+amv_60 09:47 "This is a man who has tried and failed at everything, even dying," Charles Ledyard stated at the start of the trial.
+amv_60 09:57 And he included in this list of failures the 27 spy novels Barnaby James had written and failed to find a publisher for, following his sole dream, as Ledyard described it, of being a world famous author.
+========== the-bear
+---
+id: the-bear
+type: character
+name: The Bear
+aka: ["the bear at the fire"]
+episodes: [amv_27]
+first: amv_27
+related: [the-moonshiner, the-blue-jay, minishing-lake, dill-and-anna, sherwin-sleeves]
+summary: A bear that comes out of the woods to the moonshiner's spirit fire in AMV 27, seen only by Sherwin.
+---
+The bear appears in [[AMV 27]] beside the spirit fire of [[the-moonshiner|the Moonshiner]] of [[minishing-lake|Minishing Lake]], late in her long confession to [[sherwin-sleeves|Sherwin]].
+
+## What happens
+- Feeling like a charlatan in the role of spirit guide she has given him, Sherwin is relieved when, through his drunken vision, he sees a brown, furry face poke from the woods by the smoking fire. The bear strolls out and sits back beside the fire as if evaluating it ([[AMV 27]] 31:07-31:34).
+- Like "a bad news oracle in an old fashioned movie", he raises one long bony finger toward it. She fixes on his pointing finger but never turns, and does not see the bear (31:34-31:57). He thinks he should tell her that it, not he, is her spirit guide, but vanity and drink keep him silent (31:59-32
+- ||{AMV 27} On the night walk the bear leads: as the fire goes out it pushes into the brush and the man with the bird follows, the woman behind (34:12-34:26). Its steps are ponderous and slow yet it is somehow swifter, and vanishes (35:07-35:16). They find it again asleep in the shadows of the yard
+
+## Open questions
+- Whether the bear is real, a hallucination, or the spirit the fire was lit for: Sherwin treats it as her true guide (32:03), but only he sees it.
+
+-- index (1 lines):
+amv_27 31:40 I raised one long bony finger and pointed toward the bear at the fire.
+========== russ-taylor
+---
+id: russ-taylor
+type: character
+name: Russ Taylor
+aka: ["Russ Taylor", "Truss Raylor", "T. Russ Tyler", "T. Russ Taylor", "Truss Tyler", "Tom Timmons", "T. Russell", "Russell"]
+episodes: [amv_48]
+first: amv_48
+related: [the-whippoorwill-clock, helen-eleanor, story-fingerprints-of-the-fallen-down, lemon]
+summary: The ragged man "around the back of everything" in Lemon who replaces people's flowers with homemade Whippoorwill Clocks.
+---
+**Russ Taylor**, as he is probably called, is a fellow who lives around the back of everything in Lemon ([[AMV 48]] 01:19–01:23). He pulls flowers out of people's gardens and plants homemade [[the-whippoorwill-clock|Whippoorwill Clocks]] in their place. He opens *[[story-fingerprints-of-the-fallen-d
+
+## Names
+Nobody is sure what he is called. Sherwin has heard Truss Raylor, T. Russ Tyler and even Tom Timmons, and wonders whether several different men are making use of the nearby names ([[AMV 48]] 01:23–01:41). Townsfolk complain that the lunatic, whatever his name, pulled out their marigolds (01:48–01:55
+
+## Appearance and manner
+He is a tall, ragged man with long arms and a face full of lines ([[AMV 48]] 02:41), and a local rhyme says his marbles have rolled away (02:05). He makes no claims for his clocks, never takes responsibility for them, did not name them, and does not so much hide his hobby as refuse to discuss it (02
+
+## Reputation
+He divides the town. His clocks are beloved as works of art, oracular, a fundamental discovery. They are also called ugly, malignant, demonic, snake-oil, and, to a small contingent, somehow pornographic. Russell himself is either a saint or the devil (06:26–06:58). Everyone agrees he is mad, and in 
+
+## In the story
+He never appears. He is unavailable "due to travelling marbles", so Sherwin goes to Amelia Bloombird instead ([[AMV 48]] 10:03). [[helen-eleanor|Helen Eleanor]] is said to have come to Lemon wanting to study the making of his dials and his own brand of mischief (26:41-26:47).
+
+## Open questions
+- What the "long ago loss" was.
+- Whether the many names belong to one man or several.
+
+-- index (11 lines):
+amv_48 01:23 Russ Taylor, his name might be, though I have heard it spoken, Truss Raylor and T. Russ
+amv_48 01:31 Tyler, or even Tom Timmons.
+amv_48 01:48 I have heard others remark, "That lunatic Russ Taylor, or Truss Tyler, or whatever it is,
+amv_48 02:00 But indeed, that is almost all there is to know about Russ Taylor.
+amv_48 02:27 Russ Taylor makes no claims about his clocks, he has never to my knowledge taken responsibility
+amv_48 06:24 inventor, Russ Taylor.
+amv_48 06:58 Russell himself is either a saint or the devil.
+amv_48 10:03 As Russ Taylor was unavailable due to travelling marbles, I knew at once that I would have
+amv_48 16:35 Like T. Russ Taylor, she is a divider of the town's sympathies.
+amv_48 23:22 "I found by accident one of Russell's whippoorwills," I said, "in the pansies, a few years old, I imagine."
+amv_48 26:41 She came looking for T. Russell himself, not his clocks, mind you, but the man himself,
+========== the-lemon-barbers
+---
+id: the-lemon-barbers
+type: character
+name: The Lemon Barbers
+aka: ["Barber One", "Barber Two", "my barber", "the second barber", "the barbers"]
+episodes: [amv_28, amv_whisperpraymakeroomlive]
+first: amv_28
+related: [the-lemon-barbershop, leonard-and-tuttle, hairstyles-for-men, story-race-car-robber, sherwin-sleeves]
+summary: The two brisk, bald barbers who work the chairs of the Lemon barbershop in AMV 28.
+---
+Barber One and Barber Two are the two barbers of [[the-lemon-barbershop|the Lemon barbershop]], where [[sherwin-sleeves|Sherwin]] has his first-ever professional haircut in [[AMV 28]]. Sherwin never learns their names.
+
+## Appearance & manner
+- It is a two-chair shop. Both are "brightly, shiningly bald, and fashionably unshaven", dressed in the white garb of old-fashioned surgeons, with a brush or strop under one arm and sharp tools poking from their shirt pockets ([[AMV 28]] 12:19-12:42, 13:36-13:45). They make lightning work of their c
+- One calls "Take a seat, be right with you" as Sherwin enters (13:45-13:50).
+
+## In the story
+- They cut [[leonard-and-tuttle|Leonard and Tuttle]]'s hair while the pair quarrel over their missing stock car. Tuttle's barber whips off his smock, brushes him down with a horsehair brush and spins him to the mirror (21:46-21:57).
+- **Barber One** waves Sherwin to the chair, kneels to sweep the floor with the same brush, and fires questions at him: "What you looking for in a cut? Any ideas? Does it matter?" (23:09-23:25). He hands him the [[hairstyles-for-men|Hairstyles for Men]] sheet (23:58). After Leonard runs from the sho
+- **Barber Two** sits in Leonard's empty chair with a newspaper (29:41). It is he who tells Sherwin, "Leonard's brother is the chief" (32:07); see [[leonards-brother]].
+- Barber One expects the police to come over and admits they just hope to finish the cut and get paid before they arrive (32:14-32:19). He makes one quick snip before Sherwin stops him, leaves a twenty-dollar bill and walks out; when the barber calls "Not finished", Sherwin replies, "You have achiev
+
+## Trivia
+- Sherwin wonders whether he should have entered the barbering trade himself, then realises that as owner he would throw out all the clutter he loves as a customer (14:25-15:47).
+
+## Appearances
+- [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]]: 15:03
+
+-- index (7 lines):
+amv_28 13:36 which was stifled immediate to my entry. Barber One and Barber Two, both of them brightly, shiningly bald, and fashionably unshaven,
+amv_28 23:09 Barber One, I saw now, was gibbering his index finger at me, indicating my turn in the chair.
+amv_28 29:41 The second barber stepped up into Leonard's chair and sat with the newspaper, while my barber began his preparations,
+amv_28 32:05 "Police," my barber said.
+amv_28 32:14 "They'll probably come over here," my barber said.
+amv_28 32:39 "Not finished," my barber called out.
+amv_whisperpraymakeroomlive 15:03 Would you come down my neck of the woods and ask my barber or my local haberdasher or what sort of a person I am?
+========== marjorie-malander
+---
+id: marjorie-malander
+type: character
+name: Marjorie Malander
+aka: ["Marjorie"]
+episodes: [amv_49]
+first: amv_49
+related: [redmond-moxley, the-moxley-boxes, story-fingerprints-of-the-fallen-down, sherwin-sleeves, avis-hearne]
+summary: A bluebird-loving Lemon resident who takes an early interest in Redmond Moxley's boxes and drops in on Sherwin.
+---
+**Marjorie Malander** is a bird lover in [[lemon|Lemon]] who appears in [[AMV 49]], the second part of [[story-fingerprints-of-the-fallen-down|The Fingerprints of the Fallen Down]], among the townspeople caught up in the craze for [[redmond-moxley|Redmond Moxley]]'s [[the-moxley-boxes|boxes]].
+
+## Appearance and manner
+She mails everything with bluebird stamps, wears bluebird pins and crochets bluebirds, and is never without them in some form ([[AMV 49]] 28:07–28:22). She drops in to fill [[Sherwin Sleeves]]'s bird feeder and then invites herself in for tea (27:49–28:02). She has her own term for Moxley's slow rat
+
+## In the story
+- **The deduction.** ||{AMV 49} Noticing that Moxley went to the bank every day, she followed him home as he carried two bags of cash and watched him start hammering a fresh box. She hurried back to the cooperative and found that a Moxley box was a perfect fit for storing paper money|| ([[AMV 49]] 2
+- **Catching Sherwin.** "Oh, I see," she says when she spots his box (27:31). She gives him a rundown of everyone's hoards. She has put her name down at the cooperative with eleven people ahead of her, and meanwhile keeps over thirty-four dollars, mostly in twenties, in an indoor birdhouse. Her frie
+
+:::spoiler {AMV 49} At the fire (AMV 49)
+Covering her face from the heat, she throws her birdhouse into the fire and then, for some peculiar reason, lies down upon the snow (37:34–37:50). After burning his own box, Sherwin throws himself down beside her. "Her cold hand took mine" (51:56–52:02). When he blinks, it is not Marjorie's hand but
+:::
+
+## Trivia
+Marjorie's bluebirds and Edith's orioles add to Lemon's bird people. The town also has a roving squad of bird watchers ([[AMV 54]] 05:21).
+
+-- index (10 lines):
+amv_49 22:14 Marjorie Malander herself had teased out the solution.
+amv_49 22:37 Marjorie rushed back to the cooperative with her idea
+amv_49 27:31 "Oh, I see," Marjorie Malander commented
+amv_49 27:49 A bird lover, Marjorie had sprung a visit
+amv_49 28:07 that Marjorie mailed everything using
+amv_49 28:45 seven, her terminology, and Marjorie
+amv_49 28:56 Marjorie had had to improvise and by this
+amv_49 37:34 Marjorie Malander, covering her face with an elbow from the heat, moved toward the fire,
+amv_49 51:56 And I threw myself back down on the ground beside Marjorie Malander.
+amv_49 52:25 Not Marjorie Malander but the hand of Avis Hearne, cold and dead with a bullet in her head.
+========== the-white-crow
+---
+id: the-white-crow
+type: character
+name: The white crow
+aka: ["white crow", "my dear white crow"]
+episodes: [amv_onefellswoopchapters58]
+first: amv_onefellswoopchapters58
+related: [alistair-smoke, rodericks-neck, juergen, treaty-of-the-fields, st-patricks, story-one-fell-swoop]
+summary: Alistair Smoke's dear friend, a white crow who can soar but not fly and lives in the cap of the lighthouse on Roderick's Neck.
+---
+The **white crow** is a friend of the narrator [[alistair-smoke|Alistair Smoke]] in *[[story-one-fell-swoop|One Fell Swoop]]*. She never appears in person. Smoke mentions her three times in [[amv_onefellswoopchapters58|OFS 5–8]]: among those who hear his weekly bell (30:22), when he describes the li
+
+## Description
+- She lives in "the dirty glass cap" at the top of the miniature brick lighthouse on [[rodericks-neck|Roderick's Neck]], in the way Smoke lives in the belfry of [[st-patricks|St. Patrick's]] (84:06–84:19). When she isn't there she paddles about the waves (84:06–84:13).
+- Smoke supposes she too was a traitor in her former life, "perhaps simply because of the color of her feathers". He thinks "something shark related" happened to her, though he would rather not think about it (84:19–84:34).
+- She can no longer fly. On a steady wind she can spread her wings and soar for a while, but the wind carries her further out to sea and she has to paddle a long way back. "She can soar, but she cannot fly" (84:34–84:57).
+
+## With Smoke
+- Every week at [[golden-hour|golden hour]] Smoke rings the bell of St. Patrick's once. [[edward-ashbery|Edward Ashbery]] hears it in his island prison, and so does his wife Rebecca. So does the white crow, "who yet stubbornly claims she has never once heard it", though Smoke is sure she does (30:07
+- Whenever the crows punish him under the [[treaty-of-the-fields|Treaty of the Fields]] and he crashes into the sea, he lands near her lighthouse (83:47–84:13). Even so, with the two ravens watching, he is in no mood for a night flight there, "despite the always lovely hope of catching a glimpse of 
+
+## Open questions
+- What happened to her wings, and whether she was punished under the treaty, as Smoke guesses.
+
+-- index (5 lines):
+amv_onefellswoopchapters58 30:22 prison. His wife, Rebecca, hears it too, as does a certain white crow who lives at sea,
+amv_onefellswoopchapters58 30:37 All of them will be expecting to hear the bell soon, even white crow. What will they think
+amv_onefellswoopchapters58 84:06 the very spot where my dear white crow spends a good deal of her time when she isn't paddling
+amv_onefellswoopchapters58 84:34 have happened to her, which I care not to think about. Whatever it was, white crow can no longer
+amv_onefellswoopchapters58 87:33 of white crow. More photographers below. The moon dust flash of lights, the shuffling click
+========== the-elderly-cart-keeper
+---
+id: the-elderly-cart-keeper
+type: character
+name: The elderly cart-keeper
+aka: ["the shopping cart collector person", "the cart-keeper", "the man in the orange vest"]
+episodes: [amv_1]
+first: amv_1
+related: [sherwin-sleeves, theme-cause-and-effect]
+summary: The supermarket cart collector who undoes Sherwin's small act of helpfulness in AMV 1.
+---
+**The elderly cart-keeper** is the supermarket worker in "a story of my day shopping", one of the pieces in [[AMV 1]] ([[AMV 1]] 09:34). He wears an orange vest and large silver glasses and has "a scrubbed pink face" (13:51).
+
+## The story
+- **Sherwin and carts.** Sherwin is "quite diligent about my cart". He always returns it to the corral or all the way back to "the place where the shopping cart collector person will bring them" ([[AMV 1]] 10:36-10:40). A cart left anyhow in the lot, he thinks, whispers that you are "a first-classer
+- **The good deed.** He notices shoppers walking in, finding no carts inside, and turning back out. Since he only has two bags and doesn't need the cart for the walk to his car, he leaves it to one side of the entrance so the next "dreamer" can take it, like handing on "a baton in a relay race" (12:
+- **Undone.** The cart-keeper sees him, comes over and takes the cart away. The two men watch each other as he slams it into the long line of waiting carts, "a little proud, a little angry, a little job well done. He put me in my place" (13:49-14:11).
+- **The twist.** As he turns, the cart-keeper sees what Sherwin saw: a woman near the pick-up spot staring at him. "I would have taken that," she says as she passes (14:16-14:27).
+
+## Meaning
+Sherwin's lesson is that their shared urge for order, "for re-establishing the show of convenience", was an inconvenience to the woman. Perhaps carts left where they were emptied would make "a new kind of order" ([[AMV 1]] 14:31-14:40). He imagines taking the lines off parking lots and unpainting th
+
+## Connections
+One of the show's first small comic studies of order and accident. Compare [[theme-cause-and-effect]].
+
+-- index (1 lines):
+amv_1 10:40 When I have used it I would place it either in the carrel out in the lot or I will return its bolt jangling shriekingness all the way back to the more official location, the place where the shopping cart collector person will bring them.
+========== carls-mule
+---
+id: carls-mule
+type: character
+name: Carl's mule
+aka: ["the mule", "the old mule"]
+episodes: [amv_thestarlightexpress]
+first: amv_thestarlightexpress
+related: [carl-the-burial-man, mary-lou, carls-route, carls-hat, the-dry-river, story-starlight-express]
+summary: The small gray mule that pulls Carl's two-wheeled wagon and hates roads and every kind of sound.
+---
+**Carl's mule** is the small gray mule that pulls the two-wheeled wagon of [[carl-the-burial-man|Carl]], the burial man of *[[story-starlight-express|The Starlight Express]]*. It is never named. [[old-frederick|Old Frederick]] first mentions "his mule or wagon" when he wonders where Carl has got to 
+
+## Description and habits
+- Carl keeps her in an outhouse behind the station and hitches her to the wagon. She will walk only on grass, not on the highway, and goes better heading away from it (105:00-105:29).
+- She sometimes snaps at meadow frogs and catches them. Carl doesn't know what to make of a mule that eats a frog (105:36-105:52).
+- At the road she stops dead. Carl bars her eyes with his arm and leads her across blind. He suspects she hates the knock of her iron feet on the pavement, but she has never liked "the sound of any sound", even his voice. It may be the point of her life "to silence all the things she can" (106:18-10
+- She has no reins. She is driven by breath: a huff or a sigh to start her, and the stops on the route she knows without being told (105:16, 123:37, 126:50-126:56).
+
+## In the story
+She carries Jesse and Emmeline's stone to the graves (105:07; see [[jesse]]) and then the whole of [[carls-route|the route]]. ||{amv_thestarlightexpress} When Carl collapses, Mary Lou takes over driving her (122:41)||. Mary Lou crosses the road her own way, putting [[carls-hat|the hat]] over one of 
+
+:::spoiler {amv_thestarlightexpress} The last journey
+On the final morning Mary Lou blindfolds her again in the rain. The mule trots as though the sigh meant "the floods coming", and stops dead at the train tracks above [[the-dry-river|the dry river]], where Mary Lou carries Carl down. At the end she walks back "to the mule" and drives home (159:22-161
+:::
+
+-- index (30 lines):
+amv_thestarlightexpress 105:16 He sits in the wagon and leans forward and puffs air to get the mule walking over the land deeper
+amv_thestarlightexpress 105:29 and moves better walking away from it. When they are deep in the field he lets the mule graze for
+amv_thestarlightexpress 105:36 a while. He watches the meadow frogs leap about, little toys at war. Sometimes the mule snaps at
+amv_thestarlightexpress 105:51 He hopes it's nothing but the accident of something stray catching in the mule's mouth.
+amv_thestarlightexpress 105:58 When the mule stills from eating Carl huffs a breath to turn her toward the road directly
+amv_thestarlightexpress 106:18 When he comes to the road and the mule stops he climbs down and sets his arm to bar her eyes
+amv_thestarlightexpress 106:44 His own thought is that the mule doesn't like the sound of its iron feet knocking the pavement but
+amv_thestarlightexpress 106:51 the mule has never liked the sound of any sound. Even his voice bothers her and he communicates
+amv_thestarlightexpress 107:13 the mule's life on earth to silence all the things she can. Across the road he boards the wagon and
+amv_thestarlightexpress 107:21 the mule pulls easily through the grass and races. They run until they come to Emmeline's house,
+amv_thestarlightexpress 122:41 sigh as Carl had done and the mule trots off like it was already underway. Carl's feet slip through
+amv_thestarlightexpress 123:37 At the edge of each yard the mule stops without urging and Mary Lou climbs down and Carl will
+amv_thestarlightexpress 126:21 and she puffs a breath and the mule walks on. They are all nearly the same farmhouse, painted
+amv_thestarlightexpress 128:35 sigh it is not a question and the mule takes on forward through the grass to the next white house
+amv_thestarlightexpress 136:41 but withdraws it. Mary Lou breathes the mule away, and Milton performs his Milton steps
+amv_thestarlightexpress 139:51 She watches the train rocket by with her hands over her ears and watches the mule make little
+amv_thestarlightexpress 140:58 There is the train like a skyscraper dragged across the world. There is the mule's train that slipped
+amv_thestarlightexpress 141:58 but the old mule stops and pulls away and begins to step backwards. She removes Carl's hat,
+amv_thestarlightexpress 142:13 the mule's right eye and covers the left eye with her hand to draw her across the road blind.
+amv_thestarlightexpress 142:42 When she's back on the wagon the mule bolts hard for the far trees and Mary Lou drops into the space
+amv_thestarlightexpress 143:26 she stops at the ringing phone booth and leaves the mule midfield and the wagon empty now
+amv_thestarlightexpress 143:47 she sees the mule already arrived at the outhouse behind the station, head slung low and its rear
+amv_thestarlightexpress 150:56 flasks. She hitches the mule by means of two small hooks on twine that set into a man's leather belt
+amv_thestarlightexpress 151:04 that goes around the mule's neck and they go off deep into the fields to make their rounds.
+amv_thestarlightexpress 157:49 She blew a sigh and the mule turned back toward the road until it came to its road-hating halt.
+amv_thestarlightexpress 159:22 all right. She went back to the mule and set her hat over its one eye and cupped the other and
+amv_thestarlightexpress 159:30 carried the umbrella over both their heads as she drew the mule in its dancing way across the road
+amv_thestarlightexpress 160:51 Mary Lou blew another sigh and the mule hitched into a trot as though the sound she'd made was
+amv_thestarlightexpress 160:57 a sign the rain was raining and the floods coming that the mule would otherwise refuse to note
+amv_thestarlightexpress 163:58 against his forehead and walked back along the trickle of the crick and up the dip to the mule
+========== leonards-brother
+---
+id: leonards-brother
+type: character
+name: Leonard's Brother
+aka: ["the Lemon Police Chief", "Leonard's police chief brother", "the police chief", "the chief"]
+episodes: [amv_28, amv_29]
+first: amv_28
+related: [leonard-and-tuttle, story-race-car-robber, the-lemon-barbershop, the-number-99-car, sherwin-sleeves, lemon]
+summary: The unnamed police chief of Lemon, brother of Tall Leonard, who chases Sherwin from the barbershop to the Bradleton racetrack.
+---
+Leonard's brother is the police chief of [[lemon|Lemon]] in the two-part [[story-race-car-robber|Race Car Robber]] ([[AMV 28]]–[[AMV 29]]). He is never named and never speaks; he is known only through Tall Leonard of [[leonard-and-tuttle|Leonard and Tuttle]].
+
+## In the story
+- **The threat.** Quarrelling in [[the-lemon-barbershop|the barbershop]] over their missing stock car, Leonard warns Tuttle: "Don't forget who my brother is" ([[AMV 28]] 21:03).
+- **The summons.** After Sherwin asks for the cut of a race car robber and Leonard flees the shop in terror, Sherwin asks where he went. "Police," says his barber; the other adds, "Leonard's brother is the chief" ([[AMV 28]] 32:05-32:07). The barbers expect them back and hope to finish and be paid f
+- **Arrival.** As Sherwin backs his [[the-ford-galaxy|Ford Galaxie]] out from Diggett's Hardware, police cruisers pull up and three men hop out, "short Tuttle, tall Leonard, and Leonard's police chief brother", looking for their criminal ([[AMV 28]] 33:38-33:47).
+- **The chase.** Recapping, Sherwin calls him "the local Lemon Police Chief" at the head of a posse ([[AMV 29]] 05:27). His car's blue and red lights swirl behind Sherwin down the interstate as Sherwin pushes past 100 miles an hour ([[AMV 29]] 06:29-06:49), and follow him down the fairground road (1
+- **At the track.** The police car crests the hill during the practice laps and later pulls down onto the track, blocking the only exit (24:40-26:22).
+- ||{AMV 29} **The pond.** When [[the-number-99-car|the shark car]] and the Galaxy end up at the pond below the track, Leonard and the chief come stumbling down the hill; Leonard stops, but "the police officer kept coming", and later trips over his own feet into a stand of weeds while Neve and Leona
+
+## Open questions
+- He is presumably the same officer as "the police officer" at the pond, though Sherwin does not use his title there.
+- It is not said how he relates to [[sheriff-ray|Sheriff Ray]] or other law in Lemon.
+
+-- index (7 lines):
+amv_28 32:07 The second barber commented, "Leonard's brother is the chief."
+amv_28 33:47 I backed out slowly, watching in the mirror as three men, short Tuttle, tall Leonard, and Leonard's police chief brother, hopped quickly out into the shop looking for their criminal.
+amv_29 05:27 The owner of the stolen car, Tall Leonard, had run off to fetch his brother, the local Lemon Police Chief, and together with the co-owner of the car, a man named Tuttle, the posse had put me in its sights.
+amv_29 06:29 I was coasting down the interstate, in the shadows of the long notch between two pine ranges, at almost 90 miles an hour, the Ford Galaxie being something of a rocket, and in the distance behind me, the potent, winking, blue and red eyes of the police chief's car swirled.
+amv_29 13:40 Would it be enough, I wondered, just to bring Tuttle and Leonard and Leonard's police chief brother to the track?
+amv_29 25:00 of the track, I pulled casually forward, hoping that Leonard and Tuttle and the police chief
+amv_29 26:10 Tuttle and Leonard and the police chief had obviously seen me, but I was zooming in circles,
+========== gruel-mcgee
+---
+id: gruel-mcgee
+type: character
+name: Gruel McGee
+aka: ["Gruel McGee", "Gruel"]
+episodes: [amv_54]
+first: amv_54
+related: [sherwin-sleeves, jane-cross, fortinbras, goodwin-sand, story-night-stories, theme-identity]
+summary: The nickname the local children have given Sherwin Sleeves, revealed in AMV 54.
+---
+**Gruel McGee** is what the children of [[lemon|Lemon]] call [[Sherwin Sleeves]]. He learns it in [[AMV 54]] from fourteen-year-old [[jane-cross|Jane Cross]], and it gives half the episode's title, "How Fortinbras Met Gruel McGee".
+
+## How he got it
+After Jane tells him how she and her friends named the diving recluse of Glister Hall "Dainty Marblehead", Sherwin asks whether they have a nickname for him. Her smile falls away. She refuses at first, but he promises to laugh at whatever it is and never complain. She writes it on a piece of paper t
+
+## In the story
+- The song after the note scene repeats "Your name is Gruel McGee" (15:03–16:28).
+- On the wall, in the newsreel playing in his head, the world learns that Gruel McGee, formerly Sherwin Sleeves, has reset the limits for old people and walls ([[AMV 54]] 32:25–32:40). An old lady on the Matterhorn calls out "if Gruel McGee can do it" (32:40–32:47).
+
+:::spoiler {AMV 54} The last line (AMV 54)
+The man below the wall, [[fortinbras|Fortinbras]], greets him by it: "if it isn't Gruel McGee" (41:26). How he knows a name passed in secret on a folded note is never explained.
+:::
+
+## Trivia
+- It belongs with the other names Lemon puts on Sherwin: "Mr. Lady" ([[AMV 52]] 26:03), one of the "potentially demented hermits" lumped together with [[the-goose-hollow-sisters|the Goose Hollow sisters]] ([[AMV 46]] 20:45-20:52), and "Sherwin Senior" in his own joke ([[AMV 50]] 09:28). For his many
+- The soup jokes fit: [[the-goose-hollow-sisters|Bim]] mocks his "damned single can of broth" ([[AMV 46]] 13:35-13:48), and he makes onion soup in [[AMV 56]] (01:10). A shopkeeper in [[AMV 59]] shouts a similar jibe, "Fingers McGee", at a clumsy customer (09:14); the show does not link the two.
+
+-- index (6 lines):
+amv_54 00:22 Chapter Five, How Fortinbras Met Gruel McGee.
+amv_54 14:37 "Your name," Jane had written, "is Gruel McGee."
+amv_54 14:43 And Gruel McGee did laugh, as hard as any girl watching a bald man in a diaper divulged
+amv_54 32:25 in darkened cinemas the world over, it came to be known that Gruel McGee, formerly Sherwin Sleeves,
+amv_54 32:40 of this wall, open a door to an unexplored new land for the nearly dead. "Well, if Gruel McGee can
+amv_54 41:26 he slipped his naked foot into my lone left shoe, "if it isn't Gruel McGee."

@@ -1,0 +1,18 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin"], "times": ["02:21", "15:49", "24:06", "29:20", "30:00"], "note": "Narrator; bodiless after his own death, he is extracted from Bowman's corpse by Mr. Grave and held prisoner inside him"},
+ {"name": "Mr. Bowman", "type": "character", "aka": ["Bowman"], "times": ["02:21", "03:07", "06:04", "06:28", "08:48"], "note": "Runs Sherwin through the Bristol woods, is shot in the chest and dies, having known all along it would happen"},
+ {"name": "Mr. Grave", "type": "character", "aka": ["the Bildeberg Silka"], "times": ["04:09", "13:18", "15:57", "18:28", "22:40"], "note": "Almost eighty; pulls Sherwin's essence out of Bowman's chest into himself and keeps him in a shifting reality of lies, taking him to a castle dungeon"},
+ {"name": "Edna", "type": "character", "aka": [], "times": ["03:32", "13:18", "13:27"], "note": "Found unconscious but alive; Mr. Grave orders her taken home"},
+ {"name": "the blackbird", "type": "character", "aka": ["the black starling", "the bird"], "times": ["03:59", "13:32"], "note": "Stunned on the gambrel roof of the barracks; Mr. Grave says it will be fine"},
+ {"name": "Bildeberg Silka", "type": "organisation", "aka": ["Silka"], "times": ["18:28", "22:50", "24:06"], "note": "Mr. Grave calls himself the Bildeberg Silka, the keeper of the Exponent of Westbrook"},
+ {"name": "Exponent of Westbrook", "type": "concept", "aka": [], "times": ["24:06"], "note": "Title Mr. Grave gives the one the Bildeberg Silka is keeper of, i.e. Sherwin"},
+ {"name": "Grave versions", "type": "concept", "aka": [], "times": ["25:33"], "note": "Mr. Grave's term for the constantly changing false versions of reality he projects to confuse Sherwin"},
+ {"name": "Bristol woods", "type": "place", "aka": ["Bristol forest"], "times": ["02:21"], "note": "Snowy woods where Bowman is shot"},
+ {"name": "Bristol storage facility", "type": "place", "aka": [], "times": ["03:41"], "note": "Sherwin loses contact with Edna the nearer they get to it"},
+ {"name": "Lake Regent", "type": "place", "aka": [], "times": ["04:19"], "note": "Moonlight glimmers off its ice in the distance"},
+ {"name": "the compound", "type": "place", "aka": ["barracks"], "times": ["03:59", "17:32"], "note": "Soldiers' barracks Mr. Grave walks the handcuffed Sherwin through to a black sedan"},
+ {"name": "the black road", "type": "concept", "aka": ["the microsphere", "the quicksilver"], "times": ["08:21", "08:39", "08:48"], "note": "Path of the dying through the bullet wound into the microsphere, down which Bowman departs"},
+ {"name": "Liechtenstein", "type": "place", "aka": [], "times": ["20:20", "21:56", "26:31"], "note": "Mr. Grave says it is their true destination, amid false images of France, Berlin and Moscow"},
+ {"name": "the castle", "type": "place", "aka": ["the dungeon"], "times": ["27:33", "28:14"], "note": "Stone castle on a mountainside; Mr. Grave lies naked in its cold dirt dungeon with Sherwin inside him"},
+ {"name": "the kerosene tin", "type": "thing", "aka": ["kerosene"], "times": ["27:48", "28:38", "29:36"], "note": "Beaten tin of kerosene in the dungeon corner; Sherwin vows to burn Mr. Grave to the ground"}
+]

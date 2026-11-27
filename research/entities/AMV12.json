@@ -1,0 +1,15 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin"], "times": ["04:09", "05:31", "09:08", "22:47"], "note": "Narrator; promoted within the Stalwarts and given the Honolican; finds his own name as editor of Streamlines of the Futurist"},
+ {"name": "Stalwarts", "type": "organisation", "aka": ["the Stalwart"], "times": ["01:00", "09:50", "21:54", "22:38"], "note": "The secret organization Sherwin has worked for for several years, recording conversations of persons of interest"},
+ {"name": "Branson", "type": "character", "aka": ["Mr. Branson"], "times": ["01:26", "01:51", "04:09", "14:53", "19:26"], "note": "Sherwin's Stalwart handler; wears hidden handcuffs and leg-chains, burns his office, unlocks himself from an iron ball and floats away into the sky"},
+ {"name": "Honolican", "type": "thing", "aka": ["Honolican class"], "times": ["04:09", "05:16", "06:14", "10:10", "21:44"], "note": "Black Stalwart camouflage outfit (shirt, tights, gloves, slippers, head-mask), formerly Branson's; also the class of Stalwart that deeply observes a person, place or thing"},
+ {"name": "Bolly High", "type": "place", "aka": [], "times": ["06:02", "06:08"], "note": "Where Branson says he is being sent; 'You've read the book' he tells Sherwin"},
+ {"name": "Doppler", "type": "character", "aka": [], "times": ["06:24", "09:02"], "note": "An elderly black man (small sepia photo in Branson's folder) to whom Sherwin will now report weekly and hand over his recording device and tapes"},
+ {"name": "Streamlines of the Futurist", "type": "work", "aka": ["the book", "the training manual"], "times": ["09:26", "11:09", "18:12", "21:31", "22:38"], "note": "The Stalwart training manual; rescued from Branson's fire, its title page reads 'a Stalwart compendium, dictionary, encyclopedia and guidebook, as organized and edited by Sherwin Sleeves'; first line 'time comes from the future'"},
+ {"name": "Mass Observation", "type": "work", "aka": [], "times": ["17:41", "21:25"], "note": "Book by Charles Madge that Sherwin rescues from Branson's burning pile"},
+ {"name": "Charles Madge", "type": "real-person", "aka": [], "times": ["17:47"], "note": "Named as author of Mass Observation"},
+ {"name": "The Rule Book of Calendars", "type": "work", "aka": ["Rule Book of Calendars"], "times": ["17:53", "21:25"], "note": "Book by Harvey Porter rescued from Branson's fire"},
+ {"name": "Harvey Porter", "type": "character", "aka": [], "times": ["17:53"], "note": "Author of The Rule Book of Calendars"},
+ {"name": "Branson's office", "type": "place", "aka": [], "times": ["11:09", "12:35", "18:41"], "note": "Office behind an iron spear fence near the boardwalk; Branson sets it ablaze before leaving"},
+ {"name": "Branson's iron ball", "type": "thing", "aka": ["the cannonball", "black metal sphere"], "times": ["14:19", "18:52", "19:14"], "note": "Oversized cannon-ball with a welded eyelet that Branson handcuffs himself to; when he drops it he floats upward"}
+]

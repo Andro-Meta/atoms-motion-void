@@ -1,0 +1,1582 @@
+package com.sherwinsleeves.amv;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.text.TextUtils;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AbsListView;
+import android.widget.BaseAdapter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ListView;
+import android.widget.ProgressBar;
+import android.widget.ScrollView;
+import android.widget.SeekBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Atoms, Motion & the Void - every episode and special, audio only. The show's page (Continue card, Episodes / Specials /
+ * Downloaded tabs, every show with its art, description, progress and a download button), a mini player along the bottom,
+ * and the full player.
+ */
+public final class MainActivity extends Activity {
+    static final int BG = 0xFF14110F, CARD = 0xFF221D1A, LINE = 0xFF3A322D, FG = 0xFFF2EDE6, DIM = 0xFFA79C92, ACCENT = 0xFFC8553D;
+    static final Object TOOLS = new Object();   // the row under the tabs: counts + Download all / Delete all
+    static final String[] TABS = {"Episodes", "Specials", "Stories", "Downloaded"};
+    static final int STORIES = 2, DOWNLOADED = 3;
+
+    /**
+     * Stories told across several shows, in story order: name | short row label (blank = none) | episode ids | note.
+     * Arcs Sean names himself (his titles and descriptions), plus two First Account chapters Michael asked for. Adding one is one line.
+     */
+    static final String[] ARCS = {
+        "The First Account||amv:4 amv:5 amv:6 amv:7 amv:8 amv:9 amv:10 amv:11 amv:12 amv:13 amv:14 amv:15 amv:16 amv:17 amv:18 amv:19 amv:20 amv:21 amv:22 amv:23 amv:24|The one big story, from AMV 4 (Branson recruits Sherwin) to AMV 24. Sean files AMV 1–24 as the First Account and says the serial begins “at about Episode 3 or 4”; AMV 1–3 stand on their own.  (radioghost.com/?page_id=58)",
+        "Barrel-Bain (a First Account chapter)|Barrel-Bain|amv:13 amv:14 amv:15 amv:16 amv:17 amv:18|Sherwin trades lives with the playwright Artur Barrel-Bain. A chapter of the First Account, from the episodes themselves.",
+        "Mr. Grave (a First Account chapter)|Mr. Grave|amv:19 amv:20 amv:21 amv:22 amv:23 amv:24|The Morphine Ghost, the Bildeberg Silka and the journey north to Westbrook. The First Account's last chapter, from the episodes themselves.",
+        "The Exponent of Westbrook|Westbrook|amv:9 amv:23 amv:43|",
+        "The Race Car Robber|Race Car Robber|amv:28 amv:29|",
+        "The Orwell Storyteller|Orwell Storyteller|amv:36 amv:37|Part 3 (AMV 38) was written in 2009 but never produced.  (radioghost.com/?p=1883)",
+        "The Stalwarts|Stalwarts|amv:40 amv:41 amv:42 amv:43 amv:44 amv:45|A six-part series, never before publicly released.",
+        "The Fingerprints of the Fallen Down|Fingerprints|amv:48 amv:49 amv:thefingerprintsofthefallendown1montminny|A metaphysical murder mystery: Part One (AMV 48) and Part Two (AMV 49), then a 2020 story under the same name, #1 Montminny. No Part Three or #2 followed.  (radioghost.com/?p=2053, ?p=2495)",
+        "Night Stories|Night Stories|amv:50 amv:51 amv:52 amv:53 amv:54|Sean calls AMV 50 and 51 “Night Stories”, to be heard at night before bed; the episodes count their chapters through to Chapter Five (AMV 54).  (radioghost.com/?p=2807, ?p=2817)",
+        "The Bellwether Dispatch|Bellwether|amv:thebellwetherdispatch1 amv:thebellwetherdispatch2 amv:thebellwetherdispatch3 amv:thebellwetherdispatch4 amv:thebellwetherdispatch5 amv:thebellwetherdispatch6 amv:thebellwetherdispatch7|",
+        "The Old Numbers|Old Numbers|amv:oldnumber7 amv:oldnumber8 amv:oldnumber9 amv:oldnumber10 amv:oldnumber12|Sherwin before AMV 1 (2007–08), outside the story. Only these five survive: Old Number 5 was never posted, and 1–4, 6 and 11 are gone from Sean's site.",
+        "One Fell Swoop|One Fell Swoop|amv:onefellswoopchapters1through4 amv:onefellswoopchapters58|An Alistair Smoke mystery.",
+    };
+
+    static final class Arc { String name, label, note; final List<Episode> parts = new ArrayList<>(); }
+    static final class Head { final String t; Head(String t) { this.t = t; } }   // a section heading in the Episodes list
+    List<Arc> arcs = new ArrayList<>();
+    final java.util.Map<String, String> arcLabel = new java.util.HashMap<>();   // episode id -> "Stalwarts · 4 of 6"
+    final Handler ui = new Handler(Looper.getMainLooper());
+    List<Episode> all = new ArrayList<>(), episodes = new ArrayList<>(), specials = new ArrayList<>(), shown = new ArrayList<>();
+    final List<Object> rows = new ArrayList<>();
+    final List<TextView> tabViews = new ArrayList<>();
+    int tab, shownDone, shownBusy;
+    Images images;
+    FrameLayout root, player;
+    ListView list;
+    BaseAdapter adapter;
+    LinearLayout header, headerTabs, stickyTabs, mini, contCard;
+    ImageView miniArt, bigArt, bgArt, headArt, contArt;
+    TextView pScript, sTitle, pMusic, pWiki;
+    FrameLayout wiki;
+    android.webkit.WebView wikiView;
+    java.util.Map<String, List<String[]>> music;   // episode id -> [artist, song] (song may be null)
+    FrameLayout script;
+    ListView sList;
+    BaseAdapter sAdapter;
+    String scriptFor = "";
+    Fixer fixer;
+    TextView sFoot, gapsChip;
+    final List<Integer> sAt = new ArrayList<>();      // where each paragraph starts (seconds)
+    final List<String> sText = new ArrayList<>();
+    int sNow = -1;
+    long sTouched;
+    TextView hereLabel; LinearLayout hereRow; String hereKey = "";
+    TextView miniTitle, miniSub, miniPlay, contLabel, contTitle, contSub, headSub, pTitle, pSub, pDesc, pPlay, pAt, pLen, pSpeed, pDl, pNext;
+    ProgressBar miniProg;
+    SeekBar seek;
+    boolean dragging, wasBusy, resumed;
+    String shownKey = "";
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        images = new Images(this);
+        getWindow().setStatusBarColor(BG);
+        getWindow().setNavigationBarColor(BG);
+        root = new FrameLayout(this);
+        root.setBackgroundColor(BG);
+        setContentView(root);
+        buildList();
+        buildMini();
+        buildPlayer();
+        buildScript();
+        buildWiki();
+        fixer = new Fixer(this);
+        getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);   // typing in Fill the gaps
+        setList(Episode.load(this));
+        new Thread(() -> {   // anything new in the podcast feed
+            List<Episode> fresh = new ArrayList<>(all);
+            if (Episode.update(this, fresh)) ui.post(() -> setList(fresh));
+        }).start();
+        PlayerService.onChange = this::refresh;
+        try { FeedCheck.schedule(this); } catch (Exception x) { android.util.Log.w("amv", "feed check not scheduled: " + x); }   // "new episode" notifications
+        askNotify();
+        Updater.check(this, false);   // a newer release on GitHub? (at most every 20 hours)
+        openFrom(getIntent());
+    }
+
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); if (Updater.onStatus(this, i)) return; openFrom(i); }
+
+    /** From a "new episode" notification: show that show in its tab. */
+    void openFrom(Intent i) {
+        String id = i == null ? null : i.getStringExtra("episode");
+        if (id == null) return;
+        i.removeExtra("episode");
+        ui.postDelayed(() -> {
+            List<Episode> fresh = Episode.load(this);
+            if (fresh.size() != all.size()) setList(fresh);
+            for (Episode e : all) if (e.id.equals(id)) {
+                setTab(e.special ? 1 : 0);
+                int r = rows.indexOf(e);
+                if (r >= 0) list.setSelectionFromTop(r + list.getHeaderViewsCount(), dp(60));
+            }
+        }, 300);
+    }
+
+    @Override protected void onResume() { super.onResume(); Updater.resume(this); resumed = true; PlayerService.onChange = this::refresh; Downloads.resume(this); rebuildRows(); ui.post(poll); }
+    @Override protected void onPause() { super.onPause(); resumed = false; ui.removeCallbacks(poll); }
+
+    /** While anything is downloading, redraw the progress once a second. */
+    final Runnable poll = new Runnable() { public void run() {
+        boolean busy = Downloads.busy(MainActivity.this);
+        if (busy || wasBusy) { rebuildRows(); }
+        wasBusy = busy;
+        if (resumed) ui.postDelayed(this, 1000);
+    }};
+
+    void setList(List<Episode> eps) {
+        all = eps;
+        Downloads.known = eps;
+        arcs = new ArrayList<>();
+        arcLabel.clear();
+        java.util.Map<String, Episode> byId = new java.util.HashMap<>();
+        for (Episode e : eps) byId.put(e.id, e);
+        for (String def : ARCS) {
+            String[] f = def.split("\\|", -1);
+            Arc a = new Arc();
+            a.name = f[0]; a.label = f[1]; a.note = f[3];
+            for (String id : f[2].split(" ")) if (byId.containsKey(id)) a.parts.add(byId.get(id));
+            if (a.parts.isEmpty()) continue;
+            arcs.add(a);
+            for (int i = 0; i < a.parts.size() && !a.label.isEmpty(); i++) {   // (no row label where a heading says it)
+                String id = a.parts.get(i).id, l = a.label + " · " + (i + 1) + " of " + a.parts.size();
+                arcLabel.put(id, arcLabel.containsKey(id) ? arcLabel.get(id) + "  ·  " + l : l);
+            }
+        }
+        episodes.clear(); specials.clear();
+        for (Episode e : eps) (e.special ? specials : episodes).add(e);
+        java.util.Collections.sort(specials, (a, b) -> Boolean.compare(!"oldnumbers".equals(a.group), !"oldnumbers".equals(b.group)));   // stable: Old Numbers first
+        int old = 0;
+        for (Episode e : specials) if ("oldnumbers".equals(e.group)) old++;
+        headSub.setText("Sherwin Sleeves  ·  " + episodes.size() + " episodes  ·  " + (specials.size() - old) + " specials" + (old > 0 ? "  ·  " + old + " Old Numbers" : ""));
+        images.show(headArt, Episode.showArt, dp(420));
+        rebuildRows();
+    }
+
+    /** The rows of the current tab, and the download counts shown above them. */
+    void rebuildRows() {
+        List<Episode> src = tab == 0 ? episodes : tab == 1 ? specials : tab == STORIES ? new ArrayList<>() : all;
+        shown = new ArrayList<>();
+        shownDone = 0; shownBusy = 0;
+        for (Episode e : src) {
+            int st = Downloads.state(this, e);
+            if (st == Downloads.DONE) shownDone++; else if (st != Downloads.NONE) shownBusy++;
+            if (tab != DOWNLOADED || st != Downloads.NONE) shown.add(e);
+        }
+        rows.clear();
+        rows.add(TOOLS);
+        String sec = null;
+        for (Episode e : shown) {   // Sean's site groups the first 48 into two Accounts
+            if ((tab == 0 || tab == 1) && !section(e).equals(sec)) rows.add(new Head(sec = section(e)));
+            rows.add(e);
+        }
+        if (tab == STORIES) rows.addAll(arcs);
+        if (tab == DOWNLOADED && shown.isEmpty()) rows.add("Nothing downloaded yet.\n\nTap  ↓  next to any show to keep it on this phone for listening without internet - on a plane, in the car, anywhere.");
+        updateTabs();
+        adapter.notifyDataSetChanged();
+        shownKey = "";
+        refresh();
+    }
+
+    static String section(Episode e) {
+        if (e.special) return "oldnumbers".equals(e.group) ? "The Old Numbers — before AMV 1" : "Specials";
+        return e.n <= 3 ? "Before the First Account" : e.n <= 24 ? "The First Account" : e.n <= 48 ? "The Second Account" : "Later episodes"; }
+
+    void setTab(int t) {
+        if (t == tab) return;
+        tab = t;
+        rebuildRows();
+        if (stickyTabs.getVisibility() == View.VISIBLE) list.setSelectionFromTop(1, stickyTabs.getHeight());   // keep the tabs where the finger is
+    }
+
+    // ---- the show's page ----
+    void buildList() {
+        list = new ListView(this);
+        list.setDivider(null);
+        list.setSelector(new android.graphics.drawable.ColorDrawable(0x22FFFFFF));
+        list.setPadding(0, 0, 0, dp(100));
+        list.setClipToPadding(false);
+        header = column();
+        FrameLayout top = new FrameLayout(this);
+        headArt = new ImageView(this);
+        headArt.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        top.addView(headArt, new FrameLayout.LayoutParams(-1, -1));
+        View shade = new View(this);
+        shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x00000000, 0x66000000, BG}));
+        top.addView(shade, new FrameLayout.LayoutParams(-1, -1));
+        LinearLayout over = column();
+        over.setPadding(dp(20), 0, dp(20), dp(6));
+        TextView t = text(32, FG);
+        t.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        t.setText("Atoms, Motion\n& the Void");
+        t.setShadowLayer(dp(8), 0, dp(2), 0xAA000000);
+        over.addView(t);
+        headSub = text(14, DIM);
+        over.addView(headSub);
+        top.addView(over, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
+        int w = getResources().getDisplayMetrics().widthPixels;
+        TextView wk = text(14, Color.WHITE);
+        wk.setText("\u2630  Wiki");
+        wk.setTypeface(Typeface.DEFAULT_BOLD);
+        wk.setPadding(dp(14), dp(8), dp(14), dp(8));
+        wk.setBackground(round(0x99000000, dp(18)));
+        wk.setContentDescription("Open the wiki: characters, places, stories and the lost episodes");
+        wk.setOnClickListener(v -> openWiki(""));
+        FrameLayout.LayoutParams wkl = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END);
+        wkl.setMargins(0, 0, dp(16), dp(64));   // beside the title, clear of the logo
+        top.addView(wk, wkl);
+        gapsChip = text(14, Color.WHITE);
+        gapsChip.setTypeface(Typeface.DEFAULT_BOLD);
+        gapsChip.setPadding(dp(14), dp(8), dp(14), dp(8));
+        gapsChip.setBackground(round(0x99000000, dp(18)));
+        gapsChip.setContentDescription("Fill the gaps: help with the spots in the scripts nobody could make out");
+        gapsChip.setOnClickListener(v -> fixer.show(null));
+        FrameLayout.LayoutParams gl = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END);
+        gl.setMargins(0, 0, dp(16), dp(112));
+        top.addView(gapsChip, gl);
+        header.addView(top, new LinearLayout.LayoutParams(-1, Math.min(w, (int) (getResources().getDisplayMetrics().heightPixels * 0.42))));
+
+        // Continue card: the obvious next thing to listen to
+        contCard = new LinearLayout(this);
+        contCard.setGravity(Gravity.CENTER_VERTICAL);
+        contCard.setBackground(round(CARD, dp(16)));
+        contCard.setPadding(dp(12), dp(12), dp(12), dp(12));
+        contArt = art(dp(8));
+        contCard.addView(contArt, new LinearLayout.LayoutParams(dp(60), dp(60)));
+        LinearLayout ct = column();
+        ct.setPadding(dp(14), 0, dp(8), 0);
+        contLabel = text(11, ACCENT);
+        contLabel.setTypeface(Typeface.DEFAULT_BOLD);
+        contLabel.setLetterSpacing(0.12f);
+        contTitle = text(16, FG);
+        contTitle.setTypeface(Typeface.DEFAULT_BOLD);
+        oneLine(contTitle);
+        contSub = text(13, DIM);
+        oneLine(contSub);
+        ct.addView(contLabel); ct.addView(contTitle); ct.addView(contSub);
+        contCard.addView(ct, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView go = text(20, Color.WHITE);
+        go.setText("▶");
+        go.setGravity(Gravity.CENTER);
+        go.setBackground(round(ACCENT, dp(26)));
+        contCard.addView(go, new LinearLayout.LayoutParams(dp(52), dp(52)));
+        contCard.setOnClickListener(v -> { Episode e = next(); if (e != null) play(e, e.special ? specials : episodes); });
+        LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, -2);
+        cl.setMargins(dp(16), dp(10), dp(16), dp(6));
+        header.addView(contCard, cl);
+
+        headerTabs = tabs();
+        header.addView(headerTabs);
+        list.addHeaderView(header, null, false);
+        TextView ver = text(13, DIM);   // the version, and a way to check for updates (long-press: automatic checks on/off)
+        ver.setGravity(Gravity.CENTER);
+        ver.setPadding(dp(16), dp(28), dp(16), dp(120));
+        ver.setText("Version " + Updater.installedName(this) + "  ·  Check for updates");
+        ver.setContentDescription("Version " + Updater.installedName(this) + ". Check for updates. Long-press to turn automatic checks on or off.");
+        ver.setOnClickListener(v -> Updater.check(this, true));
+        ver.setOnLongClickListener(v -> { boolean on = !Updater.auto(this); Updater.prefs(this).edit().putBoolean("auto", on).apply();
+            android.widget.Toast.makeText(this, on ? "Automatic update checks on" : "Automatic update checks off", android.widget.Toast.LENGTH_SHORT).show(); return true; });
+        list.addFooterView(ver, null, false);
+
+        adapter = new BaseAdapter() {
+            public int getCount() { return rows.size(); }
+            public Object getItem(int i) { return rows.get(i); }
+            public long getItemId(int i) { return i; }
+            @Override public int getViewTypeCount() { return 5; }
+            @Override public int getItemViewType(int i) { Object o = rows.get(i); return o == TOOLS ? 0 : o instanceof Episode ? 1 : o instanceof Arc ? 3 : o instanceof Head ? 4 : 2; }
+            @Override public boolean isEnabled(int i) { return rows.get(i) instanceof Episode; }
+            public View getView(int i, View v, ViewGroup p) {
+                Object o = rows.get(i);
+                if (o == TOOLS) return tools(v instanceof LinearLayout ? (LinearLayout) v : null);
+                if (o instanceof Episode) return row((Episode) o, v instanceof LinearLayout ? (LinearLayout) v : null);
+                if (o instanceof Arc) return arcCard((Arc) o);
+                if (o instanceof Head) {
+                    TextView h = v instanceof TextView ? (TextView) v : text(19, FG);
+                    h.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+                    h.setPadding(dp(20), dp(18), dp(20), dp(4));
+                    h.setText(((Head) o).t);
+                    return h;
+                }
+                TextView s = v instanceof TextView ? (TextView) v : text(15, DIM);
+                s.setText((String) o);
+                s.setGravity(Gravity.CENTER);
+                s.setLineSpacing(0, 1.2f);
+                s.setPadding(dp(36), dp(48), dp(36), dp(48));
+                return s;
+            }
+        };
+        list.setAdapter(adapter);
+        list.setOnItemClickListener((p, v, pos, id) -> {
+            int i = pos - list.getHeaderViewsCount();
+            if (i >= 0 && i < rows.size() && rows.get(i) instanceof Episode) play((Episode) rows.get(i), shown);
+        });
+        list.setOnItemLongClickListener((p, v, pos, id) -> {
+            int i = pos - list.getHeaderViewsCount();
+            if (i < 0 || i >= rows.size() || !(rows.get(i) instanceof Episode)) return false;
+            v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
+            sheet((Episode) rows.get(i), shown);
+            return true;
+        });
+        root.addView(list, new FrameLayout.LayoutParams(-1, -1));
+
+        // the same tabs, pinned to the top once the page scrolls past them
+        stickyTabs = tabs();
+        stickyTabs.setBackgroundColor(BG);
+        stickyTabs.setElevation(dp(4));
+        stickyTabs.setVisibility(View.GONE);
+        root.addView(stickyTabs, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
+        list.setOnScrollListener(new AbsListView.OnScrollListener() {
+            public void onScrollStateChanged(AbsListView v, int s) {}
+            public void onScroll(AbsListView v, int first, int n, int total) {
+                boolean pin = first > 0 || header.getTop() + headerTabs.getTop() < 0;
+                stickyTabs.setVisibility(pin ? View.VISIBLE : View.GONE);
+            }
+        });
+    }
+
+    /** Episodes / Specials / Downloaded, as one segmented control. */
+    LinearLayout tabs() {
+        LinearLayout wrap = new LinearLayout(this);
+        wrap.setPadding(dp(16), dp(8), dp(16), dp(8));
+        LinearLayout seg = new LinearLayout(this);
+        seg.setBackground(round(CARD, dp(22)));
+        seg.setPadding(dp(4), dp(4), dp(4), dp(4));
+        seg.setBaselineAligned(false);   // a label shrunk to fit stays centred, not dropped to its neighbours' baseline
+        for (int i = 0; i < TABS.length; i++) {
+            final int k = i;
+            TextView t = text(13, FG);
+            t.setGravity(Gravity.CENTER);
+            t.setTypeface(Typeface.DEFAULT_BOLD);
+            t.setPadding(dp(4), dp(9), dp(4), dp(9));
+            fit(t, 9, 13);
+            t.setOnClickListener(v -> setTab(k));
+            seg.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+            tabViews.add(t);
+        }
+        wrap.addView(seg, new LinearLayout.LayoutParams(-1, -2));
+        return wrap;
+    }
+
+    void updateTabs() {
+        for (int i = 0; i < tabViews.size(); i++) {
+            TextView t = tabViews.get(i);
+            int k = i % TABS.length;
+            t.setText(TABS[k]);   // (the counts are in the line under the tabs)
+            t.setTextColor(k == tab ? Color.WHITE : DIM);
+            t.setBackground(k == tab ? round(ACCENT, dp(18)) : null);
+        }
+    }
+
+
+    /** Under the tabs: what's here, and one button (Download all / Delete all). */
+    View tools(LinearLayout r) {
+        if (r == null) {
+            r = new LinearLayout(this);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.setPadding(dp(20), dp(4), dp(16), dp(6));
+            TextView info = text(13, DIM);
+            r.addView(info, new LinearLayout.LayoutParams(0, -2, 1));
+            TextView b = text(13, FG);
+            b.setTypeface(Typeface.DEFAULT_BOLD);
+            b.setPadding(dp(14), dp(8), dp(14), dp(8));
+            r.addView(b);
+        }
+        TextView info = (TextView) r.getChildAt(0), b = (TextView) r.getChildAt(1);
+        String what = tab == 0 ? "episodes" : "specials";
+        b.setOnClickListener(null);
+        b.setEnabled(true);
+        if (tab == STORIES) {
+            info.setText(arcs.size() + " stories told across several shows");
+            b.setVisibility(View.GONE);
+        } else if (tab == DOWNLOADED) {
+            info.setText(shownDone + (shownDone == 1 ? " show" : " shows") + "  ·  " + Downloads.size(Downloads.used(this)) + " on this phone"
+                    + (shownBusy > 0 ? "\n" + shownBusy + " still downloading" : ""));
+            b.setText("Delete all");
+            b.setTextColor(ACCENT);
+            b.setBackground(outline(ACCENT));
+            b.setVisibility(shown.isEmpty() ? View.GONE : View.VISIBLE);
+            b.setOnClickListener(v -> ask("Delete all downloads?", "Frees " + Downloads.size(Downloads.used(this)) + ". You can download them again any time.", "Delete all",
+                    () -> { for (Episode e : all) Downloads.delete(this, e); rebuildRows(); }));
+        } else {
+            final List<Episode> src = tab == 0 ? episodes : specials;
+            int left = src.size() - shownDone - shownBusy;
+            info.setText(src.size() + " " + what + "  ·  " + (shownDone == 0 ? "none" : String.valueOf(shownDone)) + " downloaded");
+            b.setVisibility(View.VISIBLE);
+            if (left == 0) {
+                b.setText(shownBusy > 0 ? "Downloading " + shownBusy + "…" : "✓  All downloaded");
+                b.setTextColor(DIM);
+                b.setBackground(outline(LINE));
+            } else {
+                b.setText("↓  Download all");
+                b.setTextColor(FG);
+                b.setBackground(outline(FG));
+                b.setOnClickListener(v -> ask("Download " + left + " " + what + "?",
+                        "For listening without internet. They take a fair bit of space (roughly 15-40 MB each), so Wi-Fi is best. Downloads carry on if you leave the app.",
+                        "Download", () -> { askNotify(); Downloads.startAll(this, src); toast("Downloading " + left + " " + what); rebuildRows(); }));
+            }
+        }
+        return r;
+    }
+
+    View row(Episode e, LinearLayout r) {
+        if (r == null) {
+            r = new LinearLayout(this);
+            r.setGravity(Gravity.CENTER_VERTICAL);
+            r.setPadding(dp(16), dp(10), dp(14), dp(10));
+            FrameLayout artBox = new FrameLayout(this);   // the art, with the download state as a small badge in its corner
+            artBox.addView(art(dp(10)), new FrameLayout.LayoutParams(-1, -1));
+            TextView badge = text(10, Color.WHITE);
+            badge.setGravity(Gravity.CENTER);
+            badge.setTypeface(Typeface.DEFAULT_BOLD);
+            badge.setElevation(dp(2));
+            FrameLayout.LayoutParams bl = new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.BOTTOM | Gravity.END);
+            bl.setMargins(0, 0, dp(3), dp(3));
+            artBox.addView(badge, bl);
+            r.addView(artBox, new LinearLayout.LayoutParams(dp(68), dp(68)));
+            LinearLayout tx = column();
+            tx.setPadding(dp(14), 0, dp(4), 0);
+            TextView t = text(16, FG), meta = text(12, ACCENT), d = text(13, DIM);
+            t.setTypeface(Typeface.DEFAULT_BOLD);
+            t.setMaxLines(2);
+            t.setEllipsize(TextUtils.TruncateAt.END);
+            meta.setPadding(0, dp(2), 0, 0);
+            d.setMaxLines(2);
+            d.setEllipsize(TextUtils.TruncateAt.END);
+            d.setPadding(0, dp(3), 0, 0);
+            tx.addView(t); tx.addView(meta); tx.addView(d);
+            ProgressBar pb = bar();
+            LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(-1, dp(3));
+            pl.topMargin = dp(6);
+            tx.addView(pb, pl);
+            r.addView(tx, new LinearLayout.LayoutParams(0, -2, 1));
+            TextView play = text(16, FG);
+            play.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams ppl = new LinearLayout.LayoutParams(dp(44), dp(44));
+            ppl.leftMargin = dp(4);
+            r.addView(play, ppl);
+        }
+        PlayerService s = PlayerService.current;
+        boolean heard = heard(e), now = s != null && s.now() != null && s.now().id.equals(e.id), on = now && s.playing();
+        int at = savedPos(e) / 1000, st = Downloads.state(this, e);
+        FrameLayout artBox = (FrameLayout) r.getChildAt(0);
+        images.show((ImageView) artBox.getChildAt(0), e.art, dp(68));
+        badge((TextView) artBox.getChildAt(1), st);
+        LinearLayout tx = (LinearLayout) r.getChildAt(1);
+        TextView t = (TextView) tx.getChildAt(0), meta = (TextView) tx.getChildAt(1), d = (TextView) tx.getChildAt(2);
+        ProgressBar pb = (ProgressBar) tx.getChildAt(3);
+        t.setText((heard ? "\u2713  " : "") + e.label());
+        t.setTextColor(now ? ACCENT : heard ? DIM : FG);
+        List<String> m = new ArrayList<>();
+        if (e.dur > 0) m.add(Episode.clock(e.dur));
+        if (arcLabel.containsKey(e.id)) m.add(arcLabel.get(e.id));
+        if (now) m.add(on ? "playing" : "paused");
+        else if (at > 0) m.add(e.dur > 0 ? Episode.clock(Math.max(0, e.dur - at)) + " left" : "stopped at " + Episode.clock(at));
+        else if (heard) m.add("played");
+        meta.setText(TextUtils.join("  \u00b7  ", m));
+        meta.setVisibility(m.isEmpty() ? View.GONE : View.VISIBLE);
+        d.setText(e.desc.replaceAll("\\s*Music [Bb]y:?[\\s\\S]*$", ""));
+        boolean part = !heard && at > 0 && e.dur > 0;
+        pb.setVisibility(part ? View.VISIBLE : View.GONE);
+        pb.setProgress(part ? at * 1000 / e.dur : 0);
+        TextView play = (TextView) r.getChildAt(2);   // plays right here (the mini player takes over); the row itself opens the full player
+        play.setText(on ? "\u275a\u275a" : "\u25b6");
+        play.setTextSize(on ? 13 : 15);
+        play.setTextColor(now ? Color.WHITE : FG);
+        play.setBackground(now ? round(ACCENT, dp(22)) : outline(LINE));
+        play.setContentDescription((on ? "Pause " : "Play ") + e.label());
+        play.setOnClickListener(v -> { if (now) svc(PlayerService::toggle); else play(e, shown, false); });
+        return r;
+    }
+
+    /** Download state on the art: \u2713 downloaded, 42 while downloading, nothing otherwise. */
+    void badge(TextView b, int st) {
+        if (st == Downloads.NONE) { b.setVisibility(View.GONE); return; }
+        b.setVisibility(View.VISIBLE);
+        boolean done = st == Downloads.DONE;
+        b.setText(done ? "\u2713" : String.valueOf(st));
+        b.setTextSize(done ? 12 : 9);
+        GradientDrawable g = round(done ? ACCENT : 0xE6141110, dp(12));
+        if (!done) g.setStroke(dp(1.5f), ACCENT);
+        b.setBackground(g);
+        b.setContentDescription(done ? "Downloaded" : "Downloading " + st + " percent");
+    }
+
+    /** One story: its parts in story order with what's been heard, and Play / Continue. */
+    View arcCard(Arc a) {
+        LinearLayout wrap = column();
+        wrap.setPadding(dp(16), dp(6), dp(16), dp(8));
+        LinearLayout c = column();
+        c.setBackground(round(CARD, dp(16)));
+        c.setPadding(dp(16), dp(14), dp(16), dp(12));
+        wrap.addView(c);
+        int heard = 0, saved = 0;
+        for (Episode e : a.parts) { if (heard(e)) heard++; if (Downloads.local(this, e) != null) saved++; }
+        final Episode go = arcNext(a);
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView iv = art(dp(10));
+        images.show(iv, a.parts.get(0).art, dp(56));
+        top.addView(iv, new LinearLayout.LayoutParams(dp(56), dp(56)));
+        LinearLayout tt = column();
+        tt.setPadding(dp(14), 0, dp(8), 0);
+        TextView name = text(18, FG);
+        name.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        name.setText(a.name);
+        TextView sub = text(13, heard == a.parts.size() ? DIM : ACCENT);
+        sub.setText(a.parts.size() + " parts  ·  " + (heard == a.parts.size() ? "✓ all heard" : heard + " of " + a.parts.size() + " heard"));
+        tt.addView(name); tt.addView(sub);
+        top.addView(tt, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView play = text(14, Color.WHITE);
+        play.setTypeface(Typeface.DEFAULT_BOLD);
+        play.setGravity(Gravity.CENTER);
+        play.setPadding(dp(14), dp(9), dp(14), dp(9));
+        play.setBackground(round(ACCENT, dp(18)));
+        play.setText(savedPos(go) > 0 ? "▶  Continue" : heard == 0 || heard == a.parts.size() ? "▶  Play" : "▶  Part " + (a.parts.indexOf(go) + 1));
+        play.setOnClickListener(v -> play(go, a.parts));
+        top.addView(play);
+        c.addView(top);
+        ProgressBar pb = bar();
+        pb.setProgress(heard * 1000 / a.parts.size());
+        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(-1, dp(3));
+        pl.setMargins(0, dp(12), 0, dp(4));
+        c.addView(pb, pl);
+        PlayerService s = PlayerService.current;
+        for (int i = 0; i < a.parts.size(); i++) {
+            final Episode e = a.parts.get(i);
+            boolean h = heard(e), now = s != null && s.now() != null && s.now().id.equals(e.id);
+            int at = savedPos(e) / 1000;
+            TextView part = text(14, now ? ACCENT : h ? DIM : FG);
+            oneLine(part);
+            part.setPadding(0, dp(8), 0, dp(8));
+            part.setText((h ? "✓   " : (i + 1) + ".  ") + (e.special ? e.title : "AMV " + e.n + "  ·  " + e.title)
+                    + (!h && at > 0 && e.dur > 0 ? "   (" + Episode.clock(Math.max(0, e.dur - at)) + " left)" : ""));
+            part.setOnClickListener(v -> play(e, a.parts));
+            part.setOnLongClickListener(v -> { v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS); sheet(e, a.parts); return true; });
+            c.addView(part);
+        }
+        if (!a.note.isEmpty()) {
+            TextView note = text(13, DIM);
+            note.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.ITALIC));
+            note.setPadding(0, dp(4), 0, 0);
+            note.setText(a.note);
+            c.addView(note);
+        }
+        int busy = 0, pctSum = 0;
+        for (Episode e : a.parts) { int st = Downloads.state(this, e); if (st != Downloads.NONE && st != Downloads.DONE) { busy++; pctSum += st; } }
+        int n = a.parts.size();
+        TextView dl = text(13, FG);
+        dl.setTypeface(Typeface.DEFAULT_BOLD);
+        dl.setGravity(Gravity.CENTER);
+        dl.setPadding(dp(16), dp(9), dp(16), dp(9));
+        if (saved == n) {
+            dl.setText("\u2713  Downloaded  \u00b7  Remove");
+            dl.setTextColor(DIM);
+            dl.setBackground(outline(LINE));
+            dl.setOnClickListener(v -> ask("Remove " + n + " downloads?", "\u201c" + a.name + "\u201d will stream from the internet again.", "Remove",
+                    () -> { for (Episode e : a.parts) Downloads.delete(this, e); rebuildRows(); }));
+        } else if (busy > 0) {
+            dl.setText("Downloading " + (saved + 1) + " of " + n + "  \u00b7  " + (pctSum / busy) + "%");
+            dl.setTextColor(ACCENT);
+            dl.setBackground(outline(ACCENT));
+            dl.setContentDescription("Downloading. Tap to stop.");
+            dl.setOnClickListener(v -> ask("Stop downloading “" + a.name + "”?", "Episodes already downloaded stay on the phone.", "Stop",
+                    () -> { for (Episode e : a.parts) if (Downloads.local(this, e) == null) Downloads.delete(this, e); rebuildRows(); }));
+        } else {
+            dl.setText("\u2193  Download story  \u00b7  " + n + " episodes" + (saved > 0 ? " (" + saved + " already)" : ""));
+            dl.setBackground(outline(FG));
+            dl.setOnClickListener(v -> { askNotify(); Downloads.startAll(this, a.parts); toast("Downloading \u201c" + a.name + "\u201d"); rebuildRows(); });
+        }
+        LinearLayout.LayoutParams dll = new LinearLayout.LayoutParams(-2, -2);
+        dll.topMargin = dp(12);
+        c.addView(dl, dll);
+        return wrap;
+    }
+
+    /** Where to pick a story up: a part left halfway, else the first one not heard, else the start. */
+    Episode arcNext(Arc a) {
+        for (Episode e : a.parts) if (!heard(e) && savedPos(e) > 0) return e;
+        for (Episode e : a.parts) if (!heard(e)) return e;
+        return a.parts.get(0);
+    }
+
+    /** ↓ (download), 42% (tap to stop), ✓ (downloaded, tap to delete). */
+    void dlButton(TextView b, Episode e, int st, boolean wide) {
+        if (st == Downloads.DONE) {
+            b.setText(wide ? "✓  Downloaded" : "✓");
+            b.setTextColor(Color.WHITE);
+            b.setBackground(wide ? round(0x33C8553D, dp(18)) : round(ACCENT, dp(22)));
+            b.setContentDescription("Downloaded - tap to delete");
+        } else if (st != Downloads.NONE) {
+            b.setText(wide ? "Downloading " + st + "%" : st + "%");
+            b.setTextSize(wide ? 14 : 11);
+            b.setTextColor(ACCENT);
+            b.setBackground(wide ? round(CARD, dp(18)) : outline(ACCENT));
+            b.setContentDescription("Downloading - tap to stop");
+        } else {
+            b.setText(wide ? "↓  Download" : "↓");
+            b.setTextColor(FG);
+            b.setBackground(wide ? round(CARD, dp(18)) : outline(LINE));
+            b.setContentDescription("Download for offline listening");
+        }
+        if (st == Downloads.NONE || st == Downloads.DONE) b.setTextSize(wide ? 14 : 17);
+        b.setOnClickListener(v -> dlTap(e));
+    }
+
+    void dlTap(Episode e) {
+        int st = Downloads.state(this, e);
+        if (st == Downloads.NONE) { askNotify(); Downloads.start(this, e); toast("Downloading “" + e.title + "”"); rebuildRows(); }
+        else if (st == Downloads.DONE) {
+            java.io.File f = Downloads.local(this, e);
+            ask("Delete download?", "“" + e.label() + "” (" + Downloads.size(f == null ? 0 : f.length()) + ") will stream from the internet again.", "Delete",
+                    () -> { Downloads.delete(this, e); rebuildRows(); });
+        } else ask("Stop downloading?", e.label(), "Stop", () -> { Downloads.delete(this, e); rebuildRows(); });
+    }
+
+    // ---- mini player ----
+    void buildMini() {
+        LinearLayout card = column();
+        card.setBackground(round(0xFF2B2420, dp(14)));
+        card.setElevation(dp(8));
+        card.setClipToOutline(true);
+        mini = new LinearLayout(this);
+        mini.setGravity(Gravity.CENTER_VERTICAL);
+        mini.setPadding(dp(8), dp(8), dp(4), dp(8));
+        miniArt = art(dp(8));
+        mini.addView(miniArt, new LinearLayout.LayoutParams(dp(46), dp(46)));
+        LinearLayout mt = column();
+        mt.setPadding(dp(12), 0, dp(4), 0);
+        miniTitle = text(15, FG);
+        miniTitle.setTypeface(Typeface.DEFAULT_BOLD);
+        oneLine(miniTitle);
+        miniSub = text(12, DIM);
+        oneLine(miniSub);
+        mt.addView(miniTitle); mt.addView(miniSub);
+        mini.addView(mt, new LinearLayout.LayoutParams(0, -2, 1));
+        miniPlay = button("▶", 24, v -> svc(PlayerService::toggle));
+        mini.addView(miniPlay, new LinearLayout.LayoutParams(dp(52), dp(52)));
+        mini.addView(button("⏭", 22, v -> svc(s -> s.skip(1))), new LinearLayout.LayoutParams(dp(48), dp(52)));
+        card.addView(mini);
+        miniProg = bar();
+        card.addView(miniProg, new LinearLayout.LayoutParams(-1, dp(3)));
+        card.setOnClickListener(v -> openPlayer());
+        mini.setOnClickListener(v -> openPlayer());
+        FrameLayout.LayoutParams ml = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
+        ml.setMargins(dp(10), 0, dp(10), dp(10));
+        card.setVisibility(View.GONE);
+        root.addView(card, ml);
+        mini.setTag(card);
+    }
+
+    View miniCard() { return (View) mini.getTag(); }
+
+    // ---- full player ----
+    void buildPlayer() {
+        player = new FrameLayout(this);
+        player.setBackgroundColor(BG);
+        player.setClickable(true);
+        bgArt = new ImageView(this);   // the art again, blurred, behind everything
+        bgArt.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        bgArt.setAlpha(0.55f);
+        if (android.os.Build.VERSION.SDK_INT >= 31)
+            bgArt.setRenderEffect(android.graphics.RenderEffect.createBlurEffect(dp(40), dp(40), android.graphics.Shader.TileMode.CLAMP));
+        player.addView(bgArt, new FrameLayout.LayoutParams(-1, -1));
+        View shade = new View(this);
+        shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x66140F0D, 0xCC14110F, BG, BG}));
+        player.addView(shade, new FrameLayout.LayoutParams(-1, -1));
+        LinearLayout c = column();
+        c.setPadding(dp(24), dp(8), dp(24), dp(12));
+        player.addView(c, new FrameLayout.LayoutParams(-1, -1));
+
+        LinearLayout bar = new LinearLayout(this);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        TextView down = button("⌄", 36, v -> closePlayer());
+        down.setPadding(0, 0, 0, 0);
+        down.setIncludeFontPadding(false);
+        down.setContentDescription("Close player");
+        bar.addView(down, new LinearLayout.LayoutParams(dp(48), -2));
+        TextView np = text(11, DIM);
+        np.setText("NOW PLAYING");
+        np.setLetterSpacing(0.18f);
+        np.setTypeface(Typeface.DEFAULT_BOLD);
+        np.setGravity(Gravity.CENTER);
+        bar.addView(np, new LinearLayout.LayoutParams(0, -2, 1));
+        bar.addView(new View(this), new LinearLayout.LayoutParams(dp(48), dp(48)));
+        c.addView(bar);
+
+        int side = Math.min(getResources().getDisplayMetrics().widthPixels - dp(64), (int) (getResources().getDisplayMetrics().heightPixels * 0.36));
+        bigArt = art(dp(18));
+        bigArt.setElevation(dp(16));
+        LinearLayout.LayoutParams al = new LinearLayout.LayoutParams(side, side);
+        al.gravity = Gravity.CENTER_HORIZONTAL;
+        al.topMargin = dp(8);
+        c.addView(bigArt, al);
+        pTitle = text(22, FG);
+        pTitle.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        pTitle.setPadding(0, dp(20), 0, dp(2));
+        pTitle.setMaxLines(2);
+        pTitle.setEllipsize(TextUtils.TruncateAt.END);
+        c.addView(pTitle);
+        pSub = text(14, DIM);
+        c.addView(pSub);
+
+        seek = new SeekBar(this);
+        seek.setMax(1000);
+        seek.setPadding(dp(4), dp(16), dp(4), dp(6));
+        seek.setProgressTintList(android.content.res.ColorStateList.valueOf(ACCENT));
+        seek.setThumbTintList(android.content.res.ColorStateList.valueOf(FG));
+        seek.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(0x55FFFFFF));
+        seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar b, int v, boolean user) { PlayerService s = PlayerService.current; if (user && s != null) pAt.setText(Episode.clock((int) (v / 1000.0 * s.dur() / 1000))); }
+            public void onStartTrackingTouch(SeekBar b) { dragging = true; }
+            public void onStopTrackingTouch(SeekBar b) { dragging = false; PlayerService s = PlayerService.current; if (s != null) s.seekTo((int) (b.getProgress() / 1000.0 * s.dur())); }
+        });
+        LinearLayout.LayoutParams skl = new LinearLayout.LayoutParams(-1, -2);
+        skl.setMargins(-dp(4), 0, -dp(4), 0);
+        c.addView(seek, skl);
+        LinearLayout times = new LinearLayout(this);
+        pAt = text(13, DIM); pLen = text(13, DIM);
+        times.addView(pAt, new LinearLayout.LayoutParams(0, -2, 1));
+        times.addView(pLen);
+        c.addView(times);
+
+        LinearLayout ctl = new LinearLayout(this);
+        ctl.setGravity(Gravity.CENTER_VERTICAL);
+        ctl.setBaselineAligned(false);
+        ctl.setPadding(0, dp(10), 0, dp(10));
+        ctl.addView(fit(button("⏮", 26, v -> svc(s -> s.skip(-1))), 12, 26), new LinearLayout.LayoutParams(0, dp(64), 1));
+        ctl.addView(fit(button("↺15", 17, v -> svc(s -> s.seekBy(-15))), 10, 17), new LinearLayout.LayoutParams(0, dp(64), 1));
+        pPlay = text(30, Color.WHITE);
+        pPlay.setGravity(Gravity.CENTER);
+        pPlay.setBackground(round(ACCENT, dp(40)));
+        pPlay.setElevation(dp(6));
+        pPlay.setOnClickListener(v -> svc(PlayerService::toggle));
+        ctl.addView(pPlay, new LinearLayout.LayoutParams(dp(78), dp(78)));
+        ctl.addView(fit(button("30↻", 17, v -> svc(s -> s.seekBy(30))), 10, 17), new LinearLayout.LayoutParams(0, dp(64), 1));
+        ctl.addView(fit(button("⏭", 26, v -> svc(s -> s.skip(1))), 12, 26), new LinearLayout.LayoutParams(0, dp(64), 1));
+        c.addView(ctl);
+
+        // four equal buttons sharing the row; their text shrinks to fit narrow screens or large text settings
+        LinearLayout chips = new LinearLayout(this);
+        chips.setGravity(Gravity.CENTER);
+        chips.setBaselineAligned(false);
+        pSpeed = chip(chips, null, v -> svc(s -> { float[] sp = {1f, 1.25f, 1.5f, 2f, 0.75f}; int k = 0; while (k < sp.length && sp[k] != s.speed) k++; s.setSpeed(sp[(k + 1) % sp.length]); }));
+        pDl = chip(chips, null, null);
+        pScript = chip(chips, "¶  Script", v -> openScript());
+        TextView pSound = chip(chips, "♪  Sound", v -> soundMenu());
+        pSound.setContentDescription("Sound: skip or turn down music, and even out episode volume");
+        c.addView(chips);
+        // who's here now: the characters, places and things named in the paragraph being read (and the one before)
+        hereLabel = text(11, ACCENT);
+        hereLabel.setText("WHO'S HERE NOW");
+        hereLabel.setTypeface(Typeface.DEFAULT_BOLD);
+        hereLabel.setLetterSpacing(0.12f);
+        hereLabel.setPadding(dp(4), dp(14), 0, dp(6));
+        c.addView(hereLabel);
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        hereRow = new LinearLayout(this);
+        hs.addView(hereRow);
+        c.addView(hs);
+        hereLabel.setVisibility(View.GONE);
+
+        ScrollView sc = new ScrollView(this);
+        LinearLayout more = column();
+        pNext = text(13, DIM);
+        pNext.setPadding(0, dp(16), 0, 0);
+        oneLine(pNext);
+        more.addView(pNext);
+        pDesc = text(14, DIM);
+        pDesc.setLineSpacing(0, 1.25f);
+        pDesc.setPadding(0, dp(10), 0, dp(8));
+        more.addView(pDesc);
+        pMusic = text(14, DIM);
+        pMusic.setLineSpacing(0, 1.3f);
+        pMusic.setPadding(0, dp(4), 0, dp(6));
+        more.addView(pMusic);
+        pWiki = text(14, ACCENT);
+        pWiki.setTypeface(Typeface.DEFAULT_BOLD);
+        pWiki.setPadding(0, dp(10), 0, dp(24));
+        pWiki.setText("\u2630  About this episode in the wiki  \u203a");
+        pWiki.setOnClickListener(v -> { PlayerService s = PlayerService.current; if (s != null && s.now() != null) openWiki(s.now().id.replace(":", "-")); });
+        more.addView(pWiki);
+        sc.addView(more);
+        c.addView(sc, new LinearLayout.LayoutParams(-1, 0, 1));
+        player.setVisibility(View.GONE);
+        player.setElevation(dp(12));   // above the sticky tabs (elevation 4), whatever the order
+        root.addView(player, new FrameLayout.LayoutParams(-1, -1));
+    }
+
+    // ---- the wiki, bundled in assets/wiki (works offline) ----
+    void buildWiki() {
+        wiki = new FrameLayout(this);
+        wiki.setBackgroundColor(0xFF0F1114);
+        wiki.setClickable(true);
+        wiki.setElevation(dp(20));
+        wikiView = new android.webkit.WebView(this);
+        android.webkit.WebSettings ws = wikiView.getSettings();
+        ws.setJavaScriptEnabled(true);        // the wiki is our own page, built from our own data
+        ws.setDomStorageEnabled(true);        // remembers "show spoilers"
+        wikiView.setBackgroundColor(0xFF0F1114);
+        wikiView.setWebViewClient(new android.webkit.WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView v, android.webkit.WebResourceRequest r) {
+                String u = r.getUrl().toString();
+                if (u.startsWith("file:///android_asset/")) return false;
+                if (u.startsWith("amv://play")) { playFromWiki(r.getUrl()); return true; }
+                if (u.startsWith("amv://close")) { wiki.setVisibility(View.GONE); return true; }
+                try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); } catch (Exception ignored) {}   // Sean's sites etc. open in the browser
+                return true;
+            }
+        });
+        wiki.addView(wikiView, new FrameLayout.LayoutParams(-1, -1));
+        TextView close = text(15, Color.WHITE);
+        close.setText("\u2715");
+        close.setGravity(Gravity.CENTER);
+        close.setBackground(round(0xAA000000, dp(20)));
+        close.setContentDescription("Close the wiki");
+        close.setOnClickListener(v -> wiki.setVisibility(View.GONE));
+        FrameLayout.LayoutParams cl = new FrameLayout.LayoutParams(dp(40), dp(40), Gravity.BOTTOM | Gravity.END);
+        cl.setMargins(0, 0, dp(16), dp(20));
+        // the wiki has its own Done button (amv://close) now; this one would sit on its bottom bar
+        close.setVisibility(View.GONE);
+        wiki.addView(close, cl);
+        wiki.setVisibility(View.GONE);
+        root.addView(wiki, new FrameLayout.LayoutParams(-1, -1));
+    }
+
+    /** Open the wiki at a page ("" = main page, "amv-14" = that episode). */
+    /** A name in the script that has a wiki page: tinted, and tapping it opens the page. */
+    static class WikiLink extends android.text.style.CharacterStyle {
+        final String id;
+        WikiLink(String id) { this.id = id; }
+        @Override public void updateDrawState(android.text.TextPaint tp) { tp.setColor(0xFFD9A48F); tp.setUnderlineText(false); tp.bgColor = 0x1FC8553D; }
+    }
+
+    java.util.regex.Pattern linkRe;
+    java.util.Map<String, String> linkIds = new java.util.HashMap<>(), linkNames = new java.util.HashMap<>();
+
+    /** Names from assets/wikilinks.json, longest first, as one pattern. */
+    java.util.regex.Pattern linkPattern() {
+        if (linkRe != null) return linkRe;
+        StringBuilder b = new StringBuilder();
+        try {
+            org.json.JSONArray a = new org.json.JSONArray(new String(Episode.read(getAssets().open("wikilinks.json")), "UTF-8"));
+            for (int i = 0; i < a.length(); i++) {
+                String n = a.getJSONArray(i).getString(0);
+                if (n.startsWith("Sherwin") || n.equals("Sleeves")) continue;   // the narrator is in every paragraph
+                linkIds.put(n, a.getJSONArray(i).getString(1));
+                linkNames.put(a.getJSONArray(i).getString(1), a.getJSONArray(i).optString(2, n));   // the page's own title
+                b.append(b.length() == 0 ? "" : "|").append(java.util.regex.Pattern.quote(n));
+            }
+        } catch (Exception ignored) {}
+        linkRe = java.util.regex.Pattern.compile("(?<![\\w'])(" + (b.length() == 0 ? "\\Z\\A" : b) + ")(?![\\w])");
+        return linkRe;
+    }
+
+    /** The paragraph with each wiki name (first time it appears in the paragraph) marked as a link. */
+    CharSequence linked(CharSequence text) {
+        android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(text);
+        java.util.regex.Matcher m = linkPattern().matcher(sb.toString());
+        java.util.Set<String> done = new java.util.HashSet<>();
+        String s = sb.toString();
+        while (m.find()) {
+            String id = linkIds.get(m.group(1));
+            if (id == null || done.contains(id) || partOfLongerName(s, m.start(1), m.end(1))) continue;
+            done.add(id);
+            sb.setSpan(new WikiLink(id), m.start(1), m.end(1), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return sb;
+    }
+
+    /** A one-word name that is really part of someone else's longer name ("Henry" in "Henry David Thoreau", "Harry" in
+     *  "Harry Potter", "Theza" in "Aufia Palisades Theza") isn't a link. A capital that only starts a sentence doesn't count. */
+    boolean partOfLongerName(String s, int a, int b) {
+        if (s.substring(a, b).contains(" ")) return false;
+        String id = linkIds.get(s.substring(a, b));
+        java.util.regex.Matcher nx = java.util.regex.Pattern.compile("^ ([A-Z][\\w'’-]*)").matcher(s.substring(b, Math.min(s.length(), b + 40)));
+        if (nx.find()) return !samePage(id, nx.group(1));    // "Smoke Alistair" is Alistair Smoke himself
+        String before = s.substring(Math.max(0, a - 40), a);
+        java.util.regex.Matcher p = java.util.regex.Pattern.compile("([A-Z][\\w'’-]*) $").matcher(before);
+        if (!p.find()) return false;
+        String head = before.substring(0, p.start(1)).trim(), w = p.group(1);
+        if (head.isEmpty() || head.matches(".*[.!?\"“:;—]$")) return false;   // the capitalised word before starts a sentence
+        // a title, "I", or a name from the stories in front is fine: "Captain Sherwin", "I'm Carl", "Two-Bit Carl"
+        return !(TITLES.contains(w) || w.startsWith("I'") || w.startsWith("I’") || w.equals("I") || linkIds.containsKey(w) || samePage(id, w));
+    }
+    /** The word is part of one of this page's own names ("Anne" for Anne Sylvie). */
+    boolean samePage(String id, String word) {
+        for (java.util.Map.Entry<String, String> e : linkIds.entrySet())
+            if (e.getValue().equals(id) && java.util.Arrays.asList(e.getKey().split("[ -]")).contains(word)) return true;
+        return false;
+    }
+    static final java.util.Set<String> TITLES = new java.util.HashSet<>(java.util.Arrays.asList("Captain", "Detective", "Inspector",
+            "Officer", "Dr", "Doctor", "Mr", "Mrs", "Miss", "Ms", "Old", "Young", "Little", "Dear", "Uncle", "Aunt", "Sir", "Lady",
+            "Lord", "Professor", "Father", "Brother", "Sister", "Chief", "Sergeant", "Judge", "Major", "General", "Admiral", "Two-Bit"));
+
+    /** The wiki link under a touch point in a script paragraph, if any. */
+    static WikiLink linkAt(TextView tv, float x, float y) {
+        if (!(tv.getText() instanceof android.text.Spanned) || tv.getLayout() == null) return null;
+        int line = tv.getLayout().getLineForVertical((int) y - tv.getTotalPaddingTop());
+        float lx = x - tv.getTotalPaddingLeft();
+        if (lx < tv.getLayout().getLineLeft(line) || lx > tv.getLayout().getLineRight(line)) return null;
+        int off = tv.getLayout().getOffsetForHorizontal(line, lx);
+        WikiLink[] w = ((android.text.Spanned) tv.getText()).getSpans(off, off, WikiLink.class);
+        return w.length > 0 ? w[0] : null;
+    }
+
+    /** One of the player's row of buttons: a quarter of the row each, one line, text shrinking to fit (9-14 sp). */
+    TextView chip(LinearLayout row, String label, View.OnClickListener click) {
+        TextView t = text(14, FG);
+        t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setGravity(Gravity.CENTER);
+        t.setBackground(round(CARD, dp(18)));
+        t.setPadding(dp(6), 0, dp(6), 0);
+        fit(t, 7, 14);
+        if (label != null) t.setText(label);
+        if (click != null) t.setOnClickListener(click);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, dp(44), 1f);
+        lp.leftMargin = lp.rightMargin = dp(4);
+        row.addView(t, lp);
+        return t;
+    }
+
+    /** Sleep listening: what happens to the music, and whether every episode plays at the same volume. */
+    void soundMenu() {
+        android.content.SharedPreferences p = prefs();
+        LinearLayout box = column();
+        box.setPadding(dp(22), dp(8), dp(22), 0);
+        TextView h = text(13, DIM);
+        h.setText("MUSIC");
+        box.addView(h);
+        android.widget.RadioGroup g = new android.widget.RadioGroup(this);
+        for (int i = 0; i < PlayerService.MUSIC_MODES.length; i++) {
+            android.widget.RadioButton r = new android.widget.RadioButton(this);
+            r.setId(100 + i); r.setText(PlayerService.MUSIC_MODES[i]); r.setTextColor(FG); r.setTextSize(16);
+            r.setPadding(dp(6), dp(10), 0, dp(10));
+            g.addView(r);
+        }
+        g.check(100 + p.getInt("music_mode", PlayerService.PLAY_ALL));
+        g.setOnCheckedChangeListener((gr, id) -> p.edit().putInt("music_mode", id - 100).apply());
+        box.addView(g);
+        TextView note = text(13, DIM);
+        note.setText("Skips fade out just after the music starts and come back in just before Sherwin speaks again. Music that plays is turned down to his voice.");
+        note.setPadding(0, dp(4), 0, dp(14));
+        box.addView(note);
+        android.widget.CheckBox even = new android.widget.CheckBox(this);
+        even.setText("Even episode volume");
+        even.setTextColor(FG); even.setTextSize(16);
+        even.setChecked(p.getBoolean("even_volume", true));
+        even.setOnCheckedChangeListener((b, on) -> p.edit().putBoolean("even_volume", on).apply());
+        box.addView(even);
+        new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle("Sound").setView(box).setPositiveButton("Done", null)
+                .setNeutralButton("Test it", (d, w) -> soundTest()).show();
+    }
+
+    /** Test player: jump straight to the moments worth checking (assets/soundtest.json, from research/make_soundtest.py). */
+    void soundTest() {
+        org.json.JSONArray spots;
+        try { spots = new org.json.JSONArray(new String(Episode.read(getAssets().open("soundtest.json")), "UTF-8")); } catch (Exception x) { return; }
+        android.content.SharedPreferences p = prefs();
+        LinearLayout box = column();
+        box.setPadding(dp(22), dp(8), dp(22), dp(8));
+        android.widget.CheckBox off = new android.widget.CheckBox(this);
+        off.setText("Compare: play as published (sound changes off)");
+        off.setTextColor(FG); off.setTextSize(15);
+        off.setChecked(p.getBoolean("sound_off", false));
+        off.setOnCheckedChangeListener((b, on) -> p.edit().putBoolean("sound_off", on).apply());
+        box.addView(off);
+        android.app.AlertDialog[] dlg = new android.app.AlertDialog[1];
+        String[][] groups = {{"loud", "LOUDEST MOMENTS · plays with “Play all” (turned down)"}, {"skip", "SKIPS · plays with “Skip all music”, from 8 s before"}, {"who", "IS THIS SHERWIN SINGING? · tap, listen, answer"}};
+        for (String[] g : groups) {
+            TextView h = text(13, ACCENT);
+            h.setText(g[1]); h.setPadding(0, dp(16), 0, dp(4));
+            box.addView(h);
+            for (int i = 0; i < spots.length(); i++) {
+                org.json.JSONObject o = spots.optJSONObject(i);
+                if (!g[0].equals(o.optString("kind"))) continue;
+                String ans = p.getString("who_" + o.optString("ep") + "_" + o.optInt("block"), null);
+                TextView t = text(15, FG);
+                t.setText(o.optString("title") + (ans != null ? "   ✓ " + ans : "") + "\n" + o.optString("note"));
+                t.setPadding(0, dp(8), 0, dp(8));
+                t.setOnClickListener(v -> { dlg[0].dismiss(); testSpot(o); });
+                box.addView(t);
+            }
+        }
+        ScrollView sc = new ScrollView(this);
+        sc.addView(box);
+        dlg[0] = new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle("Test the Sound settings").setView(sc).setPositiveButton("Close", null).show();
+    }
+
+    void testSpot(org.json.JSONObject o) {
+        Episode e = null;
+        for (Episode x : all) if (x.id.equals(o.optString("ep"))) e = x;
+        if (e == null) return;
+        String kind = o.optString("kind");
+        prefs().edit().putInt("music_mode", "skip".equals(kind) ? PlayerService.SKIP_ALL : PlayerService.PLAY_ALL).apply();
+        final List<Episode> q = new ArrayList<>(e.special ? specials : episodes);
+        if (!q.contains(e)) q.add(e);
+        final Episode ep = e;
+        svc(s -> s.playAt(q, q.indexOf(ep), o.optInt("at")));
+        openPlayer();
+        if ("who".equals(kind)) {
+            String key = "who_" + o.optString("ep") + "_" + o.optInt("block");
+            android.content.DialogInterface.OnClickListener save = (d, w) -> {
+                String a = w == android.content.DialogInterface.BUTTON_POSITIVE ? "Sherwin" : w == android.content.DialogInterface.BUTTON_NEGATIVE ? "not Sherwin" : "not sure";
+                prefs().edit().putString(key, a).apply();
+                exportWho();
+            };
+            new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                    .setTitle("Is this Sherwin singing?").setMessage(o.optString("title") + "\nListen, then answer (the music keeps playing).")
+                    .setPositiveButton("Sherwin", save).setNegativeButton("Someone else", save).setNeutralButton("Not sure", save).show();
+        }
+    }
+
+    /** Your singer answers, for the PC to pull: Android/data/<app>/files/sound_answers.json */
+    void exportWho() {
+        try {
+            org.json.JSONObject out = new org.json.JSONObject();
+            for (java.util.Map.Entry<String, ?> en : prefs().getAll().entrySet())
+                if (en.getKey().startsWith("who_")) out.put(en.getKey().substring(4), en.getValue());
+            java.io.File f = new java.io.File(getExternalFilesDir(null), "sound_answers.json");
+            try (java.io.FileOutputStream w = new java.io.FileOutputStream(f)) { w.write(out.toString(1).getBytes("UTF-8")); }
+        } catch (Exception ignored) {}
+    }
+
+    /** A play link in the wiki: that episode at that second (or where you left off), the wiki stays open. */
+    void playFromWiki(android.net.Uri u) {
+        String id = u.getQueryParameter("ep"), t = u.getQueryParameter("t");
+        Episode e = null;
+        for (Episode x : all) if (x.id.equals(id)) e = x;
+        if (e == null) return;
+        final Episode ep = e;
+        final List<Episode> q = new ArrayList<>(e.special ? specials : episodes);
+        if (!q.contains(e)) q.add(e);
+        if (t != null) { int sec = Integer.parseInt(t); svc(s -> s.playAt(q, q.indexOf(ep), sec)); }
+        else svc(s -> s.play(q, q.indexOf(ep)));
+        android.widget.Toast.makeText(this, "Playing " + e.label() + (t != null ? " from " + Episode.clock(Integer.parseInt(t)) : ""), android.widget.Toast.LENGTH_SHORT).show();
+    }
+
+    void openWiki(String page) {
+        // episodes you've finished: their spoilers show openly in the wiki ("amv:24" -> "24")
+        StringBuilder heard = new StringBuilder();
+        for (Episode e : all) if (heard(e) && e.id.startsWith("amv:")) heard.append(heard.length() == 0 ? "" : ",").append(e.id.substring(4));
+        String url = "file:///android_asset/wiki/index.html?heard=" + heard + (page.isEmpty() ? "" : "#" + page);
+        if (wikiView.getUrl() == null) wikiView.loadUrl(url);
+        else wikiView.evaluateJavascript("setHeard(" + org.json.JSONObject.quote(heard.toString()) + ".split(',').filter(Boolean)); location.hash = "
+                + org.json.JSONObject.quote(page) + ";", null);
+        wiki.setVisibility(View.VISIBLE);
+    }
+
+    /** The published music credits for a show (assets/music.json, built from the wiki's data). */
+    List<String[]> songsFor(Episode e) {
+        if (music == null) {
+            music = new java.util.HashMap<>();
+            try (java.io.InputStream in = getAssets().open("music.json")) {
+                org.json.JSONObject o = new org.json.JSONObject(new String(Episode.read(in), "UTF-8"));
+                for (java.util.Iterator<String> it = o.keys(); it.hasNext(); ) {
+                    String k = it.next(); org.json.JSONArray a = o.getJSONArray(k); List<String[]> l = new ArrayList<>();
+                    for (int i = 0; i < a.length(); i++) { org.json.JSONArray t = a.getJSONArray(i); l.add(new String[]{t.getString(0), t.isNull(1) ? null : t.getString(1)}); }
+                    music.put(k, l);
+                }
+            } catch (Exception ignored) {}
+        }
+        List<String[]> l = music.get(e.id);
+        return l == null ? new ArrayList<>() : l;
+    }
+
+    // ---- the script: every word, following along as it plays ----
+    void buildScript() {
+        script = new FrameLayout(this);
+        script.setBackgroundColor(BG);
+        script.setClickable(true);
+        LinearLayout c = column();
+        script.addView(c, new FrameLayout.LayoutParams(-1, -1));
+        LinearLayout bar = new LinearLayout(this);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setPadding(dp(16), dp(8), dp(16), dp(4));
+        TextView down = button("⌄", 36, v -> closeScript());
+        down.setPadding(0, 0, 0, 0);
+        down.setIncludeFontPadding(false);
+        down.setContentDescription("Close script");
+        bar.addView(down, new LinearLayout.LayoutParams(dp(48), -2));
+        LinearLayout tt = column();
+        TextView lab = text(11, DIM);
+        lab.setText("SCRIPT");
+        lab.setLetterSpacing(0.18f);
+        lab.setTypeface(Typeface.DEFAULT_BOLD);
+        sTitle = text(16, FG);
+        sTitle.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        oneLine(sTitle);
+        tt.addView(lab); tt.addView(sTitle);
+        bar.addView(tt, new LinearLayout.LayoutParams(0, -2, 1));
+        c.addView(bar);
+        sList = new ListView(this);
+        sList.setDivider(null);
+        sList.setSelector(new android.graphics.drawable.ColorDrawable(0x22FFFFFF));
+        sList.setPadding(0, dp(8), 0, dp(120));
+        sList.setClipToPadding(false);
+        TextView foot = sFoot = text(12, DIM);
+        foot.setPadding(dp(24), dp(16), dp(24), dp(16));
+        foot.setLineSpacing(0, 1.3f);
+        foot.setOnClickListener(v -> { PlayerService s = PlayerService.current; if (s != null && s.now() != null && Fixer.open(this, s.now().id) > 0) fixer.show(s.now().id); });
+        sList.addFooterView(foot, null, true);
+        sAdapter = new BaseAdapter() {
+            public int getCount() { return sText.size(); }
+            public Object getItem(int i) { return sText.get(i); }
+            public long getItemId(int i) { return i; }
+            public View getView(int i, View v, ViewGroup p) {
+                LinearLayout r = v instanceof LinearLayout ? (LinearLayout) v : null;
+                if (r == null) {
+                    r = column();
+                    r.setPadding(dp(24), dp(10), dp(24), dp(10));
+                    TextView at = text(12, ACCENT), tx = text(17, FG);
+                    at.setTypeface(Typeface.DEFAULT_BOLD);
+                    tx.setLineSpacing(0, 1.3f);
+                    tx.setTypeface(Typeface.SERIF);
+                    final TextView tv = tx;
+                    tx.setOnTouchListener((tv0, ev) -> {   // a tap on a linked name opens its wiki page; elsewhere seeks as before
+                        WikiLink w = linkAt(tv, ev.getX(), ev.getY());
+                        if (w == null) return false;
+                        if (ev.getAction() == android.view.MotionEvent.ACTION_UP) openWiki(w.id);
+                        return true;
+                    });
+                    r.addView(at); r.addView(tx);
+                }
+                TextView at = (TextView) r.getChildAt(0), tx = (TextView) r.getChildAt(1);
+                at.setText(Episode.clock(sAt.get(i)));
+                String t = sText.get(i);
+                boolean song = t.startsWith("♪");   // lyrics: italic, set apart from Sherwin's narration
+                tx.setText(song ? Fixer.styled(t) : linked(Fixer.styled(t)));   // filled-in words underlined; names link to the wiki
+                tx.setTypeface(Typeface.create(Typeface.SERIF, song ? Typeface.ITALIC : Typeface.NORMAL));
+                tx.setTextSize(song ? 15 : 17);
+                tx.setTextColor(i == sNow ? (song ? 0xFFE0B9A8 : FG) : (song ? 0xFF7A6A60 : 0xFF8A8079));
+                at.setTextColor(i == sNow ? ACCENT : 0xFF6E655F);
+                r.setBackground(i == sNow ? round(CARD, dp(12)) : null);
+                return r;
+            }
+        };
+        sList.setAdapter(sAdapter);
+        c.addView(sList, new LinearLayout.LayoutParams(-1, 0, 1));
+        sList.setOnItemClickListener((p, v, i, id) -> { if (i < sAt.size()) { int ms = sAt.get(i) * 1000; svc(s -> { s.seekTo(ms); if (!s.playing()) s.toggle(); }); } });
+        sList.setOnTouchListener((v, ev) -> { sTouched = System.currentTimeMillis(); return false; });
+        script.setVisibility(View.GONE);
+        script.setElevation(dp(16));
+        root.addView(script, new FrameLayout.LayoutParams(-1, -1));
+    }
+
+    static String scriptName(Episode e) { return "scripts/" + Downloads.name(e).replace(".mp3", ".txt"); }
+
+    /** Read the script that came with the app, if this show has one. */
+    boolean loadScript(Episode e) {
+        if (e.id.equals(scriptFor)) return !sText.isEmpty();
+        scriptFor = e.id;
+        sAt.clear(); sText.clear(); sNow = -1;
+        try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(getAssets().open(scriptName(e)), "UTF-8"))) {
+            for (String l; (l = r.readLine()) != null; ) {
+                int tab = l.indexOf('\t');
+                if (tab > 0) { sAt.add(Integer.parseInt(l.substring(0, tab))); sText.add(l.substring(tab + 1)); }
+            }
+        } catch (Exception ignored) {}
+        Fixer.apply(this, e, sAt, sText);
+        sAdapter.notifyDataSetChanged();
+        return !sText.isEmpty();
+    }
+
+    void openScript() {
+        PlayerService s = PlayerService.current;
+        if (s == null || s.now() == null || !loadScript(s.now())) return;
+        sTitle.setText(s.now().label());
+        int gaps = Fixer.open(this, s.now().id);
+        android.text.SpannableStringBuilder fb = new android.text.SpannableStringBuilder("Transcribed from the audio, so a few words may be off. Tap a paragraph to listen from there.");
+        if (gaps > 0) {
+            fb.append("\n\n");
+            int a0 = fb.length();
+            fb.append(gaps == 1 ? "1 spot here nobody could make out. Help fill it in  ›" : gaps + " spots here nobody could make out (…). Help fill them in  ›");
+            fb.setSpan(new android.text.style.ForegroundColorSpan(ACCENT), a0, fb.length(), 0);
+            fb.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), a0, fb.length(), 0);
+        }
+        sFoot.setText(fb);
+        script.setVisibility(View.VISIBLE);
+        sTouched = 0; sNow = -1;
+        refresh();
+    }
+
+    void closeScript() { script.setVisibility(View.GONE); }
+
+    /** Highlight the paragraph being read, and keep it in view unless the reader is scrolling around. */
+    void followScript(int posMs) {
+        int i = 0;
+        while (i + 1 < sAt.size() && sAt.get(i + 1) * 1000 <= posMs) i++;
+        if (i == sNow) return;
+        boolean first = sNow < 0;
+        sNow = i;
+        sAdapter.notifyDataSetChanged();
+        if (System.currentTimeMillis() - sTouched > 6000) {
+            if (first) sList.setSelectionFromTop(i, dp(80)); else sList.smoothScrollToPositionFromTop(i, dp(80), 400);
+        }
+    }
+
+    /** Who's here now: chips for the wiki pages named in the paragraph being read and the one before it, newest first. */
+    void whosHere(Episode e, int posMs) {
+        if (hereRow == null) return;
+        int i = -1;
+        if (e.id.equals(scriptFor)) { i = 0; while (i + 1 < sAt.size() && sAt.get(i + 1) * 1000 <= posMs) i++; }
+        String key = e.id + "#" + i;
+        if (key.equals(hereKey)) return;
+        hereKey = key;
+        java.util.LinkedHashMap<String, String> found = new java.util.LinkedHashMap<>();   // page id -> name as said
+        for (int k = i; k >= Math.max(0, i - 1) && i >= 0; k--) {
+            String t = sText.get(k);
+            if (t.startsWith("♪")) continue;   // song lyrics
+            java.util.regex.Matcher m = linkPattern().matcher(t);
+            java.util.List<String[]> inPara = new ArrayList<>();
+            while (m.find()) { String id = linkIds.get(m.group(1)); if (id != null && !partOfLongerName(t, m.start(1), m.end(1))) inPara.add(new String[]{id, m.group(1)}); }
+            for (int q = inPara.size() - 1; q >= 0; q--) if (!found.containsKey(inPara.get(q)[0])) found.put(inPara.get(q)[0], inPara.get(q)[1]);   // latest mention first
+        }
+        hereRow.removeAllViews();
+        int n = 0;
+        for (java.util.Map.Entry<String, String> f : found.entrySet()) {
+            if (n++ == 8) break;
+            TextView chip = text(14, FG);
+            String full = linkNames.get(f.getKey());
+            chip.setText(full != null ? full : f.getValue());
+            chip.setTypeface(Typeface.DEFAULT_BOLD);
+            chip.setSingleLine(true);
+            chip.setGravity(Gravity.CENTER);
+            chip.setPadding(dp(14), 0, dp(14), 0);
+            chip.setMinHeight(dp(40));
+            chip.setBackground(round(0x26C8553D, dp(20)));
+            chip.setContentDescription(f.getValue() + ", open in the wiki");
+            final String id = f.getKey();
+            chip.setOnClickListener(v -> openWiki(id));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, dp(40));
+            lp.rightMargin = dp(8);
+            hereRow.addView(chip, lp);
+            if (n == 1 && !"".equals(hereKey)) chip.animate().alpha(1f).setDuration(200);
+        }
+        hereLabel.setVisibility(n > 0 ? View.VISIBLE : View.GONE);
+    }
+
+    void openPlayer() { player.setVisibility(View.VISIBLE); refresh(); }
+    void closePlayer() { player.setVisibility(View.GONE); refresh(); }
+
+    @Override public void onBackPressed() {
+        if (fixer.visible()) fixer.close();
+        else if (wiki.getVisibility() == View.VISIBLE) { if (wikiView.canGoBack()) wikiView.goBack(); else wiki.setVisibility(View.GONE); }
+        else if (script.getVisibility() == View.VISIBLE) closeScript();
+        else if (player.getVisibility() == View.VISIBLE) closePlayer();
+        else if (tab != 0) setTab(0);
+        else super.onBackPressed();
+    }
+
+    /** Everything that follows the player: mini bar, full player, Continue, the rows. */
+    void refresh() {
+        if (gapsChip != null) {   // only there while something is left to fill
+            int g = Fixer.open(this, null);
+            gapsChip.setText("✎  Fill the gaps  ·  " + g);
+            gapsChip.setVisibility(g > 0 ? View.VISIBLE : View.GONE);
+        }
+        PlayerService s = PlayerService.current;
+        Episode e = s == null ? null : s.now();
+        Episode n = next();
+        contCard.setVisibility(n == null ? View.GONE : View.VISIBLE);
+        if (n != null) {
+            int at = savedPos(n) / 1000;
+            contLabel.setText(at > 0 ? "CONTINUE LISTENING" : heardAny() ? "UP NEXT" : "START HERE");
+            contTitle.setText(n.label());
+            contSub.setText(at > 0 && n.dur > 0 ? Episode.clock(Math.max(0, n.dur - at)) + " left" : n.dur > 0 ? Episode.clock(n.dur) + "  ·  " + n.desc : n.desc);
+            images.show(contArt, n.art, dp(60));
+        }
+        miniCard().setVisibility(e != null && player.getVisibility() != View.VISIBLE ? View.VISIBLE : View.GONE);
+        if (e != null) {
+            boolean on = s.playing();
+            int d = s.dur(), p = s.pos();
+            miniTitle.setText(e.label());
+            miniSub.setText(on ? "Playing" + (Downloads.local(this, e) != null ? "  ·  offline copy" : "") : d > 0 ? Episode.clock(p / 1000) + " / " + Episode.clock(d / 1000) : "Paused");
+            miniPlay.setText(on ? "❚❚" : "▶");
+            miniProg.setProgress(d > 0 ? (int) (p * 1000L / d) : 0);
+            pPlay.setText(on ? "❚❚" : "▶");
+            pPlay.setContentDescription(on ? "Pause" : "Play");
+            pTitle.setText(e.title);
+            pSub.setText((e.special ? "Special" : "Episode " + e.n) + "  ·  Sherwin Sleeves");
+            pDesc.setText(e.desc.replaceAll("\\s*Music [Bb]y:?[\\s\\S]*$", ""));   // the songs get their own list below
+            List<String[]> songs = songsFor(e);
+            if (songs.isEmpty()) pMusic.setVisibility(View.GONE);
+            else {
+                android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+                int h = b.length(); b.append("MUSIC\n");
+                b.setSpan(new android.text.style.ForegroundColorSpan(ACCENT), h, b.length(), 0);
+                b.setSpan(new android.text.style.RelativeSizeSpan(0.8f), h, b.length(), 0);
+                b.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), h, b.length(), 0);
+                for (String[] t : songs) {
+                    int a0 = b.length(); b.append(t[0]);
+                    b.setSpan(new android.text.style.ForegroundColorSpan(FG), a0, b.length(), 0);
+                    if (t[1] != null) { b.append("  \u2013  "); int s0 = b.length(); b.append(t[1]); b.setSpan(new android.text.style.StyleSpan(Typeface.ITALIC), s0, b.length(), 0); }
+                    b.append("\n");
+                }
+                pMusic.setText(b);
+                pMusic.setVisibility(View.VISIBLE);
+            }
+            Episode up = s.at + 1 < s.queue.size() ? s.queue.get(s.at + 1) : null;
+            pNext.setText(up == null ? "" : "Up next:  " + up.label());
+            pNext.setVisibility(up == null ? View.GONE : View.VISIBLE);
+            pSpeed.setText((s.speed == (int) s.speed ? String.valueOf((int) s.speed) : String.valueOf(s.speed)) + "×  speed");
+            dlButton(pDl, e, Downloads.state(this, e), true);
+            pScript.setVisibility(loadScript(e) ? View.VISIBLE : View.GONE);
+            whosHere(e, p);
+            if (script.getVisibility() == View.VISIBLE) {
+                if (!e.id.equals(scriptFor) || sText.isEmpty()) closeScript();   // moved on to a show without one
+                else { sTitle.setText(e.label()); followScript(p); }
+            }
+            images.show(miniArt, e.art, dp(48));
+            images.show(bigArt, e.art, dp(420));
+            images.show(bgArt, e.art, dp(200));
+            if (!dragging) seek.setProgress(d > 0 ? (int) (p * 1000L / d) : 0);
+            pAt.setText(Episode.clock(p / 1000));
+            pLen.setText(d > 0 ? "-" + Episode.clock(Math.max(0, d - p) / 1000) : "");
+        }
+        String key = (e == null ? "" : e.id + s.playing()) + "|" + PlayerService.heardCount(this);
+        if (!key.equals(shownKey)) { shownKey = key; adapter.notifyDataSetChanged(); }
+    }
+
+    // ---- what's been heard ----
+    android.content.SharedPreferences prefs() { return getSharedPreferences("amv", MODE_PRIVATE); }
+    boolean heard(Episode e) { return prefs().getBoolean("done_" + e.id, false); }
+    int savedPos(Episode e) { return prefs().getInt("pos_" + e.id, 0); }
+    boolean heardAny() { for (Episode e : all) if (heard(e) || savedPos(e) > 0) return true; return false; }
+
+    /** Continue: the last one left halfway, else the first episode not heard. */
+    Episode next() {
+        String last = prefs().getString("last", "");
+        for (Episode e : all) if (e.id.equals(last) && savedPos(e) > 0) return e;
+        for (Episode e : episodes) if (!heard(e)) return e;
+        return episodes.isEmpty() ? null : episodes.get(0);
+    }
+
+    /** Play e; the shows after it in `from` follow on (so from the Downloaded tab, only downloaded ones). */
+    /** The playing notification (pause / skip) and download progress need this on Android 13+. */
+    void askNotify() {
+        if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != android.content.pm.PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 1);
+    }
+
+    void play(Episode e, List<Episode> from) { play(e, from, true); }
+
+    void play(Episode e, List<Episode> from, boolean openFull) {
+        askNotify();
+        final List<Episode> q = new ArrayList<>(from.contains(e) ? from : e.special ? specials : episodes);
+        svc(s -> s.play(q, q.indexOf(e)));
+        if (openFull) openPlayer();
+        else { refresh(); hintOnce(); }
+    }
+
+    /** The first time, say where downloading went. */
+    void hintOnce() {
+        if (prefs().getBoolean("hint_longpress", false)) return;
+        prefs().edit().putBoolean("hint_longpress", true).apply();
+        Toast.makeText(this, "Tip: press and hold an episode to download it, or a whole story.", Toast.LENGTH_LONG).show();
+    }
+
+    // ---- the sheet: everything you can do with one episode ----
+    void sheet(Episode e, List<Episode> from) {
+        android.app.Dialog dlg = new android.app.Dialog(this);
+        dlg.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+        LinearLayout c = column();
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(0xFF1E1A17);
+        float r = dp(22);
+        bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+        c.setBackground(bg);
+        c.setPadding(dp(8), dp(10), dp(8), dp(28));
+        View handle = new View(this);
+        handle.setBackground(round(LINE, dp(2)));
+        LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(dp(36), dp(4));
+        hl.gravity = Gravity.CENTER_HORIZONTAL;
+        hl.bottomMargin = dp(12);
+        c.addView(handle, hl);
+        LinearLayout head = new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setPadding(dp(12), 0, dp(12), dp(12));
+        ImageView iv = art(dp(8));
+        images.show(iv, e.art, dp(52));
+        head.addView(iv, new LinearLayout.LayoutParams(dp(52), dp(52)));
+        LinearLayout ht = column();
+        ht.setPadding(dp(14), 0, 0, 0);
+        TextView tt = text(16, FG);
+        tt.setTypeface(Typeface.DEFAULT_BOLD);
+        tt.setMaxLines(2);
+        tt.setEllipsize(TextUtils.TruncateAt.END);
+        tt.setText(e.label());
+        TextView sub = text(13, DIM);
+        List<String> m = new ArrayList<>();
+        if (e.dur > 0) m.add(Episode.clock(e.dur));
+        if (arcLabel.containsKey(e.id)) m.add(arcLabel.get(e.id));
+        if (heard(e)) m.add("played");
+        sub.setText(TextUtils.join("  \u00b7  ", m));
+        ht.addView(tt); ht.addView(sub);
+        head.addView(ht, new LinearLayout.LayoutParams(0, -2, 1));
+        c.addView(head);
+        View line = new View(this);
+        line.setBackgroundColor(LINE);
+        c.addView(line, new LinearLayout.LayoutParams(-1, 1));
+
+        int at = savedPos(e) / 1000;
+        boolean heard = heard(e);
+        action(dlg, c, "\u25b6", at > 0 && !heard ? "Resume" : "Play", at > 0 && !heard ? "From " + Episode.clock(at) : null, true, () -> play(e, from));
+        int st = Downloads.state(this, e);
+        if (st == Downloads.NONE)
+            action(dlg, c, "\u2193", "Download episode", "Keep it on this phone to listen offline", true, () -> { askNotify(); Downloads.start(this, e); rebuildRows(); });
+        else if (st == Downloads.DONE) {
+            java.io.File f = Downloads.local(this, e);
+            action(dlg, c, "\u2715", "Remove download", "Frees " + Downloads.size(f == null ? 0 : f.length()) + "; it will stream again", true, () -> { Downloads.delete(this, e); rebuildRows(); });
+        } else
+            action(dlg, c, "\u25a0", "Stop downloading", "Downloading \u2014 " + st + "%", true, () -> { Downloads.delete(this, e); rebuildRows(); });
+        for (Arc a : arcs) if (a.parts.contains(e)) storyAction(dlg, c, a);
+        action(dlg, c, "\u2713", heard ? "Mark as not heard" : "Mark as heard", null, true, () -> { markHeard(e, !heard); rebuildRows(); });
+        action(dlg, c, "\u2630", "About this episode in the wiki", null, true, () -> openWiki(e.id.replace(":", "-")));
+
+        dlg.setContentView(c);
+        android.view.Window w = dlg.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
+            w.setLayout(-1, -2);
+            w.setGravity(Gravity.BOTTOM);
+            w.setWindowAnimations(android.R.style.Animation_InputMethod);   // slides up from the bottom
+        }
+        dlg.show();
+    }
+
+    /** "Download <story>" for every story the episode is part of. */
+    void storyAction(android.app.Dialog dlg, LinearLayout c, Arc a) {
+        int done = 0, busy = 0;
+        long bytes = 0;
+        for (Episode p : a.parts) {
+            int st = Downloads.state(this, p);
+            if (st == Downloads.DONE) { done++; java.io.File f = Downloads.local(this, p); if (f != null) bytes += f.length(); }
+            else if (st != Downloads.NONE) busy++;
+        }
+        int n = a.parts.size();
+        String name = a.name.replace(" (a First Account chapter)", "");
+        if (done == n) {
+            final long b = bytes;
+            action(dlg, c, "\u2715", "Remove \u201c" + name + "\u201d downloads", n + " episodes \u00b7 frees " + Downloads.size(b), true,
+                    () -> ask("Remove " + n + " downloads?", "\u201c" + name + "\u201d will stream from the internet again. Frees " + Downloads.size(b) + ".", "Remove",
+                            () -> { for (Episode p : a.parts) Downloads.delete(this, p); rebuildRows(); }));
+        } else {
+            String detail = n + " episodes" + (done > 0 ? " \u00b7 " + done + " already downloaded" : "") + (busy > 0 ? " \u00b7 " + busy + " downloading" : "");
+            action(dlg, c, "\u2913", "Download \u201c" + name + "\u201d", detail, true,
+                    () -> { askNotify(); Downloads.startAll(this, a.parts); toast("Downloading \u201c" + name + "\u201d"); rebuildRows(); });
+        }
+    }
+
+    void action(android.app.Dialog dlg, LinearLayout c, String icon, String label, String sub, boolean enabled, Runnable run) {
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setPadding(dp(12), dp(10), dp(12), dp(10));
+        r.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x22FFFFFF), null, round(Color.WHITE, dp(12))));
+        TextView ic = text(16, ACCENT);
+        ic.setGravity(Gravity.CENTER);
+        ic.setText(icon);
+        ic.setBackground(round(CARD, dp(18)));
+        r.addView(ic, new LinearLayout.LayoutParams(dp(36), dp(36)));
+        LinearLayout t = column();
+        t.setPadding(dp(14), 0, 0, 0);
+        TextView l = text(15, enabled ? FG : DIM);
+        l.setText(label);
+        t.addView(l);
+        if (sub != null) { TextView s2 = text(12, DIM); s2.setText(sub); t.addView(s2); }
+        r.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+        if (enabled) r.setOnClickListener(v -> { dlg.dismiss(); run.run(); });
+        c.addView(r, new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    void markHeard(Episode e, boolean heard) {
+        android.content.SharedPreferences.Editor ed = prefs().edit();
+        if (heard) ed.putBoolean("done_" + e.id, true).remove("pos_" + e.id);
+        else ed.remove("done_" + e.id);
+        ed.apply();
+    }
+
+    interface Do { void run(PlayerService s); }
+
+    /** Run once the player service is up (it starts on the first play). */
+    void svc(Do d) {
+        if (PlayerService.current != null) { d.run(PlayerService.current); return; }
+        startForegroundService(new Intent(this, PlayerService.class));
+        ui.post(new Runnable() { int tries; public void run() {
+            if (PlayerService.current != null) d.run(PlayerService.current);
+            else if (tries++ < 100) ui.postDelayed(this, 30);
+        }});
+    }
+
+    // ---- little helpers ----
+    int dp(float v) { return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics()); }
+    TextView text(float sp, int color) { TextView t = new TextView(this); t.setTextSize(sp); t.setTextColor(color); return t; }
+    LinearLayout column() { LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); return l; }
+    static void oneLine(TextView t) { t.setSingleLine(true); t.setEllipsize(TextUtils.TruncateAt.END); }
+    static GradientDrawable round(int color, float r) { GradientDrawable g = new GradientDrawable(); g.setColor(color); g.setCornerRadius(r); return g; }
+    GradientDrawable outline(int color) { GradientDrawable g = new GradientDrawable(); g.setColor(0); g.setStroke(dp(1.5f), color); g.setCornerRadius(dp(22)); return g; }
+    ImageView art(int radius) {
+        ImageView iv = new ImageView(this);
+        iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        iv.setBackground(round(CARD, radius));
+        iv.setClipToOutline(true);
+        return iv;
+    }
+    ProgressBar bar() {
+        ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        pb.setMax(1000);
+        pb.setProgressTintList(android.content.res.ColorStateList.valueOf(ACCENT));
+        pb.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(LINE));
+        return pb;
+    }
+    void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); }
+    void ask(String title, String msg, String yes, Runnable r) {
+        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle(title).setMessage(msg).setPositiveButton(yes, (d, w) -> r.run()).setNegativeButton("Cancel", null).show();
+    }
+    /** One line that shrinks (between min and max sp) instead of being cut off, for narrow screens and large text
+     *  settings. Needs a fixed width and height from its layout. (setSingleLine would stop the shrinking.) */
+    static TextView fit(TextView t, int min, int max) {
+        t.setMaxLines(1);
+        t.setAutoSizeTextTypeUniformWithConfiguration(min, max, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        return t;
+    }
+
+    TextView button(String s, float sp, View.OnClickListener l) {
+        TextView b = text(sp, FG);
+        b.setText(s);
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(dp(8), dp(10), dp(8), dp(10));
+        b.setOnClickListener(l);
+        return b;
+    }
+}

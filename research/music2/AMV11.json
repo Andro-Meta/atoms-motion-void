@@ -1,0 +1,231 @@
+[
+ {
+  "narration_end": 26.8,
+  "narration_resume": null,
+  "music_start": 26.8,
+  "music_end": 89,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   0,
+   90
+  ],
+  "music_db": -22.2,
+  "skip": [
+   27.8,
+   87.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 108.16,
+  "narration_resume": 108.92,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   90,
+   109
+  ],
+  "music_db": -39.8,
+  "skip": null
+ },
+ {
+  "narration_end": null,
+  "narration_resume": null,
+  "music_start": 323.75,
+  "music_end": 378,
+  "sung": true,
+  "lyrics_start": 310.5,
+  "lyrics_end": 377.75,
+  "label": "Gilbert & Sullivan, \"Modern Major-General\"",
+  "script_times": [
+   304,
+   379
+  ],
+  "music_db": -16.0,
+  "skip": [
+   324.75,
+   376.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 424.86,
+  "narration_resume": null,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   400,
+   415
+  ],
+  "music_db": -54.2,
+  "skip": null
+ },
+ {
+  "narration_end": null,
+  "narration_resume": 431.36,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   415,
+   430
+  ],
+  "music_db": -52.9,
+  "skip": [
+   422.77,
+   429.86
+  ],
+  "skip_check": [
+   "wear,",
+   "perfectly",
+   "good",
+   "things"
+  ]
+ },
+ {
+  "narration_end": 969.96,
+  "narration_resume": 1193.42,
+  "music_start": 969.96,
+  "music_end": 1193.42,
+  "sung": true,
+  "lyrics_start": 970.5,
+  "lyrics_end": 1171.25,
+  "label": "Belle & Sebastian, \"Fox in the Snow\"",
+  "script_times": [
+   967,
+   1188
+  ],
+  "music_db": -19.5,
+  "skip": [
+   970.96,
+   1191.92
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1214.56,
+  "narration_resume": 1215.5,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1188,
+   1215
+  ],
+  "music_db": -55.4,
+  "skip": null
+ },
+ {
+  "narration_end": 1385.94,
+  "narration_resume": null,
+  "music_start": 1387.0,
+  "music_end": 1389,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1360,
+   1390
+  ],
+  "music_db": -40.1,
+  "skip": null
+ },
+ {
+  "narration_end": 1418.52,
+  "narration_resume": null,
+  "music_start": 1418.52,
+  "music_end": 1417,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1390,
+   1418
+  ],
+  "music_db": -35.9,
+  "skip": null
+ },
+ {
+  "narration_end": 1502.02,
+  "narration_resume": null,
+  "music_start": 1502.5,
+  "music_end": 1744,
+  "sung": true,
+  "lyrics_start": 1504.0,
+  "lyrics_end": 1743.75,
+  "label": "The Corries, \"The Bricklayer's Song\"",
+  "script_times": [
+   1493,
+   1745
+  ],
+  "music_db": -22.4,
+  "skip": [
+   1503.5,
+   1742.5
+  ],
+  "skip_check": [
+   "there",
+   "there",
+   "there"
+  ]
+ },
+ {
+  "narration_end": 1919.7,
+  "narration_resume": null,
+  "music_start": 1919.7,
+  "music_end": 1991,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1902,
+   1992
+  ],
+  "music_db": -15.5,
+  "skip": [
+   1920.7,
+   1989.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 2020.4,
+  "narration_resume": null,
+  "music_start": 2020.4,
+  "music_end": 2183.25,
+  "sung": true,
+  "lyrics_start": 2049.0,
+  "lyrics_end": 2178.0,
+  "label": "Mum, \"Green Grass of Tunnel\"",
+  "script_times": [
+   1992,
+   null
+  ],
+  "music_db": -15.8,
+  "skip": [
+   2021.4,
+   2181.75
+  ],
+  "skip_check": []
+ }
+]

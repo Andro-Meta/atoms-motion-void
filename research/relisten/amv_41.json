@@ -1,0 +1,19 @@
+[
+ {
+  "kind": "unclear",
+  "start": 811,
+  "end": 821,
+  "line": 127,
+  "old": "In the [unclear] of all this, I managed to dislodge the river bed",
+  "prev": "and then crawled hard for the covers.",
+  "next": "and we once again began sailing downstream.",
+  "heard": [
+   {
+    "start": 811.0,
+    "end": 821.0,
+    "text": "and we once again began sailing.",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

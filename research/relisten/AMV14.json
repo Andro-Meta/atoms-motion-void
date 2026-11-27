@@ -1,0 +1,82 @@
+[
+ {
+  "kind": "gap",
+  "start": 30,
+  "end": 92,
+  "line": 0,
+  "old": "You're listening to Atoms, Motion & the Void.",
+  "prev": "",
+  "next": "It was nearing midnight. I was just left off from a meeting with Artur Barrel-Bain in the",
+  "heard": [
+   {
+    "start": 30.0,
+    "end": 44.3,
+    "text": "You're listening to Atoms, Motion & the Void.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 60.0,
+    "end": 90.0,
+    "text": "Thank you.",
+    "no_speech": 0.85
+   },
+   {
+    "start": 90.0,
+    "end": 92.1,
+    "text": "you",
+    "no_speech": 0.78
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 273,
+  "end": 285,
+  "line": 28,
+  "old": "[unclear] of humour in it. Fine, I said, though I was rather putting the conversation to bed than",
+  "prev": "to play me, I said, smiling. B.B. frowned. Please, he said, accept my offer as real. There is not a",
+  "next": "finding any sympathy with his request. There was some comic, surrealist satisfaction in the thought",
+  "heard": [
+   {
+    "start": 273.0,
+    "end": 285.0,
+    "text": "finding any sympathy with his request.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 323,
+  "end": 335,
+  "line": 36,
+  "old": "table with the old green glass bottle he [unclear] at the Alley and pour himself a nightcap. Then,",
+  "prev": "instead of removing his coats and hat, without turning on the light, he would sit down at the",
+  "next": "would jacket and coat be hastened to their hook and nook, followed by another nightcap at the",
+  "heard": [
+   {
+    "start": 323.0,
+    "end": 335.0,
+    "text": "would jacket and coat be hastened to their hooks, and would be able to see the world.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 637,
+  "end": 649,
+  "line": 62,
+  "old": "the morning, carried with it the cold [unclear]. My eyes woke to the unknown and then",
+  "prev": "over the hardships of my day and then release them into Barrel-Bain's custody, even waking in",
+  "next": "quickly dimmed to the dungeon fact of the bad news of my being. Oh this again, I felt. Oh me again,",
+  "heard": [
+   {
+    "start": 637.0,
+    "end": 649.0,
+    "text": "quickly dimmed to the dungeon facts.",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

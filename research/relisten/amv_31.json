@@ -1,0 +1,321 @@
+[
+ {
+  "kind": "unclear",
+  "start": 70,
+  "end": 82,
+  "line": 6,
+  "old": "those old record players with the tuba-like appurtenances and a hand crank, and he stood [unclear]",
+  "prev": "There was a film or a dream I had of a man with a record player in the woods, one of",
+  "next": "the birches and the pines and the oaks and cranked the old record player, and the song",
+  "heard": [
+   {
+    "start": 70.0,
+    "end": 84.6,
+    "text": "in the birches, in the pines, in the oaks, in the lye, the lo państwo'a'. And he Standing there so out of sight, and",
+    "no_speech": 0.0
+   },
+   {
+    "start": 84.6,
+    "end": 85.5,
+    "text": "just Okay-coops.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 85.5,
+    "end": 86.7,
+    "text": "Then Crash!",
+    "no_speech": 0.0
+   },
+   {
+    "start": 86.7,
+    "end": 87.7,
+    "text": "McCast!",
+    "no_speech": 0.0
+   },
+   {
+    "start": 87.7,
+    "end": 91.0,
+    "text": "You won't get more score than done 한 그�院의 εν 다니,",
+    "no_speech": 0.0
+   },
+   {
+    "start": 91.0,
+    "end": 91.1,
+    "text": "I swear,",
+    "no_speech": 0.0
+   },
+   {
+    "start": 91.1,
+    "end": 92.0,
+    "text": "I am.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 92.0,
+    "end": 94.0,
+    "text": "I won't leave until we win a fight,",
+    "no_speech": 0.0
+   },
+   {
+    "start": 94.0,
+    "end": 97.0,
+    "text": "and Sponge and Strange Blood will make up the score.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 133,
+  "end": 143,
+  "line": 17,
+  "old": "things to do, [unclear], from the store.",
+  "prev": "I lose track, somehow, in the nose to the grindstone preoccupation with my own life,",
+  "next": "I sometimes feel as though I spend most of my life looking at something in my hand, a",
+  "heard": [
+   {
+    "start": 133.0,
+    "end": 143.0,
+    "text": "I sometimes feel as though I spend most of my life in the woods, in the woods, in the woods,",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 256,
+  "end": 266,
+  "line": 39,
+  "old": "of the dull old [unclear].",
+  "prev": "to me during the course of a day down at the Lemon Cafe or the Post Office in the form",
+  "next": "Did you hear about such and such?",
+  "heard": [
+   {
+    "start": 256.0,
+    "end": 264.7,
+    "text": "the Lemon Cafe or the Post Office in the form of the dull old",
+    "no_speech": 0.01
+   },
+   {
+    "start": 264.7,
+    "end": 266.0,
+    "text": "factor as...",
+    "no_speech": 0.47
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1020,
+  "end": 1031,
+  "line": 180,
+  "old": "[unclear] bird count, and I flung myself upon its subscription.",
+  "prev": "Whatever the case, I called the local paper, the Lemon Times, which I knew had a solidly",
+  "next": "And I smiled as I hung up the phone.",
+  "heard": [
+   {
+    "start": 1020.0,
+    "end": 1022.0,
+    "text": "And I smiled as I hung up the phone.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1048,
+  "end": 1056,
+  "line": 187,
+  "old": "[unclear]!",
+  "prev": "You see a crow of one!",
+  "next": "Crow of two!",
+  "heard": [
+   {
+    "start": 1048.0,
+    "end": 1050.6,
+    "text": "One! You see a crow of one!",
+    "no_speech": 0.02
+   },
+   {
+    "start": 1050.6,
+    "end": 1052.0,
+    "text": "Two!",
+    "no_speech": 0.02
+   },
+   {
+    "start": 1052.0,
+    "end": 1055.0,
+    "text": "A crow of two!",
+    "no_speech": 0.02
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1052,
+  "end": 1060,
+  "line": 189,
+  "old": "[unclear]!",
+  "prev": "Crow of two!",
+  "next": "You see a crow of three!",
+  "heard": [
+   {
+    "start": 1052.0,
+    "end": 1055.9,
+    "text": "You see a crow of three!",
+    "no_speech": 0.03
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1056,
+  "end": 1064,
+  "line": 191,
+  "old": "[unclear]!",
+  "prev": "You see a crow of three!",
+  "next": "Crow of four!",
+  "heard": [
+   {
+    "start": 1056.0,
+    "end": 1060.0,
+    "text": "You see a crow of three!",
+    "no_speech": 0.03
+   },
+   {
+    "start": 1060.0,
+    "end": 1064.0,
+    "text": "You see a crow of four!",
+    "no_speech": 0.03
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1060,
+  "end": 1072,
+  "line": 193,
+  "old": "[unclear]!",
+  "prev": "Crow of four!",
+  "next": "You see a crow of five!",
+  "heard": [
+   {
+    "start": 1060.0,
+    "end": 1062.0,
+    "text": "Yeah!",
+    "no_speech": 0.05
+   },
+   {
+    "start": 1062.0,
+    "end": 1064.0,
+    "text": "Crow of four!",
+    "no_speech": 0.05
+   },
+   {
+    "start": 1064.0,
+    "end": 1066.0,
+    "text": "Yeah!",
+    "no_speech": 0.05
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1076,
+  "end": 1084,
+  "line": 199,
+  "old": "[unclear]!",
+  "prev": "You see a crow of seven!",
+  "next": "Crow of eight!",
+  "heard": [
+   {
+    "start": 1076.0,
+    "end": 1080.9,
+    "text": "You see a crow of five!",
+    "no_speech": 0.05
+   },
+   {
+    "start": 1080.9,
+    "end": 1083.9,
+    "text": "You see a crow of five!",
+    "no_speech": 0.05
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1080,
+  "end": 1102,
+  "line": 201,
+  "old": "[unclear]!",
+  "prev": "Crow of eight!",
+  "next": "I expected somehow, living on top of a mountain, more than a little bit out of the way, and",
+  "heard": [
+   {
+    "start": 1080.0,
+    "end": 1081.7,
+    "text": "Crow of five!",
+    "no_speech": 0.02
+   },
+   {
+    "start": 1081.7,
+    "end": 1084.3,
+    "text": "Which?",
+    "no_speech": 0.02
+   },
+   {
+    "start": 1084.3,
+    "end": 1086.2,
+    "text": "Crow of six!",
+    "no_speech": 0.02
+   },
+   {
+    "start": 1086.2,
+    "end": 1088.1,
+    "text": "T!",
+    "no_speech": 0.02
+   },
+   {
+    "start": 1088.1,
+    "end": 1090.7,
+    "text": "You see a crow of seven!",
+    "no_speech": 0.02
+   },
+   {
+    "start": 1090.7,
+    "end": 1093.3,
+    "text": "Three!",
+    "no_speech": 0.02
+   },
+   {
+    "start": 1093.3,
+    "end": 1095.3,
+    "text": "Crow of eight!",
+    "no_speech": 0.02
+   },
+   {
+    "start": 1095.3,
+    "end": 1097.3,
+    "text": "Three!",
+    "no_speech": 0.02
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1447,
+  "end": 1457,
+  "line": 260,
+  "old": "like a [unclear] ornament, my newspaper.",
+  "prev": "treasure hunter's clothing, when I noticed in the branches of the Rhododendron hanging",
+  "next": "This is all a roundabout way of saying that I discovered a way to be interested in the",
+  "heard": [
+   {
+    "start": 1447.0,
+    "end": 1457.0,
+    "text": "This is all a roundabout way of saying that I'd ______.",
+    "no_speech": 0.01
+   }
+  ]
+ }
+]

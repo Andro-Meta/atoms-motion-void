@@ -1,0 +1,130 @@
+[
+ {
+  "line": 10,
+  "time": "01:10",
+  "next_time": "02:10",
+  "text": "You're listening to Atoms, Motion & the Void.",
+  "next": "My letterbox stands on an old birch stump.",
+  "vocal_share": 0.9,
+  "between": null,
+  "heard": "You're listening to Atoms, Motion & the Void. Satsang with Mooji © transcript Emily Beynon you",
+  "segments": [
+   [
+    "01:09",
+    "You're listening to Atoms, Motion & the Void."
+   ],
+   [
+    "01:39",
+    "Satsang with Mooji"
+   ],
+   [
+    "02:14",
+    "© transcript Emily Beynon"
+   ],
+   [
+    "02:17",
+    "you"
+   ]
+  ]
+ },
+ {
+  "line": 11,
+  "time": "02:10",
+  "next_time": "02:27",
+  "text": "My letterbox stands on an old birch stump.",
+  "next": "I have seen post boxes at the intersections of roads, and I have seen them on various pediments from stumps to statues.",
+  "vocal_share": 0.99,
+  "between": null,
+  "heard": "My letterbox stands on an old birch stump Midway down the long dirt road that hitches to And fro up Marked Mountain. I do not know I don't know.",
+  "segments": [
+   [
+    "02:25",
+    "My letterbox stands on an old birch stump Midway down the long dirt road that hitches to And fro up Marked Mountain. I do not know"
+   ],
+   [
+    "02:34",
+    "I don't know."
+   ]
+  ]
+ },
+ {
+  "line": 114,
+  "time": "11:59",
+  "next_time": "12:30",
+  "text": "with a stairway leading downward toward a narrow alcove and door.",
+  "next": "The walls on both sides of the lobby",
+  "vocal_share": 1.0,
+  "between": "",
+  "heard": "with a stairway leading downward toward a narrow alcove and door. The walls on both sides of the lobby were coated with needle points and framed aphorisms and watercolors of apples and birds. The first obvious smell was of overcooked coffee, of styrofoam cups and fake powder creamer and synthetic sugars and open boxes of cheap delicacies. A loud, sweet and dirty smell.",
+  "segments": [
+   [
+    "12:07",
+    "with a stairway leading downward toward a narrow alcove and door."
+   ],
+   [
+    "12:13",
+    "The walls on both sides of the lobby were coated with needle points and framed aphorisms and"
+   ],
+   [
+    "12:19",
+    "watercolors of apples and birds."
+   ],
+   [
+    "12:21",
+    "The first obvious smell was of overcooked coffee, of styrofoam cups and fake powder"
+   ],
+   [
+    "12:29",
+    "creamer and synthetic sugars and open boxes of cheap delicacies."
+   ],
+   [
+    "12:34",
+    "A loud, sweet and dirty smell."
+   ]
+  ]
+ },
+ {
+  "line": 291,
+  "time": "21:35",
+  "next_time": "22:32",
+  "text": "And Gerald Vinner, my postman, stepped toward us in the dark room.",
+  "next": "I know that you sent him the form, Budgie, Gerald Vinner said.",
+  "vocal_share": 0.94,
+  "between": null,
+  "heard": "Or dooby dooby doo. And Gerald Vinner, my postman, stepped toward us in the dark room. for long",
+  "segments": [
+   [
+    "21:32",
+    "Or dooby dooby doo. And Gerald Vinner, my postman, stepped toward us in the dark room."
+   ],
+   [
+    "22:02",
+    "for long"
+   ]
+  ]
+ },
+ {
+  "line": 292,
+  "time": "22:32",
+  "next_time": "22:49",
+  "text": "I know that you sent him the form, Budgie, Gerald Vinner said.",
+  "next": "I saw it in his box, so that you can complain and get us back the mailbox.",
+  "vocal_share": 0.99,
+  "between": "",
+  "heard": "I know that you sent him the form, Budgie, Gerald Vinner said. I saw it in his box, so that you can complain and get us back the mailbox. It's illegal to peek at other...",
+  "segments": [
+   [
+    "22:44",
+    "I know that you sent him the form, Budgie, Gerald Vinner said."
+   ],
+   [
+    "22:49",
+    "I saw it in his box, so that you can complain and get us back the mailbox."
+   ],
+   [
+    "22:55",
+    "It's illegal to peek at other..."
+   ]
+  ]
+ }
+]

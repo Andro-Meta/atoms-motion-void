@@ -1,0 +1,1146 @@
+{
+ "names": [
+  {
+   "canonical": "Sherwin Sleeves",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 11,
+   "variants": [
+    {
+     "variant": "Show in Sleeves",
+     "count": 8
+    },
+    {
+     "variant": "Show and Sleeves",
+     "count": 4
+    },
+    {
+     "variant": "Joe in Sleeves",
+     "count": 2
+    },
+    {
+     "variant": "Joe and Sleeves",
+     "count": 1
+    },
+    {
+     "variant": "Showin' Sleeves",
+     "count": 1
+    },
+    {
+     "variant": "Showen Sleeves",
+     "count": 1
+    },
+    {
+     "variant": "Show in Slaves",
+     "count": 1
+    },
+    {
+     "variant": "Sherwin Sleaves",
+     "count": 3
+    },
+    {
+     "variant": "Sherwin Sleeve",
+     "count": 1
+    },
+    {
+     "variant": "Shoe and sleeves",
+     "count": null
+    },
+    {
+     "variant": "Show'n Sleeves",
+     "count": null
+    },
+    {
+     "variant": "so in sleeves",
+     "count": null
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Sherwin",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 95,
+   "variants": [
+    {
+     "variant": "Shewan",
+     "count": 6
+    },
+    {
+     "variant": "Showen",
+     "count": 3
+    },
+    {
+     "variant": "Shoein",
+     "count": null
+    },
+    {
+     "variant": "Chowin",
+     "count": null
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Sleeves",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 46,
+   "variants": [
+    {
+     "variant": "Sleaves",
+     "count": 5
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Atoms, Motion & the Void",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [
+    {
+     "variant": "Adam's Motion and the Void",
+     "count": 24
+    },
+    {
+     "variant": "Adams, Motion and the Void",
+     "count": 5
+    },
+    {
+     "variant": "Adam's Motion in the Void",
+     "count": 2
+    },
+    {
+     "variant": "Atoms, the Ocean and the Moai",
+     "count": 1
+    },
+    {
+     "variant": "Atoms, Motion and the Void",
+     "count": 36
+    },
+    {
+     "variant": "Atoms, Motion, and the Void",
+     "count": 4,
+     "case_sensitive": true
+    }
+   ],
+   "words": true,
+   "note": "Only the capitalised title is normalised; Sherwin's lowercase 'atoms, motion, and the void' (the philosophy, AMV 18 31:14) stays."
+  },
+  {
+   "canonical": "Stalwarts",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 18,
+   "variants": [
+    {
+     "variant": "store-words",
+     "count": 1
+    },
+    {
+     "variant": "Stolworth",
+     "count": 1
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Marked Mountain",
+   "source": "Sean's sites (sites.md)",
+   "canonical_count": 3,
+   "variants": [
+    {
+     "variant": "Market Mountain",
+     "count": 8
+    },
+    {
+     "variant": "Markered Mountain",
+     "count": 1
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Lemon",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 110,
+   "variants": [
+    {
+     "variant": "Lemmon",
+     "count": 5
+    },
+    {
+     "variant": "town of Lamin",
+     "count": 1
+    },
+    {
+     "variant": "Lammet",
+     "count": null
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Artur Barrel-Bain",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [
+    {
+     "variant": "Arthur Barrelbane",
+     "count": 7
+    },
+    {
+     "variant": "Arthur Beryl Bane",
+     "count": 5
+    },
+    {
+     "variant": "Arthur Barrel-Bain",
+     "count": 3
+    },
+    {
+     "variant": "Archer Berlebane",
+     "count": 1
+    },
+    {
+     "variant": "Artur Berlebane",
+     "count": 1
+    },
+    {
+     "variant": "Arter Barrelbane",
+     "count": 1
+    },
+    {
+     "variant": "Beryl Baines",
+     "count": null
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Tristam Barrel-Bain",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [
+    {
+     "variant": "Tristram Battlebane",
+     "count": 1
+    },
+    {
+     "variant": "Tristram Barrel-Bain",
+     "count": 1
+    },
+    {
+     "variant": "Tristan Barrel-Bain",
+     "count": 1
+    },
+    {
+     "variant": "Tristam Barrel Bane",
+     "count": 1
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Barrel-Bain's",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 2,
+   "variants": [
+    {
+     "variant": "Beryl Baines'",
+     "count": 2
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Barrel-Bain",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 5,
+   "variants": [
+    {
+     "variant": "Beryl Bane",
+     "count": 22
+    },
+    {
+     "variant": "Beryl Baines",
+     "count": 5
+    },
+    {
+     "variant": "Barrelbane",
+     "count": 11
+    },
+    {
+     "variant": "Barrel Bane",
+     "count": 3
+    },
+    {
+     "variant": "Barrel Bain",
+     "count": 1
+    },
+    {
+     "variant": "Berlebane",
+     "count": 2
+    },
+    {
+     "variant": "Battlebane",
+     "count": 1
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Artur",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 1,
+   "variants": [
+    {
+     "variant": "Arthur",
+     "count": 21
+    },
+    {
+     "variant": "Arta",
+     "count": 3
+    },
+    {
+     "variant": "Arter",
+     "count": 1
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Tristam",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 21,
+   "variants": [
+    {
+     "variant": "Tristan",
+     "count": 13
+    },
+    {
+     "variant": "Tristram",
+     "count": 7
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Antioch",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 18,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Bodhi Seti Satva",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [
+    {
+     "variant": "Bodhisattva",
+     "count": 7
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Bildeberg Silka",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [
+    {
+     "variant": "Bilderberg Silka",
+     "count": 1
+    },
+    {
+     "variant": "Bilderberg Silke",
+     "count": 1
+    },
+    {
+     "variant": "Bilderbergsilke",
+     "count": 2
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Mr. Grave's",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 11,
+   "variants": [
+    {
+     "variant": "Mr. Graves'",
+     "count": 8
+    },
+    {
+     "variant": "Mr Graves'",
+     "count": 2
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Mr. Grave",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 94,
+   "variants": [
+    {
+     "variant": "Mr. Graves",
+     "count": 32
+    },
+    {
+     "variant": "Mr Graves",
+     "count": 5
+    },
+    {
+     "variant": "Mr Grave",
+     "count": 29
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Errol McCluskey",
+   "source": "transcripts (consistent; blurb has no spelling) + first-account.md",
+   "canonical_count": 14,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Exponent of Westbrook",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 5,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Westbrook",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 36,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Branson",
+   "source": "transcripts (consistent)",
+   "canonical_count": 44,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Pennbennies",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [
+    {
+     "variant": "Penn Benneys",
+     "count": 5
+    },
+    {
+     "variant": "Penbenes",
+     "count": 1
+    },
+    {
+     "variant": "Panbeni",
+     "count": null
+    },
+    {
+     "variant": "Pandanys",
+     "count": null
+    },
+    {
+     "variant": "Benbene",
+     "count": null
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Pennbenny",
+   "source": "singular derived from title \"The Pennbennies\"",
+   "canonical_count": 0,
+   "variants": [
+    {
+     "variant": "Penbeni",
+     "count": 12
+    },
+    {
+     "variant": "Panbeni",
+     "count": 4
+    },
+    {
+     "variant": "Benbene",
+     "count": 3
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Winchester",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 58,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Lizzy Queelfight",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [
+    {
+     "variant": "Lizzie Queelfight",
+     "count": 3
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Lizzy",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [
+    {
+     "variant": "Lizzie",
+     "count": 12
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Nathan Bighead",
+   "source": "transcripts (consistent)",
+   "canonical_count": 4,
+   "variants": [
+    {
+     "variant": "Nathan big head",
+     "count": 1
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Harvey Porter",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 8,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Lumpy",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 29,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Honolican",
+   "source": "most frequent transcript spelling (uncertain, see uncertain[])",
+   "canonical_count": 7,
+   "variants": [
+    {
+     "variant": "Hanaleakin",
+     "count": 6
+    },
+    {
+     "variant": "Hanaleaken",
+     "count": 3
+    },
+    {
+     "variant": "Hanalecon",
+     "count": 1
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Edna",
+   "source": "transcripts (consistent)",
+   "canonical_count": 46,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Mr. Bowman",
+   "source": "transcripts (consistent)",
+   "canonical_count": 19,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Cassidy",
+   "source": "transcripts (consistent)",
+   "canonical_count": 7,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Claridge House",
+   "source": "most frequent transcript spelling",
+   "canonical_count": 4,
+   "variants": [
+    {
+     "variant": "Clarege House",
+     "count": 1
+    },
+    {
+     "variant": "Cleridge House",
+     "count": null
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Fort Alert",
+   "source": "transcripts + sites (CFS Alert)",
+   "canonical_count": 4,
+   "variants": [
+    {
+     "variant": "Fort Alerts",
+     "count": 1
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Ellesmere Island",
+   "source": "transcripts (consistent)",
+   "canonical_count": 4,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Streamlines of the Futurist",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 9,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Mistrigial",
+   "source": "most frequent transcript spelling",
+   "canonical_count": 18,
+   "variants": [
+    {
+     "variant": "Mestridgiel",
+     "count": 2
+    },
+    {
+     "variant": "Mestrigio",
+     "count": 2
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Pontiac Vindago",
+   "source": "most frequent transcript spelling",
+   "canonical_count": 2,
+   "variants": [
+    {
+     "variant": "Pontiac Vendago",
+     "count": 1
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Paradox Mountain",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Minishing Lake",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 4,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Goose Hollow",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Avis Hearne",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Redmond Moxley",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Helen Eleanor",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Fortinbras",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Gruel McGee",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Dudgeon Lurie",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Goodwin Sand",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Glister Hall",
+   "source": "Sean's sites (sites.md)",
+   "canonical_count": 0,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Alistair Smoke",
+   "source": "episode titles/blurbs (assets/episodes.json) + sites",
+   "canonical_count": 3,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Alistair",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 16,
+   "variants": [],
+   "words": true,
+   "note": "The crow is named 'Alistair, or Alastair' on purpose (One Fell Swoop 5-8, 32:29): both spellings are right there."
+  },
+  {
+   "canonical": "Kittery Embers",
+   "source": "Sean's sites (sites.md)",
+   "canonical_count": 0,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Roy Harter",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Redwing Blackbird",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Montminny",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 0,
+   "variants": [
+    {
+     "variant": "Montmany",
+     "count": 51
+    },
+    {
+     "variant": "Montminy",
+     "count": 25
+    },
+    {
+     "variant": "Montmennier",
+     "count": 1
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Lemay",
+   "source": "episode titles/blurbs (assets/episodes.json) (\"Lemay's Last Case\")",
+   "canonical_count": 0,
+   "variants": [
+    {
+     "variant": "LeMay",
+     "count": 24,
+     "case_sensitive": true
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Maccaw Meadows",
+   "source": "Sean's sites (sites.md) (radioghost p2084)",
+   "canonical_count": 0,
+   "variants": [
+    {
+     "variant": "McCaw Meadows",
+     "count": 6
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Bellwether",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 16,
+   "variants": [
+    {
+     "variant": "Bellweather",
+     "count": 1
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Ronald Vinegar",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 5,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Amory Snow",
+   "source": "Sean's sites (sites.md)",
+   "canonical_count": 6,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Cottis",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 1,
+   "variants": [
+    {
+     "variant": "Cottes",
+     "count": 1
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Flying Yankee",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 6,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Maxwell Fox",
+   "source": "episode titles/blurbs (assets/episodes.json)",
+   "canonical_count": 8,
+   "variants": [],
+   "words": true
+  },
+  {
+   "canonical": "Ford Clumpster",
+   "source": "most frequent transcript spelling",
+   "canonical_count": 4,
+   "variants": [
+    {
+     "variant": "Ford Klumpster",
+     "count": 4
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Clumpster",
+   "source": "most frequent transcript spelling",
+   "canonical_count": 10,
+   "variants": [
+    {
+     "variant": "Klumpster",
+     "count": 7
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Mary Lou",
+   "source": "most frequent transcript spelling",
+   "canonical_count": 117,
+   "variants": [
+    {
+     "variant": "Marilu",
+     "count": 15
+    },
+    {
+     "variant": "Marylou",
+     "count": 5
+    },
+    {
+     "variant": "Marilou",
+     "count": 5
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Gerald Vinner",
+   "source": "most frequent transcript spelling",
+   "canonical_count": 11,
+   "variants": [
+    {
+     "variant": "Gerald Venner",
+     "count": 2
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Vinner",
+   "source": "most frequent transcript spelling",
+   "canonical_count": 11,
+   "variants": [
+    {
+     "variant": "Venner",
+     "count": 2
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Rammage Road",
+   "source": "most frequent transcript spelling",
+   "canonical_count": 3,
+   "variants": [
+    {
+     "variant": "Ramage Road",
+     "count": 1
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Markovits",
+   "source": "most frequent transcript spelling (5 vs 2; uncertain)",
+   "canonical_count": 5,
+   "variants": [
+    {
+     "variant": "Markowitz",
+     "count": 2
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Cansuttle Court",
+   "source": "proofreading agents, 2026-11-25",
+   "variants": [
+    {
+     "variant": "Cancun's subtle court",
+     "count": null
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Keir Lowry",
+   "source": "proofreading agents, 2026-11-25",
+   "variants": [
+    {
+     "variant": "Kier Lowry",
+     "count": null
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Neve",
+   "source": "proofreading agents, 2026-11-25",
+   "variants": [
+    {
+     "variant": "Kneeve",
+     "count": null
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Rudolf Island",
+   "source": "proofreading agents, 2026-11-25",
+   "variants": [
+    {
+     "variant": "Rodolpher Island",
+     "count": null
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Moonfellows",
+   "source": "proofreading agents, 2026-11-25",
+   "variants": [
+    {
+     "variant": "Moon fellows",
+     "count": null
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Danny Kaye",
+   "source": "proofreading agents, 2026-11-25",
+   "variants": [
+    {
+     "variant": "Danny Kay",
+     "count": null
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Mourner's Companion",
+   "source": "proofreading agents, 2026-11-25",
+   "variants": [
+    {
+     "variant": "Amorner's Companion",
+     "count": null
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "sack cloth",
+   "source": "Sean's writing: 'The Girl in the Sack Cloth' (feed title; radioghost.com/?p=440, 1686, 2817)",
+   "variants": [
+    {
+     "variant": "sackcloth"
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "La La Song",
+   "source": "Sean's writing: 'The Christmas La La Song' (radioghost.com/?p=1686, 1732)",
+   "variants": [
+    {
+     "variant": "lala song"
+    },
+    {
+     "variant": "La-La Song"
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "Ford Galaxie",
+   "source": "the real car: 1961 Ford Galaxie Starliner (AMV 28, 31)",
+   "variants": [
+    {
+     "variant": "Ford Galaxy"
+    }
+   ],
+   "words": true
+  },
+  {
+   "canonical": "O.C.H.M.E.",
+   "source": "spelled out letter by letter (heard by Michael, 26 Nov 2026): Captain Atomic 05:22 / AMV 45 21:07, \"your O.C.H.M.E. suit\"",
+   "variants": [
+    {
+     "variant": "OCHME",
+     "case_sensitive": true
+    }
+   ],
+   "words": true
+  }
+ ],
+ "uncertain": [
+  {
+   "heard": "Honolican / Hanaleakin / Hanaleaken / Hanalecon (AMV 12, 13, 15, 16)",
+   "best_guess": "Honolican",
+   "why": "No official or site spelling. Honolican is the single most frequent spelling (7) vs Hanaleakin 6, Hanaleaken 3, Hanalecon 1. In AMV 12 Sherwin murmurs it next to 'napkin', so the real ending may be '-kin'. Mapped to Honolican in names[], but the spelling itself is a guess."
+  },
+  {
+   "heard": "Bodhisattva (AMV 18 x6, AMV 19 x1)",
+   "best_guess": "Bodhi Seti Satva",
+   "why": "The AMV 18 blurb spells the practice 'Bodhi Seti Satva' (in quotes, apparently deliberate), so it wins under the authority order and is mapped. The audio may simply say 'Bodhisattva'; drop that variant to keep the standard word. 'Sattva' alone (AMV 18 x2) is left unmapped."
+  },
+  {
+   "heard": "Bilderberg / Bilderbergs / Silka / Silke / silker (AMV 20-23)",
+   "best_guess": "Bildeberg Silka (full phrase only)",
+   "why": "Blurbs and sites.md spell it 'Bildeberg Silka'. Only the two-word/fused forms (Bilderberg Silka, Bilderberg Silke, Bilderbergsilke) are mapped. Standalone 'Bilderberg(s)' is also a real-world name, and 'silker' (Edna's word for a member, AMV 20) may be a deliberate derived noun, so both are left alone."
+  },
+  {
+   "heard": "Stolworth (AMV 19 [02:48], x1)",
+   "best_guess": "Stalwarts",
+   "why": "'Stolworth had gone first, taking Arta's body': the Stalwarts carried B.B. away in AMV 18 (first-account.md rates it LIKELY). Mapped, though the result reads 'and Stalwarts had gone' (article probably dropped by whisper)."
+  },
+  {
+   "heard": "Sherwin's sleeves (x6: AMV 14, 15, 16, 34); 'so in sleeves' (Bellwether 7, x1); 'show in every night' (AMV 17, x1)",
+   "best_guess": "Sherwin Sleeves",
+   "why": "Every current hit is the name, not a garment, but these are legitimate English phrases, so they are not mapped. Fix by hand."
+  },
+  {
+   "heard": "Sorrow (AMV 32, as a person: 'Sorrow is so sweet', 'But Sorrow wasn't', 'Dear Sorrow')",
+   "best_guess": "Sarro",
+   "why": "Title is \"Sarro's Balloon\" and the transcript also has \"Sarro's\" x2, so the girl's name is being heard as 'Sorrow'. Not mapped: 'sorrow' is a common word (also legit in AMV 16, 17, 26)."
+  },
+  {
+   "heard": "Lammet (Fingerprints #1: Montminny, x2: 'arrived in the town of Lammet', 'Road Lane in Lammet')",
+   "best_guess": "Lemon",
+   "why": "The same file says 'Lemon' 12 times, but Sean (not Sherwin) narrates and it could be another town. Not mapped."
+  },
+  {
+   "heard": "Neve (x25) / Niamh (x11) (AMV 29; AMV 36 'Neve Kimble')",
+   "best_guess": "Neve",
+   "why": "Whisper alternates between two spellings of one name; no official spelling; Neve is more frequent. Not mapped."
+  },
+  {
+   "heard": "Edward Ashbery (x16) / Edward Ashbury (x15) (One Fell Swoop)",
+   "best_guess": "Ashbery",
+   "why": "Near 50/50 split, no official spelling. Not mapped."
+  },
+  {
+   "heard": "Arano (x6) / Aronno (x3) / Aronel (x1), Winchester's horse (AMV 8)",
+   "best_guess": "Arano",
+   "why": "Most frequent; summaries guessed Aronno. Not mapped."
+  },
+  {
+   "heard": "Roy Cunny (x2) / Cunney (x1), the garbageman (AMV 4)",
+   "best_guess": "Cunney",
+   "why": "Summaries use Cunney; frequency slightly favours Cunny. Not mapped."
+  },
+  {
+   "heard": "Baron Markovits (x5) / Markowitz (x2) (AMV 3)",
+   "best_guess": "Markovits",
+   "why": "Mapped by frequency, but first-account.md uses Markowitz; no official spelling."
+  },
+  {
+   "heard": "Penbeni / Panbeni / Benbene (AMV 6)",
+   "best_guess": "Pennbenny (singular), Pennbennies (plural)",
+   "why": "Only the plural title 'The Pennbennies' is official; the singular/surname 'Pennbenny' is derived from it. A few 'Panbeni' hits are plural uses ('the Panbeni spent their afternoon') and will become 'the Pennbenny'."
+  },
+  {
+   "heard": "Arthur (x21, all AMV 13-19)",
+   "best_guess": "Artur",
+   "why": "Blurbs spell Artur; the audio probably says 'Arthur'. Standalone 'Arthur' is mapped because every current hit is B.B.; remove it if a later transcript has another Arthur. Same caveat for Tristan/Tristram and Lizzie."
+  },
+  {
+   "heard": "Bert / Burt Penbeni (AMV 6); Rammage (x3) / Ramage (x1) Road (AMV 10)",
+   "best_guess": "unknown / Rammage",
+   "why": "No authority. Rammage Road mapped by frequency (summaries use Ramage); Bert/Burt not mapped (both real names)."
+  }
+ ],
+ "notes": "Built from every finished transcript in research/transcripts at build time (44 files: AMV 1-36, Bellwether Dispatch 4-7, Fingerprints #1 Montminny, One Fell Swoop 1-4 and 5-8, The Starlight Express; files still being written (.tmp.lock) were skipped). Counts are whole-phrase, case-insensitive hits in transcript bodies (title/blurb header lines excluded). Matching: treat words:true as (?<!\\w)VARIANT(?!\\w) rather than \\b, so variants ending in an apostrophe (Beryl Baines', Mr. Graves') still match. Match case-insensitively except variants with case_sensitive:true (LeMay -> Lemay is a case-only fix). Apply variants longest-first across all entries (e.g. 'Arthur Beryl Bane' before 'Beryl Bane' before 'Arthur'; \"Mr. Graves'\" before 'Mr. Graves'). A trailing possessive 's survives because it sits outside the matched text. Authority applied: episode titles/blurbs > sites.md > transcript frequency. Hence Lizzy (title) over Lizzie; Artur, Tristam and Barrel-Bain (blurbs); Bildeberg Silka and Bodhi Seti Satva (blurb spellings, see uncertain); Montminny; Lemay; Pennbennies; Maccaw Meadows (radioghost blog). 'Atoms, Motion and the Void' and 'Atoms, Motion, and the Void' are correct speech, listed only to normalise to the official '&' title; drop them to keep the spoken 'and'. Entries with no variants are confirmed spellings: either the transcripts are already consistent (Errol McCluskey, Westbrook, Exponent of Westbrook, Branson, Edna, Winchester, Antioch, Harvey Porter, Lumpy, Streamlines of the Futurist, Ellesmere Island, Minishing Lake, Ronald Vinegar, Amory Snow, Flying Yankee) or they come from blurbs/sites of episodes not yet transcribed (Paradox Mountain, Goose Hollow, Avis Hearne, Redmond Moxley, Helen Eleanor, Fortinbras, Gruel McGee, Dudgeon Lurie, Goodwin Sand, Glister Hall, Kittery Embers, Roy Harter, Redwing Blackbird). Re-grep those when AMV 46+ transcripts arrive. Deliberately NOT mapped because they would also hit normal English: grave, lemon, sorrow, show in, Sherwin's sleeves, sleeve, Sattva, and Bilderberg on its own. Whisper sometimes splits a name across a timestamp ('Beryl [11:29] Baines', 'Adams [27:02] Motion', 'Adams. [00:59] Motion and the void'); phrase matching cannot fix those."
+}

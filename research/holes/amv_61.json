@@ -1,0 +1,38 @@
+[
+ {
+  "line": 202,
+  "time": "21:23",
+  "next_time": "21:38",
+  "text": "Run, rest, run, rest, run.",
+  "next": "Run, rest, run, rest, run.",
+  "vocal_share": 0.45,
+  "between": null,
+  "heard": "Run, rest, run, rest, run.",
+  "segments": [
+   [
+    "21:20",
+    "Run, rest, run, rest, run."
+   ]
+  ]
+ },
+ {
+  "line": 203,
+  "time": "21:38",
+  "next_time": "22:08",
+  "text": "Run, rest, run, rest, run.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "vocal_share": 0.0,
+  "between": null,
+  "heard": "Thank you. Thank you.",
+  "segments": [
+   [
+    "21:47",
+    "Thank you."
+   ],
+   [
+    "22:13",
+    "Thank you."
+   ]
+  ]
+ }
+]

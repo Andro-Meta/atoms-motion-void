@@ -1,0 +1,119 @@
+[
+ {
+  "narration_end": 15.58,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -27.0,
+  "script_times": [
+   0,
+   30
+  ]
+ },
+ {
+  "narration_end": 53.3,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 53.3,
+  "sung": false,
+  "label": null,
+  "gap_db": -16.6,
+  "script_times": [
+   30,
+   53
+  ]
+ },
+ {
+  "narration_end": 572.36,
+  "lyrics_start": 576.8,
+  "lyrics_end": 619.88,
+  "narration_resume": null,
+  "sung": true,
+  "label": null,
+  "gap_db": -13.4,
+  "script_times": [
+   570,
+   844
+  ]
+ },
+ {
+  "narration_end": 864.8,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 865.68,
+  "sung": false,
+  "label": null,
+  "gap_db": -27.9,
+  "script_times": [
+   844,
+   865
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -11.4,
+  "script_times": [
+   1083,
+   1099
+  ]
+ },
+ {
+  "narration_end": 1116.26,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 1116.26,
+  "sung": false,
+  "label": null,
+  "gap_db": -17.4,
+  "script_times": [
+   1099,
+   1116
+  ]
+ },
+ {
+  "narration_end": 1272.68,
+  "lyrics_start": 1295.0,
+  "lyrics_end": 1313.76,
+  "narration_resume": 1377.96,
+  "sung": true,
+  "label": null,
+  "gap_db": -17.1,
+  "script_times": [
+   1271,
+   1375
+  ]
+ },
+ {
+  "narration_end": 1679.0,
+  "lyrics_start": 1705.24,
+  "lyrics_end": 1706.12,
+  "narration_resume": 1775.44,
+  "sung": true,
+  "label": null,
+  "gap_db": -12.3,
+  "script_times": [
+   1674,
+   1776
+  ]
+ },
+ {
+  "narration_end": 1781.3,
+  "lyrics_start": 1781.0,
+  "lyrics_end": 1785.0,
+  "narration_resume": null,
+  "sung": true,
+  "label": null,
+  "gap_db": -29.0,
+  "script_times": [
+   1776,
+   null
+  ]
+ }
+]

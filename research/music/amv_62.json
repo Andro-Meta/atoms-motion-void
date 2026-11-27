@@ -1,0 +1,28 @@
+[
+ {
+  "narration_end": 12.24,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 14.52,
+  "sung": false,
+  "label": null,
+  "gap_db": -21.0,
+  "script_times": [
+   0,
+   14
+  ]
+ },
+ {
+  "narration_end": 106.18,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 103.96,
+  "sung": false,
+  "label": null,
+  "gap_db": -28.0,
+  "script_times": [
+   95,
+   114
+  ]
+ }
+]

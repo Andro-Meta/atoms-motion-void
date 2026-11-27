@@ -1,0 +1,65 @@
+[
+ {
+  "kind": "unclear",
+  "start": 403,
+  "end": 412,
+  "line": 102,
+  "old": "forty-nine now along my [unclear] shelf",
+  "prev": "one book a week. I have remembered and collected",
+  "next": "in the Lemon Library,",
+  "heard": [
+   {
+    "start": 403.0,
+    "end": 411.7,
+    "text": "in the Lemon Library.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 1417,
+  "end": 1505,
+  "line": 369,
+  "old": "down a tree-lined hill: Rammage Road.",
+  "prev": "though I'd never driven down it, was a dirt road that disappeared",
+  "next": "I was standing in front of Number 7, Rammage Road,",
+  "heard": [
+   {
+    "start": 1417.0,
+    "end": 1424.0,
+    "text": "Rammage Road.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 1447.0,
+    "end": 1477.0,
+    "text": "© transcript Emily Beynon",
+    "no_speech": 0.8
+   },
+   {
+    "start": 1477.0,
+    "end": 1505.0,
+    "text": "I was standing in front of",
+    "no_speech": 0.22
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1744,
+  "end": 1754,
+  "line": 431,
+  "old": "and stirred the [unclear] soup with a large wooden spoon.",
+  "prev": "dream. He emptied the little bag of pine shavings into the pot",
+  "next": "\"And what exactly are you making, Harvey?\" I asked.",
+  "heard": [
+   {
+    "start": 1744.0,
+    "end": 1754.0,
+    "text": "\"'And what exactly are you making, Harvey?' I asked.",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

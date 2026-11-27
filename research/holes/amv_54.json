@@ -1,0 +1,50 @@
+[
+ {
+  "line": 379,
+  "time": "41:26",
+  "next_time": "42:26",
+  "text": "he slipped his naked foot into my lone left shoe, \"if it isn't Gruel McGee.\"",
+  "next": "You've been listening to Atoms, Motion & the Void. For more information on the show, please visit my",
+  "vocal_share": 0.12,
+  "between": null,
+  "heard": "he slipped his naked foot into my lone left shoe, \"...if it isn't Gruul McGee.\" Thank you. .",
+  "segments": [
+   [
+    "41:23",
+    "he slipped his naked foot into my lone left shoe, \"...if it isn't Gruul McGee.\""
+   ],
+   [
+    "42:03",
+    "Thank you."
+   ],
+   [
+    "42:26",
+    "."
+   ]
+  ]
+ },
+ {
+  "line": 380,
+  "time": "42:26",
+  "next_time": "42:47",
+  "text": "You've been listening to Atoms, Motion & the Void. For more information on the show, please visit my",
+  "next": "website at radioghost.com. And if you wish to follow me in person, you may find me on Marked Mountain",
+  "vocal_share": 0.71,
+  "between": "",
+  "heard": "You've been listening to Atoms, Motion & the Void. For more information on the show, please visit my website at radioghost.com And if you wish to follow me in person, you may find me on Market Mountain",
+  "segments": [
+   [
+    "42:37",
+    "You've been listening to Atoms, Motion & the Void."
+   ],
+   [
+    "42:43",
+    "For more information on the show, please visit my website at radioghost.com"
+   ],
+   [
+    "42:49",
+    "And if you wish to follow me in person, you may find me on Market Mountain"
+   ]
+  ]
+ }
+]

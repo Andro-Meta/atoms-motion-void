@@ -1,0 +1,23 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": [], "times": ["01:22", "05:37", "25:26", "28:52"], "note": "Narrator; mistaken by Sarah for 'you and father', he takes on her casting burden and sends her off in Moonfellow 3"},
+ {"name": "The Bellwether Dispatch", "type": "work", "aka": ["the last Bellwether Dispatch"], "times": ["00:57", "21:51", "32:14", "32:49"], "note": "Concludes here, week the fourth, part the last, and gives way to the Minor Planet mailing list"},
+ {"name": "Sarah Bellwether", "type": "character", "aka": ["Sarah"], "times": ["01:52", "03:39", "06:55", "24:21", "32:35"], "note": "Daughter of Mary Bellwether, born after Moonfellow 1 left; can cast the blue force and finally departs in Moonfellow 3"},
+ {"name": "Ronald Vinegar", "type": "character", "aka": ["father", "you and father"], "times": ["03:22", "28:25", "30:33"], "note": "Sarah's father, who left in Moonfellow 1 and could not land on the Moon; Sarah treats Sherwin as him"},
+ {"name": "Mary Bellwether", "type": "character", "aka": ["mother"], "times": ["03:39", "05:02", "07:38", "28:25", "30:33"], "note": "Sarah's mother, who cast for Moonfellow 1 and departed in the upgraded Moonfellow 2 to rescue Ronald"},
+ {"name": "Anna Lee Cottis", "type": "character", "aka": ["Anna Lee"], "times": ["20:13", "20:43", "21:00", "28:25", "30:33"], "note": "Stowed away aboard Mary's rocket (her bananas vanished) and grew close to Mary; Sarah wrote to her whenever a bear dropped into the Cottis"},
+ {"name": "Moonfellows", "type": "thing", "aka": ["Moonfellow 1", "Moonfellow 2", "Moonfellow 3", "the original Moonfellow"], "times": ["01:22", "03:08", "04:43", "07:14", "32:35"], "note": "Rockets: 1 carried Ronald into lunar orbit, 2 carried Mary to rescue him, 3 departs from beneath the mill with Sarah"},
+ {"name": "the Moon", "type": "place", "aka": [], "times": ["03:39", "04:20", "04:43"], "note": "Moonfellow 1 meant to crash slowly into it but was held in soft orbit by 'unexpected lunar resistance'"},
+ {"name": "casting", "type": "concept", "aka": ["cast"], "times": ["06:55", "07:14", "08:06", "11:37", "29:40"], "note": "Ability to command the energies of people, creatures and machines; passed from Mary to Sarah, and from Sarah to Sherwin"},
+ {"name": "the blue force", "type": "concept", "aka": [], "times": ["12:48", "13:11", "14:07", "30:17", "31:32"], "note": "Energy a caster absorbs from nearby people and things and must discharge, making church bells peal and lights burn"},
+ {"name": "calligraph", "type": "thing", "aka": [], "times": ["06:12", "34:09"], "note": "Typing machine by which Ronald's Moonfellow 1 messages reached Sarah's household every Sunday at 6 a.m.; will carry Minor Planet questions"},
+ {"name": "the by-and-by", "type": "place", "aka": [], "times": ["06:12", "22:25"], "note": "Where Mary, and later Sarah, sits to convey messages to the calligraph"},
+ {"name": "Minor Planet mailing list", "type": "work", "aka": ["The Minor Planet mailing list"], "times": ["18:20", "22:25", "32:14", "34:09"], "note": "Final postcard service and audio presentation relaying subscribers' questions to Sarah aboard Moonfellow 3"},
+ {"name": "the sparrow in the treetops", "type": "concept", "aka": [], "times": ["15:49", "31:44"], "note": "'You and father's' ideal, as opposed to the canary in the coal mine: singing of the life to be found in the sky"},
+ {"name": "Friendly Geronimo Teddy", "type": "character", "aka": [], "times": ["20:03"], "note": "Sarah takes the bear from Sherwin's arms and sets it on a chair aboard Moonfellow 3 for Anna Lee"},
+ {"name": "the Cottis", "type": "place", "aka": [], "times": ["20:27", "24:05"], "note": "Sherwin wonders whether he died falling into it"},
+ {"name": "the orchard", "type": "thing", "aka": ["grove and orchard"], "times": ["10:45", "11:03", "11:19", "28:14"], "note": "Apple tree Sarah drags aboard, with blueberries, a banana tree and an orange 'grove' of one tree below decks"},
+ {"name": "the mill", "type": "place", "aka": [], "times": ["28:52"], "note": "Moonfellow 3's cavern lies beneath it; Sherwin watches the launch from a precipice above"},
+ {"name": "Marked Mountain", "type": "place", "aka": [], "times": ["25:26"], "note": "Where Sherwin lives alone in a small cabin by the cliffs"},
+ {"name": "Columbus", "type": "real-person", "aka": [], "times": ["17:13"], "note": "The postcard service was meant to be like Columbus sending a warm note home"},
+ {"name": "Amory Snow", "type": "character", "aka": [], "times": ["32:49"], "note": "Sherwin remains curious about his treasure"}
+]

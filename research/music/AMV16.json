@@ -1,0 +1,106 @@
+[
+ {
+  "narration_end": null,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 30.26,
+  "sung": false,
+  "label": null,
+  "gap_db": -24.7,
+  "script_times": [
+   0,
+   30
+  ]
+ },
+ {
+  "narration_end": 34.08,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 30.3,
+  "sung": false,
+  "label": null,
+  "gap_db": -19.9,
+  "script_times": [
+   30,
+   60
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -21.8,
+  "script_times": [
+   60,
+   90
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -22.0,
+  "script_times": [
+   90,
+   118
+  ]
+ },
+ {
+  "narration_end": 849.02,
+  "lyrics_start": 900.0,
+  "lyrics_end": 929.0,
+  "narration_resume": 932.22,
+  "sung": true,
+  "label": "Francis Lai, \"Ninna Nonna\"",
+  "gap_db": -25.3,
+  "script_times": [
+   846,
+   933
+  ]
+ },
+ {
+  "narration_end": 1314.76,
+  "lyrics_start": 1315.0,
+  "lyrics_end": 1396.0,
+  "narration_resume": null,
+  "sung": true,
+  "label": "Richard Thompson, \"Remember O Thou Man\"",
+  "gap_db": -14.9,
+  "script_times": [
+   1309,
+   1422
+  ]
+ },
+ {
+  "narration_end": 1442.18,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 1442.94,
+  "sung": false,
+  "label": null,
+  "gap_db": -17.2,
+  "script_times": [
+   1422,
+   1442
+  ]
+ },
+ {
+  "narration_end": 1759.12,
+  "lyrics_start": 1822.18,
+  "lyrics_end": 1828.12,
+  "narration_resume": null,
+  "sung": true,
+  "label": "Beck, \"Nobody's Fault But My Own\"",
+  "gap_db": -12.7,
+  "script_times": [
+   1742,
+   2025
+  ]
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": [], "times": ["00:31", "05:39", "07:48", "15:53"], "note": "Narrator; his creative well run dry after finishing a story and his chores, he imitates strangers and ends up helping Gerald Cutler push his car across the land"},
+ {"name": "the Territot", "type": "place", "aka": [], "times": ["00:31", "03:17", "05:12", "07:54"], "note": "Lemon's local grocery store with old plank floors, where Sherwin wanders without knowing why he came"},
+ {"name": "Lemon", "type": "place", "aka": [], "times": ["00:31"], "note": "Sherwin's town"},
+ {"name": "Willoughby's Wilderness Cornstars", "type": "thing", "aka": [], "times": ["02:00"], "note": "Cereal whose box once showed a strong man hoisting a barbell, an example of faces on old packaging"},
+ {"name": "the man with two watches", "type": "character", "aka": ["the older man in the horsehair suit"], "times": ["02:43", "02:58", "03:59", "20:41"], "note": "Busy-looking man in a horsehair suit with a watch on each wrist who presses a can to his forehead saying 'Baked beans'"},
+ {"name": "the woman with the phone", "type": "character", "aka": [], "times": ["04:50", "20:41"], "note": "Woman in the bread aisle telling her phone she could only find soft bread, not the hard bread"},
+ {"name": "the old blackbird", "type": "character", "aka": ["my lost bird friend"], "times": ["10:22", "12:20", "20:41"], "note": "Lost, purposeless blackbird Sherwin follows all morning to the edge of town"},
+ {"name": "Gerald Cutler", "type": "character", "aka": ["Gerald"], "times": ["11:15", "11:31", "12:57", "16:00", "20:47"], "note": "Rusty-haired man with huge wrists and quarryman's knees pushing his doorless car along the road; Sherwin joins him on a weeks-long car-pushing journey"},
+ {"name": "Gerald Cutler's car", "type": "thing", "aka": ["our car"], "times": ["11:15", "15:53", "17:01", "19:08"], "note": "Car missing its driver's side door, pushed across the land by Gerald and Sherwin"},
+ {"name": "Sherwin's shed", "type": "place", "aka": ["the shed", "my writing room"], "times": ["06:29", "06:48", "09:09", "20:01"], "note": "Ancient, falling-down wooden shed by Sherwin's mountainside cabin, the reason he moved there; he fixes it to be his writing room"},
+ {"name": "Sherwin's cabin", "type": "place", "aka": ["my mountainside cabin"], "times": ["06:23", "06:44"], "note": "Mountainside cabin whose holes Sherwin has just patched"},
+ {"name": "very imaginable bones", "type": "concept", "aka": [], "times": ["11:05", "15:28"], "note": "Phrase Sherwin coins for Gerald Cutler, the first language of his new story"},
+ {"name": "Run, rest, run, rest, run", "type": "concept", "aka": [], "times": ["00:19", "21:23", "21:38"], "note": "Refrain of the episode, the rhythm of the car-pushing journey"}
+]

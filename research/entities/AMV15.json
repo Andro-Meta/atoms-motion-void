@@ -1,0 +1,22 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin"], "times": ["06:31", "07:09", "28:29", "31:00", "31:42"], "note": "The narrator; on his first night impersonating Artur Barrel-Bain he cannot sleep, smokes his first ever cigarette, and is told to write Artur's book"},
+ {"name": "Artur Barrel-Bain", "type": "character", "aka": ["Artur", "Barrel-Bain"], "times": ["08:36", "13:25", "14:01", "28:39"], "note": "Leaves the narrator letters of instruction: he smokes eleven cigarettes a day, drinks Friday and Monday nights, has no bed, and will imitate Sherwin and sleep in his bed"},
+ {"name": "Tristam Barrel-Bain", "type": "character", "aka": ["Tristam", "the woman in the hall", "the collapsed woman"], "times": ["08:32", "12:57", "14:08", "23:14", "28:21"], "note": "Artur's twin sister, found collapsed in the hall; she declares a day of no talking, communicates by notes and signs off 'Good morning, brother'"},
+ {"name": "Sam James", "type": "character", "aka": ["the boy in the tree"], "times": ["04:03", "05:13", "06:25", "09:14", "09:54"], "note": "Joyous tree-climbing boy from up the street in Sherwin's childhood, always in an orange shirt and red shorts; Sherwin's imagined night-time companion, now 'sent away'"},
+ {"name": "the boy in the bed and the boy in the tree", "type": "concept", "aka": ["boy in the bed, boy in the tree"], "times": ["03:28", "03:35", "07:57", "08:20"], "note": "Sherwin's childhood trick for falling asleep, shuttling between being Sam James in the tree and himself in bed"},
+ {"name": "Peter Pan", "type": "work", "aka": [], "times": ["04:11"], "note": "Sam James's wild freedom reminds Sherwin of Peter Pan"},
+ {"name": "Artur Barrel-Bain's apartment", "type": "place", "aka": [], "times": ["08:36", "13:25", "21:11"], "note": "Has no bedroom, only reading rooms and studies each with a small closet, plus a large balcony with iron furniture"},
+ {"name": "Artur's notes", "type": "thing", "aka": ["the notes"], "times": ["13:52", "14:01", "15:32", "29:43"], "note": "Letters Artur has hidden for the narrator to stumble on as he lives Artur's life; the first is in Tristam's hand"},
+ {"name": "the eleven prescribed cigarettes", "type": "concept", "aka": ["eleven cigarettes a day", "the cigarette box"], "times": ["15:03", "15:14", "15:18", "21:18"], "note": "Artur smokes eleven a day, delivered by mail every two weeks and kept in a dark wooden box on the desk"},
+ {"name": "the Alley", "type": "place", "aka": [], "times": ["15:24", "15:30"], "note": "Where Artur gets drunk every Friday night and finishes his Monday nights"},
+ {"name": "the restaurant on 7th Street", "type": "place", "aka": ["7th Street"], "times": ["15:24"], "note": "Where Artur's Monday-night drinking starts"},
+ {"name": "the largest key", "type": "thing", "aka": ["Artur's keys"], "times": ["16:17"], "note": "Artur promises a later note about his keys and especially the use of the largest key"},
+ {"name": "Artur's spinal disease", "type": "concept", "aka": ["[unclear] disease"], "times": ["16:07", "16:11"], "note": "Artur's vertebrae are disintegrating so he never sleeps supine; Tristam shares the condition"},
+ {"name": "Mistrigial", "type": "work", "aka": [], "times": ["16:33"], "note": "Was to be Artur's last play"},
+ {"name": "Streamlines of the Futurist", "type": "work", "aka": [], "times": ["16:45", "28:29", "29:56"], "note": "Book Artur is contracted to write, first draft due in three months; Tristam types its title page as 'by Sherwin Sleeves' and the narrator writes 'Time comes from the future'"},
+ {"name": "Windsor Parks", "type": "place", "aka": [], "times": ["21:34"], "note": "Treetops seen from Artur's balcony"},
+ {"name": "Honolican", "type": "thing", "aka": [], "times": ["29:31", "29:46"], "note": "The special dark Stalwarts outfit the narrator recently acquired; Artur tells him to wear it to the theatre"},
+ {"name": "Stalwarts", "type": "organisation", "aka": [], "times": ["29:34"], "note": "The Honolican is described as a special Stalwarts outfit"},
+ {"name": "the theatre", "type": "place", "aka": [], "times": ["30:51"], "note": "Where Artur, imitating Sherwin, performs; the narrator is to come in his Honolican and leave by the rear doors after ten"},
+ {"name": "the masquerade", "type": "concept", "aka": ["the game", "switch out his life"], "times": ["14:59", "15:06", "28:34"], "note": "Sherwin and Artur's agreement to live each other's lives"}
+]

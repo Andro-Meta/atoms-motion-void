@@ -1,0 +1,90 @@
+[
+ {
+  "line": 4,
+  "time": "01:42",
+  "next_time": "02:10",
+  "text": "For the most part, I've sat on the hard bench beneath the emergency lamp.",
+  "next": "If that is what it is. No stars can be seen above, just a smudging charcoal of clouds.",
+  "vocal_share": 0.79,
+  "between": "",
+  "heard": "For the most part, I've sat on the hard bench beneath the emergency lamp, if that is what it is. No stars can be seen above, just a smudging charcoal of clouds.",
+  "segments": [
+   [
+    "02:04",
+    "For the most part, I've sat on the hard bench"
+   ],
+   [
+    "02:08",
+    "beneath the emergency lamp, if that is what it is. No stars can be seen above,"
+   ],
+   [
+    "02:14",
+    "just a smudging charcoal of clouds."
+   ]
+  ]
+ },
+ {
+  "line": 79,
+  "time": "13:51",
+  "next_time": "14:18",
+  "text": "The train holds before me a huge moving iron tunnel, casted in wires and palings.",
+  "next": "Water drips from the chassis, flooding out of its belly.",
+  "vocal_share": 0.76,
+  "between": "",
+  "heard": "The train holds before me a huge moving iron tunnel casted in wires and palings. water drips from the chassis flooding out of its belly no door faithfully appears before me",
+  "segments": [
+   [
+    "14:08",
+    "The train holds before me a huge moving iron tunnel casted in wires and palings."
+   ],
+   [
+    "14:18",
+    "water drips from the chassis flooding out of its belly no door faithfully appears before me"
+   ]
+  ]
+ },
+ {
+  "line": 159,
+  "time": "25:54",
+  "next_time": "26:19",
+  "text": "I had initially wondered how long I could remain without a ticket on the train.",
+  "next": "Now I sought to discover how long I could remain pitched in the aspect of a zombie in mid-strut with ghoulish arms raised.",
+  "vocal_share": 0.98,
+  "between": "",
+  "heard": "I had initially wondered how long I could remain without a ticket on the train. Now I sought to discover how long I could remain pitched in the aspect of a zombie in mid-strut.",
+  "segments": [
+   [
+    "26:12",
+    "I had initially wondered how long I could remain without a ticket on the train."
+   ],
+   [
+    "26:18",
+    "Now I sought to discover how long I could remain pitched in the aspect of a zombie in mid-strut."
+   ]
+  ]
+ },
+ {
+  "line": 229,
+  "time": "34:50",
+  "next_time": "35:08",
+  "text": "Neve Kimble wore a matching set of ivory silk pajamas.",
+  "next": "She was a small and crooked woman.",
+  "vocal_share": 0.43,
+  "between": "",
+  "heard": "Niamh Kimball wore a matching set of ivory silk pajamas. She was a small and crooked woman, but an obvious authority, and I had no trouble sitting when she waved me to a nearby.",
+  "segments": [
+   [
+    "35:02",
+    "Niamh Kimball wore a matching set of ivory silk pajamas."
+   ],
+   [
+    "35:07",
+    "She was a small and crooked woman, but an obvious authority,"
+   ],
+   [
+    "35:12",
+    "and I had no trouble sitting when she waved me to a nearby."
+   ]
+  ]
+ }
+]

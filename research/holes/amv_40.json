@@ -1,0 +1,70 @@
+[
+ {
+  "line": 188,
+  "time": "19:10",
+  "next_time": "19:31",
+  "text": "Not the sound of the voice, though it should have, but more so the content.",
+  "next": "Set up, and sit again.",
+  "vocal_share": 0.96,
+  "between": "We grew up in a bunch. This is hard to stick. All right.",
+  "heard": "Not the sound of the voice, though it should have, but more so the content. We grew up in a bunch. This is hard to stick. All right. Stand up and sit again. Ah. It just comes up again.",
+  "segments": [
+   [
+    "19:07",
+    "Not the sound of the voice, though it should have, but more so the content."
+   ],
+   [
+    "19:18",
+    "We grew up in a bunch."
+   ],
+   [
+    "19:23",
+    "This is hard to stick."
+   ],
+   [
+    "19:28",
+    "All right."
+   ],
+   [
+    "19:29",
+    "Stand up and sit again."
+   ],
+   [
+    "19:33",
+    "Ah."
+   ],
+   [
+    "19:35",
+    "It just comes up again."
+   ]
+  ]
+ },
+ {
+  "line": 323,
+  "time": "33:00",
+  "next_time": "34:42",
+  "text": "The Stalwart, apparently, once more.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "vocal_share": 0.1,
+  "between": null,
+  "heard": "A stalwart, apparently, once more. Thank you. Thank you. Thank you.",
+  "segments": [
+   [
+    "32:57",
+    "A stalwart, apparently, once more."
+   ],
+   [
+    "33:37",
+    "Thank you."
+   ],
+   [
+    "34:09",
+    "Thank you."
+   ],
+   [
+    "34:35",
+    "Thank you."
+   ]
+  ]
+ }
+]

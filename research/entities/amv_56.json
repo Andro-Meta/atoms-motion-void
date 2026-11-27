@@ -1,0 +1,11 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin"], "times": ["03:05", "04:31", "10:56", "11:43"], "note": "Making onion soup, he finally answers a persistent listener's demand to plan a great day for them, and digresses into yarn"},
+ {"name": "noone8million7", "type": "character", "aka": ["whoeveritis", "dear listener"], "times": ["03:16", "03:47", "04:08", "04:31"], "note": "Anonymous listener whose emails, then signed paper letters with no return address, demand 'plan a great day for me'; Sherwin senses them approaching"},
+ {"name": "whateveritis.com", "type": "organisation", "aka": [], "times": ["03:16", "03:23"], "note": "The intermediary mail service of noone8million7's address"},
+ {"name": "Willis Overland", "type": "organisation", "aka": [], "times": ["00:30", "00:36"], "note": "Car maker cutting prices in the old news broadcast that opens the episode"},
+ {"name": "General Motors", "type": "organisation", "aka": [], "times": ["00:46"], "note": "Mentioned in the opening news broadcast"},
+ {"name": "the mitten of your day", "type": "concept", "aka": ["You are the needle, what you do is the yarn"], "times": ["05:17", "05:33", "05:35", "06:04"], "note": "Sherwin's metaphor: mood is not the yarn; you are the needle and what you do is the yarn (or thread)"},
+ {"name": "a yarn about yarn", "type": "concept", "aka": ["yarn"], "times": ["06:27", "08:16", "09:18", "09:54"], "note": "Sherwin's derailment into the word yarn, offered as a lesson or as a way to plan a great day: burn hard for a curiosity"},
+ {"name": "Yucatan Peninsula", "type": "place", "aka": [], "times": ["07:01"], "note": "One of Sherwin's 'Y things'"},
+ {"name": "Lemon", "type": "place", "aka": [], "times": ["11:40"], "note": "Where Sherwin lives; listeners need not come there"}
+]

@@ -1,0 +1,250 @@
+[
+ {
+  "narration_end": 0.0,
+  "narration_resume": 55.9,
+  "music_start": 2.0,
+  "music_end": 55.9,
+  "sung": true,
+  "lyrics_start": 3.5,
+  "lyrics_end": 52.75,
+  "label": null,
+  "script_times": [
+   null,
+   55
+  ],
+  "music_db": -20.6,
+  "skip": [
+   3.0,
+   54.4
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 62.1,
+  "narration_resume": 181.78,
+  "music_start": 62.1,
+  "music_end": 181.78,
+  "sung": true,
+  "lyrics_start": 66.5,
+  "lyrics_end": 178.75,
+  "label": null,
+  "script_times": [
+   55,
+   184
+  ],
+  "music_db": -14.4,
+  "skip": [
+   63.1,
+   180.28
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 367.78,
+  "narration_resume": 379.16,
+  "music_start": 367.78,
+  "music_end": 379.16,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   361,
+   380
+  ],
+  "music_db": -23.6,
+  "skip": [
+   368.78,
+   377.66
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 545.02,
+  "narration_resume": null,
+  "music_start": 546.75,
+  "music_end": 752.75,
+  "sung": true,
+  "lyrics_start": 545.25,
+  "lyrics_end": 742.0,
+  "label": null,
+  "script_times": [
+   543,
+   757
+  ],
+  "music_db": -15.3,
+  "skip": [
+   547.75,
+   751.25
+  ],
+  "skip_check": [
+   "There"
+  ]
+ },
+ {
+  "narration_end": 976.78,
+  "narration_resume": null,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   959,
+   973
+  ],
+  "music_db": -37.0,
+  "skip": null
+ },
+ {
+  "narration_end": 1474.72,
+  "narration_resume": null,
+  "music_start": 1474.75,
+  "music_end": 1543,
+  "sung": true,
+  "lyrics_start": 1475.0,
+  "lyrics_end": 1542.75,
+  "label": null,
+  "script_times": [
+   1471,
+   1544
+  ],
+  "music_db": -18.2,
+  "skip": [
+   1475.75,
+   1541.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1561.94,
+  "narration_resume": null,
+  "music_start": 1561.94,
+  "music_end": 1560,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1544,
+   1561
+  ],
+  "music_db": -39.5,
+  "skip": null
+ },
+ {
+  "narration_end": 1584.64,
+  "narration_resume": 1616.56,
+  "music_start": 1584.75,
+  "music_end": 1616.56,
+  "sung": true,
+  "lyrics_start": 1585.75,
+  "lyrics_end": 1611.25,
+  "label": null,
+  "script_times": [
+   1580,
+   1614
+  ],
+  "music_db": -18.3,
+  "skip": [
+   1585.75,
+   1615.06
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1650.4,
+  "narration_resume": null,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1638,
+   1651
+  ],
+  "music_db": -77.6,
+  "skip": null
+ },
+ {
+  "narration_end": 2005.86,
+  "narration_resume": null,
+  "music_start": 2005.86,
+  "music_end": 2136,
+  "sung": true,
+  "lyrics_start": 2008.5,
+  "lyrics_end": 2133.5,
+  "label": null,
+  "script_times": [
+   2002,
+   2137
+  ],
+  "music_db": -14.9,
+  "skip": [
+   2006.86,
+   2134.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 2162.06,
+  "narration_resume": null,
+  "music_start": null,
+  "music_end": null,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   2137,
+   2162
+  ],
+  "music_db": -51.4,
+  "skip": null
+ },
+ {
+  "narration_end": null,
+  "narration_resume": 3240.08,
+  "music_start": 3178.31,
+  "music_end": 3240.08,
+  "sung": true,
+  "lyrics_start": 3178.75,
+  "lyrics_end": 3226.75,
+  "label": null,
+  "script_times": [
+   3175,
+   3240
+  ],
+  "music_db": -15.5,
+  "skip": [
+   3179.31,
+   3238.58
+  ],
+  "skip_check": [
+   "happening"
+  ]
+ },
+ {
+  "narration_end": 3246.28,
+  "narration_resume": null,
+  "music_start": 3246.28,
+  "music_end": 3336.0,
+  "sung": true,
+  "lyrics_start": 3265.25,
+  "lyrics_end": 3335.25,
+  "label": null,
+  "script_times": [
+   3240,
+   null
+  ],
+  "music_db": -15.4,
+  "skip": [
+   3247.28,
+   3334.5
+  ],
+  "skip_check": []
+ }
+]

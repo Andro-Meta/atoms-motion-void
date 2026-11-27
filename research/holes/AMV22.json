@@ -1,0 +1,26 @@
+[
+ {
+  "line": 8,
+  "time": "01:35",
+  "next_time": "01:59",
+  "text": "You're listening to Atoms, Motion & the Void.",
+  "next": "My eyes slitted open on a beautiful tumble of white bedding.",
+  "vocal_share": 0.64,
+  "between": "Void.",
+  "heard": "You're listening to Atoms, Motion & the Void. My eyes slitted open on a beautiful tumble of white bedding Gone was the damp grit of my dungeon",
+  "segments": [
+   [
+    "01:34",
+    "You're listening to Atoms, Motion & the Void."
+   ],
+   [
+    "01:58",
+    "My eyes slitted open on a beautiful tumble of white bedding"
+   ],
+   [
+    "02:03",
+    "Gone was the damp grit of my dungeon"
+   ]
+  ]
+ }
+]

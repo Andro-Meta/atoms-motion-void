@@ -1,0 +1,127 @@
+[
+ {
+  "narration_end": 0.0,
+  "narration_resume": 67.52,
+  "music_start": 0.25,
+  "music_end": 67.52,
+  "sung": true,
+  "lyrics_start": 9.25,
+  "lyrics_end": 65.0,
+  "label": null,
+  "script_times": [
+   null,
+   75
+  ],
+  "music_db": -14.8,
+  "skip": [
+   1.25,
+   66.02
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 82.54,
+  "narration_resume": 109.66,
+  "music_start": 82.54,
+  "music_end": 109.66,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   75,
+   105
+  ],
+  "music_db": -22.8,
+  "skip": [
+   83.54,
+   108.16
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 513.56,
+  "narration_resume": null,
+  "music_start": 513.56,
+  "music_end": 633,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   506,
+   634
+  ],
+  "music_db": -12.2,
+  "skip": [
+   514.56,
+   631.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 983.96,
+  "narration_resume": null,
+  "music_start": 983.96,
+  "music_end": 1140.25,
+  "sung": true,
+  "lyrics_start": 984.75,
+  "lyrics_end": 1137.75,
+  "label": null,
+  "script_times": [
+   984,
+   1142
+  ],
+  "music_db": -15.0,
+  "skip": [
+   984.96,
+   1138.75
+  ],
+  "skip_check": [
+   "myself",
+   "mumbling,",
+   "None",
+   "myself"
+  ]
+ },
+ {
+  "narration_end": 1523.66,
+  "narration_resume": 1679.78,
+  "music_start": 1523.66,
+  "music_end": 1673.25,
+  "sung": true,
+  "lyrics_start": 1533.5,
+  "lyrics_end": 1669.0,
+  "label": null,
+  "script_times": [
+   1515,
+   1674
+  ],
+  "music_db": -14.7,
+  "skip": [
+   1524.66,
+   1671.75
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": null,
+  "narration_resume": null,
+  "music_start": 2095.31,
+  "music_end": 2236,
+  "sung": true,
+  "lyrics_start": 2103.0,
+  "lyrics_end": 2223.25,
+  "label": null,
+  "script_times": [
+   2092,
+   2237
+  ],
+  "music_db": -16.4,
+  "skip": [
+   2096.31,
+   2234.5
+  ],
+  "skip_check": []
+ }
+]

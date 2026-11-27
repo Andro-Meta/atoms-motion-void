@@ -1,0 +1,21 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Mr. Sleeves"], "times": ["08:54", "21:19", "28:09"], "note": "Narrator; rides inside Edna, a blackbird and Mr. Bowman from his window chair; his own body is shot dead at the William Pines"},
+ {"name": "Edna", "type": "character", "aka": [], "times": ["02:33", "08:01", "13:06", "25:05", "30:02"], "note": "Old widow who returns to her Bristol storage container for a wedding radio and is taken by Mr. Grave into the woods"},
+ {"name": "Albert", "type": "character", "aka": [], "times": ["02:33", "03:22", "12:05", "12:12"], "note": "Edna's late husband, reddish-haired; was a silker who went to the Bilderberg meetings"},
+ {"name": "Mr. Grave", "type": "character", "aka": [], "times": ["07:50", "08:09", "11:34", "15:02", "26:46"], "note": "Mercury-eyed gentleman with an accent and razor mustache guarding the Bristol storage facility; a silker who interrogates Edna about what sort of bird"},
+ {"name": "Mr. Bowman", "type": "character", "aka": ["Bowman"], "times": ["28:19", "28:47", "29:45", "31:15", "32:08"], "note": "Manager of the William Pines rooming-house, assigned to Sherwin; carries Sherwin's consciousness out and runs impossibly fast toward Edna"},
+ {"name": "the blackbird", "type": "character", "aka": [], "times": ["15:13", "20:24", "22:06", "26:58", "30:22"], "note": "Bird Sherwin co-inhabits; knocked Edna's radio from the windowsill; stunned by a gunshot on a bunker roof"},
+ {"name": "Bildeberg Silka", "type": "organisation", "aka": ["the Silka", "Bilderbergs", "silker", "the burg and the billon"], "times": ["11:58", "12:47", "28:49", "28:51"], "note": "Secret group whose members are called silkers; Mr. Bowman says they are coming for Sherwin"},
+ {"name": "Bristol storage facility", "type": "place", "aka": [], "times": ["02:40", "25:02"], "note": "Remote storage site by Lake Regent, under watch, next to a hidden compound of six rows of barracks"},
+ {"name": "Bristol forest", "type": "place", "aka": [], "times": ["23:36", "24:03", "25:27"], "note": "Cluttery mix of dying oaks and young pines surrounding the storage facility"},
+ {"name": "Lake Regent", "type": "place", "aka": [], "times": ["23:36", "24:37"], "note": "Lake beside Edna's old fallen-down house at the edge of the Bristol forest"},
+ {"name": "the compound", "type": "place", "aka": ["the bunkers", "barracks"], "times": ["13:57", "25:24", "25:49"], "note": "Military-like fortification of silver-black bunkers hidden in the Bristol forest, with armed guards"},
+ {"name": "William Pines", "type": "place", "aka": ["William Pines rooming-house"], "times": ["13:00", "13:06", "28:19", "30:34"], "note": "Rooming-house where Edna lives on the fifth floor and where Sherwin has a room; managed by Mr. Bowman"},
+ {"name": "Bracket Hat Shop", "type": "place", "aka": [], "times": ["03:55", "04:28"], "note": "Where Albert bought a new hat each year, with real Italian feathers; now a laundry"},
+ {"name": "Edna's radio", "type": "thing", "aka": ["the radio"], "times": ["02:46", "11:28", "11:37"], "note": "One of two radios given as wedding presents; the first was knocked off the windowsill by a bird"},
+ {"name": "Windsor", "type": "place", "aka": [], "times": ["31:30"], "note": "Street Bowman runs down when fleeing the William Pines"},
+ {"name": "Fourth Street", "type": "place", "aka": [], "times": ["31:30"], "note": "Street on Bowman's route out of the city"},
+ {"name": "Gresham Park", "type": "place", "aka": [], "times": ["31:30", "31:46"], "note": "Park Bowman runs through toward the edge of the city"},
+ {"name": "Stalwarts", "type": "organisation", "aka": ["Stalwart"], "times": ["29:45"], "note": "Sherwin asks Mr. Bowman whether he is a Stalwart"},
+ {"name": "Bermuda", "type": "place", "aka": [], "times": ["03:29"], "note": "Edna recalls her 'Bermuda hands' among her old gloves"}
+]

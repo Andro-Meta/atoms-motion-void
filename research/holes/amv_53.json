@@ -1,0 +1,54 @@
+[
+ {
+  "line": 258,
+  "time": "33:16",
+  "next_time": "34:08",
+  "text": "I drank of the stream, I ate of the berries, I headed off for Goodwin Sand and his wall at Glister Hall.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "vocal_share": 0.16,
+  "between": null,
+  "heard": "I drank of the stream, I ate of the berries, I headed off for Goodwin's sand and his wall at Glister Hall. Thank you.",
+  "segments": [
+   [
+    "33:13",
+    "I drank of the stream, I ate of the berries, I headed off for Goodwin's sand and his wall"
+   ],
+   [
+    "33:24",
+    "at Glister Hall."
+   ],
+   [
+    "34:03",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 259,
+  "time": "34:08",
+  "next_time": "34:37",
+  "text": "You've been listening to Atoms, Motion & the Void.",
+  "next": "For more information on the show, please visit my website at RadioGhost.com",
+  "vocal_share": 0.39,
+  "between": "",
+  "heard": "Thanks for watching! Motion and the Void. For more information on the show, please visit my website at radioghost.com. And if you wish to follow me on Twitter, I'm at radioghost.com.",
+  "segments": [
+   [
+    "34:31",
+    "Thanks for watching!"
+   ],
+   [
+    "34:35",
+    "Motion and the Void."
+   ],
+   [
+    "34:38",
+    "For more information on the show, please visit my website at radioghost.com."
+   ],
+   [
+    "34:43",
+    "And if you wish to follow me on Twitter, I'm at radioghost.com."
+   ]
+  ]
+ }
+]

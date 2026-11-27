@@ -1,0 +1,65 @@
+[
+ {
+  "kind": "gap",
+  "start": 1525,
+  "end": 1596,
+  "line": 220,
+  "old": "I followed after her.",
+  "prev": "And at the top, I saw the vague frosty arch of a doorway, a doorway in the ice.",
+  "next": "We were standing inside Westbrook on the uppermost deck of an enormous cylinder.",
+  "heard": [
+   {
+    "start": 1525.0,
+    "end": 1527.0,
+    "text": "I followed after her.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 1555.0,
+    "end": 1585.0,
+    "text": "Thank you.",
+    "no_speech": 0.83
+   },
+   {
+    "start": 1585.0,
+    "end": 1615.0,
+    "text": "Thanks for watching!",
+    "no_speech": 0.57
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1773,
+  "end": 1782,
+  "line": 254,
+  "old": "Errol [unclear], stepping out of her boots.",
+  "prev": "Would you like to rest, or would you like a little tour?",
+  "next": "Though I regretted it a moment later for sounding rather feminine,",
+  "heard": [
+   {
+    "start": 1773.0,
+    "end": 1782.0,
+    "text": "Though I regretted it a moment later for sounding rather thumpin'.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 2216,
+  "end": 2226,
+  "line": 378,
+  "old": "[unclear] its lonely motor under the horizon.",
+  "prev": "and I was weeping as the sound and sight of the jeep",
+  "next": "My gone-forever, most beautiful, most kind,",
+  "heard": [
+   {
+    "start": 2216.0,
+    "end": 2225.4,
+    "text": "My gun forever.",
+    "no_speech": 0.02
+   }
+  ]
+ }
+]

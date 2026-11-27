@@ -1,0 +1,80 @@
+[
+ {
+  "narration_end": 0.0,
+  "lyrics_start": 0.0,
+  "lyrics_end": 87.0,
+  "narration_resume": 70.16,
+  "sung": true,
+  "label": "The Ink Spots, \"Someone's Rocking My Dreamboat\"",
+  "gap_db": -20.1,
+  "script_times": [
+   null,
+   95
+  ]
+ },
+ {
+  "narration_end": 102.92,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 118.76,
+  "sung": false,
+  "label": null,
+  "gap_db": -16.5,
+  "script_times": [
+   95,
+   119
+  ]
+ },
+ {
+  "narration_end": 848.84,
+  "lyrics_start": 867.0,
+  "lyrics_end": 914.26,
+  "narration_resume": null,
+  "sung": true,
+  "label": "The Raconteurs, \"Intimate Secretary\"",
+  "gap_db": -7.8,
+  "script_times": [
+   844,
+   994
+  ]
+ },
+ {
+  "narration_end": 1180.38,
+  "lyrics_start": 1188.0,
+  "lyrics_end": 1386.0,
+  "narration_resume": 1401.62,
+  "sung": true,
+  "label": "Rammstein, \"Rosenrot\"",
+  "gap_db": -6.9,
+  "script_times": [
+   1170,
+   1401
+  ]
+ },
+ {
+  "narration_end": 1712.38,
+  "lyrics_start": 1704.72,
+  "lyrics_end": 1767.57,
+  "narration_resume": 1801.07,
+  "sung": true,
+  "label": "Sleeves, \"Lullaby for Liechtenstein\"",
+  "gap_db": -14.0,
+  "script_times": [
+   1700,
+   1801
+  ]
+ },
+ {
+  "narration_end": 2139.36,
+  "lyrics_start": 2143.0,
+  "lyrics_end": 2161.9,
+  "narration_resume": 2339.94,
+  "sung": true,
+  "label": "The Pixies, \"Where Is My Mind?\"",
+  "gap_db": -16.4,
+  "script_times": [
+   2122,
+   2339
+  ]
+ }
+]

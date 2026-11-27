@@ -1,0 +1,99 @@
+[
+ {
+  "kind": "unclear",
+  "start": 1598,
+  "end": 1610,
+  "line": 313,
+  "old": "An old black [unclear] fan spins out streamers from atop an antique Coca-Cola machine.",
+  "prev": "The store is neat as a pin, as quaint as a wooden button.",
+  "next": "Dewy glass bottles inside.",
+  "heard": [
+   {
+    "start": 1598.0,
+    "end": 1610.0,
+    "text": "Dewey glass bottles and...",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 2705,
+  "end": 2715,
+  "line": 545,
+  "old": "[unclear], a long and difficult hike.",
+  "prev": "And why? If he used the getaway house, wouldn't he just take the strange train to and from?",
+  "next": "Maybe he kept a car in the meadow and drove it into town.",
+  "heard": [
+   {
+    "start": 2705.0,
+    "end": 2715.0,
+    "text": "Maybe he kept a car in the meadow and drove it to and fro.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 3110,
+  "end": 3123,
+  "line": 606,
+  "old": "There's a [unclear] of leaves pushing through the slots and an earthen pail to catch the drops, he said.",
+  "prev": "As he played the game and named the things he saw in the fancy way that made the game fun and his eyes roved around the cellar, I looked to find them too.",
+  "next": "There are small close closets against the wall like small old boats going to sea.",
+  "heard": [
+   {
+    "start": 3110.0,
+    "end": 3118.9,
+    "text": "There are small close closets existanche the",
+    "no_speech": 0.01
+   },
+   {
+    "start": 3118.9,
+    "end": 3127.9,
+    "text": "LOCK –",
+    "no_speech": 0.01
+   },
+   {
+    "start": 3127.9,
+    "end": 3133.5,
+    "text": "The",
+    "no_speech": 0.01
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 3458,
+  "end": 3473,
+  "line": 646,
+  "old": "as the [unclear] and the cabin and the rocks and trees were still making their way toward me and me toward all of them.",
+  "prev": "I hadn't heard these sounds before, and it was like my senses had been slowly rousing,",
+  "next": "I unclipped the belt of my rucksack and let it fall to the floor.",
+  "heard": [
+   {
+    "start": 3458.0,
+    "end": 3473.0,
+    "text": "I unclipped the belt of my rucksack and the belt of my backpack, and I was walking down the street.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 3835,
+  "end": 3848,
+  "line": 708,
+  "old": "before he went away and left behind his [unclear], like a tired wind in an old hole,",
+  "prev": "the way the whispers of the man who lived here once had reached across it,",
+  "next": "but he left in the hole when he left.",
+  "heard": [
+   {
+    "start": 3835.0,
+    "end": 3848.0,
+    "text": "but she left in the hole when he came back.",
+    "no_speech": 0.01
+   }
+  ]
+ }
+]

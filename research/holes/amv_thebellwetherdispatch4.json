@@ -1,0 +1,142 @@
+[
+ {
+  "line": 7,
+  "time": "01:02",
+  "next_time": "01:30",
+  "text": "When finally I enter the icebox of the mill, I light a candle from my pocket and warm",
+  "next": "my face over the teardrop flame.",
+  "vocal_share": 0.87,
+  "between": "",
+  "heard": "What it is and what it is not being the same thing. When finally I enter the icebox of the mill, I light a candle from my pocket and warm my face over the teardrop flame a Candle I should say I would not have brought and I not",
+  "segments": [
+   [
+    "00:59",
+    "What it is and what it is not being the same thing."
+   ],
+   [
+    "01:23",
+    "When finally I enter the icebox of the mill,"
+   ],
+   [
+    "01:27",
+    "I light a candle from my pocket and warm my face over the teardrop flame a"
+   ],
+   [
+    "01:34",
+    "Candle I should say I would not have brought and I not"
+   ]
+  ]
+ },
+ {
+  "line": 89,
+  "time": "09:27",
+  "next_time": "10:34",
+  "text": "his sword and readying himself for the great battle to come.",
+  "next": "And so now, of course, finding this Cottis has become the main, if temporary, ambition",
+  "vocal_share": 0.68,
+  "between": null,
+  "heard": "his sword and readying himself for the great battle to come. You Thank you.",
+  "segments": [
+   [
+    "09:24",
+    "his sword and readying himself for the great battle to come."
+   ],
+   [
+    "10:22",
+    "You"
+   ],
+   [
+    "10:32",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 90,
+  "time": "10:34",
+  "next_time": "10:56",
+  "text": "And so now, of course, finding this Cottis has become the main, if temporary, ambition",
+  "next": "of my life.",
+  "vocal_share": 0.95,
+  "between": "",
+  "heard": "And so now, of course, finding this cartus has become the main, if temporary, ambition of my life. It is not simply a matter of safety. I am not searching out a danger to obviate a potential",
+  "segments": [
+   [
+    "10:48",
+    "And so now, of course, finding this cartus has become the main, if temporary, ambition of my life."
+   ],
+   [
+    "10:57",
+    "It is not simply a matter of safety. I am not searching out a danger to obviate a potential"
+   ]
+  ]
+ },
+ {
+  "line": 118,
+  "time": "13:20",
+  "next_time": "14:20",
+  "text": "of my life will be found in the impressions I have left upon thee.",
+  "next": "My second reason for being so earnest is this.",
+  "vocal_share": 0.55,
+  "between": null,
+  "heard": "of my life will be found in the impressions I have left upon thee. you Thank you.",
+  "segments": [
+   [
+    "13:17",
+    "of my life will be found in the impressions I have left upon thee."
+   ],
+   [
+    "13:47",
+    "you"
+   ],
+   [
+    "14:25",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 136,
+  "time": "16:13",
+  "next_time": "16:37",
+  "text": "find is that intervening bolt of lightning so endlessly, endlessly striking.",
+  "next": "I move slowly now along toward the west wall, a grim thing, a",
+  "vocal_share": 0.62,
+  "between": null,
+  "heard": "find is that intervening bolt of lightning so endlessly, endlessly striking. Thank you.",
+  "segments": [
+   [
+    "16:10",
+    "find is that intervening bolt of lightning so endlessly, endlessly striking."
+   ],
+   [
+    "16:40",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 137,
+  "time": "16:37",
+  "next_time": "17:07",
+  "text": "I move slowly now along toward the west wall, a grim thing, a",
+  "next": "peeling paper and molded board where a threesome of darkened holes splice off to other rooms",
+  "vocal_share": 0.68,
+  "between": "of",
+  "heard": "I move slowly now along toward the west wall, a grim thing of peeling paper and molded board, where a threesome of darkened holes splice off to other rooms and",
+  "segments": [
+   [
+    "16:59",
+    "I move slowly now along"
+   ],
+   [
+    "17:03",
+    "toward the west wall, a grim thing of peeling paper and molded board, where a threesome"
+   ],
+   [
+    "17:11",
+    "of darkened holes splice off to other rooms and"
+   ]
+  ]
+ }
+]

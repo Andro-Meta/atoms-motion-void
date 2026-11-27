@@ -1,0 +1,19 @@
+[
+ {
+  "kind": "unclear",
+  "start": 448,
+  "end": 459,
+  "line": 62,
+  "old": "Like any [unclear], the operation was stalled as it takes some time to grow.",
+  "prev": "Hold, I said, a little part coming up you might like.",
+  "next": "Branson smiled. You bastard, he said. His face completely returned to its former sunny state.",
+  "heard": [
+   {
+    "start": 448.0,
+    "end": 459.0,
+    "text": "Branson smiled. You...",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

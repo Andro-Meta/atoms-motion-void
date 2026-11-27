@@ -1,0 +1,142 @@
+[
+ {
+  "narration_end": 0.0,
+  "narration_resume": 47.14,
+  "music_start": 1.0,
+  "music_end": 47.14,
+  "sung": true,
+  "lyrics_start": 13.75,
+  "lyrics_end": 42.5,
+  "label": "Edith Piaf, \"Hymn to Love\"",
+  "script_times": [
+   null,
+   47
+  ],
+  "music_db": -19.8,
+  "skip": [
+   2.0,
+   45.64
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 54.0,
+  "narration_resume": null,
+  "music_start": 54.0,
+  "music_end": 98,
+  "sung": true,
+  "lyrics_start": 54.25,
+  "lyrics_end": 66.0,
+  "label": null,
+  "script_times": [
+   47,
+   99
+  ],
+  "music_db": -16.8,
+  "skip": [
+   55.0,
+   96.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": null,
+  "narration_resume": 128.3,
+  "music_start": 103.08,
+  "music_end": 128.3,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   99,
+   129
+  ],
+  "music_db": -17.8,
+  "skip": [
+   104.08,
+   126.8
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 600.36,
+  "narration_resume": 644.94,
+  "music_start": 600.36,
+  "music_end": 644.94,
+  "sung": true,
+  "lyrics_start": 607.25,
+  "lyrics_end": 644.75,
+  "label": "Edith Piaf, \"Hymn to Love\"",
+  "script_times": [
+   592,
+   654
+  ],
+  "music_db": -23.7,
+  "skip": [
+   601.36,
+   643.44
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": null,
+  "narration_resume": 1223.88,
+  "music_start": 916.31,
+  "music_end": 1223.88,
+  "sung": true,
+  "lyrics_start": 917.25,
+  "lyrics_end": 1221.75,
+  "label": "Radiohead, \"How to Disappear Completely\"",
+  "script_times": [
+   913,
+   1224
+  ],
+  "music_db": -13.8,
+  "skip": [
+   917.31,
+   1222.38
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1974.1,
+  "narration_resume": null,
+  "music_start": 1974.1,
+  "music_end": 1986,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1969,
+   1987
+  ],
+  "music_db": -19.8,
+  "skip": [
+   1975.1,
+   1984.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": null,
+  "narration_resume": null,
+  "music_start": 2013.31,
+  "music_end": 2252,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   2010,
+   2253
+  ],
+  "music_db": -11.3,
+  "skip": [
+   2014.31,
+   2250.5
+  ],
+  "skip_check": []
+ }
+]

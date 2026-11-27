@@ -1,0 +1,141 @@
+[
+ {
+  "narration_end": 0.0,
+  "narration_resume": 53.84,
+  "music_start": 0.5,
+  "music_end": 53.84,
+  "sung": true,
+  "lyrics_start": 47.5,
+  "lyrics_end": 52.0,
+  "label": "Kenny Baker, \"Wait & See\"",
+  "script_times": [
+   null,
+   60
+  ],
+  "music_db": -18.8,
+  "skip": [
+   1.5,
+   52.34
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 66.86,
+  "narration_resume": 100.38,
+  "music_start": 66.86,
+  "music_end": 100.38,
+  "sung": true,
+  "lyrics_start": 79.75,
+  "lyrics_end": 81.5,
+  "label": null,
+  "script_times": [
+   60,
+   101
+  ],
+  "music_db": -22.2,
+  "skip": [
+   67.86,
+   98.88
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 612.12,
+  "narration_resume": 773.3,
+  "music_start": 612.25,
+  "music_end": 773.3,
+  "sung": true,
+  "lyrics_start": 623.75,
+  "lyrics_end": 756.5,
+  "label": "Lisa Germano, \"Too Much Space\"",
+  "script_times": [
+   609,
+   773
+  ],
+  "music_db": -18.1,
+  "skip": [
+   613.25,
+   771.8
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1011.54,
+  "narration_resume": null,
+  "music_start": 1011.54,
+  "music_end": 1202,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1009,
+   1203
+  ],
+  "music_db": -16.7,
+  "skip": [
+   1012.54,
+   1200.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1222.94,
+  "narration_resume": 1223.34,
+  "music_start": 1222.94,
+  "music_end": 1223.34,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1203,
+   1223
+  ],
+  "music_db": -43.3,
+  "skip": null
+ },
+ {
+  "narration_end": 1489.64,
+  "narration_resume": null,
+  "music_start": 1489.64,
+  "music_end": 1643,
+  "sung": true,
+  "lyrics_start": 1489.75,
+  "lyrics_end": 1640.75,
+  "label": "David Byrne, \"The Other Side of Life\"",
+  "script_times": [
+   1486,
+   1644
+  ],
+  "music_db": -16.2,
+  "skip": [
+   1490.64,
+   1641.5
+  ],
+  "skip_check": [
+   "that",
+   "that"
+  ]
+ },
+ {
+  "narration_end": 1910.42,
+  "narration_resume": 1971.38,
+  "music_start": 1910.42,
+  "music_end": 1969.25,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1908,
+   1972
+  ],
+  "music_db": -19.6,
+  "skip": [
+   1911.42,
+   1967.75
+  ],
+  "skip_check": []
+ }
+]

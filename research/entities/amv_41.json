@@ -1,0 +1,17 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin"], "times": ["00:30", "19:28", "20:02", "28:11"], "note": "Narrator; an old man waiting on a bench under the Stalwarts' instruction to do nothing until required, who chases a floating bed down the river and wakes on a lake"},
+ {"name": "Stalwarts", "type": "organisation", "aka": ["the Stalwarts"], "times": ["02:33", "05:00", "17:20"], "note": "Group whose constraint is that Sherwin do nothing until required; they lay groundwork and promise only that a clue will come"},
+ {"name": "Owen Martindale", "type": "character", "aka": [], "times": ["04:53"], "note": "Probably had no idea himself what might come next for Sherwin"},
+ {"name": "Allen Woods", "type": "place", "aka": [], "times": ["01:29", "01:51", "05:29"], "note": "Blighted, featureless woods across the river from Sherwin's bench, notable only for having a name; no wildlife but a few owls"},
+ {"name": "Lemon", "type": "place", "aka": [], "times": ["01:40"], "note": "Town with many nameless woods, unlike the named Allen Woods"},
+ {"name": "the owl", "type": "character", "aka": ["old owl"], "times": ["05:48", "06:45", "07:38", "07:50"], "note": "Owl across the river that watches the bed float down and then perches on its headboard"},
+ {"name": "the wild bed", "type": "thing", "aka": ["river bed", "the bed"], "times": ["07:19", "07:38", "13:42", "30:20", "33:03"], "note": "Bed on pontoons that floats down the river; Sherwin sleeps on it, finds by morning it is a child's bed with fairy-tale linens, and it sinks as he reaches an islet"},
+ {"name": "the cardboard box and note", "type": "thing", "aka": ["the wrinkled note"], "times": ["04:00"], "note": "Note and box Sherwin rereads and examines for secret instructions while waiting"},
+ {"name": "Honolican", "type": "thing", "aka": ["my dark costume"], "times": ["32:48"], "note": "Sherwin's dark costume, left on the footboard and lost when the bed sinks"},
+ {"name": "Mr. Spencer Chatton", "type": "character", "aka": ["Mr. Chatton"], "times": ["19:01", "20:13", "20:33", "24:23"], "note": "Tall fly fisherman of Sherwin's boyhood who stood in deep water and always seemed about to teach him fishing; lost his fly 'on the river-bed'"},
+ {"name": "growler-gramp", "type": "thing", "aka": [], "times": ["20:09", "20:41", "21:35", "22:52"], "note": "Mr. Chatton's home-made green-glass fly with mirror eyes and silver strands, lost on the river-bed, which the boy Sherwin took for a floating bed"},
+ {"name": "the magical kingdom of Sherwin's birth", "type": "place", "aka": [], "times": ["23:00", "24:12"], "note": "Kingdom of witches and talking animals the eight-year-old Sherwin believed he would wake in if he slept on a river bed"},
+ {"name": "Davy Jones' locker", "type": "concept", "aka": [], "times": ["11:46"], "note": "Sherwin expects to be sent down to the brook's equivalent"},
+ {"name": "Salvador Dalí", "type": "real-person", "aka": ["Dalí"], "times": ["10:32"], "note": "Sherwin likens himself and the bed in the river to a Dalí portrait"},
+ {"name": "the islet of six trees", "type": "place", "aka": ["the almost island"], "times": ["29:22", "32:11", "32:38"], "note": "Rocky jutting in a vast lake with a birch, oak, elm, cherry, spruce and apple tree in full leaf in winter, where Sherwin stands unclothed, home at last"}
+]

@@ -1,0 +1,151 @@
+[
+ {
+  "kind": "gap",
+  "start": 0,
+  "end": 62,
+  "line": 0,
+  "old": "You're listening to Atoms, Motion & the Void.",
+  "prev": "",
+  "next": "I had been working for the Stalwarts for several years, surreptitiously recording the conversations",
+  "heard": [
+   {
+    "start": 0.0,
+    "end": 19.0,
+    "text": "You're listening to Atoms, Motion & the Void.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 30.0,
+    "end": 60.0,
+    "text": "© BF-WATCH TV 2021",
+    "no_speech": 0.83
+   },
+   {
+    "start": 60.0,
+    "end": 62.1,
+    "text": "you",
+    "no_speech": 0.85
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 136,
+  "end": 147,
+  "line": 13,
+  "old": "his legs as though there would be some wild danger [unclear]. He did his best to hide",
+  "prev": "find him seated on his office chair with what looked to be a series of chains running over",
+  "next": "the handcuffs and the leg-chains from me, lowering his arm or pulling a ready-to-hand",
+  "heard": [
+   {
+    "start": 136.0,
+    "end": 138.0,
+    "text": "the handcuffs and the leg chains from me.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 424,
+  "end": 436,
+  "line": 62,
+  "old": "no hint of care. It was just a relatable fact. I [unclear] the cardboard top off and pulled",
+  "prev": "and pushed it toward me. It used to be mine long ago, he said. There was no hint of pride,",
+  "next": "a black shirt made of a very fine stretchable fabric. Beneath the shirt lay a set of what",
+  "heard": [
+   {
+    "start": 424.0,
+    "end": 436.0,
+    "text": "out a black shirt made of a very fine piece of paper.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 500,
+  "end": 512,
+  "line": 75,
+  "old": "do, but I don't have time. I [unclear] trust you. He raised his entire being",
+  "prev": "on and go out, he said. Start as soon as you can. Tonight. I'm supposed to make sure you",
+  "next": "toward me, like a guillotine ready to fall on the wrong answer.",
+  "heard": [
+   {
+    "start": 500.0,
+    "end": 512.0,
+    "text": "toward me, like a guillotine ready to fall on the wrong end.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 675,
+  "end": 757,
+  "line": 105,
+  "old": "I was already thinking of as my copy of Streamlines of the Futurist.",
+  "prev": "toward Branson's office, where I hoped to relieve him of the burden of his copy of what",
+  "next": "Even at the best, most normal of times, entering Branson's office felt like a violation of",
+  "heard": [
+   {
+    "start": 675.0,
+    "end": 681.2,
+    "text": "of what I was already thinking of as my copy of Streamlines of the Futurist.",
+    "no_speech": 0.0
+   },
+   {
+    "start": 705.0,
+    "end": 735.0,
+    "text": "© BF-WATCH TV 2021",
+    "no_speech": 0.87
+   },
+   {
+    "start": 735.0,
+    "end": 765.0,
+    "text": "Thank you.",
+    "no_speech": 0.63
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1052,
+  "end": 1064,
+  "line": 145,
+  "old": "brush, and I grabbed the former and began [unclear] at the pile and its papers, searching",
+  "prev": "secrets. There was a decorative fireplace in the office and a requisite poker and fire",
+  "next": "for the book. I knocked one book out and stomped its flaming surface. I read the title, Mass",
+  "heard": [
+   {
+    "start": 1052.0,
+    "end": 1064.0,
+    "text": "for the book. I knocked one book out and found the other. I was surprised to find that",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 1367,
+  "end": 1412,
+  "line": 189,
+  "old": "as organized and edited by Sherwin Sleeves.",
+  "prev": "I read, Streamlines of the Futurist, a stalwart compendium, dictionary, encyclopedia and guidebook,",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "heard": [
+   {
+    "start": 1367.0,
+    "end": 1370.4,
+    "text": "Streamlines of the Futurist, a stalwart compendium, dictionary, encyclopedia and guidebook, as organized and edited by Sherwin Sleeves.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 1397.0,
+    "end": 1412.0,
+    "text": "Thank you.",
+    "no_speech": 0.29
+   }
+  ]
+ }
+]

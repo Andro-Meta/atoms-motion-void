@@ -1,0 +1,74 @@
+[
+ {
+  "line": 145,
+  "time": "14:04",
+  "next_time": "14:25",
+  "text": "There is one thing that I like in a newspaper, and that's the bird count.",
+  "next": "I quite like a good bird count, and not many, or not every, I should say, paper has one.",
+  "vocal_share": 0.78,
+  "between": "",
+  "heard": "Another year. There is one thing that I like in a newspaper, and that's the bird count. I quite like a good bird count, and not many, or not every, I should say. paper has one. What I mean",
+  "segments": [
+   [
+    "14:01",
+    "Another year."
+   ],
+   [
+    "14:19",
+    "There is one thing that I like in a newspaper, and that's the bird count."
+   ],
+   [
+    "14:25",
+    "I quite like a good bird count, and not many, or not every, I should say."
+   ],
+   [
+    "14:31",
+    "paper has one. What I mean"
+   ]
+  ]
+ },
+ {
+  "line": 201,
+  "time": "18:03",
+  "next_time": "18:19",
+  "text": "Nine!",
+  "next": "I expected somehow, living on top of a mountain, more than a little bit out of the way, and",
+  "vocal_share": 0.27,
+  "between": null,
+  "heard": "Two-five! Six! Crow of six! Three! You see a crow of seven! Three! Crow of eight! Three!",
+  "segments": [
+   [
+    "18:00",
+    "Two-five!"
+   ],
+   [
+    "18:01",
+    "Six!"
+   ],
+   [
+    "18:04",
+    "Crow of six!"
+   ],
+   [
+    "18:06",
+    "Three!"
+   ],
+   [
+    "18:07",
+    "You see a crow of seven!"
+   ],
+   [
+    "18:09",
+    "Three!"
+   ],
+   [
+    "18:12",
+    "Crow of eight!"
+   ],
+   [
+    "18:15",
+    "Three!"
+   ]
+  ]
+ }
+]

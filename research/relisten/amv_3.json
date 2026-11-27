@@ -1,0 +1,87 @@
+[
+ {
+  "kind": "unclear",
+  "start": 108,
+  "end": 121,
+  "line": 13,
+  "old": "into a [unclear] exclusively populated by box-glass monsters, there were still wooden homes here",
+  "prev": "cobbled street in a dark part of downtown, and although the city had begun to convert",
+  "next": "and there. Great three-storied affairs that, if they were kitted outright, could house",
+  "heard": [
+   {
+    "start": 108.0,
+    "end": 121.0,
+    "text": "and there. Great three-storied-",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1069,
+  "end": 1082,
+  "line": 149,
+  "old": "I do not mean here a wild or exotic people who swing on vines and are [unclear] with monkey-like",
+  "prev": "I learned recently during a visit to the Elder Woods Preserve of the people in the trees.",
+  "next": "precision about the forest canopy, nor do I mean the modern-day exponents of civil disobedience,",
+  "heard": [
+   {
+    "start": 1069.0,
+    "end": 1081.6,
+    "text": "precision about the forest canopy.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1194,
+  "end": 1206,
+  "line": 166,
+  "old": "I found myself at the base of a tall oak. I sat, had some water and gazed at the [unclear]",
+  "prev": "you must travel one mile west. That is the sort of manner in which I go. After a time",
+  "next": "nearby brook and, as often I do, I dreamed up some Indians to wander by with their graceful",
+  "heard": [
+   {
+    "start": 1194.0,
+    "end": 1206.0,
+    "text": "tockling nearby brook and...",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1714,
+  "end": 1726,
+  "line": 249,
+  "old": "poplar about forty yards off, which sprouted on the far side of the [unclear] brook where",
+  "prev": "the slightest up look. She continued into the forest and seemed relieved to see a large",
+  "next": "earlier I'd placed my imaginary Indians.",
+  "heard": [
+   {
+    "start": 1714.0,
+    "end": 1725.9,
+    "text": "earlier I'd placed my imaginary Indians.",
+    "no_speech": 0.0
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1749,
+  "end": 1760,
+  "line": 255,
+  "old": "on Karen, but I resorted to my old silent [unclear].",
+  "prev": "Fine, I whispered back. I wasn't sure what sort of clearance Ted had provided Nathan",
+  "next": "Karen stepped heedlessly into the stream and on the far side at the poplar base she latched",
+  "heard": [
+   {
+    "start": 1749.0,
+    "end": 1779.0,
+    "text": "I wasn't sure what sort of clearance Ted had provided Nathan on Karen, but I resorted to my old silent",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

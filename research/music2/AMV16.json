@@ -1,0 +1,156 @@
+[
+ {
+  "narration_end": 28.92,
+  "narration_resume": 30.28,
+  "music_start": 28.92,
+  "music_end": 30.28,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   0,
+   30
+  ],
+  "music_db": -26.0,
+  "skip": null
+ },
+ {
+  "narration_end": 34.08,
+  "narration_resume": null,
+  "music_start": 34.08,
+  "music_end": 59,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   30,
+   60
+  ],
+  "music_db": -22.3,
+  "skip": [
+   35.08,
+   57.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": null,
+  "narration_resume": null,
+  "music_start": 62.92,
+  "music_end": 89,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   60,
+   90
+  ],
+  "music_db": -22.2,
+  "skip": [
+   63.92,
+   87.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": null,
+  "narration_resume": 117.94,
+  "music_start": 93.31,
+  "music_end": 117.94,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   90,
+   118
+  ],
+  "music_db": -23.7,
+  "skip": [
+   94.31,
+   116.44
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 848.98,
+  "narration_resume": 932.42,
+  "music_start": 850.0,
+  "music_end": 930.0,
+  "sung": true,
+  "lyrics_start": 849.25,
+  "lyrics_end": 932.25,
+  "label": "Francis Lai, \"Ninna Nonna\"",
+  "script_times": [
+   846,
+   933
+  ],
+  "music_db": -30.7,
+  "skip": [
+   851.0,
+   928.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1314.78,
+  "narration_resume": null,
+  "music_start": 1314.78,
+  "music_end": 1421,
+  "sung": true,
+  "lyrics_start": 1315.0,
+  "lyrics_end": 1394.75,
+  "label": "Richard Thompson, \"Remember O Thou Man\"",
+  "script_times": [
+   1309,
+   1422
+  ],
+  "music_db": -16.5,
+  "skip": [
+   1315.78,
+   1419.5
+  ],
+  "skip_check": [
+   "gone,"
+  ]
+ },
+ {
+  "narration_end": 1442.16,
+  "narration_resume": null,
+  "music_start": 1442.16,
+  "music_end": 1441,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   1422,
+   1442
+  ],
+  "music_db": -21.2,
+  "skip": null
+ },
+ {
+  "narration_end": 1759.12,
+  "narration_resume": null,
+  "music_start": 1759.12,
+  "music_end": 2024,
+  "sung": true,
+  "lyrics_start": 1760.5,
+  "lyrics_end": 2023.5,
+  "label": "Beck, \"Nobody's Fault But My Own\"",
+  "script_times": [
+   1742,
+   2025
+  ],
+  "music_db": -15.7,
+  "skip": [
+   1760.12,
+   2022.5
+  ],
+  "skip_check": []
+ }
+]

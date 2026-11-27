@@ -1,0 +1,77 @@
+[
+ {
+  "kind": "gap",
+  "start": 613,
+  "end": 735,
+  "line": 66,
+  "old": "to make sure his intention was met.",
+  "prev": "Forever and ever. But then I remembered, we had been shot. And whoever had shot us, would certainly come along soon,",
+  "next": "The ice could not move, and their power was dull.",
+  "heard": [
+   {
+    "start": 613.0,
+    "end": 617.0,
+    "text": "And whoever had shot us, would certainly come along soon, to make sure his intention was met.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 673.0,
+    "end": 703.0,
+    "text": "Thank you.",
+    "no_speech": 0.8
+   },
+   {
+    "start": 733.0,
+    "end": 735.0,
+    "text": "you",
+    "no_speech": 0.8
+   }
+  ]
+ },
+ {
+  "kind": "gap",
+  "start": 1124,
+  "end": 1200,
+  "line": 115,
+  "old": "And I am quite happy that I will be able to report that you will be my forever, my very special prisoner.",
+  "prev": "I was designed to hold you, trained to keep you.",
+  "next": "The car pulled away, rushing and fishtailing over the thick and rotting snow.",
+  "heard": [
+   {
+    "start": 1124.0,
+    "end": 1133.0,
+    "text": "I was designed to hold you, trained to keep you. And I am quite happy that I will be able to report that you will be my forever, my very special prisoner.",
+    "no_speech": 0.01
+   },
+   {
+    "start": 1154.0,
+    "end": 1184.0,
+    "text": "© BF-WATCH TV 2021",
+    "no_speech": 0.77
+   },
+   {
+    "start": 1184.0,
+    "end": 1214.0,
+    "text": "© BF-WATCH TV 2021",
+    "no_speech": 0.38
+   }
+  ]
+ },
+ {
+  "kind": "unclear",
+  "start": 1742,
+  "end": 1760,
+  "line": 171,
+  "old": "The dirt was coarse and wet and studded with shale. He lay down in it. The stones [unclear] our backside. The damp of the floor quickly crept up into our skin.",
+  "prev": "I will fight this and I will not stop! I shouted. This will not be tolerated.",
+  "next": "What are you doing? I cried. What is this?",
+  "heard": [
+   {
+    "start": 1742.0,
+    "end": 1760.0,
+    "text": "What are you doing? I cried. What is this?",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

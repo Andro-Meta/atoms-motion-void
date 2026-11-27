@@ -1,0 +1,19 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin"], "times": ["02:05", "02:13", "29:18"], "note": "Narrator; an actor playing Maxwell Fox in the mid-1970s, writing self-hectoring to-do lists while drinking gin nightly"},
+ {"name": "Maxwell Fox", "type": "character", "aka": ["Max Fox", "Max"], "times": ["07:25", "07:47", "08:20", "15:28", "29:37"], "note": "Sherwin's role in The Droll Foxes: a narcissist newspaper magnate who bullies his family and staff and ends up in Black Rose Prison"},
+ {"name": "The Droll Foxes", "type": "work", "aka": [], "times": ["06:19", "06:26", "14:23"], "note": "A 1970s family farce in two acts that ran endlessly in Houston, Texas; panned by reviewers but packed Thursday through Sunday"},
+ {"name": "Houston, Texas", "type": "place", "aka": ["Houston"], "times": ["06:26"], "note": "City where The Droll Foxes ran"},
+ {"name": "Cansuttle Court", "type": "place", "aka": [], "times": ["07:10", "14:15", "14:54", "15:34"], "note": "The Fox family estate in the play; awarded to Lumpy at the end"},
+ {"name": "Pumpkin", "type": "character", "aka": ["Pumpkin Fox"], "times": ["08:20", "08:38", "08:54", "09:58", "15:37"], "note": "Maxwell Fox's bonbon-snacking wife in the play"},
+ {"name": "the Truscan", "type": "organisation", "aka": ["Truscans"], "times": ["08:26", "08:38", "29:37"], "note": "Newspaper (in the play) that spelled Max's name wrong, the play's opening line"},
+ {"name": "Lumpy", "type": "character", "aka": [], "times": ["11:30", "12:19", "13:01", "15:18", "20:58"], "note": "The gardener in the play who obeys only his employment card and inherits Cansuttle Court; Sherwin comes to wish he were Lumpy"},
+ {"name": "Lumpy's employment card", "type": "thing", "aka": ["the card"], "times": ["11:48", "12:07", "15:18", "31:23"], "note": "Notarized document signed by Max defining Lumpy's duties; Sherwin kept the prop as a souvenir"},
+ {"name": "Black Beauty", "type": "thing", "aka": ["the black rose"], "times": ["12:39", "12:56", "13:49", "21:18"], "note": "Max's prized black rose at the base of the garden lamppost, which Lumpy refuses to tend; becomes Sherwin's image for his inner darkness"},
+ {"name": "Bringing Lumpy to the lamppost", "type": "concept", "aka": ["bring Lumpy to the lamppost"], "times": ["12:39", "31:23"], "note": "Max's phrase for getting Lumpy to tend the rose; Sherwin's enigmatic excuse to the director after his awakening"},
+ {"name": "Black Rose Prison", "type": "place", "aka": [], "times": ["15:12"], "note": "The ironically named prison Max is hauled off to at the end of the play"},
+ {"name": "Gerald Frame", "type": "character", "aka": ["Gerald"], "times": ["29:05", "29:22"], "note": "The actor playing Lumpy; fetched Sherwin from bed eight minutes before curtain"},
+ {"name": "the President", "type": "character", "aka": [], "times": ["07:54"], "note": "Max Fox is friends with the President (in the play)"},
+ {"name": "the Pope", "type": "real-person", "aka": ["His Holiness the Pope"], "times": ["08:00"], "note": "Sends Max Fox Christmas gifts in the play"},
+ {"name": "the Dalai Lama", "type": "real-person", "aka": ["His Holiness the Dalai Lama"], "times": ["08:06"], "note": "Max Fox sends him books in the play"},
+ {"name": "the play's director", "type": "character", "aka": [], "times": ["31:05"], "note": "Phoned Sherwin demanding he explain his tardiness"}
+]

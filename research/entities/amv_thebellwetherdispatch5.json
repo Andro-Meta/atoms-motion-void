@@ -1,0 +1,18 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": [], "times": ["01:23", "07:25", "12:01", "19:39"], "note": "Narrator; still ashamed of burning the bears, he falls asleep beside the Cottis, finds a ladder, and descends to an underground chamber, injuring his ankle"},
+ {"name": "The Bellwether Dispatch", "type": "thing", "aka": ["Bellwether Dispatch", "the third Bellwether Dispatch"], "times": ["00:53", "01:46", "03:45"], "note": "Weekly postcard weather report received at the mill; Sherwin transcribes them for the Lemon Times"},
+ {"name": "Cottis", "type": "place", "aka": ["the Cottis", "the hole"], "times": ["01:58", "02:15", "08:07", "14:20", "14:41"], "note": "Hole in the mill, lined with vertical railroad-tie-like black wood like a silo, leading to vast underground passages"},
+ {"name": "the mill", "type": "place", "aka": ["the main mill floor"], "times": ["01:46", "03:53", "08:49"], "note": "Where the Dispatch is received; houses the Cottis and old crutches"},
+ {"name": "the burning of the bears", "type": "event", "aka": ["the bears"], "times": ["01:23", "02:15", "12:16", "14:45"], "note": "A week earlier Sherwin set fire to teddy bears in the Cottis; he lands on more burning bears in his fall"},
+ {"name": "the woman in the hole", "type": "character", "aka": ["the mysterious woman"], "times": ["02:40", "02:50", "22:14"], "note": "Unseen woman who put out last week's fire crying 'What in heaven?'; appears with a candle asking if Sherwin is Ronald come home"},
+ {"name": "What in heaven", "type": "concept", "aka": [], "times": ["02:50", "03:09", "16:49", "17:50", "21:52"], "note": "The woman's exclamation, which Sherwin adopts as sonar in the tunnels"},
+ {"name": "Ronald Vinegar", "type": "character", "aka": ["Ronald"], "times": ["03:34", "22:14"], "note": "Sherwin sits in his chair at the mill; the woman underground asks if he has come home at last"},
+ {"name": "Lemon Times", "type": "work", "aka": [], "times": ["03:53", "04:08"], "note": "Newspaper Sherwin delivers the transcribed Dispatch to"},
+ {"name": "Lemon", "type": "place", "aka": ["Lemon, New Hampshire"], "times": ["23:31", "23:53"], "note": "Town requiring treasure-hunt photos as its only payment"},
+ {"name": "friendly Geronimo Teddy", "type": "thing", "aka": ["friendly"], "times": ["15:03", "15:18", "17:24", "18:30"], "note": "Burning sword-wielding teddy bear Sherwin rescues and uses as his only light through the tunnels"},
+ {"name": "the underground amphitheatre", "type": "place", "aka": ["the cathedral space"], "times": ["17:09", "17:50"], "note": "Vast still hollow at the end of the passage, with a bank of blinking lights"},
+ {"name": "the calligraph", "type": "thing", "aka": ["the old typewriter"], "times": ["19:10", "20:20", "20:43"], "note": "Old self-typing machine cabled to the light panel on a walnut table; it types out the next Dispatch verse"},
+ {"name": "the Dispatch verse", "type": "work", "aka": [], "times": ["21:12", "21:31"], "note": "Monday-to-Sunday treasure riddle typed by the calligraph, ending 'the moss-clad thing, the treasured bone'"},
+ {"name": "Amory Snow", "type": "character", "aka": [], "times": ["23:15"], "note": "The treasure resembles a bag of doubloons from the days of Amory Snow"},
+ {"name": "the crutches", "type": "thing", "aka": [], "times": ["08:49", "09:23", "13:47"], "note": "Old crutches from the mill floor; one lodges in the ladder rung, then both carry Sherwin on his hurt ankle"}
+]

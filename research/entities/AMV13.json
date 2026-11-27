@@ -1,0 +1,17 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin"], "times": ["14:55", "16:27", "18:33", "20:47", "25:24"], "note": "Narrator; an actor playing Mistrigial who agrees to swap lives with the playwright Artur Barrel-Bain"},
+ {"name": "Artur Barrel-Bain", "type": "character", "aka": ["Barrel-Bain", "B.B."], "times": ["01:30", "05:23", "06:35", "18:58", "25:52"], "note": "Playwright of Mistrigial; offers to take over Sherwin's role and life for a night and reveals himself as the Honolican"},
+ {"name": "Mistrigial", "type": "work", "aka": [], "times": ["01:30", "01:52", "03:27", "08:38", "18:35"], "note": "Barrel-Bain's play of vignettes on man's subjugation to external forces; also its title character, played by Sherwin"},
+ {"name": "Mistrigial (character)", "type": "character", "aka": ["Mistrigial"], "times": ["01:52", "03:32", "04:47", "08:38"], "note": "Masked, caped, top-hatted observer and interceding hero of the play who switches places with oppressed victims; a kind of self-portrait of Barrel-Bain"},
+ {"name": "the businessman who cannot get home", "type": "character", "aka": [], "times": ["02:29", "03:35", "04:11"], "note": "Figure in a Mistrigial vignette prevented from getting home by a mysterious force; switches places with Mistrigial"},
+ {"name": "Honolican", "type": "thing", "aka": ["the Honolican mask"], "times": ["20:01", "26:28"], "note": "Barrel-Bain's tight black gown, gloves and mask, worn to be unseen; he used it to watch Sherwin sleep every night"},
+ {"name": "The Alley", "type": "place", "aka": ["the alley"], "times": ["23:17", "23:29", "27:06"], "note": "Dungeon-like bar down a cobbled way serving grog and old-fashioned drinks; Sherwin suspects everyone inside is a Stalwart"},
+ {"name": "Stalwarts", "type": "organisation", "aka": ["Stalwart"], "times": ["24:08", "25:05"], "note": "Barrel-Bain says Sherwin's coming work with the Stalwarts requires him to divest himself of himself"},
+ {"name": "Poteen", "type": "thing", "aka": [], "times": ["24:27"], "note": "Grainy spirit poured from an old green label-less sea-bottle at The Alley"},
+ {"name": "Streamlines of the Futurist", "type": "work", "aka": [], "times": ["25:29"], "note": "A book Barrel-Bain says Sherwin is the author of, though it is yet to be written"},
+ {"name": "Claridge House", "type": "place", "aka": ["Claridge's"], "times": ["25:52", "26:11", "27:07"], "note": "Barrel-Bain's residence at 70 Windsor; he gives Sherwin his keys to live there"},
+ {"name": "Windsor", "type": "place", "aka": ["70 Windsor"], "times": ["25:52"], "note": "Street address of Claridge House"},
+ {"name": "Observer's Post", "type": "concept", "aka": ["observer post"], "times": ["03:35", "20:56"], "note": "Mistrigial's omniscient observing position in the play; Barrel-Bain offers Sherwin the option to remain in it"},
+ {"name": "Romeo and Juliet", "type": "work", "aka": ["Romeo", "Juliet"], "times": ["15:06", "15:57"], "note": "Cited by Barrel-Bain as a pretty fiction supporting a false belief system"},
+ {"name": "William Shakespeare", "type": "real-person", "aka": ["Shakespeare", "Sir William"], "times": ["15:16", "15:57", "16:41"], "note": "Barrel-Bain argues his lesson points away from the deeper truth"}
+]

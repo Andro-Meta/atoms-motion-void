@@ -1,0 +1,24 @@
+[
+ {
+  "line": 14,
+  "time": "03:06",
+  "text": "In the far corner of his office, he keeps a large, [unclear] flower, hibiscus.",
+  "prev": "You can't go in one without seeing its managers laying about on the phones or staring at their terminals.",
+  "next": "And here and there, on the random table, stand other ornamental plants, all shiny plastic forgeries.",
+  "candidates": [
+   "ever-in"
+  ],
+  "heard": "In the far corner of his office, he keeps a large, ever-in-flower hibiscus, and here and there, on the random table, stand other ornamental plants, all shiny plastic. forgeries. Even the plants and trees spread in the white stone courtyard just outside."
+ },
+ {
+  "line": 151,
+  "time": "45:30",
+  "text": "There was an encircling row of plush violet [unclear] chairs running the entire cabin and a kind of old-fashioned dim yellow lighting. I took a seat near the front and gazed out the high windows at the silver tracks rising toward the trestle.",
+  "prev": "We surely didn't expect you, Harry Balfour said as he followed me up the stairs and I stepped into the warmth of the observation car.",
+  "next": "You'll find everything you need right there, Harry Balfour gestured to a garment bag hanging from a ceiling hook. Without another word he disappeared into the next car.",
+  "candidates": [
+   "theater"
+  ],
+  "heard": "There was an encircling row of plush violet theater chairs running the entire cabin and a kind of old-fashioned, dim, yellow lighting. I took a seat near the front and gazed out the high window. at the silver tracks rising toward the trestle. You'll find everything you need right there, Harry Balfour gestured to a garment bag hanging from a ceiling hook. Without another word, he disappeared into the next car. I drew the garment bag zippered"
+ }
+]

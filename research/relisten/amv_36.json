@@ -1,0 +1,25 @@
+[
+ {
+  "kind": "unclear",
+  "start": 309,
+  "end": 323,
+  "line": 26,
+  "old": "During one of my investigative tours of the depot, I kept my eyes peeled for dustbins or trash [unclear].",
+  "prev": "It is a very doubtful locale, is what I'm thinking. There are no other passengers waiting, and no signs of such creatures.",
+  "next": "Perhaps I would find the confirming jetsam of the traveller, newspapers and coffee cups and food wrappers, but nothing was found.",
+  "heard": [
+   {
+    "start": 309.0,
+    "end": 318.9,
+    "text": "of the depot, I kept my eyes peeled for dustbins or trash",
+    "no_speech": 0.0
+   },
+   {
+    "start": 318.9,
+    "end": 323.0,
+    "text": "perils. Perhaps I would find the confirmed",
+    "no_speech": 0.0
+   }
+  ]
+ }
+]

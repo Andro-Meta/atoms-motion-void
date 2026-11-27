@@ -1,0 +1,86 @@
+[
+ {
+  "line": 18,
+  "time": "01:19",
+  "next_time": "01:55",
+  "text": "You're listening to Atoms, Motion & the Void.",
+  "next": "This is about three months over there's no final training process.",
+  "vocal_share": 0.32,
+  "between": null,
+  "heard": "You're listening to Atoms, Motion & the Void. For example, my wife and I have been shopping for cars lately, and we discovered one going around and out of the car. We've been looking for a car to drive around, and we've been looking for a car to drive around.",
+  "segments": [
+   [
+    "01:16",
+    "You're listening to Atoms, Motion & the Void."
+   ],
+   [
+    "01:46",
+    "For example, my wife and I have been shopping for cars lately, and we discovered one going around and out of the car."
+   ],
+   [
+    "01:54",
+    "We've been looking for a car to drive around, and we've been looking for a car to drive around."
+   ]
+  ]
+ },
+ {
+  "line": 19,
+  "time": "01:55",
+  "next_time": "02:17",
+  "text": "This is about three months over there's no final training process.",
+  "next": "We've got time to figure things out.",
+  "vocal_share": 0.61,
+  "between": null,
+  "heard": "Atoms, Motion & the Void. asking if I might give some advice so God",
+  "segments": [
+   [
+    "01:52",
+    "Atoms, Motion & the Void."
+   ],
+   [
+    "02:22",
+    "asking if I might give some advice"
+   ],
+   [
+    "02:24",
+    "so God"
+   ]
+  ]
+ },
+ {
+  "line": 45,
+  "time": "04:38",
+  "next_time": "05:03",
+  "text": "Let me plan a great day for you.",
+  "next": "You might start with you and how you're doing, your energy level, your mood, but really",
+  "vocal_share": 0.58,
+  "between": "you. Let me plan a great day for",
+  "heard": "Let me plan a great day for you. you. Let me plan a great day for you. We might start with you, how you're doing, your energy level, your mood, but really it doesn't matter. You don't want to...",
+  "segments": [
+   [
+    "04:35",
+    "Let me plan a great day for you."
+   ],
+   [
+    "05:00",
+    "you."
+   ],
+   [
+    "05:00",
+    "Let me plan a great day for you."
+   ],
+   [
+    "05:02",
+    "We might start with you, how you're doing, your energy level, your mood, but really it"
+   ],
+   [
+    "05:09",
+    "doesn't matter."
+   ],
+   [
+    "05:10",
+    "You don't want to..."
+   ]
+  ]
+ }
+]

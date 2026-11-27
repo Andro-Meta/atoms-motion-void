@@ -1,0 +1,82 @@
+[
+ {
+  "narration_end": 0.0,
+  "narration_resume": null,
+  "music_start": 0.0,
+  "music_end": 109,
+  "sung": true,
+  "lyrics_start": 1.75,
+  "lyrics_end": 104.75,
+  "label": "Pete Seeger, \"Little Boxes\"",
+  "script_times": [
+   null,
+   110
+  ],
+  "music_db": -27.8,
+  "skip": [
+   1.0,
+   107.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 124.48,
+  "narration_resume": null,
+  "music_start": 124.48,
+  "music_end": 170,
+  "sung": false,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "label": null,
+  "script_times": [
+   110,
+   171
+  ],
+  "music_db": -23.8,
+  "skip": [
+   125.48,
+   168.5
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 724.1,
+  "narration_resume": 863.1,
+  "music_start": 724.1,
+  "music_end": 863.1,
+  "sung": true,
+  "lyrics_start": 724.25,
+  "lyrics_end": 860.0,
+  "label": null,
+  "script_times": [
+   722,
+   870
+  ],
+  "music_db": -22.0,
+  "skip": [
+   725.1,
+   861.6
+  ],
+  "skip_check": []
+ },
+ {
+  "narration_end": 1341.88,
+  "narration_resume": 1521.26,
+  "music_start": 1341.88,
+  "music_end": 1519.75,
+  "sung": true,
+  "lyrics_start": 1347.25,
+  "lyrics_end": 1502.75,
+  "label": null,
+  "script_times": [
+   1338,
+   1521
+  ],
+  "music_db": -19.8,
+  "skip": [
+   1342.88,
+   1518.25
+  ],
+  "skip_check": []
+ }
+]

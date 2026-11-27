@@ -1,0 +1,21 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin"], "times": ["16:01", "27:13"], "note": "Narrator; mistaken for a race car robber, he flees the Lemon police to the Bradleton fair to find the real thief"},
+ {"name": "Tall Leonard", "type": "character", "aka": ["Leonard"], "times": ["05:27", "24:47", "34:49", "35:47", "37:02"], "note": "Owner of the stolen car; fetched his police-chief brother; hired Neve to race the car to qualify for the Cup Series"},
+ {"name": "the Lemon Police Chief", "type": "character", "aka": ["the police chief", "Leonard's police chief brother"], "times": ["05:27", "06:29", "13:40", "34:49", "36:30"], "note": "Tall Leonard's brother who chases Sherwin down the interstate to the fairgrounds"},
+ {"name": "Lemon", "type": "place", "aka": [], "times": ["05:27"], "note": "Local town whose police chief pursues Sherwin"},
+ {"name": "Short Tuttle", "type": "character", "aka": ["Tuttle"], "times": ["05:27", "13:40", "35:01", "35:36", "37:38"], "note": "Co-owner of the stolen car who keeps falling over in his goose-like saddle shoes"},
+ {"name": "the barber shop", "type": "place", "aka": ["the local barber shop"], "times": ["05:05"], "note": "Where Sherwin's wish for a race car robber's haircut led to the conclusion he must be one"},
+ {"name": "the Ford Galaxy", "type": "thing", "aka": ["1961 Ford Galaxy Starliner", "the Galaxy"], "times": ["05:42", "06:29", "24:55", "27:13", "37:50"], "note": "Sherwin's black car, 'something of a rocket', which he drives at over 115 mph on the track"},
+ {"name": "Bradleton Town Fair", "type": "place", "aka": ["Bradleton", "the fairgrounds"], "times": ["05:42", "06:49", "09:42"], "note": "Fair with a big tent, petting zoo, rides and a cinder racetrack where a stock car rally is held the next day"},
+ {"name": "Neve", "type": "character", "aka": ["Blondie", "the blonde photographer"], "times": ["15:08", "16:15", "22:00", "30:42", "38:15"], "note": "Platinum-blonde race photographer likely in her seventies who drives the number 99 shark car; races Sherwin, crashes into the pond, then drives off with him"},
+ {"name": "the number 99 car", "type": "thing", "aka": ["the shark car", "99 car"], "times": ["14:34", "22:09", "25:22", "27:13", "34:22"], "note": "Blue and yellow racer painted like a shark with camera mounts; the 'stolen' car, actually taken by Neve to fit cameras; ends in the pond"},
+ {"name": "racing car juice", "type": "thing", "aka": ["raisin juice"], "times": ["17:28", "17:41", "22:51", "25:41"], "note": "Neve's raisin-sweet pulpy non-alcoholic drink from her flask"},
+ {"name": "Commissioner McNair", "type": "character", "aka": ["McNair", "the Commissioner"], "times": ["15:44", "21:20", "21:27"], "note": "Stock car rally commissioner Sherwin is mistaken for; not yet arrived"},
+ {"name": "the main judge", "type": "character", "aka": ["the lead judge"], "times": ["21:02", "21:54", "22:00"], "note": "Lead green-jacketed judge who starts the practice laps with a checkered flag"},
+ {"name": "the green jacket judges", "type": "organisation", "aka": ["the judges"], "times": ["12:05", "12:45", "14:58", "35:01"], "note": "Five or six stock-car judges in green jackets, white pants and styrofoam derby hats"},
+ {"name": "the Cup Series", "type": "event", "aka": [], "times": ["37:08"], "note": "What Leonard's car was meant to qualify for"},
+ {"name": "the Mona Lisa smile", "type": "concept", "aka": [], "times": ["03:26", "07:16"], "note": "Sherwin's old face of rock-like passivity, now a symbol of devilish innocent pleasure"},
+ {"name": "the mangy dog", "type": "concept", "aka": [], "times": ["03:54", "04:28", "05:05"], "note": "Sherwin's self-image as a wild animal entertaining itself in the playroom of the universe, versus a trophy on the shelf"},
+ {"name": "the pond", "type": "place", "aka": [], "times": ["33:49", "34:22"], "note": "Swampy green pond at the bottom of the hill below the track where the shark car lands"},
+ {"name": "the King's Golden Boot", "type": "concept", "aka": [], "times": ["28:10"], "note": "Sherwin's phrase for flooring the accelerator"}
+]

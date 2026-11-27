@@ -1,0 +1,17 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["I"], "times": ["01:43", "03:07", "06:14", "15:37", "20:03"], "note": "Soot-faced and on crutches in the underground laboratory, he lets Sarah Bellwether believe he is Ronald Vinegar, her father, and comes to feel he is"},
+ {"name": "Sarah Bellwether", "type": "character", "aka": ["the old woman", "Sarah"], "times": ["01:22", "01:36", "06:53", "13:02", "17:05"], "note": "Ancient-looking woman with a candle who takes Sherwin for Ronald Vinegar, calls him 'my dear, dear father', and leads him to Moonfellow 3"},
+ {"name": "Ronald Vinegar", "type": "character", "aka": ["Ronald", "father"], "times": ["01:41", "06:14", "08:06", "18:43"], "note": "Sherwin claims to be him; Sarah believed he would return 'circling the drain of infinity' by rocket"},
+ {"name": "Sarah's mother", "type": "character", "aka": ["mother"], "times": ["19:01"], "note": "Sarah says she will not ask 'of mother' yet"},
+ {"name": "Geronimo Teddy", "type": "thing", "aka": ["friendly Geronimo Teddy"], "times": ["03:43"], "note": "Charred teddy bear peeking from Sherwin's pocket after the fire"},
+ {"name": "the subterranean laboratory", "type": "place", "aka": ["the cavern", "the underworld"], "times": ["03:18", "15:51", "17:40"], "note": "Underground space beneath the mill where Sarah finds Sherwin"},
+ {"name": "the Cottis", "type": "place", "aka": [], "times": ["15:44"], "note": "Named in 'the starless mystery of the Cottis' at the moment Sherwin becomes, in every ghostly way, her father"},
+ {"name": "Moonfellow 3", "type": "thing", "aka": ["the round wooden room"], "times": ["17:45", "18:22", "20:29", "20:41"], "note": "Circular wooden room with port windows, a calligraph, blinking lights and potted plants; its plaque reads Moonfellow 3 and an engine starts below"},
+ {"name": "the calligraph", "type": "thing", "aka": [], "times": ["18:08"], "note": "Another calligraph sits on the writing desk in Moonfellow 3"},
+ {"name": "Ronald Vinegar's chair", "type": "thing", "aka": [], "times": ["18:43"], "note": "The chair in Moonfellow 3 is exactly like Ronald's chair in the mill above"},
+ {"name": "the mill", "type": "place", "aka": [], "times": ["18:43"], "note": "Lies somewhere above the underground room"},
+ {"name": "the dispatch", "type": "work", "aka": ["The Bellwether Dispatch"], "times": ["07:46"], "note": "Sarah was casting for 'your latest dispatch' when she came to believe her father would return"},
+ {"name": "I'll see it when I believe it", "type": "concept", "aka": [], "times": ["06:53", "07:58"], "note": "Sarah's creed: she believes first and sees later"},
+ {"name": "the fire", "type": "event", "aka": ["set fire to bears"], "times": ["03:07", "03:28"], "note": "Sherwin is still smoky from a fire; he lists setting fire to bears among his recent foul deeds"},
+ {"name": "Amory Snow", "type": "character", "aka": [], "times": ["21:07", "21:46"], "note": "Named in the treasure-hunt outro (bag of doubloons 'from the days of Amory Snow')"}
+]

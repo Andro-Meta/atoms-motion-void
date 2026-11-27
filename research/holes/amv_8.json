@@ -1,0 +1,158 @@
+[
+ {
+  "line": 40,
+  "time": "03:35",
+  "next_time": "04:05",
+  "text": "You're listening to Atoms, Motion & the Void.",
+  "next": "Upon my release from the hospital, as a kind of test,",
+  "vocal_share": 0.88,
+  "between": "Void.",
+  "heard": "You're listening to Atoms, Motion & the Void. Upon my release from the hospital, as a kind of test, I got into a bathing costume and went out to the rocky promontory.",
+  "segments": [
+   [
+    "03:43",
+    "You're listening to Atoms, Motion & the Void."
+   ],
+   [
+    "04:04",
+    "Upon my release from the hospital, as a kind of test, I got into a bathing costume and went out to the rocky promontory."
+   ]
+  ]
+ },
+ {
+  "line": 125,
+  "time": "14:11",
+  "next_time": "14:40",
+  "text": "Winchester gazed at the ceiling.",
+  "next": "He said,",
+  "vocal_share": 0.52,
+  "between": "it's a little high in here",
+  "heard": "Grind, grind, it's a grind, grind, it's a grind, grind. Get onto the bus, that's gonna take you back to Beelzebub. Get onto the bus, that's gonna make you stop going rub-a-dub. Get onto the bus, that's gonna take you back to Beelzebub. winchester gazed at the ceiling it's a little high in here he said but i s'pose we'll manage sometimes i go higher than expected he",
+  "segments": [
+   [
+    "14:08",
+    "Grind, grind, it's a grind, grind, it's a grind, grind."
+   ],
+   [
+    "14:11",
+    "Get onto the bus, that's gonna take you back to Beelzebub."
+   ],
+   [
+    "14:19",
+    "Get onto the bus, that's gonna make you stop going rub-a-dub."
+   ],
+   [
+    "14:27",
+    "Get onto the bus, that's gonna take you back to Beelzebub."
+   ],
+   [
+    "14:38",
+    "winchester gazed at the ceiling it's a little high in here he said but i s'pose we'll manage sometimes i go higher than expected he"
+   ]
+  ]
+ },
+ {
+  "line": 168,
+  "time": "18:09",
+  "next_time": "19:54",
+  "text": "up the stove.\"",
+  "next": "Ten minutes later, in a weight-lifter's sweat, I entered the forest. The skirmish of horse",
+  "vocal_share": 0.41,
+  "between": null,
+  "heard": "up the stove. Thank you. Thank you. Thank you.",
+  "segments": [
+   [
+    "18:06",
+    "up the stove."
+   ],
+   [
+    "18:47",
+    "Thank you."
+   ],
+   [
+    "19:10",
+    "Thank you."
+   ],
+   [
+    "19:46",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 169,
+  "time": "19:54",
+  "next_time": "20:21",
+  "text": "Ten minutes later, in a weight-lifter's sweat, I entered the forest. The skirmish of horse",
+  "next": "was not hard to follow, but walking under the hundred or so pounds of Winchester's hat",
+  "vocal_share": 0.9,
+  "between": "tracks and dogs",
+  "heard": "Ten minutes later, in a weightlifter's sweat, I entered the forest. the skirmish of horse tracks and dogs was not hard to follow but walking under the hundred or so pounds of winchester's hat and coat was deeply oppressive",
+  "segments": [
+   [
+    "20:13",
+    "Ten minutes later, in a weightlifter's sweat, I entered the forest."
+   ],
+   [
+    "20:18",
+    "the skirmish of horse tracks and dogs was not hard to follow but walking under the hundred or so pounds of winchester's hat and coat was deeply oppressive"
+   ]
+  ]
+ },
+ {
+  "line": 206,
+  "time": "24:11",
+  "next_time": "25:26",
+  "text": "as these night horsemen.",
+  "next": "I do not know how long we roamed through the wilderness, all of us chasing after Winchester,",
+  "vocal_share": 0.4,
+  "between": "Thank you",
+  "heard": "I was shooting over the ground as rapidly as these night horsemen. Thank you I do not know how long we roam through",
+  "segments": [
+   [
+    "24:08",
+    "I was shooting over the ground as rapidly as these night horsemen."
+   ],
+   [
+    "25:06",
+    "Thank you"
+   ],
+   [
+    "25:31",
+    "I do not know how long we roam through"
+   ]
+  ]
+ },
+ {
+  "line": 250,
+  "time": "30:12",
+  "next_time": "32:12",
+  "text": "Everlasting joy.",
+  "next": "You've been listening to Atoms, Motion & the Void.",
+  "vocal_share": 0.16,
+  "between": "Oh, say, can you see, by the dawn's early light, what so proudly we hailed at the twilight's last gleaming? Thank you. Amen.",
+  "heard": "Everlasting chore. Oh, say, can you see, by the dawn's early light, what so proudly we hailed at the twilight's last gleaming? Thank you. Amen. You've been listening to Adam's Motion in the Void.",
+  "segments": [
+   [
+    "30:11",
+    "Everlasting chore."
+   ],
+   [
+    "30:39",
+    "Oh, say, can you see, by the dawn's early light, what so proudly we hailed at the twilight's last gleaming?"
+   ],
+   [
+    "31:21",
+    "Thank you."
+   ],
+   [
+    "31:46",
+    "Amen."
+   ],
+   [
+    "32:10",
+    "You've been listening to Adam's Motion in the Void."
+   ]
+  ]
+ }
+]

@@ -1,0 +1,1382 @@
+[
+ {
+  "name": "the two banks",
+  "type": "organisation",
+  "aka": [
+   "one local bank",
+   "the less-there one",
+   "the two banks"
+  ],
+  "eps": {
+   "amv_49": [
+    "29:24",
+    "29:36",
+    "30:25"
+   ]
+  },
+  "notes": [
+   "amv_49: Lemon's banks: one sells unauthorised copy boxes, the other campaigns against keeping cash with posters"
+  ],
+  "page": null
+ },
+ {
+  "name": "Abigail's church",
+  "type": "organisation",
+  "aka": [
+   "Abigail's church",
+   "the Church",
+   "the church",
+   "the church council",
+   "the congregation"
+  ],
+  "eps": {
+   "amv_5": [
+    "03:13",
+    "04:22",
+    "08:30"
+   ],
+   "amv_thebellwetherdispatch3": [
+    "25:10",
+    "25:54"
+   ]
+  },
+  "notes": [
+   "amv_5: First consecrated the immaculate conception, then barred Abigail and branded the family a coven of witches",
+   "amv_thebellwetherdispatch3: On the Dispatch route past the library rock wall"
+  ],
+  "page": null
+ },
+ {
+  "name": "Timber and Four",
+  "type": "concept",
+  "aka": [
+   "Timber and Four",
+   "Time to deliver the mail",
+   "calling out warnings"
+  ],
+  "eps": {
+   "amv_5": [
+    "05:41",
+    "07:44",
+    "13:17"
+   ]
+  },
+  "notes": [
+   "amv_5: The boy's chosen careers of calling out warnings, later replaced by delivering mail, carrying messages and 'completing the loop'"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Antioch pool",
+  "type": "thing",
+  "aka": [
+   "the Antioch pool",
+   "the inground pool"
+  ],
+  "eps": {
+   "amv_5": [
+    "05:20",
+    "06:01",
+    "09:54"
+   ]
+  },
+  "notes": [
+   "amv_5: Inground pool built almost against the house after six elms were felled; Sherwin lands in it from the second-floor window"
+  ],
+  "page": null
+ },
+ {
+  "name": "6:18 on a Tuesday in February",
+  "type": "concept",
+  "aka": [
+   "6:18",
+   "6:18 on a Tuesday in February"
+  ],
+  "eps": {
+   "amv_50": [
+    "07:07",
+    "08:47",
+    "09:02"
+   ]
+  },
+  "notes": [
+   "amv_50: Sherwin's joke that his whole life now takes place at the least associated time, day and month"
+  ],
+  "page": null
+ },
+ {
+  "name": "true green storm",
+  "type": "concept",
+  "aka": [
+   "true green storm",
+   "yesterday's doomsday storm"
+  ],
+  "eps": {
+   "amv_50": [
+    "05:26",
+    "05:39",
+    "11:44"
+   ]
+  },
+  "notes": [
+   "amv_50: Sherwin's term for swirlingly cinematic storms; during one he could not find his cabin light switch"
+  ],
+  "page": null
+ },
+ {
+  "name": "the cave",
+  "type": "place",
+  "aka": [
+   "my cave",
+   "the cave",
+   "the talus field"
+  ],
+  "eps": {
+   "amv_51": [
+    "11:42",
+    "13:23",
+    "13:43"
+   ],
+   "amv_52": [
+    "01:53",
+    "02:09",
+    "08:56"
+   ],
+   "amv_53": [
+    "08:32",
+    "09:09",
+    "16:15"
+   ],
+   "amv_54": [
+    "00:30",
+    "01:57"
+   ]
+  },
+  "notes": [
+   "amv_51: Cave in a talus field on Marked Mountain where the dream girl slept; Sherwin finds it and comes to live there",
+   "amv_52: Sherwin's cave in the rocky talus on Marked Mountain, where he has one ongoing dream each night",
+   "amv_53: Where Sherwin now lives, near a berry patch, a silver stream and a talus field; he says a dream told him to move there",
+   "amv_54: Sherwin's current home, which he leaves for Glister Hall"
+  ],
+  "page": null
+ },
+ {
+  "name": "Mrs. Lady's farm",
+  "type": "place",
+  "aka": [
+   "Mrs. Lady's farm"
+  ],
+  "eps": {
+   "amv_52": [
+    "10:51",
+    "14:31",
+    "21:06"
+   ]
+  },
+  "notes": [
+   "amv_52: Roadless jumble of a dozen camp-style huts surrounded by corn in the western meadows, once a motel lodging-court"
+  ],
+  "page": null
+ },
+ {
+  "name": "the fancy chicken hobbyists",
+  "type": "character",
+  "aka": [
+   "the fancy chicken hobbyists"
+  ],
+  "eps": {
+   "amv_52": [
+    "14:01",
+    "14:59",
+    "15:41"
+   ]
+  },
+  "notes": [
+   "amv_52: Glamorous foreign buyers who roam Lemon for weeks asking where Mrs. Lady lives"
+  ],
+  "page": null
+ },
+ {
+  "name": "the green necklight",
+  "type": "thing",
+  "aka": [
+   "necklight",
+   "the green necklight"
+  ],
+  "eps": {
+   "amv_52": [
+    "09:41",
+    "10:15",
+    "16:46"
+   ]
+  },
+  "notes": [
+   "amv_52: Tiny blinking green diode Sherwin glimpses at the sackcloth girl's neck"
+  ],
+  "page": null
+ },
+ {
+  "name": "the last city on earth",
+  "type": "place",
+  "aka": [
+   "the last city on earth",
+   "the sea wall",
+   "the wall"
+  ],
+  "eps": {
+   "amv_52": [
+    "19:43",
+    "20:07"
+   ],
+   "amv_53": [
+    "23:06",
+    "23:31",
+    "24:00"
+   ]
+  },
+  "notes": [
+   "amv_52: In the dream, lies behind an enormous encircling sea wall five miles off",
+   "amv_53: Vast lightly pink stone wall in the dream sea, an almost exact replica of the wall around Glister Hall"
+  ],
+  "page": null
+ },
+ {
+  "name": "the western meadows",
+  "type": "place",
+  "aka": [
+   "the western meadows"
+  ],
+  "eps": {
+   "amv_52": [
+    "10:57",
+    "14:31",
+    "17:41"
+   ]
+  },
+  "notes": [
+   "amv_52: Cornfields where Mrs. Lady's farm lies"
+  ],
+  "page": null
+ },
+ {
+  "name": "Mrs. Lady's chickens",
+  "type": "thing",
+  "aka": [
+   "Charlie Winrums",
+   "Franklin Henrys",
+   "Mrs. Lady's chickens"
+  ],
+  "eps": {
+   "amv_53": [
+    "02:53",
+    "07:34",
+    "16:44"
+   ],
+   "amv_54": [
+    "01:12"
+   ]
+  },
+  "notes": [
+   "amv_53: Light-loving chickens Sherwin hopes will subdue the sackcloth girl; he imagines 'dong dong Charlie Winrums' and 'pink legged Franklin Henrys'",
+   "amv_54: Sherwin expects to be free to use them after failing to meet Goodwin Sand"
+  ],
+  "page": null
+ },
+ {
+  "name": "the corn hut",
+  "type": "place",
+  "aka": [
+   "corn-house",
+   "the corn hut",
+   "wigwam"
+  ],
+  "eps": {
+   "amv_53": [
+    "03:12",
+    "08:22",
+    "08:54"
+   ]
+  },
+  "notes": [
+   "amv_53: Mrs. Lady's cornfield home, which unfastens every night"
+  ],
+  "page": null
+ },
+ {
+  "name": "the life of Riley",
+  "type": "concept",
+  "aka": [
+   "the life of Riley"
+  ],
+  "eps": {
+   "amv_53": [
+    "10:41",
+    "11:34",
+    "16:15"
+   ]
+  },
+  "notes": [
+   "amv_53: Mrs. Lady's taunt for Sherwin's easy cave life"
+  ],
+  "page": null
+ },
+ {
+  "name": "1957 Studebaker",
+  "type": "thing",
+  "aka": [
+   "1957 Studebaker",
+   "black and tawny roadster",
+   "the Studebaker"
+  ],
+  "eps": {
+   "amv_54": [
+    "27:26",
+    "28:02",
+    "36:53"
+   ]
+  },
+  "notes": [
+   "amv_54: Fortinbras's car, said to be driven along the top of the wall; it runs over Sherwin's hand and knee"
+  ],
+  "page": null
+ },
+ {
+  "name": "Butler's shack",
+  "type": "place",
+  "aka": [
+   "Butler's shack",
+   "ruined hut"
+  ],
+  "eps": {
+   "amv_54": [
+    "19:04",
+    "21:43",
+    "36:13"
+   ]
+  },
+  "notes": [
+   "amv_54: Crumbling shack on the Glister Hall grounds where a still, dead-like man is said to sit in a chair"
+  ],
+  "page": null
+ },
+ {
+  "name": "the elderly single ladies",
+  "type": "character",
+  "aka": [
+   "the elderly single ladies"
+  ],
+  "eps": {
+   "amv_54": [
+    "05:10",
+    "06:10",
+    "07:39"
+   ]
+  },
+  "notes": [
+   "amv_54: Half a dozen women near eighty who watch Pasha from an oak by the western wall"
+  ],
+  "page": null
+ },
+ {
+  "name": "the running of the wall",
+  "type": "event",
+  "aka": [
+   "the festival",
+   "the great viewing",
+   "the running of the wall"
+  ],
+  "eps": {
+   "amv_54": [
+    "02:11",
+    "29:17",
+    "38:31"
+   ]
+  },
+  "notes": [
+   "amv_54: When the sheets come down, the villagers picnic at the gap and race after the Studebaker along the wall"
+  ],
+  "page": null
+ },
+ {
+  "name": "Dudgeon's tree",
+  "type": "thing",
+  "aka": [
+   "Dudgeon's tree"
+  ],
+  "eps": {
+   "amv_55": [
+    "04:59",
+    "08:18",
+    "20:20"
+   ]
+  },
+  "notes": [
+   "amv_55: Tree in the old woods Sherwin believes bears Dudgeon's carved name, where he leaves coins and debris"
+  ],
+  "page": null
+ },
+ {
+  "name": "ancient orange",
+  "type": "concept",
+  "aka": [
+   "ancient orange"
+  ],
+  "eps": {
+   "amv_55": [
+    "09:29",
+    "10:08",
+    "22:27"
+   ]
+  },
+  "notes": [
+   "amv_55: Dudgeon's garbled phrase for where he lived, in fact a room above a hay barn at the edge of town"
+  ],
+  "page": null
+ },
+ {
+  "name": "the cemetery",
+  "type": "place",
+  "aka": [
+   "the cemetery",
+   "the old stone part of the cemetery"
+  ],
+  "eps": {
+   "amv_55": [
+    "13:02"
+   ],
+   "amv_thefingerprintsofthefallendown1montminny": [
+    "19:43",
+    "19:57",
+    "38:19"
+   ]
+  },
+  "notes": [
+   "amv_55: Dudgeon raked leaves alone there",
+   "amv_thefingerprintsofthefallendown1montminny: Where the narrator gives the eulogy, trying not to read Montminny's first name on the stone"
+  ],
+  "page": null
+ },
+ {
+  "name": "the eulogy",
+  "type": "work",
+  "aka": [
+   "the eulogy",
+   "the transcribed eulogy"
+  ],
+  "eps": {
+   "amv_55": [
+    "16:13",
+    "22:47",
+    "23:31"
+   ]
+  },
+  "notes": [
+   "amv_55: A do-gooder's entreaty to be kind to Dudgeon, passed around town; a scrap of it surfaces from Sherwin's pocket"
+  ],
+  "page": null
+ },
+ {
+  "name": "the tap-tap",
+  "type": "concept",
+  "aka": [
+   "the tap-tap"
+  ],
+  "eps": {
+   "amv_55": [
+    "00:49",
+    "02:14",
+    "20:45"
+   ]
+  },
+  "notes": [
+   "amv_55: Dudgeon's shoulder tap that spun people in circles; townsfolk still spin at its phantom"
+  ],
+  "page": null
+ },
+ {
+  "name": "the town meeting",
+  "type": "event",
+  "aka": [
+   "the town meeting"
+  ],
+  "eps": {
+   "amv_55": [
+    "18:03"
+   ],
+   "amv_thebellwetherdispatch1": [
+    "07:57",
+    "08:18"
+   ]
+  },
+  "notes": [
+   "amv_55: Every meeting had the unwritten agenda item 'What can be done about Dudgeon Lurie?'",
+   "amv_thebellwetherdispatch1: Meeting last year where Sherwin declined the role and was applauded for quoting Vinegar by accident"
+  ],
+  "page": null
+ },
+ {
+  "name": "the trestle",
+  "type": "place",
+  "aka": [
+   "the carriage bridge",
+   "the railroad tracks",
+   "the trestle"
+  ],
+  "eps": {
+   "amv_55": [
+    "08:02",
+    "20:02"
+   ],
+   "amv_thestarlightexpress": [
+    "129:02",
+    "136:57",
+    "138:12"
+   ]
+  },
+  "notes": [
+   "amv_55: Dudgeon painted his name on the rocks below it and removed it before vanishing",
+   "amv_thestarlightexpress: Railway trestle over the dry river; beyond the trees lies a near-identical world"
+  ],
+  "page": null
+ },
+ {
+  "name": "a yarn about yarn",
+  "type": "concept",
+  "aka": [
+   "a yarn about yarn",
+   "yarn"
+  ],
+  "eps": {
+   "amv_56": [
+    "06:27",
+    "08:16",
+    "09:18"
+   ]
+  },
+  "notes": [
+   "amv_56: Sherwin's derailment into the word yarn, offered as a lesson or as a way to plan a great day: burn hard for a curiosity"
+  ],
+  "page": null
+ },
+ {
+  "name": "noone8million7",
+  "type": "character",
+  "aka": [
+   "dear listener",
+   "noone8million7",
+   "whoeveritis"
+  ],
+  "eps": {
+   "amv_56": [
+    "03:16",
+    "03:47",
+    "04:08"
+   ]
+  },
+  "notes": [
+   "amv_56: Anonymous listener whose emails, then signed paper letters with no return address, demand 'plan a great day for me'; Sherwin senses them approaching"
+  ],
+  "page": null
+ },
+ {
+  "name": "the mitten of your day",
+  "type": "concept",
+  "aka": [
+   "You are the needle, what you do is the yarn",
+   "the mitten of your day"
+  ],
+  "eps": {
+   "amv_56": [
+    "05:17",
+    "05:33",
+    "05:35"
+   ]
+  },
+  "notes": [
+   "amv_56: Sherwin's metaphor: mood is not the yarn; you are the needle and what you do is the yarn (or thread)"
+  ],
+  "page": null
+ },
+ {
+  "name": "Keds",
+  "type": "thing",
+  "aka": [
+   "Keds",
+   "the Keds song"
+  ],
+  "eps": {
+   "amv_57": [
+    "00:50",
+    "01:07",
+    "10:39"
+   ]
+  },
+  "notes": [
+   "amv_57: Shoe brand from an old commercial heard at the open; Sherwin recommends sprinting in them and wears them himself"
+  ],
+  "page": null
+ },
+ {
+  "name": "Sherwin of Lemon's Cobble Cure",
+  "type": "thing",
+  "aka": [
+   "Cobble Cure fast-foot tablets",
+   "Sherwin of Lemon's Cobble Cure",
+   "foot pills"
+  ],
+  "eps": {
+   "amv_57": [
+    "12:44",
+    "13:06",
+    "14:29"
+   ]
+  },
+  "notes": [
+   "amv_57: Mock snake-oil tablets (actually candy) that grew out of Sherwin's advice to sprint down cobbled lanes to test whether one is getting sick"
+  ],
+  "page": null
+ },
+ {
+  "name": "Sherwin of Lemon's stovepipe mittens",
+  "type": "thing",
+  "aka": [
+   "Sherwin of Lemon's stovepipe mittens",
+   "mania-proof mittens",
+   "stovepipe mittens"
+  ],
+  "eps": {
+   "amv_57": [
+    "21:38",
+    "21:58",
+    "22:11"
+   ]
+  },
+  "notes": [
+   "amv_57: Enormous homemade mittens of rags, tape and pillow stuffing Sherwin wears when ill to stop his pyromania and self-stealing"
+  ],
+  "page": null
+ },
+ {
+  "name": "small sense of small",
+  "type": "concept",
+  "aka": [
+   "big sense of big",
+   "large sense of large",
+   "micronesia",
+   "small sense of small"
+  ],
+  "eps": {
+   "amv_57": [
+    "06:56",
+    "07:11",
+    "07:28"
+   ]
+  },
+  "notes": [
+   "amv_57: Sherwin's personal symptom of illness, a decrease in personhood that allows a reciprocating 'big sense of big'"
+  ],
+  "page": null
+ },
+ {
+  "name": "the blue mule",
+  "type": "concept",
+  "aka": [
+   "the blue mule",
+   "the blue mule of Nyquil"
+  ],
+  "eps": {
+   "amv_57": [
+    "04:22",
+    "05:23",
+    "06:18"
+   ]
+  },
+  "notes": [
+   "amv_57: The listener's phrase for being sick in bed and medicated, which Sherwin adopts"
+  ],
+  "page": null
+ },
+ {
+  "name": "the cobble test",
+  "type": "concept",
+  "aka": [
+   "diagnosing sprint",
+   "speedrunning",
+   "the cobble test"
+  ],
+  "eps": {
+   "amv_57": [
+    "08:23",
+    "09:28",
+    "10:39"
+   ]
+  },
+  "notes": [
+   "amv_57: Sherwin's youthful method of sprinting down cobbled lanes to fast-forward an incoming cold; at 79 he jumps three times instead"
+  ],
+  "page": null
+ },
+ {
+  "name": "the hypomanias",
+  "type": "concept",
+  "aka": [
+   "Abulomania",
+   "Agoramania",
+   "Anthomania",
+   "Ecdemomania",
+   "Kleptomania",
+   "Pyromania",
+   "the hypomanias"
+  ],
+  "eps": {
+   "amv_57": [
+    "19:13",
+    "19:30",
+    "20:30"
+   ]
+  },
+  "notes": [
+   "amv_57: Minor manias Sherwin guards against when sick, chiefly lighting small fires and pocketing and losing his own things"
+  ],
+  "page": null
+ },
+ {
+  "name": "All things fall back into the star",
+  "type": "concept",
+  "aka": [
+   "All things fall back into the star"
+  ],
+  "eps": {
+   "amv_58": [
+    "01:00",
+    "10:52",
+    "18:57"
+   ]
+  },
+  "notes": [
+   "amv_58: Recurring refrain of the episode"
+  ],
+  "page": null
+ },
+ {
+  "name": "Canterbury Stars Wheatley Grassley treasure hunter supreme",
+  "type": "thing",
+  "aka": [
+   "Canterbury Stars Wheatley Grassley treasure hunter supreme",
+   "Henry Ronald Jones's knife",
+   "the Wheatley Grassley",
+   "the whittling knife"
+  ],
+  "eps": {
+   "amv_58": [
+    "21:04",
+    "21:39",
+    "23:20"
+   ]
+  },
+  "notes": [
+   "amv_58: Hand-made carbon-tipped whittling knife in a black silk bag with pearl-tipped strap, guaranteed to last two lifetimes; Sherwin borrows it to whittle"
+  ],
+  "page": null
+ },
+ {
+  "name": "Seventeen Sherwin Lane",
+  "type": "place",
+  "aka": [
+   "Seventeen Sherwin Lane",
+   "Sherwin Lane",
+   "number seventeen"
+  ],
+  "eps": {
+   "amv_58": [
+    "14:30",
+    "15:39",
+    "30:51"
+   ]
+  },
+  "notes": [
+   "amv_58: Henry Ronald Jones's small attached apartment beside the barber shop; the street shares Sherwin's first name"
+  ],
+  "page": null
+ },
+ {
+  "name": "the block of wood",
+  "type": "thing",
+  "aka": [
+   "a brightly whitened tooth of wood",
+   "mysterious cherub",
+   "the block of wood",
+   "the whittled figurine"
+  ],
+  "eps": {
+   "amv_58": [
+    "02:59",
+    "03:28",
+    "13:28"
+   ]
+  },
+  "notes": [
+   "amv_58: Dusty block found on Sherwin's cabin floor, which he whittles into a small hollow abstract figure he wishes to keep"
+  ],
+  "page": null
+ },
+ {
+  "name": "the book of poems",
+  "type": "work",
+  "aka": [
+   "the book of poems"
+  ],
+  "eps": {
+   "amv_58": [
+    "15:24",
+    "18:39",
+    "37:44"
+   ]
+  },
+  "notes": [
+   "amv_58: Book Sherwin ordered; he imagines it misdelivered to Henry Ronald, who reads it"
+  ],
+  "page": null
+ },
+ {
+  "name": "the diamond ring",
+  "type": "thing",
+  "aka": [
+   "old ring",
+   "the diamond ring"
+  ],
+  "eps": {
+   "amv_58": [
+    "05:23",
+    "05:41",
+    "09:09"
+   ]
+  },
+  "notes": [
+   "amv_58: Probably a stranger's wedding ring, left on the windowsill when Sherwin moved in; he has never touched it"
+  ],
+  "page": null
+ },
+ {
+  "name": "the inside of things",
+  "type": "concept",
+  "aka": [
+   "dabber boxes",
+   "the inside of things",
+   "ties of beams",
+   "trifle chain"
+  ],
+  "eps": {
+   "amv_58": [
+    "03:55",
+    "04:28",
+    "28:49"
+   ]
+  },
+  "notes": [
+   "amv_58: Sherwin's invented names for the hidden underparts of furniture, the 'language of the turvid side of things'"
+  ],
+  "page": null
+ },
+ {
+  "name": "the metal car",
+  "type": "thing",
+  "aka": [
+   "rotting car",
+   "the metal car"
+  ],
+  "eps": {
+   "amv_58": [
+    "09:16",
+    "09:59",
+    "27:57"
+   ]
+  },
+  "notes": [
+   "amv_58: Shapeless toy car found in river mud; the same model as one Sherwin had as a boy"
+  ],
+  "page": null
+ },
+ {
+  "name": "the windowsill collection",
+  "type": "thing",
+  "aka": [
+   "ancient magic triumvirate",
+   "special window sill collection",
+   "the windowsill collection"
+  ],
+  "eps": {
+   "amv_58": [
+    "05:23",
+    "13:28",
+    "28:04"
+   ]
+  },
+  "notes": [
+   "amv_58: Ring, car and (Sherwin hopes) the whittled wood on the sill above his sink, telling 'the story of what did not happen'"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Soviet bombers",
+  "type": "thing",
+  "aka": [
+   "East German wind tunnel bombers",
+   "commie red pilots",
+   "the Soviet bombers"
+  ],
+  "eps": {
+   "amv_59": [
+    "17:37",
+    "17:59",
+    "18:21"
+   ]
+  },
+  "notes": [
+   "amv_59: Imagined one-way bombers whose crashed wrecks young Sherwin hunted in the woods for foreign currency"
+  ],
+  "page": null
+ },
+ {
+  "name": "the flippable signs",
+  "type": "thing",
+  "aka": [
+   "the flippable signs",
+   "the red waterproof jumpsuit"
+  ],
+  "eps": {
+   "amv_59": [
+    "02:40",
+    "02:53",
+    "29:09"
+   ]
+  },
+  "notes": [
+   "amv_59: Red/green boards showing whether the lake ice (minimum six inches) is safe, tested in a red waterproof jumpsuit"
+  ],
+  "page": null
+ },
+ {
+  "name": "the moon landing",
+  "type": "event",
+  "aka": [
+   "the moon landing"
+  ],
+  "eps": {
+   "amv_59": [
+    "06:51",
+    "14:59",
+    "24:30"
+   ]
+  },
+  "notes": [
+   "amv_59: In 1969 it began to change the shouting, violent civilisation of Sherwin's youth"
+  ],
+  "page": null
+ },
+ {
+  "name": "the shopkeeper",
+  "type": "character",
+  "aka": [
+   "the manager",
+   "the shopkeeper"
+  ],
+  "eps": {
+   "amv_59": [
+    "07:58",
+    "08:10",
+    "09:00"
+   ]
+  },
+  "notes": [
+   "amv_59: The general store's manager, who shouted and insulted every customer"
+  ],
+  "page": null
+ },
+ {
+  "name": "Nancy Drew",
+  "type": "work",
+  "aka": [
+   "Nancy Drew",
+   "Nancy Dru"
+  ],
+  "eps": {
+   "amv_6": [
+    "26:36",
+    "26:48",
+    "28:25"
+   ],
+   "amv_7": [
+    "00:00"
+   ]
+  },
+  "notes": [
+   "amv_6: Girl-detective series the Pennbenny notebooks imitate, spelling the surname D.R.U.; Sherwin checks the real books at the library",
+   "amv_7: Opening excerpt read from a Nancy Drew mystery about a haunted house"
+  ],
+  "page": null
+ },
+ {
+  "name": "Officer George Cloudy",
+  "type": "character",
+  "aka": [
+   "George Cloudy",
+   "Officer George Cloudy"
+  ],
+  "eps": {
+   "amv_6": [
+    "26:11",
+    "27:18",
+    "32:04"
+   ]
+  },
+  "notes": [
+   "amv_6: Brown-haired assistant officer in the Pennbenny stories"
+  ],
+  "page": null
+ },
+ {
+  "name": "Officer George Gowdy",
+  "type": "character",
+  "aka": [
+   "Officer George Gowdy"
+  ],
+  "eps": {
+   "amv_6": [
+    "26:07",
+    "27:18",
+    "32:04"
+   ]
+  },
+  "notes": [
+   "amv_6: One of the three officers in the Pennbenny stories"
+  ],
+  "page": null
+ },
+ {
+  "name": "the glass box",
+  "type": "thing",
+  "aka": [
+   "glass box of books",
+   "the glass box"
+  ],
+  "eps": {
+   "amv_6": [
+    "19:42",
+    "19:56",
+    "22:02"
+   ]
+  },
+  "notes": [
+   "amv_6: Glass container on the Pennbennies' window ledge holding their three hard-bound notebooks, pencils and sharpener"
+  ],
+  "page": null
+ },
+ {
+  "name": "122",
+  "type": "work",
+  "aka": [
+   "122",
+   "122: Falling 35,000 Feet from a Commercial Airliner to My Life"
+  ],
+  "eps": {
+   "amv_60": [
+    "01:18",
+    "02:05",
+    "03:14"
+   ]
+  },
+  "notes": [
+   "amv_60: Barnaby's only published book, almost entirely about his three-minute freefall; the only book his shop sells"
+  ],
+  "page": null
+ },
+ {
+  "name": "Barnaby James Book Store",
+  "type": "place",
+  "aka": [
+   "Barnaby James Book Store",
+   "the book store"
+  ],
+  "eps": {
+   "amv_60": [
+    "03:04",
+    "03:14",
+    "04:34"
+   ]
+  },
+  "notes": [
+   "amv_60: Glass-front shop on Main Street crammed with copies of 122, smelling of beaches and playing island sounds"
+  ],
+  "page": null
+ },
+ {
+  "name": "Barnaby's island",
+  "type": "place",
+  "aka": [
+   "Barnaby's island",
+   "the deserted island"
+  ],
+  "eps": {
+   "amv_60": [
+    "02:52",
+    "13:31",
+    "14:37"
+   ]
+  },
+  "notes": [
+   "amv_60: Deserted Pacific island where Barnaby sat under a coconut tree for a year before the Coast Guard carried him off"
+  ],
+  "page": null
+ },
+ {
+  "name": "Charles Ledyard",
+  "type": "character",
+  "aka": [
+   "Charles Ledyard",
+   "Ledyard"
+  ],
+  "eps": {
+   "amv_60": [
+    "08:57",
+    "09:17",
+    "09:47"
+   ]
+  },
+  "notes": [
+   "amv_60: Airline's main defence attorney, who argued Barnaby was attempting suicide"
+  ],
+  "page": null
+ },
+ {
+  "name": "Flight 19",
+  "type": "thing",
+  "aka": [
+   "Flight 19"
+  ],
+  "eps": {
+   "amv_60": [
+    "01:18",
+    "04:45",
+    "15:45"
+   ]
+  },
+  "notes": [
+   "amv_60: Commercial airliner whose rear cabin door Barnaby opened; he later installed that door at the back of his shop"
+  ],
+  "page": null
+ },
+ {
+  "name": "the airline",
+  "type": "organisation",
+  "aka": [
+   "the airline"
+  ],
+  "eps": {
+   "amv_60": [
+    "08:07",
+    "08:47",
+    "13:07"
+   ]
+  },
+  "notes": [
+   "amv_60: Sued by Barnaby's brother and sister for not marking the door; awarded him several million dollars"
+  ],
+  "page": null
+ },
+ {
+  "name": "Gerald Cutler's car",
+  "type": "thing",
+  "aka": [
+   "Gerald Cutler's car",
+   "our car"
+  ],
+  "eps": {
+   "amv_61": [
+    "11:15",
+    "15:53",
+    "17:01"
+   ]
+  },
+  "notes": [
+   "amv_61: Car missing its driver's side door, pushed across the land by Gerald and Sherwin"
+  ],
+  "page": null
+ },
+ {
+  "name": "Run, rest, run, rest, run",
+  "type": "concept",
+  "aka": [
+   "Run, rest, run, rest, run"
+  ],
+  "eps": {
+   "amv_61": [
+    "00:19",
+    "21:23",
+    "21:38"
+   ]
+  },
+  "notes": [
+   "amv_61: Refrain of the episode, the rhythm of the car-pushing journey"
+  ],
+  "page": null
+ },
+ {
+  "name": "Sherwin's shed",
+  "type": "place",
+  "aka": [
+   "Sherwin's shed",
+   "my writing room",
+   "the shed"
+  ],
+  "eps": {
+   "amv_61": [
+    "06:29",
+    "06:48",
+    "09:09"
+   ]
+  },
+  "notes": [
+   "amv_61: Ancient, falling-down wooden shed by Sherwin's mountainside cabin, the reason he moved there; he fixes it to be his writing room"
+  ],
+  "page": null
+ },
+ {
+  "name": "the Territot",
+  "type": "place",
+  "aka": [
+   "the Territot"
+  ],
+  "eps": {
+   "amv_61": [
+    "00:31",
+    "03:17",
+    "05:12"
+   ]
+  },
+  "notes": [
+   "amv_61: Lemon's local grocery store with old plank floors, where Sherwin wanders without knowing why he came"
+  ],
+  "page": null
+ },
+ {
+  "name": "the man with two watches",
+  "type": "character",
+  "aka": [
+   "the man with two watches",
+   "the older man in the horsehair suit"
+  ],
+  "eps": {
+   "amv_61": [
+    "02:43",
+    "02:58",
+    "03:59"
+   ]
+  },
+  "notes": [
+   "amv_61: Busy-looking man in a horsehair suit with a watch on each wrist who presses a can to his forehead saying 'Baked beans'"
+  ],
+  "page": null
+ },
+ {
+  "name": "the old blackbird",
+  "type": "character",
+  "aka": [
+   "my lost bird friend",
+   "the old blackbird"
+  ],
+  "eps": {
+   "amv_61": [
+    "10:22",
+    "12:20",
+    "20:41"
+   ]
+  },
+  "notes": [
+   "amv_61: Lost, purposeless blackbird Sherwin follows all morning to the edge of town"
+  ],
+  "page": null
+ },
+ {
+  "name": "Dr. Overton's trinkets",
+  "type": "thing",
+  "aka": [
+   "Dr. Overton's trinkets",
+   "father's watch",
+   "mother's wedding ring",
+   "two dollar bill",
+   "wallet"
+  ],
+  "eps": {
+   "amv_62": [
+    "08:11",
+    "08:26",
+    "08:36"
+   ]
+  },
+  "notes": [
+   "amv_62: Sheepskin wallet with family photos, a framed two-dollar bill, his mother's ring and his father's watch, to be buried with him"
+  ],
+  "page": null
+ },
+ {
+  "name": "The Aglet of Overton",
+  "type": "work",
+  "aka": [
+   "The Aglet of Overton",
+   "aglet",
+   "the aglet of Overton",
+   "the aglet of my life"
+  ],
+  "eps": {
+   "amv_62": [
+    "02:51",
+    "32:14",
+    "42:42"
+   ]
+  },
+  "notes": [
+   "amv_62: Sean's story, included in the series for the first time",
+   "amv_62: The tip of a shoelace; the narrator's word for the unnamed overlooked thing behind Overton's strangeness, and later of his life"
+  ],
+  "page": null
+ },
+ {
+  "name": "The Two-Bit",
+  "type": "place",
+  "aka": [
+   "The Two-Bit",
+   "the Two-Bit"
+  ],
+  "eps": {
+   "amv_62": [
+    "22:25",
+    "27:21",
+    "32:58"
+   ]
+  },
+  "notes": [
+   "amv_62: Ornate full-service two-pump station and store in Overton, once a train depot"
+  ],
+  "page": null
+ },
+ {
+  "name": "corpse on board",
+  "type": "thing",
+  "aka": [
+   "corpse on board",
+   "the corpse on board document"
+  ],
+  "eps": {
+   "amv_62": [
+    "13:59",
+    "14:06",
+    "14:29"
+   ]
+  },
+  "notes": [
+   "amv_62: Sheriff-stamped permit on the car window for conveying a body, with an 18-hour window"
+  ],
+  "page": null
+ }
+]

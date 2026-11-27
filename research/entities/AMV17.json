@@ -1,0 +1,16 @@
+[
+ {"name": "Sherwin Sleeves", "type": "character", "aka": ["Sherwin"], "times": ["02:05", "03:25", "03:34", "11:08", "16:01"], "note": "The narrator watches him nightly until he falls asleep, and comes to feel 'I am not Sherwin Sleeves'"},
+ {"name": "Tristam Barrel-Bain", "type": "character", "aka": ["Tristam"], "times": ["02:05", "16:39", "17:01", "17:15", "20:26"], "note": "A woman who lives with the narrator in silence, communicating only by notes, including riddle notes; wakes him with a warm hand on his cheek"},
+ {"name": "Artur Barrel-Bain", "type": "character", "aka": ["Artur"], "times": ["20:26"], "note": "Tristam's brother; the narrator sleeps seated at the writing desk after Artur's fashion"},
+ {"name": "Cassidy", "type": "character", "aka": ["the Stalwart, Cassidy"], "times": ["02:43", "02:56"], "note": "A Stalwart who lurks close by during the narrator's nightly vigil, an unseen referee"},
+ {"name": "Stalwarts", "type": "organisation", "aka": ["the Stalwart"], "times": ["02:43"], "note": "Cassidy is identified as a Stalwart"},
+ {"name": "Claridge House", "type": "place", "aka": ["70 Windsor"], "times": ["02:43", "16:01"], "note": "The narrator's new residence, at 70 Windsor"},
+ {"name": "Windsor", "type": "place", "aka": [], "times": ["02:43"], "note": "Street on which Claridge House stands (number 70)"},
+ {"name": "Gresham Park", "type": "place", "aka": ["the Gresham Park"], "times": ["16:09"], "note": "Park with a duck pond on the narrator's walk home, near the Pontiac Vindago Theatre; he smokes on its benches"},
+ {"name": "Pontiac Vindago Theatre", "type": "place", "aka": ["the theatre"], "times": ["02:33", "16:09"], "note": "The theatre Sherwin is followed home from"},
+ {"name": "the eleven prescribed cigarettes", "type": "concept", "aka": ["eleven cigarette limit"], "times": ["16:09", "16:39"], "note": "The narrator's daily cigarette allowance; he considers petitioning Tristam to expand it"},
+ {"name": "Something occurred and just went back", "type": "thing", "aka": ["riddle notes"], "times": ["17:51", "19:34"], "note": "The most provocative of Tristam's riddle notes; another reads 'What do you think of it?'"},
+ {"name": "the secret tree in the pond", "type": "place", "aka": ["the pond behind the elementary school", "the magic land", "the vast birch tree"], "times": ["06:32", "07:49", "11:08"], "note": "Childhood pond behind the narrator's school whose central birch he failed to see for years; the epiphany returns to him"},
+ {"name": "the protocols", "type": "concept", "aka": ["list of protocols", "my way of being"], "times": ["08:50", "10:13", "10:49"], "note": "The narrator's childhood list of rules for his future behaviour"},
+ {"name": "the universal automatica", "type": "concept", "aka": [], "times": ["05:52"], "note": "The narrator's term for feeling run by the universe rather than in charge of himself"}
+]

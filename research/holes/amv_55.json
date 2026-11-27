@@ -1,0 +1,114 @@
+[
+ {
+  "line": 47,
+  "time": "05:08",
+  "next_time": "05:51",
+  "text": "Perhaps I'll look for it and finding it, be done with him for a while.",
+  "next": "Before we left for parts unknown or died in the woods, for we really don't know,",
+  "vocal_share": 0.43,
+  "between": null,
+  "heard": "Perhaps I'll look for it, and finding it, be done with him for a while. Thank you.",
+  "segments": [
+   [
+    "05:05",
+    "Perhaps I'll look for it, and finding it, be done with him for a while."
+   ],
+   [
+    "05:49",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 48,
+  "time": "05:51",
+  "next_time": "06:13",
+  "text": "Before we left for parts unknown or died in the woods, for we really don't know,",
+  "next": "Dudgeon Lurie was, as they say, a fixture in town.",
+  "vocal_share": 0.79,
+  "between": null,
+  "heard": "To be continued... as they say, a fixture in town.",
+  "segments": [
+   [
+    "06:01",
+    "To be continued..."
+   ],
+   [
+    "06:18",
+    "as they say, a fixture in town."
+   ]
+  ]
+ },
+ {
+  "line": 160,
+  "time": "16:42",
+  "next_time": "18:03",
+  "text": "To not strike anyone down or some such although this entreaty was never delivered to me.",
+  "next": "What can be done about Dudgeon Lurie? Was an unwritten item on the agenda of every town",
+  "vocal_share": 0.49,
+  "between": null,
+  "heard": "To not strike anyone down or some such, although this entreaty was never delivered to me. Thank you. To be continued... Every town meeting, meetings",
+  "segments": [
+   [
+    "16:39",
+    "To not strike anyone down or some such, although this entreaty was never delivered to me."
+   ],
+   [
+    "17:20",
+    "Thank you."
+   ],
+   [
+    "17:59",
+    "To be continued..."
+   ],
+   [
+    "18:09",
+    "Every town meeting, meetings"
+   ]
+  ]
+ },
+ {
+  "line": 218,
+  "time": "24:32",
+  "next_time": "25:15",
+  "text": "especially not be struck. To not be so struck and struck and struck again.",
+  "next": "You've been listening to Atoms, Motion & the Void. For more information please visit",
+  "vocal_share": 0.35,
+  "between": "",
+  "heard": "especially not be struck, to not be so struck and struck and struck again. you've been listening to atoms motion and the void for more",
+  "segments": [
+   [
+    "24:29",
+    "especially not be struck, to not be so struck and struck and struck again."
+   ],
+   [
+    "25:14",
+    "you've been listening to atoms motion and the void"
+   ],
+   [
+    "25:20",
+    "for more"
+   ]
+  ]
+ },
+ {
+  "line": 220,
+  "time": "25:24",
+  "next_time": "25:44",
+  "text": "radioghost.com or atomsmotion.com. Thank you my friends.",
+  "next": "www.atomsmotion.com",
+  "vocal_share": 0.72,
+  "between": null,
+  "heard": "www.radioghost.com or www.atomsmotion.com. Thank you my friends. Thank you.",
+  "segments": [
+   [
+    "25:21",
+    "www.radioghost.com or www.atomsmotion.com. Thank you my friends."
+   ],
+   [
+    "25:51",
+    "Thank you."
+   ]
+  ]
+ }
+]

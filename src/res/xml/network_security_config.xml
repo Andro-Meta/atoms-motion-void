@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- atomsmotion.com serves the early shows and their art over plain http only; everything else stays https-only. -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">atomsmotion.com</domain>
+    </domain-config>
+</network-security-config>

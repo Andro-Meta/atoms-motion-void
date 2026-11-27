@@ -1,0 +1,66 @@
+[
+ {
+  "line": 3,
+  "time": "01:30",
+  "next_time": "01:58",
+  "text": "Violet sparkles in the afterstorm sky",
+  "next": "and the smell of wood smoke.",
+  "vocal_share": 0.61,
+  "between": "",
+  "heard": "Atoms, Motion & the Void. storm sky and the smell of wood smoke. It was bitterly cold and almost ten o'clock, and I was standing in the ice shadow.",
+  "segments": [
+   [
+    "01:53",
+    "Atoms, Motion & the Void."
+   ],
+   [
+    "01:56",
+    "storm sky and the smell"
+   ],
+   [
+    "01:58",
+    "of wood smoke. It was"
+   ],
+   [
+    "02:00",
+    "bitterly cold and almost ten"
+   ],
+   [
+    "02:02",
+    "o'clock, and I was standing"
+   ],
+   [
+    "02:04",
+    "in the ice shadow."
+   ]
+  ]
+ },
+ {
+  "line": 235,
+  "time": "23:42",
+  "next_time": "24:02",
+  "text": "I was shaken. Another half block further, the dark warehouse rectangle of the William Pines rooming house loomed.",
+  "next": "Sherwin seemed oblivious to his recent experience at the window, as though it were nothing remarkable. But somehow, observing him made room for a perspective of his person that I had never had.",
+  "vocal_share": 0.59,
+  "between": "",
+  "heard": "I was shaken. Another half block further, the dark warehouse rectangle of the William Pines rooming house loomed. Sherwin seemed oblivious to his recent experience at the window, as though it were nothing remarkable. But somehow...",
+  "segments": [
+   [
+    "23:54",
+    "I was shaken."
+   ],
+   [
+    "23:56",
+    "Another half block further, the dark warehouse rectangle of the William Pines rooming house loomed."
+   ],
+   [
+    "24:02",
+    "Sherwin seemed oblivious to his recent experience at the window, as though it were nothing remarkable."
+   ],
+   [
+    "24:07",
+    "But somehow..."
+   ]
+  ]
+ }
+]

@@ -1,0 +1,145 @@
+[
+ {
+  "narration_end": null,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -13.7,
+  "script_times": [
+   0,
+   30
+  ]
+ },
+ {
+  "narration_end": 44.52,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 45.28,
+  "sung": false,
+  "label": null,
+  "gap_db": -17.4,
+  "script_times": [
+   30,
+   45
+  ]
+ },
+ {
+  "narration_end": 121.04,
+  "lyrics_start": 103.2,
+  "lyrics_end": 121.04,
+  "narration_resume": 146.36,
+  "sung": true,
+  "label": null,
+  "gap_db": -18.0,
+  "script_times": [
+   101,
+   146
+  ]
+ },
+ {
+  "narration_end": 397.94,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -19.9,
+  "script_times": [
+   387,
+   398
+  ]
+ },
+ {
+  "narration_end": null,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": null,
+  "sung": false,
+  "label": null,
+  "gap_db": -17.9,
+  "script_times": [
+   398,
+   430
+  ]
+ },
+ {
+  "narration_end": 475.96,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 492.08,
+  "sung": false,
+  "label": null,
+  "gap_db": -22.6,
+  "script_times": [
+   468,
+   492
+  ]
+ },
+ {
+  "narration_end": 671.22,
+  "lyrics_start": 673.08,
+  "lyrics_end": 675.28,
+  "narration_resume": 696.48,
+  "sung": true,
+  "label": null,
+  "gap_db": -20.3,
+  "script_times": [
+   669,
+   695
+  ]
+ },
+ {
+  "narration_end": 700.3,
+  "lyrics_start": 704.0,
+  "lyrics_end": 708.0,
+  "narration_resume": null,
+  "sung": true,
+  "label": null,
+  "gap_db": -22.6,
+  "script_times": [
+   695,
+   708
+  ]
+ },
+ {
+  "narration_end": 727.06,
+  "lyrics_start": 727.72,
+  "lyrics_end": 733.66,
+  "narration_resume": 735.08,
+  "sung": true,
+  "label": "unclear",
+  "gap_db": -24.8,
+  "script_times": [
+   723,
+   733
+  ]
+ },
+ {
+  "narration_end": 741.26,
+  "lyrics_start": 741.0,
+  "lyrics_end": 745.0,
+  "narration_resume": null,
+  "sung": true,
+  "label": null,
+  "gap_db": -16.6,
+  "script_times": [
+   736,
+   749
+  ]
+ },
+ {
+  "narration_end": 755.36,
+  "lyrics_start": null,
+  "lyrics_end": null,
+  "narration_resume": 754.94,
+  "sung": false,
+  "label": null,
+  "gap_db": -22.0,
+  "script_times": [
+   753,
+   765
+  ]
+ }
+]

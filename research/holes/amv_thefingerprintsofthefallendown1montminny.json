@@ -1,0 +1,74 @@
+[
+ {
+  "line": 204,
+  "time": "18:14",
+  "next_time": "18:55",
+  "text": "when there no hat was.",
+  "next": "Someone from the outside world would wonder why we kept taking pictures of a man trying to keep his hat on,",
+  "vocal_share": 0.67,
+  "between": "",
+  "heard": "when there no hat was. Someone from the outside world.",
+  "segments": [
+   [
+    "18:11",
+    "when there no hat was."
+   ],
+   [
+    "19:01",
+    "Someone from the outside world."
+   ]
+  ]
+ },
+ {
+  "line": 265,
+  "time": "25:56",
+  "next_time": "26:35",
+  "text": "and recall such songs privately to yourself.",
+  "next": "The Life of a Man",
+  "vocal_share": 0.67,
+  "between": null,
+  "heard": "and recall such songs, privately, to yourself. Thank you.",
+  "segments": [
+   [
+    "25:53",
+    "and recall such songs, privately, to yourself."
+   ],
+   [
+    "26:33",
+    "Thank you."
+   ]
+  ]
+ },
+ {
+  "line": 528,
+  "time": "51:57",
+  "next_time": "53:31",
+  "text": "that we can together pretend to love him now with all our hearts and our hearts blown wide.",
+  "next": "You've been listening to The Fingerprints of the Fallen Down.",
+  "vocal_share": 0.22,
+  "between": "Thank you. Thank you.",
+  "heard": "that we can together pretend to love him now with all our hearts and our hearts blown wide. Thank you. Thank you. You've been listening to The Fingerprints of the Fallen Down. For more information, please visit RadioGhost.com.",
+  "segments": [
+   [
+    "51:54",
+    "that we can together pretend to love him now with all our hearts and our hearts blown wide."
+   ],
+   [
+    "52:38",
+    "Thank you."
+   ],
+   [
+    "53:05",
+    "Thank you."
+   ],
+   [
+    "53:30",
+    "You've been listening to The Fingerprints of the Fallen Down."
+   ],
+   [
+    "53:34",
+    "For more information, please visit RadioGhost.com."
+   ]
+  ]
+ }
+]
