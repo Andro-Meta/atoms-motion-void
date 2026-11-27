@@ -54,16 +54,20 @@ public final class MainActivity extends Activity {
         "The Stalwarts|Stalwarts|amv:40 amv:41 amv:42 amv:43 amv:44 amv:45|A six-part series, never before publicly released.",
         "The Fingerprints of the Fallen Down|Fingerprints|amv:48 amv:49 amv:thefingerprintsofthefallendown1montminny|A metaphysical murder mystery: Part One (AMV 48) and Part Two (AMV 49), then a 2020 story under the same name, #1 Montminny. No Part Three or #2 followed.  (radioghost.com/?p=2053, ?p=2495)",
         "Night Stories|Night Stories|amv:50 amv:51 amv:52 amv:53 amv:54|Sean calls AMV 50 and 51 “Night Stories”, to be heard at night before bed; the episodes count their chapters through to Chapter Five (AMV 54).  (radioghost.com/?p=2807, ?p=2817)",
-        "The Bellwether Dispatch|Bellwether|amv:thebellwetherdispatch1 amv:thebellwetherdispatch2 amv:thebellwetherdispatch3 amv:thebellwetherdispatch4 amv:thebellwetherdispatch5 amv:thebellwetherdispatch6 amv:thebellwetherdispatch7|",
-        "The Old Numbers|Old Numbers|amv:oldnumber7 amv:oldnumber8 amv:oldnumber9 amv:oldnumber10 amv:oldnumber12|Sherwin before AMV 1 (2007–08), outside the story. Only these five survive: Old Number 5 was never posted, and 1–4, 6 and 11 are gone from Sean's site.",
-        "One Fell Swoop|One Fell Swoop|amv:onefellswoopchapters1through4 amv:onefellswoopchapters58|An Alistair Smoke mystery.",
+        "The Bellwether Dispatch||amv:thebellwetherdispatch1 amv:thebellwetherdispatch2 amv:thebellwetherdispatch3 amv:thebellwetherdispatch4 amv:thebellwetherdispatch5 amv:thebellwetherdispatch6 amv:thebellwetherdispatch7|",
+        "The Old Numbers||amv:oldnumber7 amv:oldnumber8 amv:oldnumber9 amv:oldnumber10 amv:oldnumber12|Sherwin before AMV 1 (2007–08), outside the story. Only these five survive: Old Number 5 was never posted, and 1–4, 6 and 11 are gone from Sean's site.",
+        "One Fell Swoop||amv:onefellswoopchapters1through4 amv:onefellswoopchapters58|An Alistair Smoke mystery.",
     };
 
-    static final class Arc { String name, label, note; final List<Episode> parts = new ArrayList<>(); }
+    /** Arcs that are whole serials: each is its own fold in the Episodes/Specials list (with every part, specials included), so not repeated under Stories. */
+    static final java.util.Set<String> SERIALS = new java.util.HashSet<>(java.util.Arrays.asList(
+        "The First Account", "The Fingerprints of the Fallen Down", "Night Stories", "The Bellwether Dispatch", "The Old Numbers", "One Fell Swoop"));
+    static final class Arc { String name, label, note; boolean serial; final List<Episode> parts = new ArrayList<>(); }
     /** A section of the Episodes list, folded like an accordion; the open one is followed by its Win. */
     static final class Head { final String t; final List<Episode> eps; Head(String t, List<Episode> eps) { this.t = t; this.eps = eps; } }
     /** The open section's episodes: a short window of three (the one before, the one you're on, the one after) that scrolls through the rest. */
-    static final class Win { final List<Episode> eps; final Episode focus; View view; Win(List<Episode> eps, Episode focus) { this.eps = eps; this.focus = focus; } }
+    static final class Win { final String t; final List<Episode> eps; final Episode focus; View view; Win(String t, List<Episode> eps, Episode focus) { this.t = t; this.eps = eps; this.focus = focus; } }
+    String rowSec;   // the fold a row is drawn in: its serial's name is left off the row's label there
     final String[] openSec = new String[2];   // per tab: the open section; null = the one you're listening in, "" = all folded
     Episode focusEp;                          // set when a notification asks to show one show
     List<Arc> arcs = new ArrayList<>();
@@ -154,7 +158,7 @@ public final class MainActivity extends Activity {
             List<Episode> fresh = Episode.load(this);
             if (fresh.size() != all.size()) setList(fresh);
             for (Episode e : all) if (e.id.equals(id)) {   // open its section on it
-                tab = e.special ? 1 : 0;
+                tab = homeTab(e);
                 openSec[tab] = section(e);
                 focusEp = e;
                 rebuildRows();
@@ -185,7 +189,7 @@ public final class MainActivity extends Activity {
         for (String def : ARCS) {
             String[] f = def.split("\\|", -1);
             Arc a = new Arc();
-            a.name = f[0]; a.label = f[1]; a.note = f[3];
+            a.name = f[0]; a.label = f[1]; a.note = f[3]; a.serial = SERIALS.contains(a.name);
             for (String id : f[2].split(" ")) if (byId.containsKey(id)) a.parts.add(byId.get(id));
             if (a.parts.isEmpty()) continue;
             arcs.add(a);
@@ -206,7 +210,17 @@ public final class MainActivity extends Activity {
 
     /** The rows of the current tab, and the download counts shown above them. */
     void rebuildRows() {
-        List<Episode> src = tab == 0 ? episodes : tab == 1 ? specials : tab == STORIES ? new ArrayList<>() : all;
+        java.util.LinkedHashMap<String, List<Episode>> g = new java.util.LinkedHashMap<>();   // the folds, in order
+        if (tab == 0 || tab == 1) for (Episode e : tab == 0 ? episodes : specials) {
+            Arc a = serialOf(e);
+            if (a == null) g.computeIfAbsent(section(e), k -> new ArrayList<>()).add(e);
+            else if (homeTab(e) == tab && !g.containsKey(a.name)) g.put(a.name, new ArrayList<>(a.parts));   // the whole serial, in story order
+        }
+        List<Episode> one = g.remove("Stand-alone specials");   // the odds and ends go after the serials
+        if (one != null) g.put("Stand-alone specials", one);
+        List<Episode> src = new ArrayList<>();
+        for (List<Episode> l : g.values()) src.addAll(l);
+        if (tab == DOWNLOADED) src = all;
         shown = new ArrayList<>();
         shownDone = 0; shownBusy = 0;
         for (Episode e : src) {
@@ -216,17 +230,15 @@ public final class MainActivity extends Activity {
         }
         rows.clear();
         rows.add(TOOLS);
-        if (tab == 0 || tab == 1) {   // Sean's site groups the first 48 into two Accounts: one fold each
-            java.util.LinkedHashMap<String, List<Episode>> g = new java.util.LinkedHashMap<>();
-            for (Episode e : shown) g.computeIfAbsent(section(e), k -> new ArrayList<>()).add(e);
+        if (tab == 0 || tab == 1) {
             String open = openSec[tab];
             if (open == null) for (java.util.Map.Entry<String, List<Episode>> x : g.entrySet()) if (focusIn(x.getValue(), false) != null) open = x.getKey();
             for (java.util.Map.Entry<String, List<Episode>> x : g.entrySet()) {
                 rows.add(new Head(x.getKey(), x.getValue()));
-                if (x.getKey().equals(open)) rows.add(new Win(x.getValue(), focusIn(x.getValue(), true)));
+                if (x.getKey().equals(open)) rows.add(new Win(x.getKey(), x.getValue(), focusIn(x.getValue(), true)));
             }
         } else rows.addAll(shown);
-        if (tab == STORIES) rows.addAll(arcs);
+        if (tab == STORIES) for (Arc a : arcs) if (!a.serial) rows.add(a);   // (the serials have their own folds)
         if (tab == DOWNLOADED && shown.isEmpty()) rows.add("Nothing downloaded yet.\n\nTap  ↓  next to any show to keep it on this phone for listening without internet - on a plane, in the car, anywhere.");
         updateTabs();
         adapter.notifyDataSetChanged();
@@ -362,7 +374,9 @@ public final class MainActivity extends Activity {
 
     void bindWinRow(Win win, int i, LinearLayout row) {
         Episode e = win.eps.get(i);
+        rowSec = win.t;
         row(e, row);
+        rowSec = null;
         GradientDrawable hi = new GradientDrawable();   // the focus sits on a faint lift, so the eye lands on it
         hi.setColor(e == win.focus ? 0x12FFFFFF : 0);
         hi.setCornerRadius(dp(14));
@@ -371,9 +385,15 @@ public final class MainActivity extends Activity {
         row.setOnLongClickListener(v -> { v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS); sheet(e, shown); return true; });
     }
 
-    static String section(Episode e) {
-        if (e.special) return "oldnumbers".equals(e.group) ? "The Old Numbers — before AMV 1" : "Specials";
-        return e.n <= 3 ? "Before the First Account" : e.n <= 24 ? "The First Account" : e.n <= 48 ? "The Second Account" : "Later episodes"; }
+    /** The fold an episode sits in: its serial, else Sean's grouping (the Second Account is mostly stand-alone stories). */
+    String section(Episode e) {
+        Arc a = serialOf(e);
+        if (a != null) return a.name;
+        if (e.special) return "Stand-alone specials";
+        return e.n <= 3 ? "Before the First Account" : e.n <= 48 ? "The Second Account" : "Later episodes"; }
+    Arc serialOf(Episode e) { for (Arc a : arcs) if (a.serial && a.parts.contains(e)) return a; return null; }
+    /** Episodes or Specials: a serial lives where its first part does. */
+    int homeTab(Episode e) { Arc a = serialOf(e); return (a == null ? e : a.parts.get(0)).special ? 1 : 0; }
 
     void setTab(int t) {
         if (t == tab) return;
@@ -570,7 +590,8 @@ public final class MainActivity extends Activity {
         b.setOnClickListener(null);
         b.setEnabled(true);
         if (tab == STORIES) {
-            info.setText(arcs.size() + " stories told across several shows");
+            int n = 0; for (Arc a : arcs) if (!a.serial) n++;
+            info.setText(n + " stories and chapters told across several shows");
             b.setVisibility(View.GONE);
         } else if (tab == DOWNLOADED) {
             info.setText(shownDone + (shownDone == 1 ? " show" : " shows") + "  ·  " + Downloads.size(Downloads.used(this)) + " on this phone"
@@ -582,7 +603,7 @@ public final class MainActivity extends Activity {
             b.setOnClickListener(v -> ask("Delete all downloads?", "Frees " + Downloads.size(Downloads.used(this)) + ". You can download them again any time.", "Delete all",
                     () -> { for (Episode e : all) Downloads.delete(this, e); rebuildRows(); }));
         } else {
-            final List<Episode> src = tab == 0 ? episodes : specials;
+            final List<Episode> src = new ArrayList<>(shown);
             int left = src.size() - shownDone - shownBusy;
             info.setText(src.size() + " " + what + "  ·  " + (shownDone == 0 ? "none" : String.valueOf(shownDone)) + " downloaded");
             b.setVisibility(View.VISIBLE);
@@ -652,7 +673,12 @@ public final class MainActivity extends Activity {
         t.setTextColor(now ? ACCENT : heard ? DIM : FG);
         List<String> m = new ArrayList<>();
         if (e.dur > 0) m.add(Episode.clock(e.dur));
-        if (arcLabel.containsKey(e.id)) m.add(arcLabel.get(e.id));
+        if (arcLabel.containsKey(e.id)) {
+            String al = arcLabel.get(e.id);
+            Arc sa = rowSec == null ? null : serialOf(e);
+            if (sa != null && sa.name.equals(rowSec) && !sa.label.isEmpty()) al = al.replace(sa.label + " \u00b7 ", "Part ");
+            m.add(al);
+        }
         if (now) m.add(on ? "playing" : "paused");
         else if (at > 0) m.add(e.dur > 0 ? Episode.clock(Math.max(0, e.dur - at)) + " left" : "stopped at " + Episode.clock(at));
         else if (heard) m.add("played");

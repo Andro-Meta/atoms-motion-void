@@ -1,4 +1,5 @@
-**What's new in 1.6.1**
+**What's new in 1.6.2**
 
-- **The episode list folds up.** Each part of the story (Before the First Account, the First and Second Accounts, Later episodes, and the Specials) is now one card showing how many you've heard. Tap a card to open it; the one you're listening in opens by itself.
-- **An open part shows three at a time:** the episode before, the one you're on, and the one after. Scroll inside the card to see the rest of that part; keep scrolling past its end and the page carries on.
+- **The lists now fold by serial.** The Fingerprints of the Fallen Down (AMV 48, AMV 49 and the 2020 Montminny story) and Night Stories (AMV 50–54) each have their own card, so a serial is never split between two parts. On Specials, the Old Numbers, The Bellwether Dispatch and One Fell Swoop each get a card, with the one-off specials last.
+- Inside a serial's card, rows say "Part 2 of 3" instead of repeating the serial's name.
+- The Stories tab now holds only the chapters and threads inside or across the serials (Barrel-Bain, Mr. Grave, Westbrook, the Stalwarts, and so on). Press and hold any episode to play or download its whole serial.
