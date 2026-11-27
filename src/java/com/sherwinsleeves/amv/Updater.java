@@ -1,7 +1,6 @@
 package com.sherwinsleeves.amv;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -74,13 +73,11 @@ final class Updater {
                 if (rel != null && rel.code > mine && (manual || rel.code != p.getInt("skip", 0))) offer(a, rel);
                 else if (manual) {   // asked by hand: always answer, and say whether automatic checks are on
                     boolean on = auto(a);
-                    new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                        .setTitle(fail != null ? "Couldn't check" : "You're up to date")
-                        .setMessage((fail != null ? "GitHub couldn't be reached (" + fail + "). Try again when you're online."
-                            : "Version " + installedName(a) + " is the latest.") + "\n\nAutomatic checks are " + (on ? "on (once a day at most)." : "off."))
-                        .setPositiveButton("OK", null)
-                        .setNeutralButton(on ? "Turn off automatic checks" : "Turn on automatic checks", (d, w) -> prefs(a).edit().putBoolean("auto", !on).apply())
-                        .show();
+                    new Sheet(a, fail != null ? "Couldn't check" : "You're up to date", null)
+                        .say((fail != null ? "GitHub couldn't be reached (" + fail + "). Try again when you're online."
+                            : "Version " + installedName(a) + " is the latest.") + "\n\nAutomatic checks are " + (on ? "on, once a day at most." : "off."))
+                        .aside(on ? "Turn off automatic checks" : "Turn on automatic checks", () -> prefs(a).edit().putBoolean("auto", !on).apply())
+                        .button("OK", true, null).show();
                 }
             });
         }).start();
@@ -114,13 +111,11 @@ final class Updater {
     static void offer(Activity a, Release r) {
         String notes = r.notes.replaceAll("(?m)^#+\\s*", "").replaceAll("\\*\\*", "");
         if (notes.length() > 900) notes = notes.substring(0, 900) + "…";
-        new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle("Update available: " + r.name)
-            .setMessage((notes.isEmpty() ? "" : notes + "\n\n") + "You have version " + installedName(a) + "."
-                + (r.size > 0 ? " Download " + (r.size / 1024 / 1024) + " MB." : ""))
-            .setPositiveButton("Update", (d, w) -> start(a, r))
-            .setNegativeButton("Later", null)
-            .setNeutralButton("Skip this version", (d, w) -> prefs(a).edit().putInt("skip", r.code).apply())
+        new Sheet(a, "Version " + r.name + " is here", "You have version " + installedName(a) + "." + (r.size > 0 ? " The update is " + (r.size / 1024 / 1024) + " MB." : ""))
+            .say(notes)
+            .aside("Skip this version", () -> prefs(a).edit().putInt("skip", r.code).apply())
+            .button("Later", false, null)
+            .button("Update", true, () -> start(a, r))
             .show();
     }
 
@@ -138,15 +133,13 @@ final class Updater {
                 .setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
                 .setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS, file));
         } catch (Exception e) { Toast.makeText(a, "Couldn't start the download: " + e.getMessage(), Toast.LENGTH_LONG).show(); return; }
-        LinearLayout box = new LinearLayout(a);
-        box.setOrientation(LinearLayout.VERTICAL);
-        int pad = (int) (20 * a.getResources().getDisplayMetrics().density);
-        box.setPadding(pad, pad, pad, pad / 2);
-        TextView label = new TextView(a); label.setText("Downloading " + r.name + "…");
+        Sheet sh = new Sheet(a, "Downloading " + r.name + "\u2026", "You can hide this; the download carries on, and a notification says when it's done.");
         ProgressBar bar = new ProgressBar(a, null, android.R.attr.progressBarStyleHorizontal); bar.setMax(1000);
-        box.addView(label); box.addView(bar);
-        AlertDialog dlg = new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert).setView(box)
-            .setNegativeButton("Hide", null).show();   // the download carries on; its notification says when it's done
+        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(MainActivity.ACCENT));
+        bar.setProgressBackgroundTintList(android.content.res.ColorStateList.valueOf(MainActivity.LINE));
+        sh.body.addView(bar, new LinearLayout.LayoutParams(-1, sh.dp(24)));
+        sh.button("Hide", true, null);
+        android.app.Dialog dlg = sh.show();
         Runnable poll = new Runnable() { public void run() {
             if (!dlg.isShowing() || a.isFinishing()) return;
             try (android.database.Cursor c = dm.query(new android.app.DownloadManager.Query().setFilterById(id))) {
@@ -163,15 +156,14 @@ final class Updater {
         ui.post(poll);
     }
     static void ready(Activity a, Release r, String file) {
-        new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle(r.name + " downloaded")
-            .setMessage("Tap Install, then tap " + file + " in Downloads. Android will ask you to confirm the update."
-                + "\n\nThe first time, Android may ask you to allow installs from Files; your listening progress stays as it is.")
-            .setPositiveButton("Install", (d, w) -> {
+        new Sheet(a, "Version " + r.name + " is ready", null)
+            .say("Tap Install, then tap " + file + " in Downloads. Android will ask you to confirm the update."
+                + "\n\nThe first time, Android may ask you to allow installs from Files. Your listening progress stays as it is.")
+            .button("Later", false, null)
+            .button("Install", true, () -> {
                 try { a.startActivity(new Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
                 catch (Exception e) { Toast.makeText(a, "Open your Downloads and tap " + file, Toast.LENGTH_LONG).show(); }
-            })
-            .setNegativeButton("Later", null).show();
+            }).show();
     }
     static boolean onStatus(Activity a, Intent i) { return false; }
     static void resume(Activity a) { }

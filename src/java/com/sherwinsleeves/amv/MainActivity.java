@@ -1,7 +1,6 @@
 package com.sherwinsleeves.amv;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -1438,36 +1437,44 @@ public final class MainActivity extends Activity {
     }
 
     /** Sleep listening: what happens to the music, and whether every episode plays at the same volume. */
+    static final String[][] MUSIC_CHOICES = {   // in PlayerService's order: PLAY_ALL, SKIP_ALL, SKIP_SUNG, SKIP_OTHERS
+        {"Play all music", "Every song and interlude plays, turned down so it's never louder than Sherwin."},
+        {"Skip all music", "Jumps over every song and interlude, straight to the next words."},
+        {"Skip the singing", "Instrumental music plays; songs with singing are skipped."},
+        {"Keep Sherwin's own songs", "His songs and instrumental music play; other singers are skipped."},
+    };
     void soundMenu() {
         android.content.SharedPreferences p = prefs();
-        LinearLayout box = column();
-        box.setPadding(dp(22), dp(8), dp(22), 0);
-        TextView h = text(13, DIM);
-        h.setText("MUSIC");
-        box.addView(h);
-        android.widget.RadioGroup g = new android.widget.RadioGroup(this);
-        for (int i = 0; i < PlayerService.MUSIC_MODES.length; i++) {
-            android.widget.RadioButton r = new android.widget.RadioButton(this);
-            r.setId(100 + i); r.setText(PlayerService.MUSIC_MODES[i]); r.setTextColor(FG); r.setTextSize(16);
-            r.setPadding(dp(6), dp(10), 0, dp(10));
-            g.addView(r);
+        Sheet sh = new Sheet(this, "Sound", "Good for falling asleep: choose what happens when the music comes in.");
+        sh.label("MUSIC");
+        View[] cards = new View[MUSIC_CHOICES.length];
+        int now = p.getInt("music_mode", PlayerService.PLAY_ALL);
+        for (int i = 0; i < MUSIC_CHOICES.length; i++) {
+            final int k = i;
+            TextView[] parts = sh.card(MUSIC_CHOICES[i][0], MUSIC_CHOICES[i][1], i == now, v -> {
+                p.edit().putInt("music_mode", k).apply();
+                for (int j = 0; j < cards.length; j++) sh.mark(cards[j], j == k);
+            });
+            cards[i] = (View) parts[0].getParent().getParent();
         }
-        g.check(100 + p.getInt("music_mode", PlayerService.PLAY_ALL));
-        g.setOnCheckedChangeListener((gr, id) -> p.edit().putInt("music_mode", id - 100).apply());
-        box.addView(g);
         TextView note = text(13, DIM);
-        note.setText("Skips fade out just after the music starts and come back in just before Sherwin speaks again. Music that plays is turned down to his voice.");
-        note.setPadding(0, dp(4), 0, dp(14));
-        box.addView(note);
-        android.widget.CheckBox even = new android.widget.CheckBox(this);
-        even.setText("Even episode volume");
-        even.setTextColor(FG); even.setTextSize(16);
-        even.setChecked(p.getBoolean("even_volume", true));
-        even.setOnCheckedChangeListener((b, on) -> p.edit().putBoolean("even_volume", on).apply());
-        box.addView(even);
-        new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("Sound").setView(box).setPositiveButton("Done", (d, w) -> p.edit().putBoolean("sound_off", false).apply())   // a test's "as published" comparison never outlives the test
-                .setNeutralButton("Test it", (d, w) -> soundTest()).show();
+        note.setText("A skip fades out just after the music starts and fades back in just before Sherwin speaks again.");
+        note.setLineSpacing(0, 1.15f);
+        note.setPadding(dp(4), 0, dp(4), 0);
+        sh.body.addView(note);
+        sh.label("VOLUME");
+        boolean[] even = {p.getBoolean("even_volume", true)};
+        View[] ev = new View[1];
+        TextView[] ep = sh.card("Even episode volume", "Every episode plays at the same loudness, so you don't have to reach for the volume between shows.", even[0], v -> {
+            even[0] = !even[0];
+            p.edit().putBoolean("even_volume", even[0]).apply();
+            sh.mark(ev[0], even[0]);
+        });
+        ev[0] = (View) ep[0].getParent().getParent();
+        sh.aside("Test it", this::soundTest);
+        sh.button("Done", true, null);
+        sh.dlg.setOnDismissListener(d -> p.edit().putBoolean("sound_off", false).apply());   // a test's "as published" comparison never outlives the test
+        sh.show();
     }
 
     /** Test player: jump straight to the moments worth checking (assets/soundtest.json, from research/make_soundtest.py). */
@@ -1475,35 +1482,28 @@ public final class MainActivity extends Activity {
         org.json.JSONArray spots;
         try { spots = new org.json.JSONArray(new String(Episode.read(getAssets().open("soundtest.json")), "UTF-8")); } catch (Exception x) { return; }
         android.content.SharedPreferences p = prefs();
-        LinearLayout box = column();
-        box.setPadding(dp(22), dp(8), dp(22), dp(8));
-        android.widget.CheckBox off = new android.widget.CheckBox(this);
-        off.setText("Compare: play as published (sound changes off)");
-        off.setTextColor(FG); off.setTextSize(15);
-        off.setChecked(p.getBoolean("sound_off", false));
-        off.setOnCheckedChangeListener((b, on) -> p.edit().putBoolean("sound_off", on).apply());
-        box.addView(off);
-        android.app.AlertDialog[] dlg = new android.app.AlertDialog[1];
-        String[][] groups = {{"loud", "LOUDEST MOMENTS · plays with “Play all” (turned down)"}, {"skip", "SKIPS · plays with “Skip all music”, from 8 s before"}, {"who", "IS THIS SHERWIN SINGING? · tap, listen, answer"}};
+        Sheet sh = new Sheet(this, "Test the sound", "Tap a moment to jump straight to it.");
+        boolean[] off = {p.getBoolean("sound_off", false)};
+        View[] oc = new View[1];
+        TextView[] op = sh.card("Compare: play as published", "Turns the sound changes off, so you can hear the difference.", off[0], v -> {
+            off[0] = !off[0]; p.edit().putBoolean("sound_off", off[0]).apply(); sh.mark(oc[0], off[0]);
+        });
+        oc[0] = (View) op[0].getParent().getParent();
+        String[][] groups = {{"loud", "LOUDEST MOMENTS \u00b7 with \u201cPlay all music\u201d"}, {"skip", "SKIPS \u00b7 with \u201cSkip all music\u201d, from 8 s before"}, {"who", "IS THIS SHERWIN SINGING?"}};
         for (String[] g : groups) {
-            TextView h = text(13, ACCENT);
-            h.setText(g[1]); h.setPadding(0, dp(16), 0, dp(4));
-            box.addView(h);
+            boolean any = false;
+            for (int i = 0; i < spots.length(); i++) if (g[0].equals(spots.optJSONObject(i).optString("kind"))) any = true;
+            if (!any) continue;
+            sh.label(g[1]);
             for (int i = 0; i < spots.length(); i++) {
                 org.json.JSONObject o = spots.optJSONObject(i);
                 if (!g[0].equals(o.optString("kind"))) continue;
                 String ans = p.getString("who_" + o.optString("ep") + "_" + o.optInt("block"), null);
-                TextView t = text(15, FG);
-                t.setText(o.optString("title") + (ans != null ? "   ✓ " + ans : "") + "\n" + o.optString("note"));
-                t.setPadding(0, dp(8), 0, dp(8));
-                t.setOnClickListener(v -> { dlg[0].dismiss(); testSpot(o); });
-                box.addView(t);
+                sh.card(o.optString("title"), o.optString("note") + (ans != null ? "  \u00b7  you said: " + ans : ""), false, v -> { sh.dlg.dismiss(); testSpot(o); });
             }
         }
-        ScrollView sc = new ScrollView(this);
-        sc.addView(box);
-        dlg[0] = new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("Test the Sound settings").setView(sc).setPositiveButton("Close", null).show();
+        sh.button("Close", true, null);
+        sh.show();
     }
 
     void testSpot(org.json.JSONObject o) {
@@ -1519,14 +1519,11 @@ public final class MainActivity extends Activity {
         openPlayer();
         if ("who".equals(kind)) {
             String key = "who_" + o.optString("ep") + "_" + o.optInt("block");
-            android.content.DialogInterface.OnClickListener save = (d, w) -> {
-                String a = w == android.content.DialogInterface.BUTTON_POSITIVE ? "Sherwin" : w == android.content.DialogInterface.BUTTON_NEGATIVE ? "not Sherwin" : "not sure";
-                prefs().edit().putString(key, a).apply();
-                exportWho();
-            };
-            new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                    .setTitle("Is this Sherwin singing?").setMessage(o.optString("title") + "\nListen, then answer (the music keeps playing).")
-                    .setPositiveButton("Sherwin", save).setNegativeButton("Someone else", save).setNeutralButton("Not sure", save).show();
+            Runnable[] runs = new Runnable[3];
+            String[] said = {"not sure", "not Sherwin", "Sherwin"};
+            for (int i = 0; i < 3; i++) { final String a = said[i]; runs[i] = () -> { prefs().edit().putString(key, a).apply(); exportWho(); }; }
+            Sheet.tell(this, "Is this Sherwin singing?", o.optString("title") + "\n\nListen, then answer. The music keeps playing.",
+                    new String[]{"Not sure", "Someone else", "Sherwin"}, runs);
         }
     }
 
@@ -2165,8 +2162,7 @@ public final class MainActivity extends Activity {
     }
     void toast(String s) { Toast.makeText(this, s, Toast.LENGTH_SHORT).show(); }
     void ask(String title, String msg, String yes, Runnable r) {
-        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle(title).setMessage(msg).setPositiveButton(yes, (d, w) -> r.run()).setNegativeButton("Cancel", null).show();
+        Sheet.tell(this, title, msg, new String[]{"Cancel", yes}, new Runnable[]{null, r});
     }
     /** One line that shrinks (between min and max sp) instead of being cut off, for narrow screens and large text
      *  settings. Needs a fixed width and height from its layout. (setSingleLine would stop the shrinking.) */
