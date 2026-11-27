@@ -39,7 +39,7 @@ def clean(lines):
     return out
 
 
-def paragraphs(lines, max_words=90):
+def paragraphs(lines, max_words=90, quote_hold=1e9):
     paras, cur, start = [], [], 0
     song = lambda x: x.startswith("♪")
     for i, (t, s) in enumerate(lines):
@@ -55,7 +55,7 @@ def paragraphs(lines, max_words=90):
         gap = 0 if nxt is None else nxt - t - len(s.split()) / WPS   # silence after this line, roughly
         bare = s.rstrip("\"'”’")
         open_ = nxt is not None and (bare[-1:] in ",;:-" or lines[i + 1][1][:1].islower())   # sentence runs on ("…," she said)
-        open_ = open_ or " ".join(cur).count('"') % 2 == 1   # inside a quotation: keep the speech in one paragraph
+        open_ = open_ or " ".join(cur).count('"') % 2 == 1 and t - start < quote_hold   # inside a quotation: keep the speech in one paragraph
         end = bare[-1:] in ".!?—…" and not open_
         if nxt is None or gap > 20 or gap > 5 and not open_ or end and (words >= max_words or gap > 1.5 and words >= 35):
             paras.append((start, " ".join(cur)))   # a pause mid-sentence is Sherwin breathing, not a new paragraph
@@ -111,7 +111,8 @@ def main():
         if not f.endswith(".txt"): continue
         src = os.path.join(fixed, f) if os.path.exists(os.path.join(fixed, f)) else os.path.join(SRC, f)
         keep, names.RULES = names.RULES, (names.rules_for(f) if names.rules_for(f) is not None else names.RULES)
-        paras = turns(paragraphs(clean(parse(open(src, encoding="utf-8").read()))))
+        hold = 45 if names.rules_for(f) == [] else 1e9   # unproofread whisper (Unputdownable) leaves quotes open for minutes: don't hold a "speech" past 45 s
+        paras = turns(paragraphs(clean(parse(open(src, encoding="utf-8").read())), quote_hold=hold))
         names.RULES = keep
         with open(os.path.join(DST, name_for(f) + ".txt"), "w", encoding="utf-8", newline="\n") as o:
             for t, p in paras: o.write("%d\t%s\n" % (t, p))

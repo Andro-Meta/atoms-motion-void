@@ -103,7 +103,7 @@ A sci-fi thriller about the end of one world and the beginning of another, told 
 [07:26] Anyway, it was due the light stress of the unsolved mystery that I was forced to recognize
 [07:32] another mystery, only notice now, which is that I had no idea what Praxis does.
 [07:39] Isn't that amusing?"
-[07:41] "'Have you reported it to the Kolag Agency Network?' the Carr said.
+[07:41] "'Have you reported it to the Colauge Agency Network?' the car said.
 [07:46] "'I will, certainly,' Pines replied.
 [07:50] When the matter settles, I am presently considering causality and various contingent implications.
 [07:56] But my conclusion should be upon me shortly and I will send off an alert at that time.
@@ -119,7 +119,7 @@ A sci-fi thriller about the end of one world and the beginning of another, told 
 [08:47] The realization that I have persisted in absolute ignorance as far as an elemental component
 [08:53] of my position as President seems to have arisen from a stress response to this arduous
 [08:58] journey, as you called it."
-[09:01] "'It does seem promising, sir,' the Carr said.
+[09:01] "'It does seem promising, sir,' the car said.
 [09:05] "'I'm quite pleased,' Pine said, and created a warm smile on his face.
 [09:11] "'And I am pleased to have served in some small capacity, inadvertent as it may have
 [09:17] been," the car said, and dispatched a small puff of heated, pine-scented air and a pleasurable
@@ -128,7 +128,7 @@ A sci-fi thriller about the end of one world and the beginning of another, told 
 [09:33] Inadvertent.
 [09:34] Perhaps what is inadvertent, accidental and unknown, will prove a leading pathway into
 [09:39] the next century and lay the groundwork for the future colony.
-[09:44] I hope you'll include that reference in your formal alert to the Colog," the car said.
+[09:44] I hope you'll include that reference in your formal alert to the Colauge," the car said.
 [09:50] And, I hope you'll include it in yours," Pine said, and the car once again toned harmoniously.
 [09:58] Pine smiled and breathed deeply into the shifting fabric of his lungs, and it felt to him as
 [10:04] though the car was engaged in a similar pleasure.
@@ -170,7 +170,7 @@ A sci-fi thriller about the end of one world and the beginning of another, told 
 [12:43] It remained then a curiosity, a brain-teaser, so called, he might put it colloquially, in
 [12:49] a meeting on the topic, that getting out of a car or a pair of shoes could not be successfully
 [12:55] mirrored by a reversing performance of the getting in.
-[12:59] He wondered if body inversion had ever been considered a potential solution by the collag.
+[12:59] He wondered if body inversion had ever been considered a potential solution by the Colauge.
 [13:06] Jenkins, Pines said as the butler holed his master from the vehicle,
 [13:11] Do you know what praxis does, its purpose, and what it produces exactly?
 [13:17] Of course, sir, Jenkins said, and with such assurance, Pines knew the man did.
@@ -210,7 +210,7 @@ A sci-fi thriller about the end of one world and the beginning of another, told 
 [15:54] had lately been speaking in oblique and circuitous ways, using the wrong words here and there
 [16:00] as though attempting, in the smallest way possible, to decimate comprehension.
 [16:06] But he let it go.
-[16:08] The Kolag had deemed these sort of malapropisms as a kind of charming keepsake, something
+[16:08] The Colauge had deemed these sort of malapropisms as a kind of charming keepsake, something
 [16:14] to be collected, not corrected.
 [16:17] There would come a time, in the not-too-distant future, when one might reminisce fondly with
 [16:22] one's counterparts on the old days, regale the attendees at a dinner party, for example,
@@ -312,7 +312,7 @@ A sci-fi thriller about the end of one world and the beginning of another, told 
 [23:13] Please, Pines said, I wholeheartedly agree.
 [23:17] And a moment later, after helping Pines intricate himself back into the car and taking a seat
 [23:23] himself behind the wheel of the stadia and applying for permission to drive from the
-[23:28] Colarg Agency network and being granted that permission, and with a final request that
+[23:28] Colauge Agency network and being granted that permission, and with a final request that
 [23:34] the car enter a kind of hibernation, Jenkins drove them back down the lane toward the city
 [23:41] and the sea.
 [23:42] In the back seat, Pines smoked Marlboros and drank whiskey and uttered variations of,
@@ -353,7 +353,7 @@ A sci-fi thriller about the end of one world and the beginning of another, told 
 [26:32] The car sleeping, he asked.
 [26:35] Soundly, she said, and Mr. Spring.
 [26:39] No longer watching us.
-[26:40] His full attention is riveted on Mr. Pines making arrangements with Kay," she said.
+[26:40] His full attention is riveted on Mr. Pines making arrangements with K," she said.
 [26:45] Well, let's be as uninteresting as we can, then.
 [26:50] Get into the back seat and let's hope Mr. Pines doesn't make too much of my suggestion.
 [26:54] I thought we'd need a bit more time.
@@ -415,5 +415,5 @@ A sci-fi thriller about the end of one world and the beginning of another, told 
 [30:33] Her father had only confirmed that he had some special further knowledge, knew a secret
 [30:38] that, until they were safe, he could not share with her.
 [30:43] She waited until she saw Richard's gentle, always wondering and now painfully worried
-[30:49] eyes fix on hers, and she mouthed the words, Follow Kay.
+[30:49] eyes fix on hers, and she mouthed the words, Follow K.
 [30:57] And to herself bid the man, or whatever he truly was, a sad, a fond, even a loving farewell.

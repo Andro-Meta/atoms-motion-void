@@ -157,7 +157,7 @@ A sci-fi thriller about the end of one world and the beginning of another, told 
 [11:08] "'Are you and the woman, Allison, running west through the Oaken Woods?'
 [11:13] Pines asked.
 [11:14] The Oaken Woods was the large forest on the side opposite the cliff he'd gone off.
-[11:20] A subsidiary bit of Pines' cortex had dispatched an automatic emergency alert to the co-log
+[11:20] A subsidiary bit of Pines' cortex had dispatched an automatic emergency alert to the Colauge
 [11:27] even before the car impacted on the beach, and he knew without question that interception
 [11:32] officers were already airborne.
 [11:35] In fact, he believed he could hear the pleasing musical whirr of their spinning craft cruising
@@ -307,7 +307,7 @@ A sci-fi thriller about the end of one world and the beginning of another, told 
 [22:30] secret package, a tiny, odd spike, or stone.
 [22:35] The only instruction he'd given her was to keep the spike, or rock, or whatever it was,
 [22:41] in her hand when the time came.
-[22:43] If the Kolag ever pressed for a formal interview, she should put the stone in her mouth.
+[22:43] If the Colauge ever pressed for a formal interview, she should put the stone in her mouth.
 [22:49] If they wanted to look in her mouth, she should swallow it.
 [22:53] She carried it with her for a week in the palm of her hand.
 [22:57] When Richard accidentally saw it, she'd had to drop it into his coffee and turn it into
@@ -366,5 +366,4 @@ A sci-fi thriller about the end of one world and the beginning of another, told 
 [27:07] He held it for a moment in a gentle, loving way, then rocked it to and fro, as though
 [27:14] to remind her how once they had so happily strolled through the park, hand in hand, father
 [27:20] and daughter, before these visitors had come.
-[27:24] And then he tugged her fiercely in through the wall of trees, into what felt like another
-[27:30] Look for odd man became detectors of the under world.
+[27:24] And then he tugged her fiercely in through the wall of trees, into what felt like another world.
