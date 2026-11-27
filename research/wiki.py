@@ -152,7 +152,8 @@ def main():
         "sherwinSongs": extra.get("sherwinSongs", []),
         "sites": re.sub(r"^# .*\n", "", sites).strip(),
         "pages": pages(),
-        "postcards": json.loads(read(os.path.join(HERE, "postcards.json")) or "[]"),   # the Bellwether postcards (a hidden feature)
+        "postcards": json.loads(read(os.path.join(HERE, "postcards.json")) or "[]"),
+        "portraits": json.loads(read(os.path.join(HERE, "portraits.json")) or "[]"),   # page ids with a portrait (make_portraits.py)   # the Bellwether postcards (a hidden feature)
     }
     os.makedirs(os.path.join(HERE, "wiki"), exist_ok=True)
     json.dump(data, open(os.path.join(HERE, "wiki", "data.json"), "w", encoding="utf-8"), ensure_ascii=False)

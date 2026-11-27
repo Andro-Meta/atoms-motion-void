@@ -1,0 +1,6 @@
+{
+ "_how": "Portraits for the wiki: drop an image here named <page-id>.(webp|png|jpg). Optional focus: [centre x, centre y, square size] as fractions of the width, for where the circle sits (default: centred, full height).",
+ "sherwin-sleeves": [0.47, 0.30, 0.56],
+ "mr-grave": [0.48, 0.39, 0.72],
+ "tristam-barrel-bain": [0.50, 0.44, 0.66]
+}

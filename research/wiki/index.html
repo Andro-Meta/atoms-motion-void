@@ -167,6 +167,9 @@ a.play::before { content:"▶"; font-size:.65rem; }
 .pc-stamp { position:absolute; top:12px; right:14px; width:46px; height:46px; border:2px dashed #8a2c22; border-radius:50%; color:#8a2c22; font-size:.6rem; display:flex; align-items:center; justify-content:center; text-align:center; transform:rotate(12deg); opacity:.75; }
 .pcard.missing { border:2px dashed var(--rule); border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--dim); font:.85rem var(--mono); text-align:center; cursor:default; }
 .pigeon { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; max-width:520px; } .ph { aspect-ratio:1; display:flex; align-items:end; justify-content:center; background:var(--paper); border:1px solid var(--rule); border-radius:4px; font:.8rem var(--mono); padding-bottom:4px; text-decoration:none; color:var(--ink); }
+.phead { display:flex; align-items:center; gap:18px; margin-bottom:6px; } .phead > div { min-width:0; } .phead h1 { margin-bottom:0; }
+.portrait { width:132px; height:132px; flex:none; border-radius:50%; object-fit:cover; box-shadow:0 0 0 3px var(--paper), 0 0 0 4px var(--rule), 0 8px 22px rgba(0,0,0,.35); }
+@media (max-width:480px) { .portrait { width:104px; height:104px; } .phead { gap:14px; } }
 #trail { fill:none; stroke:var(--red); stroke-width:3; stroke-dasharray:2 7; stroke-linecap:round; vector-effect:non-scaling-stroke; opacity:.85; pointer-events:none; }
 .pin.been .dot { stroke:var(--red); stroke-width:2.5; }
 .pin.now .halo { fill:var(--red); opacity:.35; animation:nowpulse 1.8s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
@@ -457,7 +460,8 @@ const catOf = t => ({ character: "characters", place: "places", thing: "things",
 
 function entityPage(p) {
   const back = [...(D.backlinks[p.id] || [])].filter(id => id !== p.id).map(id => D.pageById[id]).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
-  return `<div class="eyebrow">${TYPES[p.type] || "Page"}</div><h1>${esc(p.name)}</h1>
+  const face = (D.portraits || []).includes(p.id) ? `<img class="portrait" src="portraits/${p.id}.webp" alt="Portrait of ${esc(p.name)}" width="132" height="132" loading="lazy" onerror="this.remove()">` : "";
+  return `${face ? `<div class="phead">${face}<div>` : ""}<div class="eyebrow">${TYPES[p.type] || "Page"}</div><h1>${esc(p.name)}</h1>${face ? "</div></div>" : ""}
     ${p.summary ? `<p class="lede">${esc(p.summary)}</p>` : ""}
     ${p.type === "place" && homeMap(p.id) ? `<p><a class="btn ghost" href="#map/${homeMap(p.id)}/${p.id}">See it on the map</a></p>` : ""}
     ${APP && p.type === "story" && (p.episodes || []).some(id => D.byId[id] && !D.byId[id].missing) ? `<p class="listen">${playLink((p.episodes || []).find(id => D.byId[id] && !D.byId[id].missing), null, "Listen from the beginning")}</p>` : ""}
@@ -1142,7 +1146,7 @@ function followAt(ep, sec) {
   if (!FOLLOW || FOLLOW.ep !== ep && FOLLOW.ep) { if (!FOLLOW) return; FOLLOW = { ep, now: null, mid: null }; }
   const seq = (X.follow || {})[ep] || [], said = seq.filter(([t]) => t <= sec + 2), cur = said.length ? said[said.length - 1][1] : null;
   const mid = cur ? homeMap(cur) : FOLLOW.mid || "lemon";
-  if (!MAP || MAP.m.id !== mid) { history.replaceState(history.state, "", "#map/" + mid); openViewer(mid); FOLLOW.now = null; }   // no new Back step per sheet
+  if (!MAP || MAP.m.id !== mid) { history.replaceState(history.state, "", "#map/" + mid); openViewer(mid); FOLLOW.now = null; try { AMVApp.tab("map", "map/" + mid); } catch (e) {} }   // no new Back step per sheet; the bar shows Map
   FOLLOW.mid = mid;
   const S = MAP; if (!S) return;
   let pill = $("#mffollow");

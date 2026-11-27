@@ -237,8 +237,9 @@ def main():
         if where not in on_map: continue
         for n in [pg.get("name", "")] + list(pg.get("aka") or []):
             n = (n or "").strip().strip('"')
-            if len(n) >= 6 and not n[0].isdigit() and "Atoms" not in n:
-                for e in pg.get("episodes") or []: local.setdefault(e.replace("_", "-"), []).append((n, where))
+            for v in {n, re.sub(r"^(the|The) ", "", n)}:   # "the barber shop" is also said "the local barber shop"
+                if len(v) >= 6 and not v[0].isdigit() and "Atoms" not in v:
+                    for e in pg.get("episodes") or []: local.setdefault(e.replace("_", "-"), []).append((v, where))
     for ep, rows in out["scripts"].items():
         if "unputdownable" in ep or rx is None: continue   # its places are its own, not on these maps
         ln = sorted(local.get(ep, []), key=lambda x: -len(x[0]))

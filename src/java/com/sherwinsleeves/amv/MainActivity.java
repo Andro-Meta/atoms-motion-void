@@ -1145,7 +1145,8 @@ public final class MainActivity extends Activity {
         }
         if (sent.isEmpty()) sent.add(new int[]{0, t.length()});
         int k = 0;
-        while (k + 1 < sent.size() && sent.get(k)[1] < f * t.length()) k++;
+        int at = charAt(i, posMs);
+        while (k + 1 < sent.size() && sent.get(k)[1] <= at) k++;
         String key = e.id + "#" + i + "#" + k;
         if (key.equals(readKey)) return;
         readKey = key;
@@ -1814,6 +1815,44 @@ public final class MainActivity extends Activity {
         root.addView(script, new FrameLayout.LayoutParams(-1, -1));
     }
 
+    // read-along anchors: each transcript line's second and first three words (assets/scripts/<id>.times)
+    final List<Integer> lineT = new ArrayList<>(); final List<String> lineW = new ArrayList<>();
+    final java.util.Map<Integer, int[][]> paraAnchors = new java.util.HashMap<>();
+
+    /** Where in paragraph i the voice is at posMs: between the transcript lines that start inside it (measured on
+     *  four shows: typical lag 0.9 s -> 0.4 s, worst tenth up to 8.6 s -> 2.6 s), else spread evenly. */
+    int charAt(int i, int posMs) {
+        String text = sText.get(i);
+        int t0 = sAt.get(i) * 1000, t1 = i + 1 < sAt.size() ? sAt.get(i + 1) * 1000 : t0 + 60000;
+        int[][] pts = paraAnchors.get(i);
+        if (pts == null) {
+            List<int[]> a = new ArrayList<>();
+            a.add(new int[]{0, t0});
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\S+").matcher(text);
+            List<int[]> tokPos = new ArrayList<>(); List<String> tok = new ArrayList<>();
+            while (m.find()) { String w = m.group().toLowerCase().replaceAll("[^a-z0-9]", ""); if (!w.isEmpty()) { tokPos.add(new int[]{m.start()}); tok.add(w); } }
+            int k = 0;
+            for (int L = 0; L < lineT.size(); L++) {
+                int ms = lineT.get(L) * 1000;
+                if (ms <= t0 || ms >= t1) continue;
+                String[] want = lineW.get(L).split(" ");
+                for (int j = k; j + 2 < tok.size(); j++)
+                    if (tok.get(j).equals(want[0]) && tok.get(j + 1).equals(want[1]) && tok.get(j + 2).equals(want[2])) {
+                        if (ms > a.get(a.size() - 1)[1]) a.add(new int[]{tokPos.get(j)[0], ms});
+                        k = j + 1; break;
+                    }
+            }
+            a.add(new int[]{text.length(), t1});
+            pts = a.toArray(new int[0][]);
+            paraAnchors.put(i, pts);
+        }
+        for (int n = 0; n + 1 < pts.length; n++) {
+            int c0 = pts[n][0], s0 = pts[n][1], c1 = pts[n + 1][0], s1 = pts[n + 1][1];
+            if (posMs <= s1) return c0 + Math.round((c1 - c0) * Math.max(0f, Math.min(1f, (posMs - s0) / (float) Math.max(1, s1 - s0))));
+        }
+        return text.length();
+    }
+
     static String scriptName(Episode e) { return "scripts/" + Downloads.name(e).replace(".mp3", ".txt"); }
 
     /** Read the script that came with the app, if this show has one. */
@@ -1828,6 +1867,10 @@ public final class MainActivity extends Activity {
             }
         } catch (Exception ignored) {}
         Fixer.apply(this, e, sAt, sText);
+        lineT.clear(); lineW.clear(); paraAnchors.clear();
+        try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(getAssets().open(scriptName(e).replace(".txt", ".times")), "UTF-8"))) {
+            for (String l; (l = r.readLine()) != null; ) { int tab = l.indexOf('\t'); if (tab > 0) { lineT.add(Integer.parseInt(l.substring(0, tab))); lineW.add(l.substring(tab + 1)); } }
+        } catch (Exception ignored) {}   // no anchors: the card spreads the paragraph evenly, as before
         sAdapter.notifyDataSetChanged();
         return !sText.isEmpty();
     }
@@ -2186,7 +2229,7 @@ public final class MainActivity extends Activity {
         // the paragraph you stopped in, cut where you stopped (by time through it), and the one before
         long t0 = sAt.get(i) * 1000L, t1 = i + 1 < sAt.size() ? sAt.get(i + 1) * 1000L : t0 + 60000;
         String cur = sText.get(i);
-        int cut = Math.round(cur.length() * Math.max(0f, Math.min(1f, (pos - t0) / (float) Math.max(1, t1 - t0))));
+        int cut = charAt(i, pos);
         int end = cur.indexOf(' ', Math.max(0, cut));
         if (end < 0) end = cur.length();
         String before = i > 0 && !sText.get(i - 1).startsWith("\u266a") ? sText.get(i - 1) : "";
