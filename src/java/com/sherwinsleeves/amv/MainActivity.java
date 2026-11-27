@@ -118,6 +118,7 @@ public final class MainActivity extends Activity {
         PlayerService.onChange = this::refresh;
         try { FeedCheck.schedule(this); } catch (Exception x) { android.util.Log.w("amv", "feed check not scheduled: " + x); }   // "new episode" notifications
         askNotify();
+        prefs().edit().putBoolean("sound_off", false).apply();   // the Sound test's comparison switch is for the test only; never carry it into normal listening
         Updater.check(this, false);   // a newer release on GitHub? (at most every 20 hours)
         openFrom(getIntent());
     }
@@ -995,7 +996,7 @@ public final class MainActivity extends Activity {
         even.setOnCheckedChangeListener((b, on) -> p.edit().putBoolean("even_volume", on).apply());
         box.addView(even);
         new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("Sound").setView(box).setPositiveButton("Done", null)
+                .setTitle("Sound").setView(box).setPositiveButton("Done", (d, w) -> p.edit().putBoolean("sound_off", false).apply())   // a test's "as published" comparison never outlives the test
                 .setNeutralButton("Test it", (d, w) -> soundTest()).show();
     }
 
