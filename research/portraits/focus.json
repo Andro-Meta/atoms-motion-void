@@ -1,6 +1,18 @@
 {
- "_how": "Portraits for the wiki: drop an image here named <page-id>.(webp|png|jpg). Optional focus: [centre x, centre y, square size] as fractions of the width, for where the circle sits (default: centred, full height).",
- "sherwin-sleeves": [0.47, 0.30, 0.56],
- "mr-grave": [0.50, 0.49, 0.70],
- "tristam-barrel-bain": [0.50, 0.44, 0.66]
+ "_how": "Portraits for the wiki: drop an image here named <page-id>.(webp|png|jpg). The whole square picture goes in the circle unless a focus is set here: [centre x, centre y, square size] as fractions of the width.",
+ "sherwin-sleeves": [
+  0.47,
+  0.3,
+  0.56
+ ],
+ "mr-grave": [
+  0.5,
+  0.49,
+  0.7
+ ],
+ "tristam-barrel-bain": [
+  0.5,
+  0.44,
+  0.66
+ ]
 }
