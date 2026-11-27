@@ -1,8 +1,4 @@
-**What's new in 2.1**
+**What's new in 2.2**
 
-Some things in the app are now found by listening. There are four, and the shows hold the clues. When you find one, a card arrives; the Wiki's main page then lists it under "Found in the margins".
-
-- **Someone has been noticing you.** Listen far enough into the First Account and a card arrives with your number. It opens a file that grows as you go.
-- **Some numbers are broadcast late at night.** After a certain episode, keep an ear out after ten o'clock. You'll know what to do with them.
-- **An old radio still plays, if you turn the world over.** After dark, after a certain story is told.
-- **Lemon's weather still comes by post.** Each Dispatch you finish brings one. Collect them all.
+- **The Far North, drawn true.** A real polar view: Fort Alert on the northern tip of Ellesmere Island, Greenland across Nares Strait, Svalbard and Franz Josef Land beyond, and the drive north across the ice to the pole and Westbrook. North is the middle; every way out is south.
+- Small fixes to the hidden features: the radio keeps listening while it plays with the screen off, so turning the phone back over switches it off, and its "how this works" card waits until you're back in the app; the Stalwart file and its first card read right whichever rank you start at.

@@ -108,7 +108,7 @@ WORLD = [   # (id, lon, lat, kind, rank, note)
     ("south-dakota-badlands", -102.5, 43.8, "nature", 1, ""),
     ("santa-ana-depot", -117.9, 33.7, "outskirts", 3, "A desert station; the show doesn't say exactly where. Placed by its name."),
     ("the-castle-in-liechtenstein", 9.55, 47.15, "home", 2, "Mr. Grave's castle, though Sherwin is held there inside Grave's own mind."),
-    ("rudolf-island", 58, 81.8, "ice", 2, ""), ("fort-alert", -62.3, 82.5, "ice", 2, ""),
+    ("rudolf-island", 743, 257.8, "ice", 2, ""), ("fort-alert", -62.3, 82.5, "ice", 2, ""),
     ("westbrook", -30, 88.5, "ice", 1, "Somewhere past the top of the world. In AMV 22 Mr. Grave says Antarctic instead; see the dotted pin."),
     ("barnabys-island", -150, -12, "nature", 3, "Somewhere in the Pacific; the show doesn't say where."),
 ]
@@ -124,8 +124,8 @@ BOYHOOD = [   # 1000 x 700: Washington Street, the creek behind it, the woods be
     ("washington-street", 480, 330, "home", 1), ("the-antioch-house", 730, 300, "home", 1), ("the-forbidden-woods", 560, 590, "nature", 1),
     ("the-secret-tree-in-the-pond", 205, 140, "water", 1),
 ]
-NORTH = [   # 1000 x 760, looking down on the pole: Ellesmere and Greenland bottom left, Franz Josef Land top right
-    ("fort-alert", 300, 470, "ice", 1), ("westbrook", 625, 235, "ice", 1), ("the-fishing-shack", 575, 272, "ice", 2), ("rudolf-island", 830, 130, "ice", 1),
+NORTH = [   # 1000 x 760, a true polar view (17 px a degree, 45 W down): Alert on Ellesmere's tip, Greenland across Nares Strait, Svalbard and Franz Josef Land to the right
+    ("fort-alert", 508, 464, "ice", 1), ("westbrook", 640, 185, "ice", 1), ("the-fishing-shack", 592, 232, "ice", 2), ("rudolf-island", 743, 257, "ice", 1),
 ]
 ELSEWHERE = [   # 1000 x 760: the places inside the stories Sherwin tells and the dreams he has; islands in a made-up sea
     ("candy-lemon-district", 250, 250, "town", 1), ("rodericks-neck", 110, 345, "water", 2), ("goodwin-ghostberry", 115, 140, "outskirts", 2),
