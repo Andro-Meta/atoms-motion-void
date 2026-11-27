@@ -40,15 +40,15 @@ def clean(lines):
 
 
 def paragraphs(lines, max_words=90, quote_hold=1e9):
-    paras, cur, start = [], [], 0
+    paras, cur, start, at = [], [], 0, []   # at: each line in cur's start time
     song = lambda x: x.startswith("♪")
     for i, (t, s) in enumerate(lines):
         if not cur: start = t
-        cur.append(s)
+        cur.append(s); at.append(t)
         words = sum(len(x.split()) for x in cur)
         nxt = lines[i + 1][0] if i + 1 < len(lines) else None
         if nxt is not None and song(s) != song(lines[i + 1][1]):   # lyrics never share a paragraph with narration
-            paras.append((start, (" / " if song(s) else " ").join(cur))); cur = []; continue
+            paras.append((start, (" / " if song(s) else " ").join(cur))); cur = []; at = []; continue
         if song(s):   # a run of lyric lines is one paragraph: "♪ line / line / line"
             if nxt is None: paras.append((start, " / ".join(x.lstrip("♪ ") if j else x for j, x in enumerate(cur))))
             continue
@@ -59,14 +59,19 @@ def paragraphs(lines, max_words=90, quote_hold=1e9):
         end = bare[-1:] in ".!?—…" and not open_
         if nxt is None or gap > 20 or gap > 5 and not open_ or end and (words >= max_words or gap > 1.5 and words >= 35):
             paras.append((start, " ".join(cur)))   # a pause mid-sentence is Sherwin breathing, not a new paragraph
-            cur = []
+            cur = []; at = []
         elif words >= 2 * max_words:   # long run: break after its last full stop
             text = " ".join(cur)
             k = max(text.rfind(". ", 0, len(text) - 40), text.rfind("? ", 0, len(text) - 40), text.rfind("! ", 0, len(text) - 40))
             if k > len(text) // 3:
                 rest = text[k + 2:]
                 if text[:k].count('"') % 2 and not rest.startswith('"'): rest = '"' + rest   # a long speech: the quote reopens, as in a book
-                paras.append((start, text[:k + 1])); cur = [rest]; start = t
+                # the rest starts inside one of cur's lines: its time is that line's, plus how far into the line (by length)
+                j, off = 0, 0
+                while j + 1 < len(cur) and off + len(cur[j]) + 1 <= k + 2: off += len(cur[j]) + 1; j += 1
+                nt = at[j + 1] if j + 1 < len(at) else nxt if nxt is not None else t
+                start2 = int(at[j] + (nt - at[j]) * min(1, (k + 2 - off) / max(1, len(cur[j]))))
+                paras.append((start, text[:k + 1])); cur = [rest]; at = [start2]; start = start2
     readable = lambda p: re.sub(r"\s*\[unclear\]\s*", " … ", p).replace(" … .", "….").replace(" … ,", "…,").strip()   # the app shows a gap, not a code
     return [(t, readable(names.fix(re.sub(r" / ♪ ", " / ", p)))) for t, p in paras]   # again: names split across two lines
 
@@ -98,6 +103,33 @@ def turns(paras):
     return out
 
 
+def word_times(lines):
+    """every transcript word with its time: its line's start, then Sherwin's pace (never past the next line)"""
+    out = []
+    for j, (t, s) in enumerate(lines):
+        ws = [x for x in (re.sub(r"[^a-z0-9]", "", y.lower()) for y in s.split()) if x]
+        t1 = min(lines[j + 1][0], t + len(ws) / WPS) if j + 1 < len(lines) else t + len(ws) / WPS
+        out += [(t + (t1 - t) * q / max(1, len(ws)), w) for q, w in enumerate(ws)]
+    return out
+
+
+def retime(lines, paras):
+    """Each paragraph starts when its own first five words are said, found in the transcript near its estimated time
+    (the speaker-turn split guesses by word count, and is up to 50 s out where a pause falls inside)."""
+    st = word_times(lines); ws = [w for _, w in st]
+    at = {}
+    for i in range(len(ws) - 4): at.setdefault(tuple(ws[i:i + 5]), []).append(st[i][0])
+    out, last = [], -1
+    for t, p in paras:
+        key = tuple(x for x in (re.sub(r"[^a-z0-9]", "", y.lower()) for y in p.split()) if x)[:5]
+        found = at.get(key, []) if len(key) == 5 else [st[i][0] for i in range(len(ws)) if tuple(ws[i:i + len(key)]) == key] if key else []   # ponytail: short lines scan the whole show; fine at a few hundred per show
+        hits = [h for h in found if abs(h - t) < 90 and h >= last]
+        if hits and not p.startswith("♪"): t = int(min(hits, key=lambda h: abs(h - t)))
+        t = max(t, last); last = t
+        out.append((t, p))
+    return out
+
+
 def name_for(fname):
     m = re.match(r"AMV(\d+)\.txt$", fname)  # the first batch was named AMV09.txt
     return "amv_%d" % int(m.group(1)) if m else fname[:-4]
@@ -113,7 +145,7 @@ def main():
         keep, names.RULES = names.RULES, (names.rules_for(f) if names.rules_for(f) is not None else names.RULES)
         hold = 45 if names.rules_for(f) == [] else 1e9   # unproofread whisper (Unputdownable) leaves quotes open for minutes: don't hold a "speech" past 45 s
         lines = clean(parse(open(src, encoding="utf-8").read()))
-        paras = turns(paragraphs(lines, quote_hold=hold))
+        paras = retime(lines, turns(paragraphs(lines, quote_hold=hold)))
         names.RULES = keep
         with open(os.path.join(DST, name_for(f) + ".txt"), "w", encoding="utf-8", newline="\n") as o:
             for t, p in paras: o.write("%d\t%s\n" % (t, p))
@@ -148,10 +180,17 @@ def test():
     assert len(p) > 2 and all(x.startswith('"') for _, x in p), p   # a long speech splits, each part opening with a quote
     p = paragraphs([(i * 4, "Word " * 9 + "end. More") for i in range(30)] + [(130, "Fin.")])
     assert all(len(x.split()) <= 200 for _, x in p) and len(p) > 2, p   # long runs get broken at a full stop
+    p = paragraphs([(i * 4, "Word " * 4 + "end. More " + "word " * 4 + "and") for i in range(25)] + [(100, "Fin.")])   # 11 words a line, every 4 s
+    assert all(abs(t - 4 * sum(len(y.split()) for _, y in p[:n]) / 11) <= 2 for n, (t, _) in enumerate(p)), p   # a long run split mid-line starts at its own first words' time (was the next line's)
     p = turns([(0, '"Skate?" I said. "Yes." "Why?" she asked.'), (10, "Next.")])
     assert p == [(0, '"Skate?" I said. "Yes."'), (5, '"Why?" she asked.'), (10, "Next.")], p   # new speaker, new paragraph
     p = turns([(0, 'She sat. "One thing," she said. "Yes?" I said. "Whales," she said. "Oh." I sat.'), (20, "Next.")])
     assert [x for _, x in p] == ['She sat. "One thing," she said.', '"Yes?" I said.', '"Whales," she said. "Oh." I sat.', "Next."], p   # an unattributed quote stays with the one before
+    L = [(0, '"And when," I asked, "would it end?" "Oh, it need'), (4, 'never end," he said.'), (60, "Later.")]
+    p = retime(L, turns(paragraphs(L)))
+    assert [t for t, _ in p] == [0, 2, 60], p   # the answer is said at 2 s, not halfway to the next paragraph (30 s)
+    p = retime([(0, '"Visit Ironsides."'), (3, '"Sorry?"'), (5, '"A ship."'), (40, "Later.")], [(0, '"Visit Ironsides."'), (9, '"Sorry?"'), (20, '"A ship."'), (40, "Later.")])
+    assert [t for t, _ in p] == [0, 3, 5, 40], p   # short lines are found too
     assert name_for("AMV09.txt") == "amv_9" and name_for("amv_thebellwetherdispatch1.txt") == "amv_thebellwetherdispatch1"
     print("ok")
 
