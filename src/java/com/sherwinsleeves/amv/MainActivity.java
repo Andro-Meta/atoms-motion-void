@@ -98,6 +98,9 @@ public final class MainActivity extends Activity {
     // the player scrolls as one page: the art shrinks away, a compact bar keeps the controls, the story and the wiki follow
     ScrollView pPage; LinearLayout pStick, pGuide, pCtl; ImageView pStickArt; TextView pStickTitle, pStickTime, pStickPlay;
     org.json.JSONObject guide; String guideFor = "";
+    android.widget.ScrollView readScroll; android.animation.ObjectAnimator readGlide; String raDocFor = ""; int[] raParaStart = new int[0];
+    final Object raPast = new android.text.style.ForegroundColorSpan(0xFF7A6F66), raNow = new android.text.style.ForegroundColorSpan(0xFFF7F2EC),
+            raBg = new android.text.style.BackgroundColorSpan(0x38C8553D), raNext = new android.text.style.ForegroundColorSpan(0xFFB3A89E);
     LinearLayout readCard; TextView readText, readAt, pPremise, pPremiseK; String readKey = "";
     Episode pEp; TextView pMusicK;
     LinearLayout whereCard; TextView whereText, whereAt, whereWho; String whereFor = "";   // the show the player is showing: its buttons act on this even if the playback service has been stopped
@@ -636,7 +639,7 @@ public final class MainActivity extends Activity {
     }
 
 
-    /** Under the tabs: what's here, and one button (Download all / Delete all). */
+    /** Under the tabs: what's here (and on the Downloaded tab, Delete all). */
     View tools(LinearLayout r) {
         if (r == null) {
             r = new LinearLayout(this);
@@ -663,23 +666,10 @@ public final class MainActivity extends Activity {
             b.setOnClickListener(v -> ask("Delete all downloads?", "Frees " + Downloads.size(Downloads.used(this)) + ". You can download them again any time.", "Delete all",
                     () -> { for (Episode e : all) Downloads.delete(this, e); rebuildRows(); }));
         } else {
-            final List<Episode> src = new ArrayList<>(shown);
-            int left = src.size() - shownDone - shownBusy;
-            int sp = 0; for (Episode e : src) if (e.special) sp++;   // (a special filed beside its episode, like Captain Atomic, is counted as a special)
-            info.setText((tab == 0 && sp > 0 ? (src.size() - sp) + " episodes + " + sp + (sp == 1 ? " special" : " specials") : src.size() + " " + what) + "  ·  " + (shownDone == 0 ? "none" : String.valueOf(shownDone)) + " downloaded");
-            b.setVisibility(View.VISIBLE);
-            if (left == 0) {
-                b.setText(shownBusy > 0 ? "Downloading " + shownBusy + "…" : "✓  All downloaded");
-                b.setTextColor(DIM);
-                b.setBackground(outline(LINE));
-            } else {
-                b.setText("↓  Download all");
-                b.setTextColor(FG);
-                b.setBackground(outline(FG));
-                b.setOnClickListener(v -> ask("Download " + left + " " + what + "?",
-                        "For listening without internet. They take a fair bit of space (roughly 15-40 MB each), so Wi-Fi is best. Downloads carry on if you leave the app.",
-                        "Download", () -> { askNotify(); Downloads.startAll(this, src); toast("Downloading " + left + " " + what); rebuildRows(); }));
-            }
+            int sp = 0; for (Episode e : shown) if (e.special) sp++;   // (a special filed beside its episode, like Captain Atomic, is counted as a special)
+            info.setText((tab == 0 && sp > 0 ? (shown.size() - sp) + " episodes + " + sp + (sp == 1 ? " special" : " specials") : shown.size() + " " + what)
+                    + (shownDone > 0 ? "  ·  " + shownDone + " downloaded" : "") + (shownBusy > 0 ? "  ·  " + shownBusy + " downloading" : ""));
+            b.setVisibility(View.GONE);   // no Download all: each show downloads from its own button, and a downloaded one wears a ✓ on its art
         }
         return r;
     }
@@ -1012,11 +1002,21 @@ public final class MainActivity extends Activity {
         readText = text(18, FG);
         readText.setTypeface(Typeface.SERIF);
         readText.setLineSpacing(0, 1.3f);
-        readText.setMaxLines(7);
-        readText.setMinLines(7);   // a steady height (the text after the current phrase fills it), so the page never jumps
-        readText.setEllipsize(TextUtils.TruncateAt.END);
-        readText.setPadding(0, dp(10), 0, 0);
-        readCard.addView(readText);
+        // The whole script in one column under a fixed window, as lyrics apps do: the text never re-wraps, only the light
+        // moves, and the phrase being said always starts on the window's second line, gliding up to it.
+        readText.setPadding(0, 0, 0, readText.getLineHeight() * 5);   // room for the last lines to reach the reading line
+        readScroll = new android.widget.ScrollView(this) {
+            @Override public boolean onInterceptTouchEvent(android.view.MotionEvent ev) { return false; }
+            @Override public boolean onTouchEvent(android.view.MotionEvent ev) { return false; }   // taps go to the card (opens the script)
+        };
+        readScroll.setVerticalScrollBarEnabled(false);
+        readScroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        readScroll.setVerticalFadingEdgeEnabled(true);   // the window's edges fade: there is more above and below
+        readScroll.setFadingEdgeLength(dp(26));
+        readScroll.addView(readText, new android.widget.FrameLayout.LayoutParams(-1, -2));
+        LinearLayout.LayoutParams rsl = new LinearLayout.LayoutParams(-1, readText.getLineHeight() * 7);
+        rsl.topMargin = dp(10);
+        readCard.addView(readScroll, rsl);
         readCard.setContentDescription("Read along with the script. Opens the whole script.");
         whereCard = buildWhere();
         LinearLayout.LayoutParams wcl = new LinearLayout.LayoutParams(-1, -2);
@@ -1153,28 +1153,45 @@ public final class MainActivity extends Activity {
         readKey = key;
         if (!numbersShowing) readAt.setText("following " + Episode.clock(sAt.get(i)));
         maybeNumbers();
+        if (!(e.id + "#" + sText.size()).equals(raDocFor)) buildReadDoc(e);
         boolean song = t.startsWith("\u266a");
-        int from = song ? 0 : sent.get(Math.max(0, k - 1))[0];   // one sentence of what came before, then the one being read
+        int p0 = raParaStart[i], a0 = p0 + (song ? 0 : sent.get(k)[0]), a1 = p0 + (song ? t.length() : Math.min(t.length(), sent.get(k)[1]));
+        android.text.Spannable doc = (android.text.Spannable) readText.getText();
+        int X = android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE;
+        doc.setSpan(raPast, 0, a0, X);   // colour spans only: moving them never re-wraps the text
+        doc.setSpan(raNow, a0, a1, X);
+        if (song) doc.removeSpan(raBg); else doc.setSpan(raBg, a0, a1, X);
+        doc.setSpan(raNext, a1, doc.length(), X);
+        readText.post(() -> glideTo(a0));
+    }
+
+    /** One column of every paragraph (lyrics in italics), set once per show. */
+    void buildReadDoc(Episode e) {
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
-        if (from > 0) b.append("\u2026 ");
-        int base = b.length() - from;
-        b.append(t.substring(from));
-        if (song) b.setSpan(new android.text.style.StyleSpan(Typeface.ITALIC), 0, b.length(), 0);
-        if (song) b.setSpan(new android.text.style.ForegroundColorSpan(DIM), 0, b.length(), 0);
-        else {
-            int a0 = base + sent.get(k)[0], a1 = base + sent.get(k)[1];
-            if (a0 > 0) b.setSpan(new android.text.style.ForegroundColorSpan(DIM), 0, a0, 0);
-            b.setSpan(new android.text.style.BackgroundColorSpan(0x33C8553D), a0, Math.min(b.length(), a1), 0);
-            if (a1 < b.length()) b.setSpan(new android.text.style.ForegroundColorSpan(0xFFCFC6BC), a1, b.length(), 0);
+        raParaStart = new int[sText.size()];
+        for (int n = 0; n < sText.size(); n++) {
+            if (n > 0) b.append("\n");
+            raParaStart[n] = b.length();
+            b.append(sText.get(n));
+            if (sText.get(n).startsWith("\u266a")) b.setSpan(new android.text.style.StyleSpan(Typeface.ITALIC), raParaStart[n], b.length(), 0);
         }
-        for (int n = i + 1; n < sText.size() && b.length() < 420; n++) {   // what comes next, dimmed, so the card is never half empty
-            int a0 = b.length();
-            String nx = sText.get(n);
-            b.append(nx.startsWith("\u266a") ? "\n" : " ").append(nx);
-            b.setSpan(new android.text.style.ForegroundColorSpan(0xFF6F645B), a0, b.length(), 0);
-            if (nx.startsWith("\u266a")) b.setSpan(new android.text.style.StyleSpan(Typeface.ITALIC), a0, b.length(), 0);
-        }
-        readText.setText(b);
+        readText.setText(b, TextView.BufferType.SPANNABLE);
+        readScroll.scrollTo(0, 0);
+        raDocFor = e.id + "#" + sText.size();
+    }
+
+    /** Bring the phrase starting at offset a0 to the window's second line: a short glide forward, a jump for a seek. */
+    void glideTo(int a0) {
+        android.text.Layout L = readText.getLayout();
+        if (L == null || a0 > readText.getText().length()) return;
+        int lh = readText.getLineHeight(), line = L.getLineForOffset(a0);
+        int target = Math.max(0, L.getLineTop(line) - lh), cur = readScroll.getScrollY();
+        if (readGlide != null) readGlide.cancel();
+        if (target == cur) return;
+        if (target < cur || target - cur > lh * 16) { readScroll.scrollTo(0, target); return; }   // back, or far ahead: a seek
+        readGlide = android.animation.ObjectAnimator.ofInt(readScroll, "scrollY", cur, target).setDuration(Math.min(900, 380 + 70 * (target - cur) / lh));
+        readGlide.setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f));
+        readGlide.start();
     }
 
     /** Below the description: the story this show belongs to (premise, which part), then the wiki's people, places,
