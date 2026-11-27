@@ -1,4 +1,4 @@
-**What's new in 1.5.2**
+**What's new in 1.5.3**
 
-- **Maps:** rivers and roads now keep their true size as you zoom. Zoomed out, the river in the City no longer floods the houses, and places that were drawn in the water (Branson's office, St. Patrick's, the Grassell family field) are back on dry land.
-- The compass and small lettering fade when you zoom in close, and the City's blocks stop at the boardwalk.
+- **Skipping music now skips the opening songs too.** With "Skip all music" (or the other skip settings), songs that start the moment an episode begins were being played anyway; this hit 24 episodes, including AMV 8. They're skipped now.
+- The Sound test's "play as published" comparison switches itself off after testing, so it can't quietly turn off your sound settings.
