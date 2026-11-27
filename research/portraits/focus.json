@@ -1,9 +1,9 @@
 {
  "_how": "Portraits for the wiki: drop an image here named <page-id>.(webp|png|jpg). The whole square picture goes in the circle unless a focus is set here: [centre x, centre y, square size] as fractions of the width.",
  "sherwin-sleeves": [
-  0.47,
+  0.5,
   0.3,
-  0.56
+  0.6
  ],
  "mr-grave": [
   0.5,
