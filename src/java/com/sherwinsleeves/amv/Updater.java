@@ -32,8 +32,9 @@ import java.util.regex.Pattern;
 /**
  * Updates from GitHub. On launch (at most every 20 hours, unless turned off) it reads the repository's latest release;
  * a release carries the APK as an asset named AtomsMotionVoid-&lt;versionCode&gt;.apk. When that number is higher than
- * this app's, it offers the update with the release notes. "Update" opens the APK's link, so the browser downloads it
- * and Android's installer asks the user to confirm; Android only accepts it if it's signed with the same key.
+ * this app's, it offers the update with the release notes. "Update" downloads it with Android's download service; then
+ * "Install" opens Downloads, where tapping the file starts Android's installer, which asks the user to confirm.
+ * Android only accepts it if it's signed with the same key.
  * Deliberately NOT installing it ourselves: an app holding REQUEST_INSTALL_PACKAGES that downloads APKs was blocked by
  * Play Protect as "harmful" (tested 2026-11-26: same build with the in-app installer blocked, without it installed).
  */
@@ -116,12 +117,54 @@ final class Updater {
             .show();
     }
 
-    /** Hand the APK to the browser: it downloads it and Android's installer takes it from there (the browser has the
-        "install apps" permission, so this app doesn't need it, and Play Protect doesn't treat it as an app installer). */
+    /** Download with Android's download service (progress shown here and in the notification shade). When it's done,
+        "Install" opens Downloads, where tapping the file starts Android's installer. Installing from Downloads is
+        Android's own flow, so this app never needs the "install apps" permission. */
     static void start(Activity a, Release r) {
-        try { a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(r.apk)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
-        catch (Exception e) { Toast.makeText(a, "Couldn't open the download: " + e.getMessage(), Toast.LENGTH_LONG).show(); }
-        Toast.makeText(a, "Downloading " + r.name + ". When it finishes, tap it to install.", Toast.LENGTH_LONG).show();
+        android.app.DownloadManager dm = (android.app.DownloadManager) a.getSystemService(android.content.Context.DOWNLOAD_SERVICE);
+        String file = "AtomsMotionVoid-" + r.code + ".apk";
+        long id;
+        try {
+            id = dm.enqueue(new android.app.DownloadManager.Request(Uri.parse(r.apk))
+                .setTitle("Atoms, Motion & the Void " + r.name).setDescription("App update")
+                .setMimeType("application/vnd.android.package-archive")
+                .setNotificationVisibility(android.app.DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                .setDestinationInExternalPublicDir(android.os.Environment.DIRECTORY_DOWNLOADS, file));
+        } catch (Exception e) { Toast.makeText(a, "Couldn't start the download: " + e.getMessage(), Toast.LENGTH_LONG).show(); return; }
+        LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (20 * a.getResources().getDisplayMetrics().density);
+        box.setPadding(pad, pad, pad, pad / 2);
+        TextView label = new TextView(a); label.setText("Downloading " + r.name + "…");
+        ProgressBar bar = new ProgressBar(a, null, android.R.attr.progressBarStyleHorizontal); bar.setMax(1000);
+        box.addView(label); box.addView(bar);
+        AlertDialog dlg = new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert).setView(box)
+            .setNegativeButton("Hide", null).show();   // the download carries on; its notification says when it's done
+        Runnable poll = new Runnable() { public void run() {
+            if (!dlg.isShowing() || a.isFinishing()) return;
+            try (android.database.Cursor c = dm.query(new android.app.DownloadManager.Query().setFilterById(id))) {
+                if (c == null || !c.moveToFirst()) { dlg.dismiss(); return; }
+                int st = c.getInt(c.getColumnIndexOrThrow(android.app.DownloadManager.COLUMN_STATUS));
+                long got = c.getLong(c.getColumnIndexOrThrow(android.app.DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR));
+                long all = c.getLong(c.getColumnIndexOrThrow(android.app.DownloadManager.COLUMN_TOTAL_SIZE_BYTES));
+                if (all > 0) bar.setProgress((int) (got * 1000 / all));
+                if (st == android.app.DownloadManager.STATUS_SUCCESSFUL) { dlg.dismiss(); ready(a, r, file); return; }
+                if (st == android.app.DownloadManager.STATUS_FAILED) { dlg.dismiss(); Toast.makeText(a, "The download failed. Try again later.", Toast.LENGTH_LONG).show(); return; }
+            }
+            ui.postDelayed(this, 300);
+        } };
+        ui.post(poll);
+    }
+    static void ready(Activity a, Release r, String file) {
+        new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(r.name + " downloaded")
+            .setMessage("Tap Install, then tap " + file + " in Downloads. Android will ask you to confirm the update."
+                + "\n\nThe first time, Android may ask you to allow installs from Files; your listening progress stays as it is.")
+            .setPositiveButton("Install", (d, w) -> {
+                try { a.startActivity(new Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+                catch (Exception e) { Toast.makeText(a, "Open your Downloads and tap " + file, Toast.LENGTH_LONG).show(); }
+            })
+            .setNegativeButton("Later", null).show();
     }
     static boolean onStatus(Activity a, Intent i) { return false; }
     static void resume(Activity a) { }
