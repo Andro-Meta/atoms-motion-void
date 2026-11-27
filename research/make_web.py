@@ -9,7 +9,13 @@ def main():
         shutil.rmtree(os.path.join(DOCS, d), ignore_errors=True)
         shutil.copytree(os.path.join(APP, "assets", d), os.path.join(DOCS, d))
     shutil.copyfile(os.path.join(APP, "web", "index.html"), os.path.join(DOCS, "index.html"))
-    shutil.copyfile(os.path.join(APP, "assets", "episodes.json"), os.path.join(DOCS, "episodes.json"))
+    # an https page can't play http audio: the shows only on atomsmotion.com (http) play from the Internet Archive's
+    # https copy of the same file (research/web_audio.json; same byte size as Sean's, so the read-along still lines up)
+    eps = json.load(open(os.path.join(APP, "assets", "episodes.json"), encoding="utf-8"))
+    alt = json.load(open(os.path.join(HERE, "web_audio.json"), encoding="utf-8"))
+    for e in eps["episodes"]:
+        if e["id"] in alt: e["source"], e["audio"] = e["audio"], alt[e["id"]]
+    json.dump(eps, open(os.path.join(DOCS, "episodes.json"), "w", encoding="utf-8"), ensure_ascii=False)
     shutil.copyfile(os.path.join(APP, "icon-512.png"), os.path.join(DOCS, "icon.png"))
     s = open(os.path.join(APP, "assets", "wiki", "data.js"), encoding="utf-8").read()
     arcs = json.loads(s[s.index("{"):s.rindex("}") + 1])["arcs"]
