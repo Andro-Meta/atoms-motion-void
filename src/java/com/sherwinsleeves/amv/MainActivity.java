@@ -99,7 +99,8 @@ public final class MainActivity extends Activity {
     ScrollView pPage; LinearLayout pStick, pGuide, pCtl; ImageView pStickArt; TextView pStickTitle, pStickTime, pStickPlay;
     org.json.JSONObject guide; String guideFor = "";
     LinearLayout readCard; TextView readText, readAt, pPremise, pPremiseK; String readKey = "";
-    Episode pEp; TextView pMusicK;   // the show the player is showing: its buttons act on this even if the playback service has been stopped
+    Episode pEp; TextView pMusicK;
+    LinearLayout whereCard; TextView whereText, whereAt, whereWho; String whereFor = "";   // the show the player is showing: its buttons act on this even if the playback service has been stopped
     FrameLayout wiki;
     android.webkit.WebView wikiView;
     java.util.Map<String, List<String[]>> music;   // episode id -> [artist, song] (song may be null)
@@ -879,6 +880,12 @@ public final class MainActivity extends Activity {
         np.setTypeface(Typeface.DEFAULT_BOLD);
         np.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         np.setPadding(dp(6), 0, 0, 0);
+        final int[] taps = {0}; final long[] lastTap = {0};
+        np.setOnClickListener(v -> {   // seven quick taps: developer mode (secrets list, Where was I? without the 12-hour wait)
+            long t = System.currentTimeMillis();
+            taps[0] = t - lastTap[0] < 600 ? taps[0] + 1 : 1; lastTap[0] = t;
+            if (taps[0] == 7) { boolean on = !dev(); prefs().edit().putBoolean("dev", on).apply(); toast(on ? "Developer mode on" : "Developer mode off"); taps[0] = 0; }
+        });
         bar.addView(np, new LinearLayout.LayoutParams(0, -2, 1));
         pSpeed = text(13, FG);   // speed, download and sound: small, together, out of the way of the words
         pSpeed.setTypeface(Typeface.DEFAULT_BOLD);
@@ -1003,6 +1010,10 @@ public final class MainActivity extends Activity {
         readText.setPadding(0, dp(10), 0, 0);
         readCard.addView(readText);
         readCard.setContentDescription("Read along with the script. Opens the whole script.");
+        whereCard = buildWhere();
+        LinearLayout.LayoutParams wcl = new LinearLayout.LayoutParams(-1, -2);
+        wcl.topMargin = dp(12);
+        c.addView(whereCard, wcl);
         LinearLayout.LayoutParams rcl = new LinearLayout.LayoutParams(-1, -2);
         rcl.topMargin = dp(12);
         c.addView(readCard, rcl);
@@ -1887,6 +1898,114 @@ public final class MainActivity extends Activity {
 
     void openPlayer() { player.setVisibility(View.VISIBLE); refresh(); }
 
+    boolean dev() { return prefs().getBoolean("dev", false); }
+
+    LinearLayout buildWhere() {
+        LinearLayout w = column();
+        w.setPadding(dp(18), dp(14), dp(18), dp(14));
+        GradientDrawable bg = round(0xFF2A211D, dp(20));
+        bg.setStroke(dp(1), 0xFF5A3A2E);
+        w.setBackground(bg);
+        LinearLayout h = new LinearLayout(this);
+        h.setGravity(Gravity.CENTER_VERTICAL);
+        TextView k = text(11, PILL_FG);
+        k.setText("WHERE WAS I?");
+        k.setTypeface(Typeface.DEFAULT_BOLD);
+        k.setLetterSpacing(0.14f);
+        h.addView(k);
+        whereAt = text(12, DIM);
+        whereAt.setPadding(dp(10), 0, 0, 0);
+        h.addView(whereAt, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView x = text(18, DIM);
+        x.setText("\u00d7");
+        x.setGravity(Gravity.CENTER);
+        x.setContentDescription("Dismiss");
+        x.setOnClickListener(v -> w.setVisibility(View.GONE));
+        h.addView(x, new LinearLayout.LayoutParams(dp(32), dp(32)));
+        w.addView(h);
+        whereText = text(16, 0xFFCFC6BC);
+        whereText.setTypeface(Typeface.SERIF);
+        whereText.setLineSpacing(0, 1.3f);
+        whereText.setPadding(0, dp(8), 0, 0);
+        w.addView(whereText);
+        whereWho = text(13, DIM);
+        whereWho.setPadding(0, dp(8), 0, 0);
+        w.addView(whereWho);
+        LinearLayout b = new LinearLayout(this);
+        b.setPadding(0, dp(12), 0, 0);
+        TextView pick = text(14, Color.WHITE);
+        pick.setText("\u25b6  Pick up here");
+        pick.setTypeface(Typeface.DEFAULT_BOLD);
+        pick.setGravity(Gravity.CENTER);
+        pick.setBackground(round(ACCENT, dp(20)));
+        pick.setOnClickListener(v -> { w.setVisibility(View.GONE); resumeShown(0); });
+        b.addView(pick, new LinearLayout.LayoutParams(0, dp(40), 1));
+        TextView back = text(14, FG);
+        back.setText("\u21ba  Last minute again");
+        back.setTypeface(Typeface.DEFAULT_BOLD);
+        back.setGravity(Gravity.CENTER);
+        back.setBackground(outline(LINE));
+        back.setOnClickListener(v -> { w.setVisibility(View.GONE); resumeShown(60); });
+        LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(0, dp(40), 1);
+        bl.leftMargin = dp(10);
+        b.addView(back, bl);
+        w.addView(b);
+        w.setVisibility(View.GONE);
+        return w;
+    }
+
+    /** Coming back after a while (12 hours; developer mode: any time): the last of what you heard, in Sherwin's own words. */
+    void showWhere(Episode e) {
+        whereCard.setVisibility(View.GONE);
+        int pos = savedPos(e);
+        long seen = prefs().getLong("seen_" + e.id, 0), away = System.currentTimeMillis() - seen;
+        if (pos < 20000 || heard(e) || !loadScript(e)) return;
+        if (!dev() && (seen == 0 || away < 12L * 3600 * 1000)) return;
+        int i = 0;
+        while (i + 1 < sAt.size() && sAt.get(i + 1) * 1000 <= pos) i++;
+        // the paragraph you stopped in, cut where you stopped (by time through it), and the one before
+        long t0 = sAt.get(i) * 1000L, t1 = i + 1 < sAt.size() ? sAt.get(i + 1) * 1000L : t0 + 60000;
+        String cur = sText.get(i);
+        int cut = Math.round(cur.length() * Math.max(0f, Math.min(1f, (pos - t0) / (float) Math.max(1, t1 - t0))));
+        int end = cur.indexOf(' ', Math.max(0, cut));
+        if (end < 0) end = cur.length();
+        String before = i > 0 && !sText.get(i - 1).startsWith("\u266a") ? sText.get(i - 1) : "";
+        if (before.length() > 260) before = "\u2026" + before.substring(before.length() - 260).replaceFirst("^\\S*\\s", " ");
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+        if (!before.isEmpty()) b.append(before).append(" ");
+        String last = cur.substring(0, end);
+        int lastPhrase = Math.max(Math.max(last.lastIndexOf(". "), last.lastIndexOf(", ")), Math.max(last.lastIndexOf("? "), last.lastIndexOf("! ")));
+        int a0 = b.length();
+        b.append(last);
+        if (end < cur.length()) b.append(" \u2026");
+        int hl = a0 + (lastPhrase > 0 ? lastPhrase + 2 : 0);
+        b.setSpan(new android.text.style.ForegroundColorSpan(0xFF8C8177), 0, hl, 0);
+        b.setSpan(new android.text.style.BackgroundColorSpan(0x33C8553D), hl, a0 + last.length(), 0);
+        b.setSpan(new android.text.style.ForegroundColorSpan(FG), hl, a0 + last.length(), 0);
+        whereText.setText(b);
+        long h = away / 3600000;
+        whereAt.setText(seen == 0 ? "stopped at " + Episode.clock(pos / 1000) : "stopped at " + Episode.clock(pos / 1000) + "  \u00b7  " + (h < 1 ? "earlier today" : h < 24 ? h + (h == 1 ? " hour" : " hours") + " ago" : (h / 24) + (h / 24 == 1 ? " day" : " days") + " ago"));
+        // who was there: the wiki names in those two paragraphs
+        java.util.LinkedHashSet<String> who = new java.util.LinkedHashSet<>();
+        java.util.regex.Matcher m = linkPattern().matcher(before + " " + last);
+        while (m.find()) { String id = linkIds.get(m.group(1)); if (id != null && linkable(e.id, id)) { String n = linkNames.get(id); who.add(n != null ? n : m.group(1)); } }
+        whereWho.setText(who.isEmpty() ? "" : "With " + TextUtils.join(" \u00b7 ", new ArrayList<>(who).subList(0, Math.min(4, who.size()))));
+        whereWho.setVisibility(who.isEmpty() ? View.GONE : View.VISIBLE);
+        whereCard.setVisibility(View.VISIBLE);
+    }
+
+    /** Play the show on screen from its saved place, `back` seconds earlier. */
+    void resumeShown(int back) {
+        Episode e = shownEp();
+        if (e == null) return;
+        int at = Math.max(0, savedPos(e) / 1000 - back);
+        PlayerService s = PlayerService.current;
+        if (s != null && s.now() != null && s.now().id.equals(e.id) && back == 0) { if (!s.playing()) s.toggle(); return; }
+        final List<Episode> q = new ArrayList<>(e.special ? specials : episodes);
+        if (!q.contains(e)) q.add(e);
+        svc(sv -> sv.playAt(q, q.indexOf(e), at));
+    }
+
     /** The show on screen: the service's, else the one the player last showed. */
     Episode shownEp() { PlayerService s = PlayerService.current; return s != null && s.now() != null ? s.now() : pEp; }
 
@@ -1900,7 +2019,7 @@ public final class MainActivity extends Activity {
         if (!q.contains(e)) q.add(e);
         svc(sv -> sv.play(q, q.indexOf(e)));
     }
-    void closePlayer() { player.setVisibility(View.GONE); refresh(); }
+    void closePlayer() { player.setVisibility(View.GONE); whereFor = ""; refresh(); }   // reopening the player looks again
 
     @Override public void onBackPressed() {
         if (fixer.visible()) fixer.close();
@@ -1954,6 +2073,8 @@ public final class MainActivity extends Activity {
             pSub.setText((e.special ? "Special" : "Episode " + e.n) + "  ·  " + teller(e));
             pDesc.setText(e.desc.replaceAll("(?i)\\s*(with )?music by:?[\\s\\S]*$", ""));   // the songs get their own list below
             if (!e.id.equals(guideFor)) { guideFor = e.id; fillGuide(e); pPage.scrollTo(0, 0); }
+            if (on) { if (whereCard.getVisibility() == View.VISIBLE) whereCard.setVisibility(View.GONE); }
+            else if (!e.id.equals(whereFor)) { whereFor = e.id; showWhere(e); }
             pStickTitle.setText(e.label());
             pStickTime.setText(Episode.clock(p / 1000) + (d > 0 ? " / " + Episode.clock(d / 1000) : ""));
             pStickPlay.setText(on ? "❚❚" : "▶");

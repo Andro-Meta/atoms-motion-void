@@ -203,6 +203,7 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
         SharedPreferences.Editor ed = prefs.edit();
         if (d > 0 && p > d - 30000) ed.putBoolean("done_" + e.id, true).remove("pos_" + e.id);
         else if (p > 5000) ed.putInt("pos_" + e.id, p);
+        ed.putLong("seen_" + e.id, System.currentTimeMillis());   // when it was last heard (Where was I?)
         ed.apply();
     }
 
