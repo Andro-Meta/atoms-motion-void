@@ -1,5 +1,4 @@
-**What's new in 1.6**
+**What's new in 1.6.1**
 
-- **One bar across the whole app.** Listen · Wiki · Search · Wander · Map sit at the bottom of every screen, so the show and the wiki feel like one place. The player keeps floating just above the bar, even while you read the wiki. Tap the section you're in to go back to its start; Back retraces your steps and then returns you to where you came from (including the player, if you opened the wiki from it).
-- **Clear an episode back to the start.** Press and hold any started episode and choose "Back to the start". Or tap "N unfinished" on the Continue card to see everything you've started, clear any one (with Undo) or clear them all.
-- The wiki now wears the app's colours.
+- **The episode list folds up.** Each part of the story (Before the First Account, the First and Second Accounts, Later episodes, and the Specials) is now one card showing how many you've heard. Tap a card to open it; the one you're listening in opens by itself.
+- **An open part shows three at a time:** the episode before, the one you're on, and the one after. Scroll inside the card to see the rest of that part; keep scrolling past its end and the page carries on.

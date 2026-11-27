@@ -60,7 +60,12 @@ public final class MainActivity extends Activity {
     };
 
     static final class Arc { String name, label, note; final List<Episode> parts = new ArrayList<>(); }
-    static final class Head { final String t; Head(String t) { this.t = t; } }   // a section heading in the Episodes list
+    /** A section of the Episodes list, folded like an accordion; the open one is followed by its Win. */
+    static final class Head { final String t; final List<Episode> eps; Head(String t, List<Episode> eps) { this.t = t; this.eps = eps; } }
+    /** The open section's episodes: a short window of three (the one before, the one you're on, the one after) that scrolls through the rest. */
+    static final class Win { final List<Episode> eps; final Episode focus; View view; Win(List<Episode> eps, Episode focus) { this.eps = eps; this.focus = focus; } }
+    final String[] openSec = new String[2];   // per tab: the open section; null = the one you're listening in, "" = all folded
+    Episode focusEp;                          // set when a notification asks to show one show
     List<Arc> arcs = new ArrayList<>();
     final java.util.Map<String, String> arcLabel = new java.util.HashMap<>();   // episode id -> "Stalwarts · 4 of 6"
     final Handler ui = new Handler(Looper.getMainLooper());
@@ -148,10 +153,13 @@ public final class MainActivity extends Activity {
         ui.postDelayed(() -> {
             List<Episode> fresh = Episode.load(this);
             if (fresh.size() != all.size()) setList(fresh);
-            for (Episode e : all) if (e.id.equals(id)) {
-                setTab(e.special ? 1 : 0);
-                int r = rows.indexOf(e);
-                if (r >= 0) list.setSelectionFromTop(r + list.getHeaderViewsCount(), dp(60));
+            for (Episode e : all) if (e.id.equals(id)) {   // open its section on it
+                tab = e.special ? 1 : 0;
+                openSec[tab] = section(e);
+                focusEp = e;
+                rebuildRows();
+                for (int r = 0; r < rows.size(); r++)
+                    if (rows.get(r) instanceof Head && ((Head) rows.get(r)).t.equals(section(e))) list.setSelectionFromTop(r + list.getHeaderViewsCount(), dp(60));
             }
         }, 300);
     }
@@ -208,17 +216,159 @@ public final class MainActivity extends Activity {
         }
         rows.clear();
         rows.add(TOOLS);
-        String sec = null;
-        for (Episode e : shown) {   // Sean's site groups the first 48 into two Accounts
-            if ((tab == 0 || tab == 1) && !section(e).equals(sec)) rows.add(new Head(sec = section(e)));
-            rows.add(e);
-        }
+        if (tab == 0 || tab == 1) {   // Sean's site groups the first 48 into two Accounts: one fold each
+            java.util.LinkedHashMap<String, List<Episode>> g = new java.util.LinkedHashMap<>();
+            for (Episode e : shown) g.computeIfAbsent(section(e), k -> new ArrayList<>()).add(e);
+            String open = openSec[tab];
+            if (open == null) for (java.util.Map.Entry<String, List<Episode>> x : g.entrySet()) if (focusIn(x.getValue(), false) != null) open = x.getKey();
+            for (java.util.Map.Entry<String, List<Episode>> x : g.entrySet()) {
+                rows.add(new Head(x.getKey(), x.getValue()));
+                if (x.getKey().equals(open)) rows.add(new Win(x.getValue(), focusIn(x.getValue(), true)));
+            }
+        } else rows.addAll(shown);
         if (tab == STORIES) rows.addAll(arcs);
         if (tab == DOWNLOADED && shown.isEmpty()) rows.add("Nothing downloaded yet.\n\nTap  ↓  next to any show to keep it on this phone for listening without internet - on a plane, in the car, anywhere.");
         updateTabs();
         adapter.notifyDataSetChanged();
         shownKey = "";
         refresh();
+    }
+
+    /** The episode a section opens on: one asked for, the one playing, Continue's, else (if `any`) the first not heard. */
+    Episode focusIn(List<Episode> l, boolean any) {
+        PlayerService s = PlayerService.current;
+        Episode now = s == null ? null : s.now(), n = next();
+        if (focusEp != null && l.contains(focusEp)) return focusEp;
+        if (now != null) for (Episode e : l) if (e.id.equals(now.id)) return e;
+        if (n != null && l.contains(n)) return n;
+        if (!any) return null;
+        for (Episode e : l) if (!heard(e)) return e;
+        return l.get(l.size() - 1);
+    }
+
+    boolean isOpen(Head h) { int r = rows.indexOf(h); return r >= 0 && r + 1 < rows.size() && rows.get(r + 1) instanceof Win; }
+
+    /** Fold the open section, or open this one (folding the other); the tapped heading stays under the finger. */
+    void toggleSec(Head h, View v) {
+        int top = v.getTop();
+        openSec[tab] = isOpen(h) ? "" : h.t;
+        focusEp = null;
+        rebuildRows();
+        int r = rows.indexOf(h);
+        if (r >= 0) list.setSelectionFromTop(r + list.getHeaderViewsCount(), top);
+    }
+
+    View headView(Head h, View v) {
+        boolean open = isOpen(h);
+        FrameLayout w = v instanceof FrameLayout ? (FrameLayout) v : null;
+        if (w == null) {
+            w = new FrameLayout(this);
+            LinearLayout c = new LinearLayout(this);
+            c.setGravity(Gravity.CENTER_VERTICAL);
+            c.setPadding(dp(18), dp(14), dp(14), dp(14));
+            LinearLayout tx = column();
+            TextView t = text(19, FG), sub = text(12, DIM);
+            t.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+            sub.setPadding(0, dp(3), 0, 0);
+            tx.addView(t); tx.addView(sub);
+            ProgressBar pb = bar();
+            LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(dp(120), dp(3));
+            pl.topMargin = dp(8);
+            tx.addView(pb, pl);
+            c.addView(tx, new LinearLayout.LayoutParams(0, -2, 1));
+            TextView chev = text(26, DIM);
+            chev.setText("›");
+            chev.setGravity(Gravity.CENTER);
+            c.addView(chev, new LinearLayout.LayoutParams(dp(40), dp(40)));
+            w.addView(c, new FrameLayout.LayoutParams(-1, -2));
+        }
+        final FrameLayout wf = w;
+        LinearLayout c = (LinearLayout) w.getChildAt(0);
+        LinearLayout tx = (LinearLayout) c.getChildAt(0);
+        int heardN = 0, started = 0;
+        for (Episode e : h.eps) if (heard(e)) heardN++; else if (savedPos(e) > 0) started++;
+        ((TextView) tx.getChildAt(0)).setText(h.t);
+        int n = h.eps.size();
+        String what = n == 1 ? (tab == 0 ? " episode" : " show") : (tab == 0 ? " episodes" : " shows");
+        ((TextView) tx.getChildAt(1)).setText(n + what + "  ·  " + (heardN == n ? "all heard ✓" : heardN + " heard") + (started > 0 ? "  ·  " + started + " started" : ""));
+        ((ProgressBar) tx.getChildAt(2)).setProgress(heardN * 1000 / Math.max(1, n));
+        TextView chev = (TextView) c.getChildAt(1);
+        chev.setRotation(open ? 90 : 0);
+        chev.setTextColor(open ? PILL_FG : DIM);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(CARD);
+        float r = dp(18);
+        bg.setCornerRadii(open ? new float[]{r, r, r, r, 0, 0, 0, 0} : new float[]{r, r, r, r, r, r, r, r});
+        c.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x22FFFFFF), bg, null));
+        w.setPadding(dp(12), dp(open ? 12 : 5), dp(12), open ? 0 : dp(5));
+        c.setContentDescription(h.t + ", " + n + what + ", " + heardN + " heard. " + (open ? "Open. Tap to fold." : "Tap to open."));
+        c.setOnClickListener(x -> toggleSec(h, wf));
+        return w;
+    }
+
+    /** Three rows tall, centred on the focus (the one before above it, the one after below), scrolling through the whole section. */
+    View winView(Win win) {
+        if (win.view != null) {   // the same window again (a refresh): update the rows in place, keep where it's scrolled to
+            LinearLayout col = (LinearLayout) ((ViewGroup) ((ViewGroup) win.view).getChildAt(0)).getChildAt(0);
+            for (int i = 0; i < win.eps.size(); i++) bindWinRow(win, i, (LinearLayout) col.getChildAt(i));
+            return win.view;
+        }
+        FrameLayout w = new FrameLayout(this);
+        w.setPadding(dp(12), 0, dp(12), dp(12));
+        final int slop = android.view.ViewConfiguration.get(this).getScaledTouchSlop();
+        ScrollView sv = new ScrollView(this) {
+            float y0;
+            @Override public boolean dispatchTouchEvent(android.view.MotionEvent ev) {   // scroll the window; at its ends, hand the drag back to the page
+                int a = ev.getActionMasked();
+                if (a == android.view.MotionEvent.ACTION_DOWN) { y0 = ev.getY(); getParent().requestDisallowInterceptTouchEvent(true); }
+                else if (a == android.view.MotionEvent.ACTION_MOVE) {
+                    float dy = ev.getY() - y0;
+                    if (Math.abs(dy) > slop && !canScrollVertically(dy < 0 ? 1 : -1)) getParent().requestDisallowInterceptTouchEvent(false);
+                }
+                return super.dispatchTouchEvent(ev);
+            }
+        };
+        sv.setVerticalFadingEdgeEnabled(true);
+        sv.setFadingEdgeLength(dp(40));
+        sv.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(CARD);
+        float r = dp(18);
+        bg.setCornerRadii(new float[]{0, 0, 0, 0, r, r, r, r});
+        sv.setBackground(bg);
+        sv.setClipToOutline(true);
+        LinearLayout col = column();
+        col.setPadding(0, 0, 0, dp(6));
+        for (int i = 0; i < win.eps.size(); i++) {
+            LinearLayout row = (LinearLayout) row(win.eps.get(i), null);
+            bindWinRow(win, i, row);
+            col.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        }
+        sv.addView(col);
+        // measured now, so the window opens at its height with no jump: three rows, starting at the one before the focus
+        int width = (list.getWidth() > 0 ? list.getWidth() : getResources().getDisplayMetrics().widthPixels) - dp(24);
+        col.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        int n = win.eps.size(), f = Math.max(0, win.eps.indexOf(win.focus));
+        int first = Math.max(0, Math.min(f - 1, n - 3)), last = Math.min(n, first + 3);
+        int y = 0, top = 0;
+        for (int i = 0; i < last; i++) { if (i == first) top = y; y += col.getChildAt(i).getMeasuredHeight(); }
+        w.addView(sv, new FrameLayout.LayoutParams(-1, n > 3 ? y - top + (last == n ? dp(6) : 0) : -2));
+        final int scrollTo = top;
+        sv.post(() -> sv.scrollTo(0, scrollTo));
+        w.setAlpha(0f);
+        w.animate().alpha(1f).setDuration(220).start();
+        return win.view = w;
+    }
+
+    void bindWinRow(Win win, int i, LinearLayout row) {
+        Episode e = win.eps.get(i);
+        row(e, row);
+        GradientDrawable hi = new GradientDrawable();   // the focus sits on a faint lift, so the eye lands on it
+        hi.setColor(e == win.focus ? 0x12FFFFFF : 0);
+        hi.setCornerRadius(dp(14));
+        row.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x22FFFFFF), new android.graphics.drawable.InsetDrawable(hi, dp(6), dp(2), dp(6), dp(2)), null));
+        row.setOnClickListener(v -> play(e, shown));
+        row.setOnLongClickListener(v -> { v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS); sheet(e, shown); return true; });
     }
 
     static String section(Episode e) {
@@ -322,20 +472,15 @@ public final class MainActivity extends Activity {
             public Object getItem(int i) { return rows.get(i); }
             public long getItemId(int i) { return i; }
             @Override public int getViewTypeCount() { return 5; }
-            @Override public int getItemViewType(int i) { Object o = rows.get(i); return o == TOOLS ? 0 : o instanceof Episode ? 1 : o instanceof Arc ? 3 : o instanceof Head ? 4 : 2; }
+            @Override public int getItemViewType(int i) { Object o = rows.get(i); return o == TOOLS ? 0 : o instanceof Episode ? 1 : o instanceof Arc ? 3 : o instanceof Head ? 4 : o instanceof Win ? android.widget.AdapterView.ITEM_VIEW_TYPE_IGNORE : 2; }
             @Override public boolean isEnabled(int i) { return rows.get(i) instanceof Episode; }
             public View getView(int i, View v, ViewGroup p) {
                 Object o = rows.get(i);
                 if (o == TOOLS) return tools(v instanceof LinearLayout ? (LinearLayout) v : null);
                 if (o instanceof Episode) return row((Episode) o, v instanceof LinearLayout ? (LinearLayout) v : null);
                 if (o instanceof Arc) return arcCard((Arc) o);
-                if (o instanceof Head) {
-                    TextView h = v instanceof TextView ? (TextView) v : text(19, FG);
-                    h.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
-                    h.setPadding(dp(20), dp(18), dp(20), dp(4));
-                    h.setText(((Head) o).t);
-                    return h;
-                }
+                if (o instanceof Head) return headView((Head) o, v);
+                if (o instanceof Win) return winView((Win) o);
                 TextView s = v instanceof TextView ? (TextView) v : text(15, DIM);
                 s.setText((String) o);
                 s.setGravity(Gravity.CENTER);
