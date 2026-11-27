@@ -1131,6 +1131,7 @@ public final class MainActivity extends Activity {
      *  only, so the sentence is placed by how far through the paragraph's time we are (by length of text). */
     void readAlong(Episode e, int posMs) {
         if (readCard.getVisibility() != View.VISIBLE || !e.id.equals(scriptFor) || sText.isEmpty()) return;
+        posMs += lagMs;   // measured per show (assets/scripts/offsets.json): where the transcript's clock sits against the voice
         int i = 0;
         while (i + 1 < sAt.size() && sAt.get(i + 1) * 1000 <= posMs) i++;
         String t = sText.get(i);
@@ -1816,6 +1817,7 @@ public final class MainActivity extends Activity {
     }
 
     // read-along anchors: each transcript line's second and first three words (assets/scripts/<id>.times)
+    int lagMs;   // ms added to the play position before looking up the words (negative: the transcript runs early)
     final List<Integer> lineT = new ArrayList<>(); final List<String> lineW = new ArrayList<>();
     final java.util.Map<Integer, int[][]> paraAnchors = new java.util.HashMap<>();
 
@@ -1871,6 +1873,11 @@ public final class MainActivity extends Activity {
         try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(getAssets().open(scriptName(e).replace(".txt", ".times")), "UTF-8"))) {
             for (String l; (l = r.readLine()) != null; ) { int tab = l.indexOf('\t'); if (tab > 0) { lineT.add(Integer.parseInt(l.substring(0, tab))); lineW.add(l.substring(tab + 1)); } }
         } catch (Exception ignored) {}   // no anchors: the card spreads the paragraph evenly, as before
+        lagMs = -450;   // transcript times are whole seconds, cut down: the words come about half a second after them
+        try (java.io.InputStream in = getAssets().open("scripts/offsets.json")) {
+            org.json.JSONObject o = new org.json.JSONObject(new String(Episode.read(in), "UTF-8"));
+            lagMs = o.optInt(e.id, o.optInt("_default", lagMs));
+        } catch (Exception ignored) {}
         sAdapter.notifyDataSetChanged();
         return !sText.isEmpty();
     }
@@ -2224,6 +2231,7 @@ public final class MainActivity extends Activity {
         long seen = prefs().getLong("seen_" + e.id, 0), away = System.currentTimeMillis() - seen;
         if (pos < 20000 || heard(e) || !loadScript(e)) return;
         if (!dev() && (seen == 0 || away < 12L * 3600 * 1000)) return;
+        pos += lagMs;
         int i = 0;
         while (i + 1 < sAt.size() && sAt.get(i + 1) * 1000 <= pos) i++;
         // the paragraph you stopped in, cut where you stopped (by time through it), and the one before
