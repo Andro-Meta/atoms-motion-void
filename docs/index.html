@@ -83,6 +83,16 @@ input[type=range] { width:100%; accent-color:var(--acc); }
 #raCol p.song { font-style:italic; }
 #raCol { padding-bottom:calc(1.3em * 5); }
 .note { color:var(--dim); font-size:.9rem; }
+#script { position:fixed; inset:0; background:var(--bg); z-index:20; display:none; overflow-y:auto; }
+#script .bar { position:sticky; top:0; background:var(--bg); display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--line); z-index:1; }
+#script .bar .m { flex:1; min-width:0; }
+#scBody { max-width:720px; margin:0 auto; padding:8px 8px 40vh; font:18px/1.55 Georgia, serif; }
+#scBody .sp { padding:10px 12px; border-radius:12px; cursor:pointer; color:var(--next); }
+#scBody .sp .ts { display:block; font:700 .72rem system-ui, sans-serif; color:var(--acc); margin-bottom:2px; }
+#scBody .sp.song { font-style:italic; }
+#scBody .sp.cur { background:var(--card); color:var(--fg); }
+#scBody .sp.past { color:var(--past); }
+#ra { cursor:pointer; }
 </style>
 </head>
 <body>
@@ -106,9 +116,10 @@ input[type=range] { width:100%; accent-color:var(--acc); }
   <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position">
   <div class="times"><span id="tNow">0:00</span><span id="tLeft">-0:00</span></div>
   <div class="ctl"><button id="back" aria-label="Back 15 seconds">&#8634; 15</button><button class="big" id="pPlay" aria-label="Play">&#9654;</button><button id="fwd" aria-label="Forward 30 seconds">30 &#8635;</button></div>
-  <div id="ra" class="card" hidden><div class="h"><span class="k">READ ALONG</span><span class="d" id="raAt"></span><a href="#" id="raWiki">Wiki &#8599;</a></div><div id="raWin"><div id="raCol"></div></div></div>
+  <div id="ra" class="card" hidden><div class="h"><span class="k">READ ALONG</span><span class="d" id="raAt"></span><a href="#" id="raWiki">Wiki</a> <a href="#" id="raOpen">Open &#8599;</a></div><div id="raWin"><div id="raCol"></div></div></div>
   <p class="note" id="pDesc"></p>
 </div></div>
+<div id="script"><div class="bar"><button class="chip" id="scClose" aria-label="Close the script">&#8964;</button><div class="m"><div class="k" style="color:var(--dim)">SCRIPT</div><div class="t" id="scTitle"></div></div></div><div id="scBody"></div></div>
 <audio id="au" preload="metadata"></audio>
 <script>
 "use strict";
@@ -182,7 +193,7 @@ function play(e, at) {
     $("#pArt").src = art(e); $("#pTitle").textContent = label(e);
     $("#pSub").textContent = e.n != null ? "Episode " + e.n + " · Sherwin Sleeves" : "Sherwin Sleeves";
     $("#pDesc").textContent = e.desc || "";
-    $("#raWiki").href = "#"; $("#raWiki").onclick = ev => { ev.preventDefault(); closePlayer(); show("wiki", e.id.replace(":", "-")); };
+    $("#raWiki").href = "#"; $("#raWiki").onclick = ev => { ev.preventDefault(); ev.stopPropagation(); go({ player: false, script: false }); show("wiki", e.id.replace(":", "-")); };
     loadScript(e);
     if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: label(e), artist: "Sherwin Sleeves", album: "Atoms, Motion & the Void", artwork: [{ src: art(e), sizes: "512x512" }] });
   } else if (at != null) au.currentTime = at;
@@ -191,9 +202,30 @@ function play(e, at) {
   $("#mini").style.display = "flex"; openPlayer(); render();
 }
 function heardMaybe(e) { heard.add(e.id); store.set("heard", [...heard]); pushHeard(); }
-const openPlayer = () => { $("#player").style.display = "block"; raKey = ""; tick(); };
-const closePlayer = () => { $("#player").style.display = "none"; };
-$("#pClose").onclick = closePlayer;
+/* Back: every screen (Wiki, the player, the script) is a history entry, so the phone's Back button steps back through
+   them; on the first screen Back stays put (a guard entry under it), so it never closes the site. */
+let ST = { v: "listen" };
+function apply(st) {
+  ST = st;
+  document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + st.v));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === st.v && (st.v === "listen" || (b.dataset.h || "") === (st.h || "").split("/")[0])));
+  $("#player").style.display = st.player ? "block" : "none";
+  $("#script").style.display = st.script ? "block" : "none";
+  if (st.player) { raKey = ""; tick(); }
+  if (st.script) { scKey = -1; renderScript(); followScript(true); }
+}
+const go = patch => { const st = Object.assign({}, ST, patch); history.pushState(st, ""); apply(st); };
+const back = () => history.back();
+// Browsers skip history entries a page adds before you touch it, so the guard is armed on your first touch (and again
+// after Back reaches it). ponytail: a browser may still leave on a second Back with no tap between; that's its rule, not ours.
+let armed = false;
+const arm = () => { if (!armed) { armed = true; history.pushState(Object.assign({}, ST), ""); } };
+["pointerdown", "keydown"].forEach(t => addEventListener(t, arm, true));
+history.replaceState({ guard: 1 }, "");
+addEventListener("popstate", ev => { const st = ev.state || {}; if (st.guard) { armed = false; apply({ v: "listen" }); } else if (st.v) apply(st); });
+const openPlayer = () => { if (!ST.player) go({ player: true }); else { raKey = ""; tick(); } };
+const closePlayer = () => { if (ST.script) back(); if (ST.player) back(); };
+$("#pClose").onclick = back;
 $("#mini").onclick = ev => { if (ev.target.id !== "mPlay") openPlayer(); };
 const toggle = () => au.paused ? au.play() : au.pause();
 $("#mPlay").onclick = $("#pPlay").onclick = toggle;
@@ -219,6 +251,7 @@ function tick() {
   $("#mini img").src = art(cur);
   if (Date.now() - lastSave > 4000) { lastSave = Date.now(); store.set("pos:" + cur.id, t); if (d && t > d * 0.95 && !heard.has(cur.id)) heardMaybe(cur); }
   readAlong(t * 1000);
+  followScript(false);
 }
 au.ontimeupdate = tick;
 
@@ -281,18 +314,39 @@ function readAlong(ms) {
   win.scrollTo({ top, behavior: far ? "auto" : "smooth" });
 }
 
+/* ---------- the whole script: every paragraph with its time; tap one to play from there; it follows the voice ---------- */
+let scKey = -1, scTouched = 0;
+function renderScript() {
+  if (!cur) return;
+  $("#scTitle").textContent = label(cur);
+  $("#scBody").innerHTML = sText.length ? sText.map((p, i) => `<div class="sp${p.startsWith("♪") ? " song" : ""}" data-i="${i}"><span class="ts">${clock(sAt[i])}</span>${esc(p)}</div>`).join("")
+    : '<p class="note" style="padding:16px">No script for this one yet.</p>';
+}
+function scriptPara() { const ms = au.currentTime * 1000 + lagMs; let i = 0; while (i + 1 < sAt.length && sAt[i + 1] * 1000 <= ms) i++; return i; }
+function followScript(force) {
+  if (!ST.script || !sText.length) return;
+  const i = scriptPara(); if (i === scKey && !force) return;
+  scKey = i;
+  $("#scBody").querySelectorAll(".sp").forEach((d, n) => { d.classList.toggle("cur", n === i); d.classList.toggle("past", n < i); });
+  if (force || Date.now() - scTouched > 6000) $("#scBody").children[i]?.scrollIntoView({ block: "center", behavior: force ? "auto" : "smooth" });   // (not while you're scrolling it yourself)
+}
+$("#scBody").onclick = ev => { const d = ev.target.closest(".sp"); if (!d) return; au.currentTime = sAt[+d.dataset.i]; au.play().catch(() => {}); scTouched = 0; setTimeout(() => followScript(true), 50); };
+["wheel", "touchmove"].forEach(t => $("#script").addEventListener(t, () => scTouched = Date.now(), { passive: true }));
+$("#scClose").onclick = back;
+$("#ra").onclick = ev => { if (ev.target.id === "raWiki") return; ev.preventDefault(); go({ script: true }); };
+
 /* ---------- views: Listen, and the wiki (its own page, told what you've heard) ---------- */
 const wiki = $("#wiki");
 const heardParam = () => [...heard].map(id => id.replace(/^amv:/, "")).join(",");
 function pushHeard() { try { wiki.contentWindow.setHeard([...heard].map(id => id.replace(/^amv:/, ""))); } catch (e) {} }
 function show(v, hash) {
-  document.querySelectorAll(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + v));
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v && (v === "listen" || (b.dataset.h || "") === (hash || "").split("/")[0])));
+  if (ST.v !== v || ST.player || ST.script) go({ v, h: hash || "", player: false, script: false }); else apply(Object.assign({}, ST, { h: hash || "" }));
   if (v !== "wiki") return;
   if (!wiki.src) wiki.src = "wiki/index.html?heard=" + heardParam() + (hash ? "#" + hash : "");
   else try { wiki.contentWindow.location.hash = hash || ""; } catch (e) {}
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.v, b.dataset.h));
+addEventListener("keydown", ev => { if (ev.key === "Escape" && (ST.player || ST.script)) back(); });
 wiki.onload = () => {
   const w = wiki.contentWindow;
   w.AMVApp = { tab: (t, h) => document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === "wiki" && ((b.dataset.h || "") === (t === "wiki" || t === "search" ? "" : t)))), found() {}, unfollow() {} };
@@ -303,6 +357,8 @@ wiki.onload = () => {
     if (u.pathname === "/play") { const e = EPS.find(x => x.id === u.searchParams.get("ep")); const t = u.searchParams.get("t"); play(e, t != null ? +t : null); }
     else show("listen");
   }, true);
+  w.addEventListener("keydown", ev => { if (ev.key === "Escape") back(); });
+  ["pointerdown", "keydown"].forEach(t => w.addEventListener(t, arm, true));
 };
 
 Promise.all([fetch("episodes.json", { cache: "no-cache" }).then(r => r.json()), fetch("arcs.json", { cache: "no-cache" }).then(r => r.json()), fetch("scripts/offsets.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ _default: -300 }))]).then(([d, arcs, off]) => {
