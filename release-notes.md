@@ -1,4 +1,7 @@
-**What's new in 2.2**
+**What's new in 2.3**
 
-- **The Far North, drawn true.** A real polar view: Fort Alert on the northern tip of Ellesmere Island, Greenland across Nares Strait, Svalbard and Franz Josef Land beyond, and the drive north across the ice to the pole and Westbrook. North is the middle; every way out is south.
-- Small fixes to the hidden features: the radio keeps listening while it plays with the screen off, so turning the phone back over switches it off, and its "how this works" card waits until you're back in the app; the Stalwart file and its first card read right whichever rank you start at.
+- **Skip all music now works for Unputdownable**, jumping its opening and closing music.
+- **The living map finds far more places**: it now knows everyday names ("the trestle", "the post office") in the shows where those places appear. Places it missed went from 78 to 20. While following, tap a pin to hear the moment it's named.
+- **The underground post office pigeonholes play** the moment each postcard points to.
+- Fixes: a postcard arriving no longer stalls the app; following the map across sheets no longer adds extra Back steps; found-a-secret cards wait until you close the player instead of popping up mid-listen.
+- The City and Washington Street maps are now checked against the shows' geography too (24 clues, all met).

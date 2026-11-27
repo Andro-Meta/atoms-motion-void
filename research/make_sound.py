@@ -73,6 +73,8 @@ def main(folder):
         # compact for the app: [start, end, skipFrom, skipTo, sung, sherwin, turnDownDb]  (skip -1,-1 = none)
         res[app_id(name)] = {"g": e["gain"], "m": [[o["a"], o["z"], *(o["skip"] or [-1, -1]), int(o["sung"]), int(o["sherwin"]), o["down"]] for o in e["music"]]}
         print(name, "voice", e["voice"], "gain", e["gain"], "stretches", len(e["music"]), flush=True)
+    xp = os.path.join(HERE, "sound_extra.json")   # shows measured by hand (Unputdownable: word-timed edges of its opening and closing music)
+    if os.path.exists(xp): res.update(json.load(open(xp, encoding="utf-8")))
     json.dump(full, open(os.path.join(HERE, "sound_full.json"), "w", encoding="utf-8"), indent=1)
     json.dump(res, open(os.path.join(HERE, "..", "assets", "sound.json"), "w", encoding="utf-8"), separators=(",", ":"))
     print("assets/sound.json:", len(res), "episodes,", sum(len(v["m"]) for v in res.values()), "stretches")

@@ -17,6 +17,17 @@ N = lambda t: re.sub(r"[^a-z0-9 ]", " ", t.lower())
 # (place, relation, other, limit): "W of" = left of the other by at least `limit`; "near" = within `limit` px of a point or of the river.
 RIVER = [(-40, 470), (80, 455), (170, 498), (260, 512), (420, 516), (500, 500), (610, 478), (680, 505), (800, 556), (880, 556), (980, 550), (1040, 566)]
 CLUES = [
+    # the City (AMV 4-24)
+    ("the-pontiac-vindago-theatre", "N of", "gresham-park", 60),       # the theatre stands across from Gresham Park
+    ("the-pontiac-vindago-theatre", "near", "gresham-park", 220),
+    ("the-william-pines", "S of", "gresham-park", 60),              # the park lies between the theatre and his rooming house
+    ("claridge-house", "near", "windsor-street", 160),              # Claridge House is 70 Windsor Street
+    ("bransons-office", "E of", "the-pontiac-vindago-theatre", 200), # near the boardwalk, on the river side
+    ("lake-regent", "W of", "the-pontiac-vindago-theatre", 250),     # outside the city
+    # Washington Street (AMV 44-45)
+    ("the-forbidden-woods", "S of", "washington-street", 150),      # beyond the creek behind the house
+    ("the-secret-tree-in-the-pond", "W of", "washington-street", 150), # in the woods behind the school, to the west
+    ("the-antioch-house", "near", "washington-street", 300),        # in the boyhood neighbourhood
     ("the-promontory", "W of", "sherwins-shed", 15),          # AMV 8: about 100 yards west of the cabin
     ("the-promontory", "near", "sherwins-shed", 60),
     ("the-eastern-field", "E of", "sherwins-shed", 15),       # AMV 32: the twenty-acre field to the east
@@ -50,7 +61,7 @@ def check_clues(pins):
             if river_d(ax, ay) > lim: bad.append("%s is %.0f px from the river (want <= %d)" % (a, river_d(ax, ay), lim))
             continue
         bx, by = pins[b]
-        ok = {"W of": ax <= bx - lim, "E of": ax >= bx + lim, "N of": ay <= by - lim,
+        ok = {"W of": ax <= bx - lim, "E of": ax >= bx + lim, "N of": ay <= by - lim, "S of": ay >= by + lim,
               "near": ((ax - bx) ** 2 + (ay - by) ** 2) ** .5 <= lim}[rel]
         if not ok: bad.append("%s should be %s %s (%s)" % (a, rel, b, lim))
     return bad
@@ -171,6 +182,7 @@ def main():
     notes = {p: n for p, lo, la, k, r, n in WORLD if n}
     pins = {pid: (x, y) for pid, x, y in MAP}
     pins.update({pid: (x, y) for pid, x, y, _k, _r in LEMON_MORE})
+    pins.update({pid: (x, y) for pid, x, y, _k, _r in CITY + BOYHOOD})
     bad = check_clues(pins)
     print("map clues: %s" % ("all %d fit" % len(CLUES) if not bad else "%d broken:\n  " % len(bad) + "\n  ".join(bad)))
     out["atlas"] = []
@@ -217,13 +229,27 @@ def main():
     rx = re.compile(r"(?<![\w'])(" + "|".join(re.escape(n) for n, _ in names) + r")(?![\w])") if names else None
     where_of = {n: w for n, w in reversed(names)}
     out["follow"] = {}
+    # everyday names ("the trestle", "the post office") count only in episodes the place's own page says it's in
+    local = {}
+    for pid, pg in pages.items():
+        if pg.get("type") != "place": continue
+        where = pid if pid in on_map else INSIDE.get(pid)
+        if where not in on_map: continue
+        for n in [pg.get("name", "")] + list(pg.get("aka") or []):
+            n = (n or "").strip().strip('"')
+            if len(n) >= 6 and not n[0].isdigit() and "Atoms" not in n:
+                for e in pg.get("episodes") or []: local.setdefault(e.replace("_", "-"), []).append((n, where))
     for ep, rows in out["scripts"].items():
         if "unputdownable" in ep or rx is None: continue   # its places are its own, not on these maps
+        ln = sorted(local.get(ep, []), key=lambda x: -len(x[0]))
+        lrx = re.compile(r"(?<![\w'])(" + "|".join(re.escape(n) for n, _ in ln) + r")(?![\w])", re.I) if ln else None
+        lwhere = {n.lower(): w for n, w in reversed(ln)}
         seq = []
         for t, text in rows:
             if text.startswith("\u266a"): continue
-            for m in rx.finditer(text):
-                w = where_of[m.group(1)]
+            hits = [(m.start(), where_of[m.group(1)]) for m in rx.finditer(text)]
+            if lrx: hits += [(m.start(), lwhere[m.group(1).lower()]) for m in lrx.finditer(text)]
+            for _, w in sorted(hits):
                 if not seq or seq[-1][1] != w: seq.append([t, w])
         if seq: out["follow"][ep] = seq
     left = sorted(p for p in pages if pages[p].get("type") == "place" and p not in pinned and p not in ("lemon", "main-street", "lemon-river"))

@@ -884,8 +884,9 @@ public final class MainActivity extends Activity {
         np.setOnClickListener(v -> {   // seven quick taps: developer mode (secrets list, Where was I? without the 12-hour wait)
             long t = System.currentTimeMillis();
             taps[0] = t - lastTap[0] < 600 ? taps[0] + 1 : 1; lastTap[0] = t;
-            if (taps[0] == 7) { boolean on = !dev(); prefs().edit().putBoolean("dev", on).apply(); toast(on ? "Developer mode on" : "Developer mode off"); taps[0] = 0; }
+            if (taps[0] == 7) { boolean on = !dev(); prefs().edit().putBoolean("dev", on).apply(); toast(on ? "Developer mode on: long-press NOW PLAYING for secrets" : "Developer mode off"); taps[0] = 0; }
         });
+        np.setOnLongClickListener(v -> { if (!dev()) return false; secretsSheet(); return true; });
         bar.addView(np, new LinearLayout.LayoutParams(0, -2, 1));
         pSpeed = text(13, FG);   // speed, download and sound: small, together, out of the way of the words
         pSpeed.setTypeface(Typeface.DEFAULT_BOLD);
@@ -1316,6 +1317,7 @@ public final class MainActivity extends Activity {
         wikiView.setBackgroundColor(BG);
         wikiView.addJavascriptInterface(new Object() {   // the wiki says which section it's showing, so the bar can light it
             @android.webkit.JavascriptInterface public void tab(String t, String hash) { ui.post(() -> wikiSaid(t, hash)); }
+            @android.webkit.JavascriptInterface public void unfollow() { ui.post(() -> following = false); }
             @android.webkit.JavascriptInterface public void found(String id) { if (id.matches("[a-z]+")) prefs().edit().putBoolean("secret_" + id, true).apply(); }
         }, "AMVApp");
         wikiView.setWebViewClient(new android.webkit.WebViewClient() {
@@ -1437,6 +1439,7 @@ public final class MainActivity extends Activity {
 
     /** Show a section without moving the wiki. */
     void showSection(int s) {
+        if (s != MAP) following = false;   // the living map stops when you leave the map
         boolean wasHidden = wiki.getVisibility() != View.VISIBLE;
         section = s;
         if (s == LISTEN) wiki.setVisibility(View.GONE);
@@ -1935,6 +1938,7 @@ public final class MainActivity extends Activity {
     /** After anything is heard: any rank or postcard newly earned arrives, one reveal at a time. */
     void checkSecrets() {
         if (isFinishing() || all.isEmpty()) return;
+        if (player.getVisibility() == View.VISIBLE || script.getVisibility() == View.VISIBLE) return;   // never over someone listening: it arrives when the player closes
         String[] ranks = {"amv:4", "amv:6", "amv:12"};
         int earned = 0;
         for (int r = 0; r < 3; r++) if (heardId(ranks[r]) && !has("rank" + (r + 1))) earned = r + 1;
@@ -1981,7 +1985,7 @@ public final class MainActivity extends Activity {
 
     void revealPostcard(int n) {
         String f = "";
-        try { org.json.JSONArray a = new org.json.JSONObject(new String(Episode.read(getAssets().open("wiki/data.js")), "UTF-8").replaceFirst("^window.WIKI_DATA = ", "").replaceFirst(";\\s*$", "")).getJSONArray("postcards"); f = a.getJSONObject(n - 1).getString("forecast"); } catch (Exception ignored) {}
+        try { f = new org.json.JSONArray(new String(Episode.read(getAssets().open("postcards.json")), "UTF-8")).getJSONObject(n - 1).getString("forecast"); } catch (Exception ignored) {}   // 2 KB, not the wiki's 2.7 MB
         Sheet sh = new Sheet(this, "A postcard has arrived", "The Bellwether Dispatch, No. " + n + ". " + (n < 7 ? (7 - n) + " still to come." : "That's all seven."));
         LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, -2);
         cl.setMargins(dp(8), dp(14), dp(8), dp(10));
@@ -2077,6 +2081,36 @@ public final class MainActivity extends Activity {
                 svc(sv -> sv.play(q, 0));
             });
         }).start();
+    }
+
+    /** Developer mode: every secret, with a switch to unlock or reset it (for testing without listening the whole way). */
+    void secretsSheet() {
+        Sheet sh = new Sheet(this, "Secrets", "Developer mode. Unlocking marks the episodes that earn it as heard; resetting clears the secret (episodes stay as they are).");
+        String[][] items = {{"rank1", "Stalwart: Recruit", "amv:4"}, {"rank2", "Stalwart: Recorder", "amv:6"}, {"rank3", "Stalwart: full member", "amv:12"},
+                {"numbers", "The numbers station (map found)", "amv:42"}, {"radio", "Captain Atomic's radio", "amv:44"}};
+        List<String[]> all7 = new ArrayList<>(java.util.Arrays.asList(items));
+        for (int i = 1; i <= 7; i++) all7.add(new String[]{"post" + i, "Bellwether postcard " + i, "amv:thebellwetherdispatch" + i});
+        for (String[] it : all7) {
+            final String k = it[0], epId = it[2];
+            boolean on = has(k);
+            View[] card = new View[1];
+            TextView[] parts = sh.card(it[1], on ? "Found. Tap to reset." : "Not found. Tap to unlock (marks " + epId.replace("amv:", "") + " heard).", on, v -> {
+                boolean now = !has(k);
+                android.content.SharedPreferences.Editor ed = prefs().edit().putBoolean("secret_" + k, now);
+                if (k.startsWith("rank")) ed.putBoolean("secret_stalwart", now || has("rank1") || has("rank2") || has("rank3"));
+                if (!now && k.equals("radio")) ed.remove("radio_told");
+                ed.apply();
+                if (now) { Episode e = ep(epId); if (e != null) markHeard(e, true); if (k.equals("radio")) radioOn(true); }
+                sh.mark(card[0], now);
+                rebuildRows();
+            });
+            card[0] = (View) parts[0].getParent().getParent();
+        }
+        sh.aside("Reset all", () -> { android.content.SharedPreferences.Editor ed = prefs().edit();
+            for (String key : prefs().getAll().keySet()) if (key.startsWith("secret_") || key.equals("stalwart_told") || key.equals("radio_told") || key.equals("numbers_night")) ed.remove(key);
+            ed.apply(); toast("All secrets reset"); });
+        sh.button("Done", true, null);
+        sh.show();
     }
 
     void tellRadio() {
@@ -2222,7 +2256,7 @@ public final class MainActivity extends Activity {
         if (!q.contains(e)) q.add(e);
         svc(sv -> sv.play(q, q.indexOf(e)));
     }
-    void closePlayer() { player.setVisibility(View.GONE); whereFor = ""; refresh(); }   // reopening the player looks again
+    void closePlayer() { player.setVisibility(View.GONE); whereFor = ""; refresh(); ui.postDelayed(this::checkSecrets, 400); }   // reopening the player looks again
 
     @Override public void onBackPressed() {
         if (fixer.visible()) fixer.close();

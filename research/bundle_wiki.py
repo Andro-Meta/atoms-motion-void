@@ -114,6 +114,7 @@ def main():
         if e.get("missing") or not e.get("music"): continue
         music["amv:" + e["id"][4:]] = [[c["artist"], c.get("song")] for c in e["music"]]
     json.dump(music, open(os.path.join(APP, "assets", "music.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump(data.get("postcards", []), open(os.path.join(APP, "assets", "postcards.json"), "w", encoding="utf-8"), ensure_ascii=False)   # the app's postcard reveals read this, not data.js
     guide = player_guide(data)
     json.dump(guide, open(os.path.join(APP, "assets", "player.json"), "w", encoding="utf-8"), ensure_ascii=False)
     print("player.json: %d shows" % len(guide))

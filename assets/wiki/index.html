@@ -1133,7 +1133,7 @@ function postcardsView() {
   return `<div class="eyebrow">Delivered by hand \u00b7 1916, again</div><h1>The Bellwether postcards</h1>
     <p class="lede">${got.size} of 7. One arrives with each Dispatch you finish.</p>
     <div class="pcards">${cards.map(card).join("")}<div class="pcard missing lost"><span>The fourth card of four<br>Lost in the post</span></div></div>
-    ${office ? `<h2>The underground post office</h2><p>Beneath the mill, every card in its pigeonhole.</p><div class="pigeon">${cards.map(c => `<a href="#" class="ph" title="Card ${c.n}">${c.n}</a>`).join("")}</div>` : ""}`;
+    ${office ? `<h2>The underground post office</h2><p>Beneath the mill, every card in its pigeonhole.</p><div class="pigeon">${cards.map(c => APP ? `<a class="ph" href="amv://play?ep=${encodeURIComponent(c.ep.replace(/^amv-/, "amv:"))}&t=${c.at}" title="Card ${c.n}: hear it arrive">${c.n}</a>` : `<a class="ph" href="#${c.ep}" title="Card ${c.n}">${c.n}</a>`).join("")}</div>` : ""}`;
 }
 
 /* ---- the living map: the app sends followAt(episode, second) while a show plays; the map shows where the story is ---- */
@@ -1143,12 +1143,12 @@ function followAt(ep, sec) {
   if (!FOLLOW || FOLLOW.ep !== ep && FOLLOW.ep) { if (!FOLLOW) return; FOLLOW = { ep, now: null, mid: null }; }
   const seq = (X.follow || {})[ep] || [], said = seq.filter(([t]) => t <= sec + 2), cur = said.length ? said[said.length - 1][1] : null;
   const mid = cur ? homeMap(cur) : FOLLOW.mid || "lemon";
-  if (!MAP || MAP.m.id !== mid) { location.hash = "map/" + mid; openViewer(mid); FOLLOW.now = null; }
+  if (!MAP || MAP.m.id !== mid) { history.replaceState(history.state, "", "#map/" + mid); openViewer(mid); FOLLOW.now = null; }   // no new Back step per sheet
   FOLLOW.mid = mid;
   const S = MAP; if (!S) return;
   let pill = $("#mffollow");
   if (!pill) { pill = document.createElement("button"); pill.type = "button"; pill.id = "mffollow"; pill.className = "mf-follow";
-    pill.onclick = () => { FOLLOW = null; pill.remove(); S.svg.querySelector("#trail")?.remove(); S.svg.querySelectorAll(".pin.now").forEach(g => g.classList.remove("now")); };
+    pill.onclick = () => { FOLLOW = null; try { AMVApp.unfollow(); } catch (e) {} pill.remove(); S.svg.querySelector("#trail")?.remove(); S.svg.querySelectorAll(".pin.now").forEach(g => g.classList.remove("now")); };
     $("#mapwrap").appendChild(pill); }
   const label = cur ? short(D.pageById[cur]?.name || cur) : "listening\u2026";
   pill.innerHTML = `<i></i><span>Following ${esc(shortEp(ep))} \u00b7 <b>${esc(label)}</b></span><em>Stop</em>`;
@@ -1351,6 +1351,7 @@ function selectPlace(id, fly, ghost) {
     ${note ? `<p class="mf-note">${esc(note)}</p>` : ""}
     ${q ? `<p class="dimtxt">You haven't heard of this place yet. It first turns up in ${esc(shortEp(p.first))}; listen to that and it'll be filled in here.</p>` : `<p>${esc(p.summary)}</p>`}
     ${(p.episodes || []).length ? `<div class="chipl">${p.episodes.slice(0, 4).map(e => `<a href="#${e}">${esc(shortEp(e))}</a>`).join("")}${p.episodes.length > 4 ? `<a href="#${p.id}">+${p.episodes.length - 4} more</a>` : ""}</div>` : ""}
+    ${FOLLOW && FOLLOW.ep && APP ? ((X.follow || {})[FOLLOW.ep] || []).filter(([, w]) => w === pinId).slice(0, 3).map(([t]) => playLink(FOLLOW.ep, t, "Hear it named · " + mmss(t))).join(" ") : ""}
     <div class="btnrow" style="justify-content:flex-start"><a class="btn" href="#${p.id}">Open page</a>${others.map(o => `<a class="btn ghost" href="#map/${o}/${id}">On ${esc(atlasMap(o).title)}</a>`).join("")}</div>
     ${kids.length ? hd("Inside") + `<div class="chipl">${kids.map(chip).join("")}</div>` : ""}
     ${inside && inside !== id ? hd("Inside") + `<div class="chipl">${chip(inside)}</div>` : ""}
