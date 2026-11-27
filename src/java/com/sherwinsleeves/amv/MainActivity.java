@@ -89,11 +89,25 @@ public final class MainActivity extends Activity {
     int sNow = -1;
     long sTouched;
     TextView hereLabel; LinearLayout hereRow; String hereKey = "";
-    TextView miniTitle, miniSub, miniPlay, contLabel, contTitle, contSub, headSub, pTitle, pSub, pDesc, pPlay, pAt, pLen, pSpeed, pDl, pNext;
+    TextView miniTitle, miniSub, miniPlay, contMore, contLabel, contTitle, contSub, headSub, pTitle, pSub, pDesc, pPlay, pAt, pLen, pSpeed, pDl, pNext;
     ProgressBar miniProg;
     SeekBar seek;
     boolean dragging, wasBusy, resumed;
     String shownKey = "";
+
+    // ---- the bottom bar: one bar for the show and the wiki ----
+    static final int LISTEN = 0, WIKI = 1, SEARCH = 2, WANDER = 3, MAP = 4;
+    static final String[] BAR = {"Listen", "Wiki", "Search", "Wander", "Map"};
+    static final String[] BAR_TAB = {"listen", "wiki", "search", "wander", "map"};   // the wiki's names for its sections (see tellApp() in index.html)
+    static final int BAR_BG = 0xFF1B1714, PILL = 0xFF3D2620, PILL_FG = 0xFFF0A08C;
+    LinearLayout bar;
+    final List<LinearLayout> barItems = new ArrayList<>();
+    int section = LISTEN;
+    String wikiTab = "", wikiHash = "", pendingJs;
+    final java.util.Map<String, String> lastHash = new java.util.HashMap<>();   // the page each wiki section was last on
+    int wikiBase = -1;          // the wiki's history index where Back stops and leaves the wiki
+    int playerReturn, returnSection;   // opened from the player (1) or the script (2): Back returns there
+    boolean imeUp, miniShown;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -108,6 +122,7 @@ public final class MainActivity extends Activity {
         buildPlayer();
         buildScript();
         buildWiki();
+        buildBar();
         fixer = new Fixer(this);
         getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);   // typing in Fill the gaps
         setList(Episode.load(this));
@@ -242,17 +257,7 @@ public final class MainActivity extends Activity {
         headSub = text(14, DIM);
         over.addView(headSub);
         top.addView(over, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
-        int w = getResources().getDisplayMetrics().widthPixels;
-        TextView wk = text(14, Color.WHITE);
-        wk.setText("\u2630  Wiki");
-        wk.setTypeface(Typeface.DEFAULT_BOLD);
-        wk.setPadding(dp(14), dp(8), dp(14), dp(8));
-        wk.setBackground(round(0x99000000, dp(18)));
-        wk.setContentDescription("Open the wiki: characters, places, stories and the lost episodes");
-        wk.setOnClickListener(v -> openWiki(""));
-        FrameLayout.LayoutParams wkl = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END);
-        wkl.setMargins(0, 0, dp(16), dp(64));   // beside the title, clear of the logo
-        top.addView(wk, wkl);
+        int w = getResources().getDisplayMetrics().widthPixels;   // (the wiki is in the bottom bar now)
         gapsChip = text(14, Color.WHITE);
         gapsChip.setTypeface(Typeface.DEFAULT_BOLD);
         gapsChip.setPadding(dp(14), dp(8), dp(14), dp(8));
@@ -260,7 +265,7 @@ public final class MainActivity extends Activity {
         gapsChip.setContentDescription("Fill the gaps: help with the spots in the scripts nobody could make out");
         gapsChip.setOnClickListener(v -> fixer.show(null));
         FrameLayout.LayoutParams gl = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END);
-        gl.setMargins(0, 0, dp(16), dp(112));
+        gl.setMargins(0, 0, dp(16), dp(64));   // beside the title, clear of the logo
         top.addView(gapsChip, gl);
         header.addView(top, new LinearLayout.LayoutParams(-1, Math.min(w, (int) (getResources().getDisplayMetrics().heightPixels * 0.42))));
 
@@ -282,6 +287,11 @@ public final class MainActivity extends Activity {
         contSub = text(13, DIM);
         oneLine(contSub);
         ct.addView(contLabel); ct.addView(contTitle); ct.addView(contSub);
+        contMore = text(13, FG);   // "3 unfinished ›": every show you started, each one clearable back to the start
+        contMore.setTypeface(Typeface.DEFAULT_BOLD);
+        contMore.setPadding(0, dp(8), dp(12), dp(4));
+        contMore.setOnClickListener(v -> unfinishedSheet());
+        ct.addView(contMore);
         contCard.addView(ct, new LinearLayout.LayoutParams(0, -2, 1));
         TextView go = text(20, Color.WHITE);
         go.setText("▶");
@@ -289,6 +299,7 @@ public final class MainActivity extends Activity {
         go.setBackground(round(ACCENT, dp(26)));
         contCard.addView(go, new LinearLayout.LayoutParams(dp(52), dp(52)));
         contCard.setOnClickListener(v -> { Episode e = next(); if (e != null) play(e, e.special ? specials : episodes); });
+        contCard.setOnLongClickListener(v -> { Episode e = next(); if (e == null) return false; v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS); sheet(e, e.special ? specials : episodes); return true; });
         LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, -2);
         cl.setMargins(dp(16), dp(10), dp(16), dp(6));
         header.addView(contCard, cl);
@@ -298,7 +309,7 @@ public final class MainActivity extends Activity {
         list.addHeaderView(header, null, false);
         TextView ver = text(13, DIM);   // the version, and a way to check for updates (long-press: automatic checks on/off)
         ver.setGravity(Gravity.CENTER);
-        ver.setPadding(dp(16), dp(28), dp(16), dp(120));
+        ver.setPadding(dp(16), dp(28), dp(16), dp(20));
         ver.setText("Version " + Updater.installedName(this) + "  ·  Check for updates");
         ver.setContentDescription("Version " + Updater.installedName(this) + ". Check for updates.");
         ver.setOnClickListener(v -> Updater.check(this, true));
@@ -837,38 +848,169 @@ public final class MainActivity extends Activity {
     // ---- the wiki, bundled in assets/wiki (works offline) ----
     void buildWiki() {
         wiki = new FrameLayout(this);
-        wiki.setBackgroundColor(0xFF0F1114);
+        wiki.setBackgroundColor(BG);
         wiki.setClickable(true);
-        wiki.setElevation(dp(20));
+        wiki.setElevation(dp(6));   // over the show's page and its pinned tabs; under the mini player (8), the bar (10) and the player (12)
         wikiView = new android.webkit.WebView(this);
         android.webkit.WebSettings ws = wikiView.getSettings();
         ws.setJavaScriptEnabled(true);        // the wiki is our own page, built from our own data
         ws.setDomStorageEnabled(true);        // remembers "show spoilers"
-        wikiView.setBackgroundColor(0xFF0F1114);
+        wikiView.setBackgroundColor(BG);
+        wikiView.addJavascriptInterface(new Object() {   // the wiki says which section it's showing, so the bar can light it
+            @android.webkit.JavascriptInterface public void tab(String t, String hash) { ui.post(() -> wikiSaid(t, hash)); }
+        }, "AMVApp");
         wikiView.setWebViewClient(new android.webkit.WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView v, android.webkit.WebResourceRequest r) {
                 String u = r.getUrl().toString();
                 if (u.startsWith("file:///android_asset/")) return false;
                 if (u.startsWith("amv://play")) { playFromWiki(r.getUrl()); return true; }
-                if (u.startsWith("amv://close")) { wiki.setVisibility(View.GONE); return true; }
+                if (u.startsWith("amv://close")) { showSection(LISTEN); return true; }
                 try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); } catch (Exception ignored) {}   // Sean's sites etc. open in the browser
                 return true;
             }
+            @Override public void onPageFinished(android.webkit.WebView v, String url) {
+                if (pendingJs != null) { v.evaluateJavascript(pendingJs, null); pendingJs = null; }
+            }
         });
         wiki.addView(wikiView, new FrameLayout.LayoutParams(-1, -1));
-        TextView close = text(15, Color.WHITE);
-        close.setText("\u2715");
-        close.setGravity(Gravity.CENTER);
-        close.setBackground(round(0xAA000000, dp(20)));
-        close.setContentDescription("Close the wiki");
-        close.setOnClickListener(v -> wiki.setVisibility(View.GONE));
-        FrameLayout.LayoutParams cl = new FrameLayout.LayoutParams(dp(40), dp(40), Gravity.BOTTOM | Gravity.END);
-        cl.setMargins(0, 0, dp(16), dp(20));
-        // the wiki has its own Done button (amv://close) now; this one would sit on its bottom bar
-        close.setVisibility(View.GONE);
-        wiki.addView(close, cl);
         wiki.setVisibility(View.GONE);
         root.addView(wiki, new FrameLayout.LayoutParams(-1, -1));
+    }
+
+    // ---- the bottom bar ----
+    void buildBar() {
+        int[] icons = {R.drawable.nav_listen, R.drawable.nav_wiki, R.drawable.nav_search, R.drawable.nav_wander, R.drawable.nav_map};
+        bar = new LinearLayout(this);
+        android.graphics.drawable.LayerDrawable bg = new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{
+                new android.graphics.drawable.ColorDrawable(LINE), new android.graphics.drawable.ColorDrawable(BAR_BG)});
+        bg.setLayerInset(1, 0, 1, 0, 0);   // a hairline along the top
+        bar.setBackground(bg);
+        bar.setElevation(dp(10));
+        bar.setPadding(dp(4), dp(6), dp(4), dp(4));
+        bar.setBaselineAligned(false);
+        bar.setClickable(true);   // taps between the buttons don't fall through to the page
+        for (int i = 0; i < BAR.length; i++) {
+            final int k = i;
+            LinearLayout it = column();
+            it.setGravity(Gravity.CENTER_HORIZONTAL);
+            ImageView ic = new ImageView(this);
+            ic.setImageResource(icons[i]);
+            ic.setScaleType(ImageView.ScaleType.CENTER);
+            it.addView(ic, new LinearLayout.LayoutParams(dp(56), dp(30)));
+            TextView l = text(12, DIM);
+            l.setText(BAR[i]);
+            l.setGravity(Gravity.CENTER);
+            l.setPadding(0, dp(3), 0, 0);
+            l.setSingleLine(true);
+            it.addView(l, new LinearLayout.LayoutParams(-1, -2));
+            it.setContentDescription(BAR[i]);
+            it.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x1AFFFFFF), null, null));
+            it.setOnClickListener(v -> setSection(k));
+            bar.addView(it, new LinearLayout.LayoutParams(0, -1, 1));
+            barItems.add(it);
+        }
+        root.addView(bar, new FrameLayout.LayoutParams(-1, dp(66), Gravity.BOTTOM));
+        getWindow().setNavigationBarColor(BAR_BG);   // the bar runs on into the system's
+        // the keyboard (searching the wiki, Fill the gaps) gets the screen; the bar and mini player step aside
+        root.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+            android.graphics.Rect r = new android.graphics.Rect();
+            root.getWindowVisibleDisplayFrame(r);
+            int h = root.getRootView().getHeight();
+            boolean up = h - r.bottom > h * 0.15;
+            if (up != imeUp) { imeUp = up; layoutBottom(); }
+        });
+        markBar();
+        layoutBottom();
+    }
+
+    /** Light the current section: a soft pill behind its icon, as Material's navigation bar does. */
+    void markBar() {
+        for (int i = 0; i < barItems.size(); i++) {
+            boolean on = i == section;
+            LinearLayout it = barItems.get(i);
+            ImageView ic = (ImageView) it.getChildAt(0);
+            TextView l = (TextView) it.getChildAt(1);
+            boolean was = ic.getBackground() != null;
+            ic.setBackground(on ? round(PILL, dp(15)) : null);
+            ic.setImageTintList(android.content.res.ColorStateList.valueOf(on ? PILL_FG : DIM));
+            l.setTextColor(on ? FG : DIM);
+            l.setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+            it.setSelected(on);
+            if (on && !was) { ic.setScaleX(0.55f); ic.animate().scaleX(1f).setDuration(180).setInterpolator(new android.view.animation.DecelerateInterpolator()).start(); }
+        }
+    }
+
+    /** Where the bar, the mini player and the pages' bottoms go (the mini player floats just above the bar). */
+    void layoutBottom() {
+        if (bar == null) return;
+        bar.setVisibility(imeUp ? View.GONE : View.VISIBLE);
+        View m = miniCard();
+        boolean mini = miniShown && !imeUp;
+        m.setVisibility(mini ? View.VISIBLE : View.GONE);
+        int barH = imeUp ? 0 : dp(66);
+        FrameLayout.LayoutParams ml = (FrameLayout.LayoutParams) m.getLayoutParams();
+        if (ml.bottomMargin != barH + dp(8)) { ml.bottomMargin = barH + dp(8); m.setLayoutParams(ml); }
+        int miniH = mini ? (m.getHeight() > 0 ? m.getHeight() : dp(71)) + dp(8) : 0;
+        list.setPadding(0, 0, 0, barH + miniH + dp(8));
+        FrameLayout.LayoutParams wl = (FrameLayout.LayoutParams) wikiView.getLayoutParams();   // the wiki ends above them, so nothing of it hides behind
+        if (wl.bottomMargin != barH + miniH) { wl.bottomMargin = barH + miniH; wikiView.setLayoutParams(wl); }
+    }
+
+    /** A tap on the bar. Tapping the section you're in takes it back to its start. */
+    void setSection(int s) {
+        boolean again = s == section, fromListen = section == LISTEN;
+        playerReturn = 0;
+        if (s == LISTEN) {
+            if (again) list.smoothScrollToPositionFromTop(0, 0, 300);
+            showSection(LISTEN);
+            return;
+        }
+        String want = BAR_TAB[s];
+        boolean there = want.equals(wikiTab) && wikiView.getUrl() != null;   // the wiki is already showing this section (left it here earlier)
+        showSection(s);
+        int idx;
+        if (s == SEARCH) idx = there && !again ? curIndex() : wikiGo(null, "appSearch()");   // the search panel; its own history entry closes it on Back
+        else if (again) idx = wikiGo(s == WIKI ? "" : want, s == WANDER ? "route()" : null);   // home, a fresh wander, the whole atlas
+        else if (there) idx = curIndex();
+        else idx = wikiGo(lastHash.containsKey(want) ? lastHash.get(want) : s == WIKI ? "" : want, null);
+        if (fromListen) wikiBase = idx;
+    }
+
+    /** Show a section without moving the wiki. */
+    void showSection(int s) {
+        boolean wasHidden = wiki.getVisibility() != View.VISIBLE;
+        section = s;
+        if (s == LISTEN) wiki.setVisibility(View.GONE);
+        else {
+            wiki.setVisibility(View.VISIBLE);
+            if (wasHidden) { wiki.setAlpha(0f); wiki.animate().alpha(1f).setDuration(140).start(); }
+        }
+        markBar();
+    }
+
+    /** The wiki reports where it is (tellApp() in index.html): the bar follows links between sections. */
+    void wikiSaid(String t, String hash) {
+        wikiTab = t; wikiHash = hash;
+        if (!"search".equals(t)) lastHash.put(t, hash);
+        if (section == LISTEN) return;
+        for (int i = 1; i < BAR_TAB.length; i++) if (BAR_TAB[i].equals(t) && section != i) { section = i; markBar(); }
+    }
+
+    int curIndex() { android.webkit.WebBackForwardList h = wikiView.copyBackForwardList(); return h.getSize() == 0 ? 0 : h.getCurrentIndex(); }
+
+    /** Move the wiki to a page (null: stay) and run some script there; returns the history index it will be at. */
+    int wikiGo(String hash, String js) {
+        StringBuilder heard = new StringBuilder();   // episodes you've finished: their spoilers show openly in the wiki ("amv:24" -> "24")
+        for (Episode e : all) if (heard(e) && e.id.startsWith("amv:")) heard.append(heard.length() == 0 ? "" : ",").append(e.id.substring(4));
+        if (wikiView.getUrl() == null) {
+            wikiView.loadUrl("file:///android_asset/wiki/index.html?heard=" + heard + (hash == null || hash.isEmpty() ? "" : "#" + hash));
+            pendingJs = js;
+            return 0;
+        }
+        boolean moves = hash != null && !hash.equals(wikiHash);
+        wikiView.evaluateJavascript("setHeard(" + org.json.JSONObject.quote(heard.toString()) + ".split(',').filter(Boolean));"
+                + (moves ? "location.hash = " + org.json.JSONObject.quote(hash) + ";" : "") + (js == null ? "" : js), null);
+        return curIndex() + (moves ? 1 : 0);
     }
 
     /** Open the wiki at a page ("" = main page, "amv-14" = that episode). */
@@ -1085,15 +1227,16 @@ public final class MainActivity extends Activity {
         android.widget.Toast.makeText(this, "Playing " + e.label() + (t != null ? " from " + Episode.clock(Integer.parseInt(t)) : ""), android.widget.Toast.LENGTH_SHORT).show();
     }
 
+    /** Open the wiki at a page ("" = main page, "amv-14" = that episode). From the player or the script, Back comes back to it. */
     void openWiki(String page) {
-        // episodes you've finished: their spoilers show openly in the wiki ("amv:24" -> "24")
-        StringBuilder heard = new StringBuilder();
-        for (Episode e : all) if (heard(e) && e.id.startsWith("amv:")) heard.append(heard.length() == 0 ? "" : ",").append(e.id.substring(4));
-        String url = "file:///android_asset/wiki/index.html?heard=" + heard + (page.isEmpty() ? "" : "#" + page);
-        if (wikiView.getUrl() == null) wikiView.loadUrl(url);
-        else wikiView.evaluateJavascript("setHeard(" + org.json.JSONObject.quote(heard.toString()) + ".split(',').filter(Boolean)); location.hash = "
-                + org.json.JSONObject.quote(page) + ";", null);
-        wiki.setVisibility(View.VISIBLE);
+        boolean inScript = script.getVisibility() == View.VISIBLE, inPlayer = player.getVisibility() == View.VISIBLE;
+        playerReturn = inScript ? 2 : inPlayer ? 1 : 0;
+        if (playerReturn > 0) { returnSection = section; script.setVisibility(View.GONE); player.setVisibility(View.GONE); }
+        boolean fromListen = section == LISTEN;
+        showSection(WIKI);
+        int idx = wikiGo(page, null);
+        if (fromListen || playerReturn > 0) wikiBase = idx;
+        refresh();
     }
 
     /** The published music credits for a show (assets/music.json, built from the wiki's data). */
@@ -1291,9 +1434,13 @@ public final class MainActivity extends Activity {
 
     @Override public void onBackPressed() {
         if (fixer.visible()) fixer.close();
-        else if (wiki.getVisibility() == View.VISIBLE) { if (wikiView.canGoBack()) wikiView.goBack(); else wiki.setVisibility(View.GONE); }
         else if (script.getVisibility() == View.VISIBLE) closeScript();
         else if (player.getVisibility() == View.VISIBLE) closePlayer();
+        else if (section != LISTEN) {   // back through the pages read since you came into the wiki, then out to where you came from
+            if (curIndex() > wikiBase) wikiView.evaluateJavascript("history.back()", null);   // (WebView's canGoBack() says no to the wiki's #page entries; the page's own history knows them)
+            else if (playerReturn > 0) { int r = playerReturn; playerReturn = 0; showSection(returnSection); openPlayer(); if (r == 2) openScript(); }
+            else showSection(LISTEN);
+        }
         else if (tab != 0) setTab(0);
         else super.onBackPressed();
     }
@@ -1316,7 +1463,13 @@ public final class MainActivity extends Activity {
             contSub.setText(at > 0 && n.dur > 0 ? Episode.clock(Math.max(0, n.dur - at)) + " left" : n.dur > 0 ? Episode.clock(n.dur) + "  ·  " + n.desc : n.desc);
             images.show(contArt, n.art, dp(60));
         }
-        miniCard().setVisibility(e != null && player.getVisibility() != View.VISIBLE ? View.VISIBLE : View.GONE);
+        boolean mini = e != null && player.getVisibility() != View.VISIBLE;
+        if (mini != miniShown) { miniShown = mini; layoutBottom(); }
+        List<Episode> unf = unfinished();
+        contMore.setText(unf.size() + " unfinished  ›");
+        contMore.setTextColor(PILL_FG);
+        contMore.setContentDescription(unf.size() + " unfinished episodes. Resume one, or clear it back to the start.");
+        contMore.setVisibility(unf.isEmpty() ? View.GONE : View.VISIBLE);
         if (e != null) {
             boolean on = s.playing();
             int d = s.dur(), p = s.pos();
@@ -1409,20 +1562,7 @@ public final class MainActivity extends Activity {
     // ---- the sheet: everything you can do with one episode ----
     void sheet(Episode e, List<Episode> from) {
         android.app.Dialog dlg = new android.app.Dialog(this);
-        dlg.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
-        LinearLayout c = column();
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0xFF1E1A17);
-        float r = dp(22);
-        bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
-        c.setBackground(bg);
-        c.setPadding(dp(8), dp(10), dp(8), dp(28));
-        View handle = new View(this);
-        handle.setBackground(round(LINE, dp(2)));
-        LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(dp(36), dp(4));
-        hl.gravity = Gravity.CENTER_HORIZONTAL;
-        hl.bottomMargin = dp(12);
-        c.addView(handle, hl);
+        LinearLayout c = sheetBody();
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.setPadding(dp(12), 0, dp(12), dp(12));
@@ -1452,6 +1592,8 @@ public final class MainActivity extends Activity {
         int at = savedPos(e) / 1000;
         boolean heard = heard(e);
         action(dlg, c, "\u25b6", at > 0 && !heard ? "Resume" : "Play", at > 0 && !heard ? "From " + Episode.clock(at) : null, true, () -> play(e, from));
+        if (at > 0 && !heard)
+            action(dlg, c, "\u21ba", "Back to the start", "Clears your place at " + Episode.clock(at), true, () -> { clearProgress(e); toast("\u201c" + e.label() + "\u201d is back at the start"); rebuildRows(); });
         int st = Downloads.state(this, e);
         if (st == Downloads.NONE)
             action(dlg, c, "\u2193", "Download episode", "Keep it on this phone to listen offline", true, () -> { askNotify(); Downloads.start(this, e); rebuildRows(); });
@@ -1463,16 +1605,7 @@ public final class MainActivity extends Activity {
         for (Arc a : arcs) if (a.parts.contains(e)) storyAction(dlg, c, a);
         action(dlg, c, "\u2713", heard ? "Mark as not heard" : "Mark as heard", null, true, () -> { markHeard(e, !heard); rebuildRows(); });
         action(dlg, c, "\u2630", "About this episode in the wiki", null, true, () -> openWiki(e.id.replace(":", "-")));
-
-        dlg.setContentView(c);
-        android.view.Window w = dlg.getWindow();
-        if (w != null) {
-            w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
-            w.setLayout(-1, -2);
-            w.setGravity(Gravity.BOTTOM);
-            w.setWindowAnimations(android.R.style.Animation_InputMethod);   // slides up from the bottom
-        }
-        dlg.show();
+        showSheet(dlg, c);
     }
 
     /** "Download <story>" for every story the episode is part of. */
@@ -1517,6 +1650,143 @@ public final class MainActivity extends Activity {
         r.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
         if (enabled) r.setOnClickListener(v -> { dlg.dismiss(); run.run(); });
         c.addView(r, new LinearLayout.LayoutParams(-1, -2));
+    }
+
+    /** Shows started and not finished: the one you're on first, then in show order. */
+    List<Episode> unfinished() {
+        List<Episode> u = new ArrayList<>();
+        String last = prefs().getString("last", "");
+        for (Episode e : all) if (!heard(e) && savedPos(e) > 0) { if (e.id.equals(last)) u.add(0, e); else u.add(e); }
+        return u;
+    }
+
+    /** Forget where you stopped: the show starts from the beginning next time (and now, if it's the one loaded). */
+    void clearProgress(Episode e) {
+        PlayerService s = PlayerService.current;
+        if (s != null && s.now() != null && s.now().id.equals(e.id)) s.seekTo(0);
+        prefs().edit().remove("pos_" + e.id).apply();   // after the seek, whose save could write the old place back
+    }
+
+    /** Everything you've started: tap to resume, ↺ to clear one back to the start (with Undo), or clear them all. */
+    void unfinishedSheet() {
+        List<Episode> u = unfinished();
+        if (u.isEmpty()) return;
+        android.app.Dialog dlg = new android.app.Dialog(this);
+        LinearLayout c = sheetBody();
+        TextView h = text(20, FG);
+        h.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        h.setText("Unfinished");
+        h.setPadding(dp(12), 0, dp(12), dp(2));
+        c.addView(h);
+        TextView sub = text(13, DIM);
+        sub.setText("Shows you started. Tap one to pick it up, or ↺ to send it back to the start.");
+        sub.setPadding(dp(12), 0, dp(12), dp(10));
+        c.addView(sub);
+        LinearLayout rowsBox = column();
+        for (Episode e : u) rowsBox.addView(unfinishedRow(dlg, e));
+        ScrollView sv = new ScrollView(this);
+        sv.addView(rowsBox);
+        int maxH = (int) (getResources().getDisplayMetrics().heightPixels * 0.55);
+        c.addView(sv, new LinearLayout.LayoutParams(-1, u.size() > 5 ? maxH : -2));
+        if (u.size() > 1) {
+            TextView all = text(14, ACCENT);
+            all.setTypeface(Typeface.DEFAULT_BOLD);
+            all.setGravity(Gravity.CENTER);
+            all.setPadding(dp(18), dp(10), dp(18), dp(10));
+            all.setBackground(outline(ACCENT));
+            all.setText("↺  Clear all " + u.size());
+            all.setOnClickListener(v -> ask("Clear all " + u.size() + "?", "They'll start from the beginning. Shows you've finished stay marked as heard.", "Clear all",
+                    () -> { for (Episode e : u) clearProgress(e); dlg.dismiss(); toast("Cleared " + u.size() + " shows back to the start"); rebuildRows(); }));
+            LinearLayout.LayoutParams al = new LinearLayout.LayoutParams(-2, -2);
+            al.gravity = Gravity.CENTER_HORIZONTAL;
+            al.topMargin = dp(12);
+            c.addView(all, al);
+        }
+        showSheet(dlg, c);
+    }
+
+    View unfinishedRow(android.app.Dialog dlg, Episode e) {
+        final int at = savedPos(e);
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setPadding(dp(12), dp(8), dp(6), dp(8));
+        r.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x22FFFFFF), null, round(Color.WHITE, dp(12))));
+        ImageView iv = art(dp(8));
+        images.show(iv, e.art, dp(48));
+        r.addView(iv, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        LinearLayout t = column();
+        t.setPadding(dp(14), 0, dp(8), 0);
+        TextView title = text(15, FG);
+        oneLine(title);
+        title.setText(e.label());
+        TextView left = text(12, DIM);
+        ProgressBar pb = bar();
+        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(-1, dp(3));
+        pl.topMargin = dp(5);
+        t.addView(title); t.addView(left); t.addView(pb, pl);
+        r.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView b = text(17, FG);
+        b.setGravity(Gravity.CENTER);
+        b.setTypeface(Typeface.DEFAULT_BOLD);
+        r.addView(b, new LinearLayout.LayoutParams(dp(64), dp(40)));
+        Runnable[] show = new Runnable[1];
+        show[0] = () -> {
+            boolean cleared = savedPos(e) == 0;
+            int sec = at / 1000;
+            left.setText(cleared ? "Back at the start" : e.dur > 0 ? Episode.clock(Math.max(0, e.dur - sec)) + " left  ·  stopped at " + Episode.clock(sec) : "Stopped at " + Episode.clock(sec));
+            left.setTextColor(cleared ? PILL_FG : DIM);
+            pb.setProgress(cleared || e.dur <= 0 ? 0 : sec * 1000 / e.dur);
+            title.setTextColor(cleared ? DIM : FG);
+            b.setText(cleared ? "Undo" : "↺");
+            b.setTextSize(cleared ? 13 : 19);
+            b.setTextColor(cleared ? PILL_FG : FG);
+            b.setBackground(cleared ? null : outline(LINE));
+            b.setContentDescription(cleared ? "Undo: put back your place in " + e.label() : "Clear " + e.label() + " back to the start");
+        };
+        b.setOnClickListener(v -> {
+            if (savedPos(e) == 0) {   // Undo
+                prefs().edit().putInt("pos_" + e.id, at).apply();
+                PlayerService s = PlayerService.current;
+                if (s != null && s.now() != null && s.now().id.equals(e.id)) s.seekTo(at);
+            }
+            else clearProgress(e);
+            show[0].run();
+            rebuildRows();
+        });
+        r.setOnClickListener(v -> { dlg.dismiss(); play(e, e.special ? specials : episodes); });
+        show[0].run();
+        return r;
+    }
+
+    /** The rounded panel every bottom sheet sits in, with its grab handle. */
+    LinearLayout sheetBody() {
+        LinearLayout c = column();
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(0xFF1E1A17);
+        float r = dp(22);
+        bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+        c.setBackground(bg);
+        c.setPadding(dp(8), dp(10), dp(8), dp(28));
+        View handle = new View(this);
+        handle.setBackground(round(LINE, dp(2)));
+        LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(dp(36), dp(4));
+        hl.gravity = Gravity.CENTER_HORIZONTAL;
+        hl.bottomMargin = dp(12);
+        c.addView(handle, hl);
+        return c;
+    }
+
+    void showSheet(android.app.Dialog dlg, LinearLayout c) {
+        dlg.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+        dlg.setContentView(c);
+        android.view.Window w = dlg.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
+            w.setLayout(-1, -2);
+            w.setGravity(Gravity.BOTTOM);
+            w.setWindowAnimations(android.R.style.Animation_InputMethod);   // slides up from the bottom
+        }
+        dlg.show();
     }
 
     void markHeard(Episode e, boolean heard) {
