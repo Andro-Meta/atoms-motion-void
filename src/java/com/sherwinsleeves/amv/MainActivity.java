@@ -185,8 +185,8 @@ public final class MainActivity extends Activity {
         }, 300);
     }
 
-    @Override protected void onResume() { super.onResume(); Updater.resume(this); resumed = true; PlayerService.onChange = this::refresh; Downloads.resume(this); rebuildRows(); ui.post(poll); }
-    @Override protected void onPause() { super.onPause(); resumed = false; ui.removeCallbacks(poll); }
+    @Override protected void onResume() { super.onResume(); Updater.resume(this); resumed = true; PlayerService.onChange = this::refresh; Downloads.resume(this); rebuildRows(); ui.post(poll); radioOn(true); }
+    @Override protected void onPause() { super.onPause(); resumed = false; ui.removeCallbacks(poll); radioOn(false); }
 
     /** While anything is downloading, redraw the progress once a second. */
     final Runnable poll = new Runnable() { public void run() {
@@ -1148,7 +1148,8 @@ public final class MainActivity extends Activity {
         String key = e.id + "#" + i + "#" + k;
         if (key.equals(readKey)) return;
         readKey = key;
-        readAt.setText("following " + Episode.clock(sAt.get(i)));
+        if (!numbersShowing) readAt.setText("following " + Episode.clock(sAt.get(i)));
+        maybeNumbers();
         boolean song = t.startsWith("\u266a");
         int from = song ? 0 : sent.get(Math.max(0, k - 1))[0];   // one sentence of what came before, then the one being read
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
@@ -1315,6 +1316,7 @@ public final class MainActivity extends Activity {
         wikiView.setBackgroundColor(BG);
         wikiView.addJavascriptInterface(new Object() {   // the wiki says which section it's showing, so the bar can light it
             @android.webkit.JavascriptInterface public void tab(String t, String hash) { ui.post(() -> wikiSaid(t, hash)); }
+            @android.webkit.JavascriptInterface public void found(String id) { if (id.matches("[a-z]+")) prefs().edit().putBoolean("secret_" + id, true).apply(); }
         }, "AMVApp");
         wikiView.setWebViewClient(new android.webkit.WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView v, android.webkit.WebResourceRequest r) {
@@ -1461,11 +1463,11 @@ public final class MainActivity extends Activity {
         for (Episode e : all) if (heard(e) && e.id.startsWith("amv:")) heard.append(heard.length() == 0 ? "" : ",").append(e.id.substring(4));
         if (wikiView.getUrl() == null) {
             wikiView.loadUrl("file:///android_asset/wiki/index.html?heard=" + heard + (hash == null || hash.isEmpty() ? "" : "#" + hash));
-            pendingJs = js;
+            pendingJs = "setSecrets(" + org.json.JSONObject.quote(secretsStr()) + ");route();" + (js == null ? "" : js);
             return 0;
         }
         boolean moves = hash != null && !hash.equals(wikiHash);
-        wikiView.evaluateJavascript("setHeard(" + org.json.JSONObject.quote(heard.toString()) + ".split(',').filter(Boolean));"
+        wikiView.evaluateJavascript("setSecrets(" + org.json.JSONObject.quote(secretsStr()) + ");setHeard(" + org.json.JSONObject.quote(heard.toString()) + ".split(',').filter(Boolean));"
                 + (moves ? "location.hash = " + org.json.JSONObject.quote(hash) + ";" : "") + (js == null ? "" : js), null);
         return curIndex() + (moves ? 1 : 0);
     }
@@ -1907,6 +1909,183 @@ public final class MainActivity extends Activity {
 
     boolean dev() { return prefs().getBoolean("dev", false); }
 
+    // ---- hidden features: found by listening (Stalwart, the numbers station, Captain Atomic's radio, the Bellwether postcards) ----
+    boolean has(String k) { return prefs().getBoolean("secret_" + k, false); }
+    Episode ep(String id) { for (Episode e : all) if (e.id.equals(id)) return e; return null; }
+    boolean heardId(String id) { Episode e = ep(id); return e != null && heard(e); }
+
+    /** What the wiki should know: "stalwart:3,member:217,numbers,radio,post:1,post:2". */
+    String secretsStr() {
+        List<String> o = new ArrayList<>();
+        int rank = heardId("amv:12") ? 3 : heardId("amv:6") ? 2 : heardId("amv:4") ? 1 : 0;
+        if (rank > 0) { o.add("stalwart:" + rank); o.add("member:" + member()); }
+        if (has("numbers")) o.add("numbers");
+        if (has("radio")) o.add("radio");
+        for (int i = 1; i <= 7; i++) if (has("post" + i)) o.add("post:" + i);
+        return TextUtils.join(",", o);
+    }
+
+    /** Yours for good: three digits, made once (never 34, which was Kevin Kobasic's). */
+    int member() {
+        int m = prefs().getInt("member", 0);
+        if (m == 0) { java.util.Random r = new java.util.Random(); do m = 100 + r.nextInt(900); while (m == 34); prefs().edit().putInt("member", m).apply(); }
+        return m;
+    }
+
+    /** After anything is heard: any rank or postcard newly earned arrives, one reveal at a time. */
+    void checkSecrets() {
+        if (isFinishing() || all.isEmpty()) return;
+        String[] ranks = {"amv:4", "amv:6", "amv:12"};
+        int earned = 0;
+        for (int r = 0; r < 3; r++) if (heardId(ranks[r]) && !has("rank" + (r + 1))) earned = r + 1;
+        if (earned > 0) {
+            for (int r = 1; r <= earned; r++) prefs().edit().putBoolean("secret_rank" + r, true).apply();
+            prefs().edit().putBoolean("secret_stalwart", true).apply();
+            revealStalwart(earned);
+            return;
+        }
+        for (int i = 1; i <= 7; i++) if (heardId("amv:thebellwetherdispatch" + i) && !has("post" + i)) {
+            prefs().edit().putBoolean("secret_post" + i, true).apply();
+            revealPostcard(i);
+            return;
+        }
+    }
+
+    /** A cream index card in a sheet: the app's one way of saying you found something. */
+    LinearLayout creamCard(String top, String big, String body) {
+        LinearLayout c = column();
+        c.setPadding(dp(22), dp(18), dp(22), dp(20));
+        GradientDrawable g = round(0xFFEFE7D6, dp(6));
+        c.setBackground(g);
+        c.setElevation(dp(8));
+        c.setRotation(-1.2f);
+        TextView t = text(11, 0xFF6B6259); t.setText(top); t.setLetterSpacing(0.3f); t.setTypeface(Typeface.MONOSPACE); c.addView(t);
+        TextView b = text(30, 0xFF2B2622); b.setText(big); b.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)); b.setPadding(0, dp(8), 0, dp(4)); c.addView(b);
+        TextView d = text(15, 0xFF2B2622); d.setText(body); d.setTypeface(Typeface.MONOSPACE); d.setLineSpacing(0, 1.3f); c.addView(d);
+        return c;
+    }
+
+    void revealStalwart(int rank) {
+        String[] name = {"", "Recruit", "Recorder", "Stalwart"};
+        String[] line = {"", "A man with a tape recorder has been asking about you.", "You record what others say, and say nothing yourself.", "The outfit fits. The file is open."};
+        boolean first = !prefs().getBoolean("stalwart_told", false);
+        prefs().edit().putBoolean("stalwart_told", true).apply();
+        Sheet sh = new Sheet(this, first ? "You have been noticed." : "A new rank: " + name[rank], line[rank]);
+        LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, -2);
+        cl.setMargins(dp(8), dp(14), dp(8), dp(10));
+        sh.body.addView(creamCard("THE STALWARTS", "No. " + member(), name[rank].toUpperCase() + "\n" + new java.text.SimpleDateFormat("d MMMM yyyy", java.util.Locale.US).format(new java.util.Date())), cl);
+        sh.button("Later", false, null);
+        sh.button("Open the file", true, () -> openWiki("stalwart"));
+        sh.show();
+    }
+
+    void revealPostcard(int n) {
+        String f = "";
+        try { org.json.JSONArray a = new org.json.JSONObject(new String(Episode.read(getAssets().open("wiki/data.js")), "UTF-8").replaceFirst("^window.WIKI_DATA = ", "").replaceFirst(";\\s*$", "")).getJSONArray("postcards"); f = a.getJSONObject(n - 1).getString("forecast"); } catch (Exception ignored) {}
+        Sheet sh = new Sheet(this, "A postcard has arrived", "The Bellwether Dispatch, No. " + n + ". " + (n < 7 ? (7 - n) + " still to come." : "That's all seven."));
+        LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, -2);
+        cl.setMargins(dp(8), dp(14), dp(8), dp(10));
+        sh.body.addView(creamCard("THE BELLWETHER DISPATCH \u00b7 No. " + n, "LEMON, N.H.", "FORECAST \u2014 " + f + "\n\u2014 R. Vinegar"), cl);
+        sh.button("Later", false, null);
+        sh.button(n == 7 ? "Open the post office" : "Open the album", true, () -> openWiki("postcards"));
+        sh.show();
+    }
+
+    // the numbers station: after AMV 42, once a night between 10 pm and 4 am, the numbers drift across the read-along card
+    boolean numbersShowing;
+    void maybeNumbers() {
+        if (numbersShowing || !heardId("amv:42")) return;
+        PlayerService s = PlayerService.current;
+        if (s == null || !s.playing()) return;
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        int h = c.get(java.util.Calendar.HOUR_OF_DAY);
+        if (!(h >= 22 || h < 4) && !dev()) return;
+        if (h < 4) c.add(java.util.Calendar.DATE, -1);
+        String night = c.get(java.util.Calendar.YEAR) + "-" + c.get(java.util.Calendar.DAY_OF_YEAR);
+        if (night.equals(prefs().getString("numbers_night", "")) && !dev()) return;
+        prefs().edit().putString("numbers_night", night).apply();
+        numbersShowing = true;
+        final CharSequence was = readAt.getText();
+        readAt.setTypeface(Typeface.MONOSPACE);
+        readAt.setText("4 \u00b7 8 \u00b7 15 \u00b7 16 \u00b7 23 \u00b7 42");
+        readAt.setAlpha(0f);
+        readAt.animate().alpha(.8f).setDuration(1500).start();
+        ui.postDelayed(() -> readAt.animate().alpha(0f).setDuration(1500).withEndAction(() -> {
+            readAt.setTypeface(Typeface.DEFAULT); readAt.setText(was); readAt.setAlpha(1f); numbersShowing = false; readKey = "";
+        }).start(), 8000);
+    }
+
+    // Captain Atomic's radio: after AMV 44, at night, lay the phone face down with nothing playing
+    android.hardware.SensorManager sensors; android.hardware.SensorEventListener radioListener;
+    long downSince; boolean radioPlaying;
+    void radioOn(boolean on) {
+        if (sensors == null) sensors = (android.hardware.SensorManager) getSystemService(SENSOR_SERVICE);
+        if (sensors == null) return;
+        if (!on) { if (radioListener != null && !radioPlaying) sensors.unregisterListener(radioListener); return; }   // while the radio plays it keeps listening, screen off or not, so turning the phone over still switches it off
+        if (has("radio") && !prefs().getBoolean("radio_told", false) && !radioPlaying) { prefs().edit().putBoolean("radio_told", true).apply(); ui.postDelayed(this::tellRadio, 800); }
+        if (!heardId("amv:44") || prefs().getBoolean("radio_off", false)) return;
+        android.hardware.Sensor g = sensors.getDefaultSensor(android.hardware.Sensor.TYPE_ACCELEROMETER);   // every phone has one; still and face down, z reads about -9.8
+        if (g == null) return;
+        if (radioListener == null) radioListener = new android.hardware.SensorEventListener() {
+            public void onAccuracyChanged(android.hardware.Sensor x, int a) {}
+            public void onSensorChanged(android.hardware.SensorEvent ev) {
+                float z = ev.values[2];
+                PlayerService s = PlayerService.current;
+                boolean playing = s != null && s.playing();
+                if (z < -8.5f) {
+                    if (downSince == 0) downSince = System.currentTimeMillis();
+                    int h = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
+                    boolean night = h >= 20 || h < 5 || dev();
+                    if (!radioPlaying && !playing && night && System.currentTimeMillis() - downSince > 1500) tuneIn();
+                } else {
+                    downSince = 0;
+                    if (z > 3f && radioPlaying) {   // turned back over: the dial goes off
+                        radioPlaying = false;
+                        if (playing) s.toggle();
+                        if (!resumed && sensors != null) sensors.unregisterListener(this);
+                        if (resumed && !prefs().getBoolean("radio_told", false)) { prefs().edit().putBoolean("radio_told", true).apply(); tellRadio(); }
+                    }
+                }
+            }
+        };
+        sensors.registerListener(radioListener, g, android.hardware.SensorManager.SENSOR_DELAY_NORMAL);
+    }
+
+    void tuneIn() {
+        Episode ca = ep("amv:captainatomic");
+        if (ca == null) return;
+        radioPlaying = true;
+        prefs().edit().putBoolean("secret_radio", true).apply();
+        new Thread(() -> {   // two seconds of soft static, then the programme
+            int rate = 22050, n = rate * 2;
+            short[] buf = new short[n];
+            java.util.Random r = new java.util.Random();
+            double lp = 0;
+            for (int i = 0; i < n; i++) { lp = lp * .85 + (r.nextGaussian() * 2400) * .15; double env = Math.min(1, Math.min(i, n - i) / (rate * .4)); buf[i] = (short) (lp * env * (0.6 + 0.4 * Math.sin(i / 900.0))); }
+            try {
+                android.media.AudioTrack t = new android.media.AudioTrack(new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_MEDIA).setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC).build(),
+                        new android.media.AudioFormat.Builder().setSampleRate(rate).setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT).setChannelMask(android.media.AudioFormat.CHANNEL_OUT_MONO).build(),
+                        n * 2, android.media.AudioTrack.MODE_STATIC, 0);
+                t.write(buf, 0, n); t.play(); Thread.sleep(2100); t.release();
+            } catch (Exception ignored) {}
+            ui.post(() -> {
+                if (!radioPlaying) return;
+                List<Episode> q = new ArrayList<>();   // the programme, then on into the night with the next show you haven't heard
+                q.add(ca);
+                Episode nx = next();
+                if (nx != null && nx != ca) q.add(nx);
+                svc(sv -> sv.play(q, 0));
+            });
+        }).start();
+    }
+
+    void tellRadio() {
+        Sheet sh = new Sheet(this, "It began the moment he turned the radio on.", "Captain Atomic's radio: after dark, lay the phone face down with nothing playing, and the programme comes on. Turn it back over to switch it off.");
+        sh.aside("Turn this off", () -> { prefs().edit().putBoolean("radio_off", true).apply(); radioOn(false); });
+        sh.button("Good night", true, null);
+        sh.show();
+    }
+
     LinearLayout buildWhere() {
         LinearLayout w = column();
         w.setPadding(dp(18), dp(14), dp(18), dp(14));
@@ -2144,7 +2323,7 @@ public final class MainActivity extends Activity {
             pLen.setText(d > 0 ? "-" + Episode.clock(Math.max(0, d - p) / 1000) : "");
         }
         String key = (e == null ? "" : e.id + s.playing()) + "|" + PlayerService.heardCount(this);
-        if (!key.equals(shownKey)) { shownKey = key; adapter.notifyDataSetChanged(); }
+        if (!key.equals(shownKey)) { shownKey = key; adapter.notifyDataSetChanged(); ui.post(this::checkSecrets); }
     }
 
     // ---- what's been heard ----

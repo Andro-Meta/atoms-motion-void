@@ -152,6 +152,21 @@ mark { background:var(--dial-soft); color:inherit; border-radius:3px; padding:0 
 /* play chip */
 a.play { display:inline-flex; align-items:center; gap:6px; font:.75rem/1.3 var(--mono); padding:6px 12px 6px 10px; min-height:40px; max-width:100%; border-radius:20px; border:1px solid var(--dial); color:var(--dial); text-decoration:none; margin:3px 4px 3px 0; vertical-align:middle; }
 a.play::before { content:"▶"; font-size:.65rem; }
+
+.stalcard { max-width:380px; margin:14px 0 22px; padding:22px 24px; background:#efe7d6; color:#2b2622; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.35); font-family:var(--type); transform:rotate(-1.2deg); }
+.sc-top { letter-spacing:.3em; font-size:.8rem; opacity:.7 } .sc-no { font-size:2.2rem; margin:8px 0 2px } .sc-rank { display:inline-block; border:2px solid #8a2c22; color:#8a2c22; padding:2px 10px; transform:rotate(-4deg); margin:6px 0 10px; letter-spacing:.2em }
+.sc-line { font-size:.95rem; margin-top:6px }
+.card.file { border-left:0; } .stamp { color:var(--red); border:2px solid var(--red); padding:0 8px; font:700 .75rem var(--mono); letter-spacing:.2em; width:max-content; transform:rotate(-6deg); margin:6px 0; }
+.pencil { margin:16px 0; } .pencil svg { width:100%; max-width:640px; height:auto; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.35); }
+.pcards { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:16px; margin:16px 0; }
+.pcard { position:relative; aspect-ratio:3/2; perspective:900px; cursor:pointer; }
+.pcard > div { position:absolute; inset:0; border-radius:6px; padding:16px 18px; background:#efe7d6; color:#2b2622; box-shadow:0 6px 18px rgba(0,0,0,.35); backface-visibility:hidden; transition:transform .5s; font-family:var(--type); }
+.pcard .pc-back { transform:rotateY(180deg); display:flex; align-items:center; justify-content:center; text-align:center; font-size:.95rem; }
+.pcard:focus .pc-front, .pcard:hover .pc-front { transform:rotateY(-180deg); } .pcard:focus .pc-back, .pcard:hover .pc-back { transform:rotateY(0); }
+.pc-head { font-size:.7rem; letter-spacing:.2em; opacity:.7; padding-right:52px; } .pc-body { margin-top:10px; padding-right:40px; font-size:.92rem; line-height:1.45; } .pc-sig { margin-top:8px; text-align:right; font-size:.85rem; }
+.pc-stamp { position:absolute; top:12px; right:14px; width:46px; height:46px; border:2px dashed #8a2c22; border-radius:50%; color:#8a2c22; font-size:.6rem; display:flex; align-items:center; justify-content:center; text-align:center; transform:rotate(12deg); opacity:.75; }
+.pcard.missing { border:2px dashed var(--rule); border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--dim); font:.85rem var(--mono); text-align:center; cursor:default; }
+.pigeon { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; max-width:520px; } .ph { aspect-ratio:1; display:flex; align-items:end; justify-content:center; background:var(--paper); border:1px solid var(--rule); border-radius:4px; font:.8rem var(--mono); padding-bottom:4px; text-decoration:none; color:var(--ink); }
 #trail { fill:none; stroke:var(--red); stroke-width:3; stroke-dasharray:2 7; stroke-linecap:round; vector-effect:non-scaling-stroke; opacity:.85; pointer-events:none; }
 .pin.been .dot { stroke:var(--red); stroke-width:2.5; }
 .pin.now .halo { fill:var(--red); opacity:.35; animation:nowpulse 1.8s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
@@ -377,6 +392,11 @@ function resolve(target) {
 const HEARD = new Set((new URLSearchParams(location.search).get("heard") || "").split(",").filter(Boolean).map(x => "amv-" + x));
 const epOf = tag => tag ? "amv-" + tag.trim().replace(/^amv[\s_-]*0*/i, "").toLowerCase() : "";
 function setHeard(list) { HEARD.clear(); list.forEach(x => HEARD.add("amv-" + x)); route(); }
+/* hidden features: the app says which are found ("stalwart:3,member:217,numbers,radio,post:1,post:2") */
+let SECRETS = {};
+function setSecrets(str) { SECRETS = {}; (str || "").split(",").filter(Boolean).forEach(x => { const [k, v] = x.split(":"); if (k === "post") (SECRETS.post = SECRETS.post || []).push(+v); else SECRETS[k] = v === undefined ? true : v; }); }
+const found = id => { try { AMVApp.found(id); } catch (e) {} };
+const NUMBERS = "4815162342";
 function md(text) {
   let s = String(text || "");
   s = s.replace(/^:::spoiler\s*(?:\{([^}]+)\}\s*)?(.*)\n([\s\S]*?)\n:::\s*$/gm, (m, tag, title, inner) => { const h = HEARD.has(epOf(tag));
@@ -483,6 +503,7 @@ const views = {
       <a class="card" href="#wander" style="display:block;text-decoration:none;color:var(--ink);margin:18px 0 0"><b style="font:1.05rem var(--type);font-weight:400;color:var(--link)">Wander: take me somewhere →</b>
         <span class="explored" style="display:block;text-align:left;margin-top:4px">You've explored ${SEEN.size} of ${D.pages.length} pages</span><div class="bar" style="margin:6px 0 0;max-width:none"><span style="width:${(SEEN.size * 100 / D.pages.length).toFixed(1)}%"></span></div></a>
       ${feat.length ? `<h2>Start here</h2><div class="grid">${feat.map(p => `<a class="card" href="#${p.id}"><b>${esc(p.name)}</b><span>${esc(p.summary)}</span></a>`).join("")}</div>` : ""}
+      ${marginsHtml()}
       <h2>Browse</h2><div class="grid">
         <a class="card" href="#stories"><b>Stories</b><span>The long serial of the First Account, the two-parters, the specials.</span></a>
         <a class="card" href="#characters"><b>Characters</b><span>${D.pages.filter(p => p.type === "character").length} people, from Branson to Mr. Grave.</span></a>
@@ -508,6 +529,9 @@ const views = {
       <div id="eplist"></div>`,
   about: () => `<div class="eyebrow">The show</div><h1>About the show</h1>${md(D.sites)}`,
   wander: () => wanderView(),
+  stalwart: () => stalwartView(),
+  numbers: () => numbersView(),
+  postcards: () => postcardsView(),
   map: () => atlasView(),
   sherwinisms: () => sayingsView(),
   browse: () => browseView(),
@@ -651,6 +675,7 @@ function findAll(q) {
   return { words, pages: scored.map(x => x[0]), best, eps, lines: hits };
 }
 function resultsHtml(q, full) {
+  if (HEARD.has("amv-42") && (q || "").replace(/[^0-9]/g, "") === NUMBERS && /^[\s\d.,·\-]+$/.test(q || "")) return `<a class="hit" href="#numbers"><i></i><span><b>A station is broadcasting</b><span>Ten o'clock. A notebook open at the radio desk.</span></span></a>`;
   const r = findAll(q);
   if (!r) return "";
   const groups = [["character", "People"], ["place", "Places"], ["thing", "Things"], ["organisation", "Societies"], ["story", "Stories"], ["theme", "Themes"], ["topic", "More"]];
@@ -1032,6 +1057,82 @@ function openViewer(mid, place) {
   if (place) requestAnimationFrame(() => selectPlace(place, true));
 }
 function closeViewer() { const el = $("#mapfull"); if (el) { el.hidden = true; el.innerHTML = ""; } document.body.classList.remove("mapopen"); MAP = null; FOLLOW = null; }
+
+
+/* ---- hidden features (found in the margins) ---- */
+function marginsHtml() {
+  const f = [];
+  if (SECRETS.stalwart) f.push(["#stalwart", "The Stalwart file", "Member No. " + (SECRETS.member || "?") + " \u00b7 your dossier"]);
+  if (SECRETS.numbers) f.push(["#numbers", "Atoms, Motion & the Void", "The map from the radio desk"]);
+  if (SECRETS.radio) f.push(["", "Captain Atomic's radio", "Face down, after dark, it's on the air"]);
+  if ((SECRETS.post || []).length) f.push(["#postcards", "The Bellwether postcards", SECRETS.post.length + " of 7 delivered"]);
+  if (!f.length) return "";
+  const hints = ["Some numbers are broadcast late at night.", "An old radio still plays, if you turn the world over.", "Lemon's weather still comes by post.", "Somebody has been noticing you."];
+  return `<h2>Found in the margins <span class="dimtxt" style="font-size:.8rem">${f.length} of 4</span></h2><div class="grid">${f.map(([h, t, s]) => h ? `<a class="card" href="${h}"><b>${esc(t)}</b><span>${esc(s)}</span></a>` : `<div class="card"><b style="display:block">${esc(t)}</b><span style="display:block">${esc(s)}</span></div>`).join("")}</div>
+    ${f.length >= 2 && f.length < 4 ? `<p class="note">${esc(hints.find((h, i) => ![SECRETS.numbers, SECRETS.radio, (SECRETS.post || []).length, SECRETS.stalwart][i]) || "")}</p>` : ""}`;
+}
+
+function stalwartView() {
+  const r = +SECRETS.stalwart || (HEARD.has("amv-12") ? 3 : HEARD.has("amv-6") ? 2 : HEARD.has("amv-4") ? 1 : 0);   // the app's rank: the highest of AMV 4, 6, 12 you've heard
+  if (!r) return `<p class="note">Nothing here. Yet.</p>`;
+  const rank = ["", "Recruit", "Recorder", "Stalwart"][r];
+  const people = D.pages.filter(p => p.type === "character" && p.first && HEARD.has(p.first)).sort((a, b) => epIndex(a.first) - epIndex(b.first));
+  const cases = (D.arcs || []).filter(a => a.parts.length > 1 && a.parts.every(x => HEARD.has(x)));
+  return `<div class="eyebrow">The Stalwarts \u00b7 restricted</div><h1>Member No. ${esc(SECRETS.member || "?")}</h1>
+    <div class="stalcard"><div class="sc-top">THE STALWARTS</div><div class="sc-no">No. ${esc(SECRETS.member || "?")}</div><div class="sc-rank">${rank}</div>
+      <div class="sc-line">You have been noticed.</div>${HEARD.has("amv-45") ? `<div class="sc-line">The benches have been found.</div>` : ""}</div>
+    <h2>Persons recorded <span class="dimtxt" style="font-size:.8rem">${people.length}</span></h2>
+    <div class="grid">${people.map(p => `<a class="card file" href="#${p.id}"><b>${esc(p.name)}</b><span>${esc(p.summary)}</span><span class="dimtxt">first recorded in ${esc(shortEp(p.first))}</span></a>`).join("")}</div>
+    ${rank === "Stalwart" ? `<h2>Cases closed <span class="dimtxt" style="font-size:.8rem">${cases.length}</span></h2>${cases.length ? `<div class="grid">${cases.map(a => `<div class="card file"><b>${esc(a.name.replace(/ \\(a First Account chapter\\)/, ""))}</b><span class="stamp">CLOSED</span><span class="dimtxt">${a.parts.length} parts</span></div>`).join("")}</div>` : `<p class="note">No cases closed yet.</p>`}` : `<p class="note">More of the file opens to a full Stalwart.</p>`}`;
+}
+
+function numbersView() {
+  if (!HEARD.has("amv-42")) return `<p class="note">Nothing but static.</p>`;
+  found("numbers");
+  const share = ids => ids.length ? ids.filter(x => HEARD.has(x)).length / ids.length : 0;
+  const arcEps = names => (D.arcs || []).filter(a => names.some(n => a.name.startsWith(n))).flatMap(a => a.parts);
+  const atoms = share([...arcEps(["The Fingerprints"]), ...[1, 2, 3, 4, 5, 6, 7].map(i => "amv-thebellwetherdispatch" + i)]);
+  const motion = share([...arcEps(["The Orwell", "The Race Car", "Mr. Grave"]), "amv-captainatomic"]);
+  const voidd = share([...arcEps(["Barrel-Bain", "The Exponent of Westbrook", "Night Stories"])]);
+  const ink = v => (0.18 + 0.82 * v).toFixed(2), all = atoms >= .999 && motion >= .999 && voidd >= .999;
+  return `<div class="eyebrow">Found at the radio desk \u00b7 AMV 42</div><h1>Atoms, Motion & the Void</h1>
+    <p class="lede">4 \u00b7 8 \u00b7 15 \u00b7 16 \u00b7 23 \u00b7 42. Beside the ten o'clock hour, a pencil sketch. Each word darkens as you hear the stories that lean its way.</p>
+    <figure class="pencil"><svg viewBox="0 0 600 420" role="img" aria-label="A pencil sketch: an island with a cabin, a lake, and footsteps between">
+      <defs><filter id="graph"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></defs>
+      <rect width="600" height="420" fill="#efe7d6"/>
+      <g filter="url(#graph)" fill="none" stroke="#3b3631" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M70 150 C 60 70, 220 30, 350 50 S 560 90, 540 200 S 470 380, 300 375 S 60 330, 70 150Z" stroke-width="1.4" opacity=".75"/>
+        <path d="M84 156 C 78 86, 224 46, 348 64 S 540 100, 524 200" stroke-width=".8" opacity=".35"/>
+        <path d="M160 250 C 150 210, 200 190, 240 200 S 300 240, 280 275 S 190 300, 160 250Z" stroke-width="1.6" fill="#e4dac5"/>
+        <path d="M205 240 l18 -16 l18 16 v18 h-36z" stroke-width="1.5"/><path d="M218 258 v-10 h10 v10" stroke-width="1.2"/>
+        ${Array.from({ length: 7 }, (_, i) => `<path d="M${180 + i * 14} ${222 + (i % 2) * 40} l4 -12 l4 12" stroke-width="1"/>`).join("")}
+        ${Array.from({ length: 11 }, (_, i) => `<circle cx="${262 + i * 13}" cy="${232 - i * 6 - Math.sin(i) * 4}" r="1.6" fill="#3b3631" stroke="none" opacity="${ink(motion)}"/>`).join("")}
+      </g>
+      <g font-family="Special Elite, Courier New, monospace" fill="#2b2622">
+        <text x="196" y="300" font-size="15" opacity="${ink(atoms)}">ATOMS</text>
+        <text x="330" y="190" font-size="13" opacity="${ink(motion)}" transform="rotate(-24 330 190)">MOTION</text>
+        <text x="380" y="300" font-size="26" letter-spacing="6" opacity="${ink(voidd)}">VOID</text>
+        <text x="300" y="30" font-size="14" text-anchor="middle" opacity=".8">Atoms, Motion &amp; the Void \u2014 10 o'clock</text>
+        <text x="300" y="404" font-size="12" text-anchor="middle" opacity=".7">4 8 15 16 23 42</text>
+      </g>
+      ${all ? `<g transform="translate(486 44) rotate(8)"><path d="M0 0 h70 l-4 8 l6 7 l-5 9 h-67 l4 -9 l-6 -7z" fill="#fbf6ea" stroke="#3b3631" stroke-width=".8"/><text x="34" y="17" font-size="11" text-anchor="middle" font-family="Special Elite, Courier New, monospace" fill="#2b2622">Westbrook</text></g>` : ""}
+    </svg></figure>
+    <div class="grid">${[["ATOMS", atoms, "Things and home: the Fingerprints, the Bellwether Dispatch"], ["MOTION", motion, "Going out: the Orwell Storyteller, the Race Car Robber, Mr. Grave, Captain Atomic"], ["VOID", voidd, "Letting go: Barrel-Bain, Westbrook, Night Stories"]].map(([w, v, t]) => `<div class="card"><b style="display:block">${w} \u00b7 ${Math.round(v * 100)}%</b><span style="display:block">${t}</span></div>`).join("")}</div>
+    ${all ? `<p class="note">At the very edge of the void, a torn scrap: <a href="#westbrook">Westbrook</a>.</p>` : `<p class="note">There's a torn corner at the lake's edge. It will turn up.</p>`}
+    <p class="dimtxt">See also <a href="#atoms-motion-and-the-void">Reading the title</a>.</p>`;
+}
+
+function postcardsView() {
+  const got = new Set(SECRETS.post || []), cards = D.postcards || [];
+  if (!got.size) return `<p class="note">No post today.</p>`;
+  const card = c => got.has(c.n) ? `<div class="pcard" tabindex="0"><div class="pc-front"><div class="pc-head">THE BELLWETHER DISPATCH \u00b7 No. ${c.n}</div><div class="pc-body">FORECAST, LEMON N.H. \u2014 ${esc(c.forecast)}</div><div class="pc-sig">\u2014 R. Vinegar</div><div class="pc-stamp">LEMON<br>N.H.</div></div>
+      <div class="pc-back">To the Subscriber. ${playLink(c.ep, c.at, "Hear it arrive")}</div></div>` : `<div class="pcard missing"><span>Not yet delivered</span></div>`;
+  const office = got.size === 7;
+  return `<div class="eyebrow">Delivered by hand \u00b7 1916, again</div><h1>The Bellwether postcards</h1>
+    <p class="lede">${got.size} of 7. One arrives with each Dispatch you finish.</p>
+    <div class="pcards">${cards.map(card).join("")}<div class="pcard missing lost"><span>The fourth card of four<br>Lost in the post</span></div></div>
+    ${office ? `<h2>The underground post office</h2><p>Beneath the mill, every card in its pigeonhole.</p><div class="pigeon">${cards.map(c => `<a href="#" class="ph" title="Card ${c.n}">${c.n}</a>`).join("")}</div>` : ""}`;
+}
 
 /* ---- the living map: the app sends followAt(episode, second) while a show plays; the map shows where the story is ---- */
 let FOLLOW = null;   // {ep, now, mid} while following; null when not
