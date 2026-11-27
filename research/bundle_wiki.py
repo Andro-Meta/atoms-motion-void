@@ -43,6 +43,9 @@ def player_guide(data):
     for m in sorted(atlas, key=lambda m: m["id"] == "world"):   # a town map before the world map
         for pl in m["places"]: on_map.setdefault(pl["id"], m["id"])
     norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
+    premises = {}   # each show's own spoiler-free setup, written from the summaries (research/premises_a.json, _b.json)
+    for f in ("premises_a.json", "premises_b.json"):
+        if os.path.exists(os.path.join(HERE, f)): premises.update(json.load(open(os.path.join(HERE, f), encoding="utf-8")))
     stories = {norm(p["name"]): p for p in data["pages"] if p["type"] == "story"}
     group_page = {norm(p["name"]): p for p in data["pages"] if p["type"] == "story"}
     parts = {a["name"]: a["parts"] for a in data["arcs"]}
@@ -76,7 +79,7 @@ def player_guide(data):
             k = kinds.get(p["type"])
             if k and ep in p.get("episodes", []):
                 ents[k].append((len(p["episodes"]), p))
-        res = {"stories": st}
+        res = {"stories": st, "premise": premises.get("amv:" + ep[4:], "")}
         for k, l in ents.items():
             l.sort(key=lambda x: (-x[0], x[1]["name"]))
             res[k] = [[p["id"], p["name"]] + ([("map/%s/%s" % (on_map[p["id"]], p["id"]))] if p["id"] in on_map else []) for _, p in l[:16]]

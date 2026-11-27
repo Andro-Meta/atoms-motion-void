@@ -98,6 +98,7 @@ public final class MainActivity extends Activity {
     // the player scrolls as one page: the art shrinks away, a compact bar keeps the controls, the story and the wiki follow
     ScrollView pPage; LinearLayout pStick, pGuide, pCtl; ImageView pStickArt; TextView pStickTitle, pStickTime, pStickPlay;
     org.json.JSONObject guide; String guideFor = "";
+    LinearLayout readCard; TextView readText, readAt, pPremise, pPremiseK; String readKey = "";
     FrameLayout wiki;
     android.webkit.WebView wikiView;
     java.util.Map<String, List<String[]>> music;   // episode id -> [artist, song] (song may be null)
@@ -875,9 +876,31 @@ public final class MainActivity extends Activity {
         np.setText("NOW PLAYING");
         np.setLetterSpacing(0.18f);
         np.setTypeface(Typeface.DEFAULT_BOLD);
-        np.setGravity(Gravity.CENTER);
+        np.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        np.setPadding(dp(6), 0, 0, 0);
         bar.addView(np, new LinearLayout.LayoutParams(0, -2, 1));
-        bar.addView(new View(this), new LinearLayout.LayoutParams(dp(48), dp(48)));
+        pSpeed = text(13, FG);   // speed, download and sound: small, together, out of the way of the words
+        pSpeed.setTypeface(Typeface.DEFAULT_BOLD);
+        pSpeed.setGravity(Gravity.CENTER);
+        pSpeed.setPadding(dp(10), 0, dp(10), 0);
+        pSpeed.setBackground(outline(LINE));
+        pSpeed.setMinWidth(dp(48));
+        pSpeed.setOnClickListener(v -> svc(s -> { float[] sp = {1f, 1.25f, 1.5f, 2f, 0.75f}; int k = 0; while (k < sp.length && sp[k] != s.speed) k++; s.setSpeed(sp[(k + 1) % sp.length]); }));
+        LinearLayout.LayoutParams spd = new LinearLayout.LayoutParams(-2, dp(36));
+        spd.rightMargin = dp(6);
+        bar.addView(pSpeed, spd);
+        pDl = text(17, FG);
+        pDl.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams dll = new LinearLayout.LayoutParams(dp(40), dp(40));
+        dll.rightMargin = dp(6);
+        bar.addView(pDl, dll);
+        TextView snd = text(18, FG);
+        snd.setText("\u266a");
+        snd.setGravity(Gravity.CENTER);
+        snd.setBackground(outline(LINE));
+        snd.setContentDescription("Sound: skip or turn down music, and even out episode volume");
+        snd.setOnClickListener(v -> soundMenu());
+        bar.addView(snd, new LinearLayout.LayoutParams(dp(40), dp(40)));
         c.addView(bar);
 
         pPage = new ScrollView(this);
@@ -887,21 +910,25 @@ public final class MainActivity extends Activity {
         pPage.addView(body);
         c.addView(pPage, new LinearLayout.LayoutParams(-1, 0, 1));
         LinearLayout c0 = c; c = body;   // the rest of the player is built into the scrolling page
-        int side = Math.min(getResources().getDisplayMetrics().widthPixels - dp(64), (int) (getResources().getDisplayMetrics().heightPixels * 0.36));
-        bigArt = art(dp(18));
-        bigArt.setElevation(dp(16));
-        LinearLayout.LayoutParams al = new LinearLayout.LayoutParams(side, side);
-        al.gravity = Gravity.CENTER_HORIZONTAL;
-        al.topMargin = dp(8);
-        c.addView(bigArt, al);
-        pTitle = text(22, FG);
+        LinearLayout head = new LinearLayout(this);   // the art beside the title, so the words below get the room
+        head.setGravity(Gravity.BOTTOM);
+        bigArt = art(dp(16));
+        bigArt.setElevation(dp(12));
+        head.addView(bigArt, new LinearLayout.LayoutParams(dp(128), dp(128)));
+        LinearLayout ht = column();
+        ht.setPadding(dp(16), 0, 0, dp(2));
+        pTitle = text(21, FG);
         pTitle.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
-        pTitle.setPadding(0, dp(20), 0, dp(2));
-        pTitle.setMaxLines(2);
+        pTitle.setMaxLines(3);
         pTitle.setEllipsize(TextUtils.TruncateAt.END);
-        c.addView(pTitle);
-        pSub = text(14, DIM);
-        c.addView(pSub);
+        ht.addView(pTitle);
+        pSub = text(13, DIM);
+        pSub.setPadding(0, dp(4), 0, 0);
+        ht.addView(pSub);
+        head.addView(ht, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout.LayoutParams hdl = new LinearLayout.LayoutParams(-1, -2);
+        hdl.topMargin = dp(10);
+        c.addView(head, hdl);
 
         seek = new SeekBar(this);
         seek.setMax(1000);
@@ -940,16 +967,44 @@ public final class MainActivity extends Activity {
         c.addView(ctl);
         pCtl = ctl;
 
-        // four equal buttons sharing the row; their text shrinks to fit narrow screens or large text settings
-        LinearLayout chips = new LinearLayout(this);
-        chips.setGravity(Gravity.CENTER);
-        chips.setBaselineAligned(false);
-        pSpeed = chip(chips, null, v -> svc(s -> { float[] sp = {1f, 1.25f, 1.5f, 2f, 0.75f}; int k = 0; while (k < sp.length && sp[k] != s.speed) k++; s.setSpeed(sp[(k + 1) % sp.length]); }));
-        pDl = chip(chips, null, null);
-        pScript = chip(chips, "¶  Script", v -> openScript());
-        TextView pSound = chip(chips, "♪  Sound", v -> soundMenu());
-        pSound.setContentDescription("Sound: skip or turn down music, and even out episode volume");
-        c.addView(chips);
+        // READ ALONG: the paragraph being read, the sentence in it lit up; tap for the whole script
+        readCard = column();
+        readCard.setPadding(dp(18), dp(14), dp(18), dp(16));
+        GradientDrawable rc = round(CARD, dp(20));
+        rc.setStroke(dp(1), LINE);
+        readCard.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x22FFFFFF), rc, null));
+        readCard.setOnClickListener(v -> openScript());
+        LinearLayout rh = new LinearLayout(this);
+        rh.setGravity(Gravity.CENTER_VERTICAL);
+        TextView rk = text(11, PILL_FG);
+        rk.setText("READ ALONG");
+        rk.setTypeface(Typeface.DEFAULT_BOLD);
+        rk.setLetterSpacing(0.14f);
+        rh.addView(rk);
+        View dot = new View(this);
+        dot.setBackground(round(ACCENT, dp(3)));
+        LinearLayout.LayoutParams dl2 = new LinearLayout.LayoutParams(dp(6), dp(6));
+        dl2.setMargins(dp(8), 0, dp(8), 0);
+        rh.addView(dot, dl2);
+        readAt = text(12, DIM);
+        rh.addView(readAt, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView ro = text(13, PILL_FG);
+        ro.setTypeface(Typeface.DEFAULT_BOLD);
+        ro.setText("Open \u2197");
+        rh.addView(ro);
+        readCard.addView(rh);
+        readText = text(18, FG);
+        readText.setTypeface(Typeface.SERIF);
+        readText.setLineSpacing(0, 1.3f);
+        readText.setMaxLines(7);
+        readText.setMinLines(5);   // a steady height, so the page below doesn't jump between short and long paragraphs
+        readText.setEllipsize(TextUtils.TruncateAt.END);
+        readText.setPadding(0, dp(10), 0, 0);
+        readCard.addView(readText);
+        readCard.setContentDescription("Read along with the script. Opens the whole script.");
+        LinearLayout.LayoutParams rcl = new LinearLayout.LayoutParams(-1, -2);
+        rcl.topMargin = dp(12);
+        c.addView(readCard, rcl);
         // who's here now: the characters, places and things named in the paragraph being read (and the one before)
         hereLabel = text(11, ACCENT);
         hereLabel.setText("WHO'S HERE NOW");
@@ -972,6 +1027,13 @@ public final class MainActivity extends Activity {
         pDesc = text(14, DIM);
         pDesc.setLineSpacing(0, 1.25f);
         pDesc.setPadding(0, dp(10), 0, dp(8));
+        pPremise = text(17, FG);   // this show's own setup, no spoilers (research/premises_*.json)
+        pPremise.setTypeface(Typeface.SERIF);
+        pPremise.setLineSpacing(0, 1.3f);
+        pPremise.setPadding(0, 0, 0, dp(4));
+        pPremiseK = kicker("THIS EPISODE");
+        more.addView(pPremiseK);
+        more.addView(pPremise);
         more.addView(pDesc);
         pGuide = column();   // the story it belongs to, and the people, places and maps in it (filled per episode)
         more.addView(pGuide);
@@ -1031,10 +1093,6 @@ public final class MainActivity extends Activity {
         pStick.setVisibility(View.VISIBLE);
         final View pStickBox = strip;
         pPage.setOnScrollChangeListener((v, x, y, ox, oy) -> {
-            float f = Math.min(1f, y / (float) Math.max(1, bigArt.getHeight()));
-            bigArt.setPivotY(bigArt.getHeight());
-            bigArt.setScaleX(1 - 0.45f * f); bigArt.setScaleY(1 - 0.45f * f);   // the art shrinks as it scrolls away
-            bigArt.setAlpha(1 - 0.85f * f);
             boolean show = y > pCtl.getTop() - dp(24);
             if (show != (pStickBox.getVisibility() == View.VISIBLE)) {
                 if (show) { pStickBox.setAlpha(0f); pStickBox.setTranslationY(-dp(8)); pStickBox.setVisibility(View.VISIBLE); pStickBox.animate().alpha(1f).translationY(0).setDuration(160).start(); }
@@ -1046,12 +1104,56 @@ public final class MainActivity extends Activity {
         root.addView(player, new FrameLayout.LayoutParams(-1, -1));
     }
 
+    /** The paragraph being read, with the sentence most likely being spoken lit up. Paragraphs carry a start time
+     *  only, so the sentence is placed by how far through the paragraph's time we are (by length of text). */
+    void readAlong(Episode e, int posMs) {
+        if (readCard.getVisibility() != View.VISIBLE || !e.id.equals(scriptFor) || sText.isEmpty()) return;
+        int i = 0;
+        while (i + 1 < sAt.size() && sAt.get(i + 1) * 1000 <= posMs) i++;
+        String t = sText.get(i);
+        long t0 = sAt.get(i) * 1000L, t1 = i + 1 < sAt.size() ? sAt.get(i + 1) * 1000L : t0 + 60000;
+        float f = Math.max(0f, Math.min(1f, (posMs - t0) / (float) Math.max(1, t1 - t0)));
+        List<int[]> sent = new ArrayList<>();   // [start, end) of each phrase: a sentence, or a clause of a long one
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("[^.!?\u2026,;:\u2014]+(?:[.!?\u2026,;:\u2014]+[\"'\u201d\u2019)]*)?\\s*").matcher(t);
+        while (m.find()) if (m.end() > m.start()) sent.add(new int[]{m.start(), m.end()});
+        for (int q = 0; q + 1 < sent.size(); ) {   // a clause of a few words joins the next, so the light moves in phrases, not flickers
+            if (t.substring(sent.get(q)[0], sent.get(q)[1]).trim().split("\\s+").length < 6) { sent.get(q)[1] = sent.get(q + 1)[1]; sent.remove(q + 1); }
+            else q++;
+        }
+        if (sent.isEmpty()) sent.add(new int[]{0, t.length()});
+        int k = 0;
+        while (k + 1 < sent.size() && sent.get(k)[1] < f * t.length()) k++;
+        String key = e.id + "#" + i + "#" + k;
+        if (key.equals(readKey)) return;
+        readKey = key;
+        readAt.setText("following " + Episode.clock(sAt.get(i)));
+        boolean song = t.startsWith("\u266a");
+        int from = song ? 0 : sent.get(Math.max(0, k - 1))[0];   // one sentence of what came before, then the one being read
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+        if (from > 0) b.append("\u2026 ");
+        int base = b.length() - from;
+        b.append(t.substring(from));
+        if (song) b.setSpan(new android.text.style.StyleSpan(Typeface.ITALIC), 0, b.length(), 0);
+        if (song) b.setSpan(new android.text.style.ForegroundColorSpan(DIM), 0, b.length(), 0);
+        else {
+            int a0 = base + sent.get(k)[0], a1 = base + sent.get(k)[1];
+            if (a0 > 0) b.setSpan(new android.text.style.ForegroundColorSpan(DIM), 0, a0, 0);
+            b.setSpan(new android.text.style.BackgroundColorSpan(0x33C8553D), a0, Math.min(b.length(), a1), 0);
+            if (a1 < b.length()) b.setSpan(new android.text.style.ForegroundColorSpan(0xFFCFC6BC), a1, b.length(), 0);
+        }
+        readText.setText(b);
+    }
+
     /** Below the description: the story this show belongs to (premise, which part), then the wiki's people, places,
      *  things and maps for it. Names in a show you haven't finished wait behind one tap, so nothing is given away. */
     void fillGuide(Episode e) {
         pGuide.removeAllViews();
         if (guide == null) try { guide = new org.json.JSONObject(new String(Episode.read(getAssets().open("player.json")), "UTF-8")); } catch (Exception x) { guide = new org.json.JSONObject(); }
         org.json.JSONObject g = guide.optJSONObject(e.id);
+        String prem = g == null ? "" : g.optString("premise");
+        pPremise.setText(prem);
+        pPremise.setVisibility(prem.isEmpty() ? View.GONE : View.VISIBLE);
+        pPremiseK.setVisibility(pPremise.getVisibility());
         if (g == null) return;
         org.json.JSONArray st = g.optJSONArray("stories");
         if (st != null && st.length() > 0) {
@@ -1833,10 +1935,12 @@ public final class MainActivity extends Activity {
             Episode up = s.at + 1 < s.queue.size() ? s.queue.get(s.at + 1) : null;
             pNext.setText(up == null ? "" : "Up next:  " + up.label());
             pNext.setVisibility(up == null ? View.GONE : View.VISIBLE);
-            pSpeed.setText((s.speed == (int) s.speed ? String.valueOf((int) s.speed) : String.valueOf(s.speed)) + "×  speed");
-            dlButton(pDl, e, Downloads.state(this, e), true);
-            pScript.setVisibility(loadScript(e) ? View.VISIBLE : View.GONE);
+            pSpeed.setText((s.speed == (int) s.speed ? String.valueOf((int) s.speed) : String.valueOf(s.speed)) + "×");
+            pSpeed.setContentDescription("Speed " + pSpeed.getText() + ". Tap to change.");
+            dlButton(pDl, e, Downloads.state(this, e), false);
+            readCard.setVisibility(loadScript(e) ? View.VISIBLE : View.GONE);
             whosHere(e, p);
+            readAlong(e, p);
             if (script.getVisibility() == View.VISIBLE) {
                 if (!e.id.equals(scriptFor) || sText.isEmpty()) closeScript();   // moved on to a show without one
                 else { sTitle.setText(e.label()); followScript(p); }

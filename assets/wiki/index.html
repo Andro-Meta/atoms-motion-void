@@ -451,7 +451,7 @@ function episodePage(e) {
   return `<div class="ephead">${art}<div><div class="eyebrow">${esc(e.group)}${e.date ? " · " + esc(e.date) : ""}${e.dur ? " · " + clock(e.dur) : ""}</div>
     <h1>${e.n != null ? `AMV ${e.n}: ` : ""}${esc(e.title)}</h1>${arcs}${APP && !e.missing ? `<p class="listen">${playLink(e.id, null, "Listen")}</p>` : ""}</div></div>
     <div class="page"><div>
-      <div class="blurb">${esc(e.blurb.replace(/\s*Music [Bb]y:?[\s\S]*$/, ""))}</div>${body}
+      ${e.premise ? `<p class="lede">${esc(e.premise)}</p>` : ""}<div class="blurb">${esc(e.blurb.replace(/\s*(with )?music by:?[\s\S]*$/i, ""))}</div>${body}
       ${e.music.length ? `<h2>Music</h2><ul class="songs">${e.music.map(c => `<li><b>${esc(c.artist)}</b>${c.song ? ` – <i>${esc(c.song)}</i>` : ""}</li>`).join("")}</ul>` : ""}
     </div>${who.length ? `<aside class="infobox"><h4>In this episode</h4><dl>${Object.entries(groups).map(([g, ps]) => `<dt>${{ Story: "Stories", Society: "Societies" }[g] || g + "s"}</dt><dd>${ps.map(p => `<a href="#${p.id}">${esc(p.name)}</a>`).join(" · ")}</dd>`).join("")}</dl></aside>` : "<div></div>"}</div>
     <div class="pager">${prev ? `<a href="#${prev.id}">← ${esc(epLabel(prev))}</a>` : "<span></span>"}${next ? `<a href="#${next.id}">${esc(epLabel(next))} →</a>` : ""}</div>`;

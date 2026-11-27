@@ -73,6 +73,11 @@ def group_of(e, A, serials, beside, byid):
     return "Before the First Account" if e["n"] <= 3 else "The Second Account" if e["n"] <= 48 else "Later episodes"
 
 
+PREMISES = {}
+for _f in ("premises_a.json", "premises_b.json"):
+    if os.path.exists(os.path.join(HERE, _f)): PREMISES.update(json.load(open(os.path.join(HERE, _f), encoding="utf-8")))
+
+
 def main():
     d = json.load(open(os.path.join(APP, "assets", "episodes.json"), encoding="utf-8"))
     A = arcs()
@@ -88,7 +93,8 @@ def main():
         group = group_of(e, A, serials, beside, byid)
         eps.append({"id": name.replace("_", "-"), "n": None if e["special"] else e["n"], "title": e["title"], "blurb": e["desc"],
                     "after": byid[beside[e["id"]]]["n"] if e["id"] in beside else None,
-                    "art": e.get("art", ""),   # the episode's cover, shown on its page (online only)   # listed just after this episode
+                    "art": e.get("art", ""),
+                    "premise": PREMISES.get(e["id"], ""),   # the show's own setup, spoiler-free   # the episode's cover, shown on its page (online only)   # listed just after this episode
                     "date": e["date"][5:16], "dur": e["dur"], "group": group, "summary": summ, "transcribed": has_tr,
                     "arcs": [a["name"] for a in A if e["id"] in a["ids"]],
                     "music": [dict(c, source="podcast feed") for c in credits(e["desc"])]})
