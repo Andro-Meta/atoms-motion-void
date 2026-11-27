@@ -19,7 +19,7 @@ copy inside AMV 45.
 
 ## The programme as Sherwin remembers it
 - **The radio.** He heard it on the family's old cathedral radio, which for a short time stood in his bedroom at
-  [[washington-street|57 Washington Street]] ([[AMV 44]] 28:54, 29:50).
+  [[washington-street|57 Washington Street]] ([[AMV 44]] 28:54, 29:50; the number at 16:19).
 - **No set time.** It seemed to begin each night at the moment he turned the radio on, and ran for hours, for as long
   as he could stay awake, stopping when his eyes shut ([[AMV 44]] 30:41).
 - **Nobody else heard it.** He has never met anyone who has heard of it, let alone listened ([[AMV 44]] 31:06).

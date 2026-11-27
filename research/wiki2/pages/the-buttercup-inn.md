@@ -23,7 +23,7 @@ The Buttercup Inn is the apartment building at the centre of *[[story-one-fell-s
 - **Chapter 3.** After breaking the window the crow sits in the elm watching all three exits for the killer to leave ([[amv_onefellswoopchapters1through4|OFS 1-4]] 48:49-57:08).
 
 :::spoiler {amv_onefellswoopchapters1through4} The killer is a resident (OFS 1-4 62:48-63:06)
-Back inside, the crow finds the room reset and Miriam's watch gone, and concludes that the killer had no need of any of the three ways out because the killer is a resident of the Buttercup ([[amv_onefellswoopchapters1through4|OFS 1-4]] 62:48-63:06). The tea scene of Chapter 4 follows in the same apartment.
+Back inside, the crow finds the clock plugged back in, the door shut fast and Miriam's watch gone, and concludes that the killer had no need of any of the three ways out because the killer is a resident of the Buttercup ([[amv_onefellswoopchapters1through4|OFS 1-4]] 62:48-63:06). The tea scene of Chapter 4 follows in the same apartment.
 
 In [[amv_onefellswoopchapters58|Chapters 5-8]] the police and a crowd gather in the road in front of the building at golden hour ([[amv_onefellswoopchapters58|OFS 5-8]] 39:09, 76:53), and the crow keeps watch from outside while officers put up tape across the exits ([[amv_onefellswoopchapters58|OFS 5-8]] 87:19, 88:15). The last scene has the crow on the roof with the sleeping [[regina-field|Regina Field]], with the police superior H.L. already back inside the building and about to climb to the roof door ([[amv_onefellswoopchapters58|OFS 5-8]] 99:36-99:51). Who the resident is is never told; the serial stops.
 :::
