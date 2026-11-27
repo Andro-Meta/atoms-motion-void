@@ -299,7 +299,7 @@ public final class MainActivity extends Activity {
         ver.setGravity(Gravity.CENTER);
         ver.setPadding(dp(16), dp(28), dp(16), dp(120));
         ver.setText("Version " + Updater.installedName(this) + "  ·  Check for updates");
-        ver.setContentDescription("Version " + Updater.installedName(this) + ". Check for updates. Long-press to turn automatic checks on or off.");
+        ver.setContentDescription("Version " + Updater.installedName(this) + ". Check for updates.");
         ver.setOnClickListener(v -> Updater.check(this, true));
         ver.setOnLongClickListener(v -> { boolean on = !Updater.auto(this); Updater.prefs(this).edit().putBoolean("auto", on).apply();
             android.widget.Toast.makeText(this, on ? "Automatic update checks on" : "Automatic update checks off", android.widget.Toast.LENGTH_SHORT).show(); return true; });

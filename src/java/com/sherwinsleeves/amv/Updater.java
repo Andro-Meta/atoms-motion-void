@@ -64,7 +64,6 @@ final class Updater {
         long now = System.currentTimeMillis();
         if (!manual && (!auto(a) || now - p.getLong("last", 0) < 20L * 3600 * 1000)) return;
         p.edit().putLong("last", now).apply();
-        if (manual) Toast.makeText(a, "Checking for updates…", Toast.LENGTH_SHORT).show();
         new Thread(() -> {
             Release r = null; String err = null;
             try { r = latest(); } catch (Exception e) { err = e.getMessage(); }
@@ -73,8 +72,16 @@ final class Updater {
                 if (a.isFinishing()) return;
                 int mine = installedCode(a);
                 if (rel != null && rel.code > mine && (manual || rel.code != p.getInt("skip", 0))) offer(a, rel);
-                else if (manual) Toast.makeText(a, fail != null ? "Couldn't reach GitHub: " + fail
-                        : "You're up to date (version " + installedName(a) + ").", Toast.LENGTH_LONG).show();
+                else if (manual) {   // asked by hand: always answer, and say whether automatic checks are on
+                    boolean on = auto(a);
+                    new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                        .setTitle(fail != null ? "Couldn't check" : "You're up to date")
+                        .setMessage((fail != null ? "GitHub couldn't be reached (" + fail + "). Try again when you're online."
+                            : "Version " + installedName(a) + " is the latest.") + "\n\nAutomatic checks are " + (on ? "on (once a day at most)." : "off."))
+                        .setPositiveButton("OK", null)
+                        .setNeutralButton(on ? "Turn off automatic checks" : "Turn on automatic checks", (d, w) -> prefs(a).edit().putBoolean("auto", !on).apply())
+                        .show();
+                }
             });
         }).start();
     }
