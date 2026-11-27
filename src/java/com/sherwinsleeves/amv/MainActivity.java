@@ -37,8 +37,8 @@ import java.util.List;
 public final class MainActivity extends Activity {
     static final int BG = 0xFF14110F, CARD = 0xFF221D1A, LINE = 0xFF3A322D, FG = 0xFFF2EDE6, DIM = 0xFFA79C92, ACCENT = 0xFFC8553D;
     static final Object TOOLS = new Object();   // the row under the tabs: counts + Download all / Delete all
-    static final String[] TABS = {"Episodes", "Specials", "Stories", "Downloaded"};
-    static final int STORIES = 2, DOWNLOADED = 3;
+    static final String[] TABS = {"Episodes", "Specials", "Downloaded"};
+    static final int DOWNLOADED = 2;   // (stories are markers in the Episodes list now: chapters where they begin, threads on the rows)
 
     /**
      * Stories told across several shows, in story order: name | short row label (blank = none) | episode ids | note.
@@ -66,7 +66,7 @@ public final class MainActivity extends Activity {
     /** A section of the Episodes list, folded like an accordion; the open one is followed by its Win. */
     static final class Head { final String t; final List<Episode> eps; Head(String t, List<Episode> eps) { this.t = t; this.eps = eps; } }
     /** The open section's episodes: a short window of three (the one before, the one you're on, the one after) that scrolls through the rest. */
-    static final class Win { final String t; final List<Episode> eps; final Episode focus; View view; Win(String t, List<Episode> eps, Episode focus) { this.t = t; this.eps = eps; this.focus = focus; } }
+    static final class Win { final String t; final List<Episode> eps; final Episode focus; View view; final List<LinearLayout> rowViews = new ArrayList<>(); Win(String t, List<Episode> eps, Episode focus) { this.t = t; this.eps = eps; this.focus = focus; } }
     String rowSec;   // the fold a row is drawn in: its serial's name is left off the row's label there
     final String[] openSec = new String[2];   // per tab: the open section; null = the one you're listening in, "" = all folded
     Episode focusEp;                          // set when a notification asks to show one show
@@ -238,7 +238,6 @@ public final class MainActivity extends Activity {
                 if (x.getKey().equals(open)) rows.add(new Win(x.getKey(), x.getValue(), focusIn(x.getValue(), true)));
             }
         } else rows.addAll(shown);
-        if (tab == STORIES) for (Arc a : arcs) if (!a.serial) rows.add(a);   // (the serials have their own folds)
         if (tab == DOWNLOADED && shown.isEmpty()) rows.add("Nothing downloaded yet.\n\nTap  ↓  next to any show to keep it on this phone for listening without internet - on a plane, in the car, anywhere.");
         updateTabs();
         adapter.notifyDataSetChanged();
@@ -322,7 +321,7 @@ public final class MainActivity extends Activity {
     View winView(Win win) {
         if (win.view != null) {   // the same window again (a refresh): update the rows in place, keep where it's scrolled to
             LinearLayout col = (LinearLayout) ((ViewGroup) ((ViewGroup) win.view).getChildAt(0)).getChildAt(0);
-            for (int i = 0; i < win.eps.size(); i++) bindWinRow(win, i, (LinearLayout) col.getChildAt(i));
+            for (int i = 0; i < win.eps.size(); i++) bindWinRow(win, i, win.rowViews.get(i));
             return win.view;
         }
         FrameLayout w = new FrameLayout(this);
@@ -351,9 +350,18 @@ public final class MainActivity extends Activity {
         sv.setClipToOutline(true);
         LinearLayout col = column();
         col.setPadding(0, 0, 0, dp(6));
+        java.util.Map<Episode, Arc> starts = new java.util.HashMap<>();   // a chapter or short series told in a row here gets a marker where it begins
+        for (Arc a : arcs) {
+            int at = win.eps.indexOf(a.parts.get(0));
+            if (a.serial || at < 0 || at + a.parts.size() > win.eps.size() || !win.eps.subList(at, at + a.parts.size()).equals(a.parts)) continue;
+            starts.put(a.parts.get(0), a);
+        }
         for (int i = 0; i < win.eps.size(); i++) {
+            Arc a = starts.get(win.eps.get(i));
+            if (a != null) col.addView(marker(a), new LinearLayout.LayoutParams(-1, -2));
             LinearLayout row = (LinearLayout) row(win.eps.get(i), null);
             bindWinRow(win, i, row);
+            win.rowViews.add(row);
             col.addView(row, new LinearLayout.LayoutParams(-1, -2));
         }
         sv.addView(col);
@@ -362,14 +370,45 @@ public final class MainActivity extends Activity {
         col.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
         int n = win.eps.size(), f = Math.max(0, win.eps.indexOf(win.focus));
         int first = Math.max(0, Math.min(f - 1, n - 3)), last = Math.min(n, first + 3);
-        int y = 0, top = 0;
-        for (int i = 0; i < last; i++) { if (i == first) top = y; y += col.getChildAt(i).getMeasuredHeight(); }
+        int y = 0, top = -1;   // from the first row (or the marker just above it) to the end of the third
+        for (int c = 0; c < col.getChildCount(); c++) {
+            View ch = col.getChildAt(c);
+            int ri = win.rowViews.indexOf(ch);
+            if (top < 0 && (ri == first || ri < 0 && win.rowViews.indexOf(col.getChildAt(c + 1)) == first)) top = y;
+            y += ch.getMeasuredHeight();
+            if (ri == last - 1) break;
+        }
         w.addView(sv, new FrameLayout.LayoutParams(-1, n > 3 ? y - top + (last == n ? dp(6) : 0) : -2));
         final int scrollTo = top;
         sv.post(() -> sv.scrollTo(0, scrollTo));
         w.setAlpha(0f);
         w.animate().alpha(1f).setDuration(220).start();
         return win.view = w;
+    }
+
+    /** "CHAPTER · Barrel-Bain" (or "A STORY IN 6 PARTS · The Stalwarts") and its note, where it begins in the list. */
+    View marker(Arc a) {
+        LinearLayout m = column();
+        m.setPadding(dp(18), dp(16), dp(18), dp(4));
+        boolean chapter = a.name.contains("chapter)");
+        TextView k = text(11, ACCENT), t = text(17, FG);
+        k.setTypeface(Typeface.DEFAULT_BOLD);
+        k.setLetterSpacing(0.12f);
+        k.setText(chapter ? "CHAPTER" : "A STORY IN " + a.parts.size() + " PARTS");
+        t.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        t.setText(a.name.replace(" (a First Account chapter)", ""));
+        t.setPadding(0, dp(2), 0, 0);
+        m.addView(k); m.addView(t);
+        String note = a.note.replaceAll("\\s*\\((radioghost|from the episodes)[^)]*\\)\\s*$", "").replace(" A chapter of the First Account, from the episodes themselves.", "").replace(" The First Account's last chapter, from the episodes themselves.", "").trim();
+        if (!note.isEmpty()) {
+            TextView d = text(13, DIM);
+            d.setTypeface(Typeface.defaultFromStyle(Typeface.ITALIC));
+            d.setText(note);
+            d.setPadding(0, dp(3), 0, 0);
+            m.addView(d);
+        }
+        m.setContentDescription((chapter ? "Chapter: " : "A story in " + a.parts.size() + " parts: ") + t.getText() + ". " + note);
+        return m;
     }
 
     void bindWinRow(Win win, int i, LinearLayout row) {
@@ -492,13 +531,12 @@ public final class MainActivity extends Activity {
             public Object getItem(int i) { return rows.get(i); }
             public long getItemId(int i) { return i; }
             @Override public int getViewTypeCount() { return 5; }
-            @Override public int getItemViewType(int i) { Object o = rows.get(i); return o == TOOLS ? 0 : o instanceof Episode ? 1 : o instanceof Arc ? 3 : o instanceof Head ? 4 : o instanceof Win ? android.widget.AdapterView.ITEM_VIEW_TYPE_IGNORE : 2; }
+            @Override public int getItemViewType(int i) { Object o = rows.get(i); return o == TOOLS ? 0 : o instanceof Episode ? 1 : o instanceof Head ? 4 : o instanceof Win ? android.widget.AdapterView.ITEM_VIEW_TYPE_IGNORE : 2; }
             @Override public boolean isEnabled(int i) { return rows.get(i) instanceof Episode; }
             public View getView(int i, View v, ViewGroup p) {
                 Object o = rows.get(i);
                 if (o == TOOLS) return tools(v instanceof LinearLayout ? (LinearLayout) v : null);
                 if (o instanceof Episode) return row((Episode) o, v instanceof LinearLayout ? (LinearLayout) v : null);
-                if (o instanceof Arc) return arcCard((Arc) o);
                 if (o instanceof Head) return headView((Head) o, v);
                 if (o instanceof Win) return winView((Win) o);
                 TextView s = v instanceof TextView ? (TextView) v : text(15, DIM);
@@ -589,11 +627,7 @@ public final class MainActivity extends Activity {
         String what = tab == 0 ? "episodes" : "specials";
         b.setOnClickListener(null);
         b.setEnabled(true);
-        if (tab == STORIES) {
-            int n = 0; for (Arc a : arcs) if (!a.serial) n++;
-            info.setText(n + " stories and chapters told across several shows");
-            b.setVisibility(View.GONE);
-        } else if (tab == DOWNLOADED) {
+        if (tab == DOWNLOADED) {
             info.setText(shownDone + (shownDone == 1 ? " show" : " shows") + "  ·  " + Downloads.size(Downloads.used(this)) + " on this phone"
                     + (shownBusy > 0 ? "\n" + shownBusy + " still downloading" : ""));
             b.setText("Delete all");
@@ -709,97 +743,6 @@ public final class MainActivity extends Activity {
         if (!done) g.setStroke(dp(1.5f), ACCENT);
         b.setBackground(g);
         b.setContentDescription(done ? "Downloaded" : "Downloading " + st + " percent");
-    }
-
-    /** One story: its parts in story order with what's been heard, and Play / Continue. */
-    View arcCard(Arc a) {
-        LinearLayout wrap = column();
-        wrap.setPadding(dp(16), dp(6), dp(16), dp(8));
-        LinearLayout c = column();
-        c.setBackground(round(CARD, dp(16)));
-        c.setPadding(dp(16), dp(14), dp(16), dp(12));
-        wrap.addView(c);
-        int heard = 0, saved = 0;
-        for (Episode e : a.parts) { if (heard(e)) heard++; if (Downloads.local(this, e) != null) saved++; }
-        final Episode go = arcNext(a);
-        LinearLayout top = new LinearLayout(this);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        ImageView iv = art(dp(10));
-        images.show(iv, a.parts.get(0).art, dp(56));
-        top.addView(iv, new LinearLayout.LayoutParams(dp(56), dp(56)));
-        LinearLayout tt = column();
-        tt.setPadding(dp(14), 0, dp(8), 0);
-        TextView name = text(18, FG);
-        name.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
-        name.setText(a.name);
-        TextView sub = text(13, heard == a.parts.size() ? DIM : ACCENT);
-        sub.setText(a.parts.size() + " parts  ·  " + (heard == a.parts.size() ? "✓ all heard" : heard + " of " + a.parts.size() + " heard"));
-        tt.addView(name); tt.addView(sub);
-        top.addView(tt, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView play = text(14, Color.WHITE);
-        play.setTypeface(Typeface.DEFAULT_BOLD);
-        play.setGravity(Gravity.CENTER);
-        play.setPadding(dp(14), dp(9), dp(14), dp(9));
-        play.setBackground(round(ACCENT, dp(18)));
-        play.setText(savedPos(go) > 0 ? "▶  Continue" : heard == 0 || heard == a.parts.size() ? "▶  Play" : "▶  Part " + (a.parts.indexOf(go) + 1));
-        play.setOnClickListener(v -> play(go, a.parts));
-        top.addView(play);
-        c.addView(top);
-        ProgressBar pb = bar();
-        pb.setProgress(heard * 1000 / a.parts.size());
-        LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(-1, dp(3));
-        pl.setMargins(0, dp(12), 0, dp(4));
-        c.addView(pb, pl);
-        PlayerService s = PlayerService.current;
-        for (int i = 0; i < a.parts.size(); i++) {
-            final Episode e = a.parts.get(i);
-            boolean h = heard(e), now = s != null && s.now() != null && s.now().id.equals(e.id);
-            int at = savedPos(e) / 1000;
-            TextView part = text(14, now ? ACCENT : h ? DIM : FG);
-            oneLine(part);
-            part.setPadding(0, dp(8), 0, dp(8));
-            part.setText((h ? "✓   " : (i + 1) + ".  ") + (e.special ? e.title : "AMV " + e.n + "  ·  " + e.title)
-                    + (!h && at > 0 && e.dur > 0 ? "   (" + Episode.clock(Math.max(0, e.dur - at)) + " left)" : ""));
-            part.setOnClickListener(v -> play(e, a.parts));
-            part.setOnLongClickListener(v -> { v.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS); sheet(e, a.parts); return true; });
-            c.addView(part);
-        }
-        if (!a.note.isEmpty()) {
-            TextView note = text(13, DIM);
-            note.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.ITALIC));
-            note.setPadding(0, dp(4), 0, 0);
-            note.setText(a.note);
-            c.addView(note);
-        }
-        int busy = 0, pctSum = 0;
-        for (Episode e : a.parts) { int st = Downloads.state(this, e); if (st != Downloads.NONE && st != Downloads.DONE) { busy++; pctSum += st; } }
-        int n = a.parts.size();
-        TextView dl = text(13, FG);
-        dl.setTypeface(Typeface.DEFAULT_BOLD);
-        dl.setGravity(Gravity.CENTER);
-        dl.setPadding(dp(16), dp(9), dp(16), dp(9));
-        if (saved == n) {
-            dl.setText("\u2713  Downloaded  \u00b7  Remove");
-            dl.setTextColor(DIM);
-            dl.setBackground(outline(LINE));
-            dl.setOnClickListener(v -> ask("Remove " + n + " downloads?", "\u201c" + a.name + "\u201d will stream from the internet again.", "Remove",
-                    () -> { for (Episode e : a.parts) Downloads.delete(this, e); rebuildRows(); }));
-        } else if (busy > 0) {
-            dl.setText("Downloading " + (saved + 1) + " of " + n + "  \u00b7  " + (pctSum / busy) + "%");
-            dl.setTextColor(ACCENT);
-            dl.setBackground(outline(ACCENT));
-            dl.setContentDescription("Downloading. Tap to stop.");
-            dl.setOnClickListener(v -> ask("Stop downloading “" + a.name + "”?", "Episodes already downloaded stay on the phone.", "Stop",
-                    () -> { for (Episode e : a.parts) if (Downloads.local(this, e) == null) Downloads.delete(this, e); rebuildRows(); }));
-        } else {
-            dl.setText("\u2193  Download story  \u00b7  " + n + " episodes" + (saved > 0 ? " (" + saved + " already)" : ""));
-            dl.setBackground(outline(FG));
-            dl.setOnClickListener(v -> { askNotify(); Downloads.startAll(this, a.parts); toast("Downloading \u201c" + a.name + "\u201d"); rebuildRows(); });
-        }
-        LinearLayout.LayoutParams dll = new LinearLayout.LayoutParams(-2, -2);
-        dll.topMargin = dp(12);
-        c.addView(dl, dll);
-        return wrap;
     }
 
     /** Where to pick a story up: a part left halfway, else the first one not heard, else the start. */
