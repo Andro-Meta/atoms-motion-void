@@ -13,8 +13,8 @@ An unofficial Android app for Sean Hurley's podcast *Atoms, Motion & the Void*, 
 ## Install
 
 Download the latest `AtomsMotionVoid-<n>.apk` from [Releases](https://github.com/Andro-Meta/atoms-motion-void/releases/latest)
-and open it on your phone (Android 8 or newer). After that, the app tells you when there's an update and can install it
-for you; tap **Version · Check for updates** at the bottom of the episode list to check by hand
+and open it on your phone (Android 8 or newer). After that, the app tells you when there's an update; tap Update and it downloads, then Android asks
+you to confirm the install; tap **Version · Check for updates** at the bottom of the episode list to check by hand
 (long-press it to turn automatic checks off).
 
 ## Build

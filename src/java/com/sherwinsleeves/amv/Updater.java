@@ -32,8 +32,10 @@ import java.util.regex.Pattern;
 /**
  * Updates from GitHub. On launch (at most every 20 hours, unless turned off) it reads the repository's latest release;
  * a release carries the APK as an asset named AtomsMotionVoid-&lt;versionCode&gt;.apk. When that number is higher than
- * this app's, it offers the update with the release notes. "Update" downloads the APK and hands it to Android's own
- * installer (PackageInstaller), which asks the user to confirm. Android only accepts it if it's signed with the same key.
+ * this app's, it offers the update with the release notes. "Update" opens the APK's link, so the browser downloads it
+ * and Android's installer asks the user to confirm; Android only accepts it if it's signed with the same key.
+ * Deliberately NOT installing it ourselves: an app holding REQUEST_INSTALL_PACKAGES that downloads APKs was blocked by
+ * Play Protect as "harmful" (tested 2026-11-26: same build with the in-app installer blocked, without it installed).
  */
 final class Updater {
     static final String REPO = "Andro-Meta/atoms-motion-void";
@@ -114,92 +116,15 @@ final class Updater {
             .show();
     }
 
-    /** Download, then install. First makes sure Android lets this app install its own updates. */
+    /** Hand the APK to the browser: it downloads it and Android's installer takes it from there (the browser has the
+        "install apps" permission, so this app doesn't need it, and Play Protect doesn't treat it as an app installer). */
     static void start(Activity a, Release r) {
-        if (!a.getPackageManager().canRequestPackageInstalls()) {
-            pending = r;
-            new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                .setTitle("Allow updates")
-                .setMessage("Android needs your OK for this app to install its own updates. Turn on “Allow from this source”, then come back.")
-                .setPositiveButton("Open settings", (d, w) -> a.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + a.getPackageName()))))
-                .setNegativeButton("Not now", (d, w) -> pending = null)
-                .show();
-            return;
-        }
-        pending = null;
-        LinearLayout box = new LinearLayout(a);
-        box.setOrientation(LinearLayout.VERTICAL);
-        int pad = (int) (20 * a.getResources().getDisplayMetrics().density);
-        box.setPadding(pad, pad, pad, pad / 2);
-        TextView label = new TextView(a); label.setText("Downloading " + r.name + "…");
-        ProgressBar bar = new ProgressBar(a, null, android.R.attr.progressBarStyleHorizontal); bar.setMax(1000);
-        box.addView(label); box.addView(bar);
-        boolean[] cancelled = {false};
-        AlertDialog dlg = new AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setView(box).setCancelable(false).setNegativeButton("Cancel", (d, w) -> cancelled[0] = true).show();
-        new Thread(() -> {
-            File f = new File(a.getCacheDir(), "update.apk");
-            try {
-                HttpURLConnection c = (HttpURLConnection) new URL(r.apk).openConnection();   // GitHub redirects to its file host; https to https is followed
-                c.setRequestProperty("User-Agent", "atoms-motion-void-app");
-                c.setConnectTimeout(20000); c.setReadTimeout(30000);
-                long total = c.getContentLengthLong() > 0 ? c.getContentLengthLong() : r.size, got = 0;
-                try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(f)) {
-                    byte[] buf = new byte[64 * 1024]; int n;
-                    while ((n = in.read(buf)) > 0) {
-                        if (cancelled[0]) throw new Exception("cancelled");
-                        out.write(buf, 0, n); got += n;
-                        if (total > 0) { int pr = (int) (got * 1000 / total); ui.post(() -> bar.setProgress(pr)); }
-                    }
-                }
-                if (total > 0 && got != total) throw new Exception("download incomplete");
-                ui.post(() -> { dlg.dismiss(); install(a, f); });
-            } catch (Exception e) {
-                f.delete();
-                ui.post(() -> { dlg.dismiss(); if (!cancelled[0]) Toast.makeText(a, "Update failed: " + e.getMessage(), Toast.LENGTH_LONG).show(); });
-            }
-        }).start();
+        try { a.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(r.apk)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
+        catch (Exception e) { Toast.makeText(a, "Couldn't open the download: " + e.getMessage(), Toast.LENGTH_LONG).show(); }
+        Toast.makeText(a, "Downloading " + r.name + ". When it finishes, tap it to install.", Toast.LENGTH_LONG).show();
     }
-
-    static void install(Activity a, File f) {
-        try {
-            PackageInstaller pi = a.getPackageManager().getPackageInstaller();
-            PackageInstaller.SessionParams sp = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
-            sp.setAppPackageName(a.getPackageName());
-            int id = pi.createSession(sp);
-            try (PackageInstaller.Session s = pi.openSession(id)) {
-                try (InputStream in = new FileInputStream(f); OutputStream out = s.openWrite("update.apk", 0, f.length())) {
-                    byte[] buf = new byte[64 * 1024]; int n;
-                    while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
-                    s.fsync(out);
-                }
-                Intent back = new Intent(a, MainActivity.class).setAction(ACTION_STATUS);
-                int flags = PendingIntent.FLAG_UPDATE_CURRENT | (android.os.Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);   // the installer adds its status to this intent
-                s.commit(PendingIntent.getActivity(a, id, back, flags).getIntentSender());
-            }
-        } catch (Exception e) {
-            Toast.makeText(a, "Couldn't start the installer: " + e.getMessage(), Toast.LENGTH_LONG).show();
-        }
-    }
-
-    /** The installer reporting back (MainActivity.onNewIntent). Returns true if the intent was ours. */
-    static boolean onStatus(Activity a, Intent i) {
-        if (i == null || !ACTION_STATUS.equals(i.getAction())) return false;
-        int st = i.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
-        if (st == PackageInstaller.STATUS_PENDING_USER_ACTION) {
-            Intent confirm = i.getParcelableExtra(Intent.EXTRA_INTENT);
-            if (confirm != null) a.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));   // Android's "Do you want to update this app?" screen
-        } else if (st != PackageInstaller.STATUS_SUCCESS) {
-            String msg = i.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE);
-            if (st != PackageInstaller.STATUS_FAILURE_ABORTED) Toast.makeText(a, "Update not installed" + (msg != null ? ": " + msg : ""), Toast.LENGTH_LONG).show();
-        }
-        return true;
-    }
-
-    /** Back from the "install unknown apps" setting: carry on with the update if it's now allowed. */
-    static void resume(Activity a) {
-        if (pending != null && a.getPackageManager().canRequestPackageInstalls()) start(a, pending);
-    }
+    static boolean onStatus(Activity a, Intent i) { return false; }
+    static void resume(Activity a) { }
 
     static String read(InputStream in) throws Exception {
         ByteArrayOutputStream b = new ByteArrayOutputStream(); byte[] buf = new byte[16384]; int n;
