@@ -152,6 +152,15 @@ mark { background:var(--dial-soft); color:inherit; border-radius:3px; padding:0 
 /* play chip */
 a.play { display:inline-flex; align-items:center; gap:6px; font:.75rem/1.3 var(--mono); padding:6px 12px 6px 10px; min-height:40px; max-width:100%; border-radius:20px; border:1px solid var(--dial); color:var(--dial); text-decoration:none; margin:3px 4px 3px 0; vertical-align:middle; }
 a.play::before { content:"▶"; font-size:.65rem; }
+#trail { fill:none; stroke:var(--red); stroke-width:3; stroke-dasharray:2 7; stroke-linecap:round; vector-effect:non-scaling-stroke; opacity:.85; pointer-events:none; }
+.pin.been .dot { stroke:var(--red); stroke-width:2.5; }
+.pin.now .halo { fill:var(--red); opacity:.35; animation:nowpulse 1.8s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+@keyframes nowpulse { 0%,100% { transform:scale(1); opacity:.35 } 50% { transform:scale(1.7); opacity:0 } }
+@media (prefers-reduced-motion: reduce) { .pin.now .halo { animation:none; opacity:.4 } }
+.mf-follow { position:absolute; left:50%; top:12px; transform:translateX(-50%); display:flex; align-items:center; gap:10px; max-width:calc(100% - 24px); padding:9px 14px; border-radius:22px; border:1px solid var(--rule); background:var(--paper); color:var(--ink); font:.85rem var(--mono); box-shadow:0 4px 14px rgba(0,0,0,.3); cursor:pointer; }
+.mf-follow span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mf-follow i { width:9px; height:9px; border-radius:50%; background:var(--red); flex:none; animation:nowpulse 1.8s infinite; }
+.mf-follow em { font-style:normal; color:var(--dim); flex:none; }
 .listen { margin:10px 0 0; } .listen a.play { font:600 .85rem var(--mono); padding:10px 18px 10px 14px; background:var(--dial); color:var(--bg); border-color:var(--dial); }
 /* story so far */
 .sofar > div { min-width:0; }
@@ -859,34 +868,53 @@ const ART = {
       <text class="ml small" x="500" y="12" text-anchor="middle">THE TOP OF THE WORLD</text><text class="ml small" x="500" y="248" text-anchor="middle" opacity=".6">equator</text>
       <path d="M210 150 C 150 170, 120 120, 100 140" fill="none" stroke="var(--map-ink)" stroke-width="1.2" stroke-dasharray="4 5" opacity=".5"/>
       ${compass(940, 420)}</g>${vignette(1000, 500)}`,
-  lemon: () => `${ground("var(--map-land)", 1000, 760)}
-    <g class="terrain">
-      <path d="M40 250 Q150 40 260 30 Q370 40 470 250 Z" fill="var(--map-hill)" stroke="var(--map-ink)" stroke-width="2"/>
-      <path d="M95 240 Q175 85 260 75 Q345 85 420 240" fill="none" stroke="var(--map-ink)" stroke-width="1" opacity=".35"/>
-      <path d="M150 230 Q205 125 260 118 Q315 125 370 230" fill="none" stroke="var(--map-ink)" stroke-width="1" opacity=".3"/>
-      <path d="M205 220 Q232 165 260 160 Q288 165 315 220" fill="none" stroke="var(--map-ink)" stroke-width="1" opacity=".25"/>
-      <path d="M-10 380 Q30 270 65 265 Q85 300 95 300 Q110 262 140 268 Q175 330 175 380Z" fill="var(--map-hill)" stroke="var(--map-ink)" stroke-width="1.6"/>
-      <path d="M405 262 Q455 205 505 262" fill="var(--map-hill)" stroke="var(--map-ink)" stroke-width="1.4"/>
-      <path d="M640 52 q30 -30 60 0 q30 30 60 0 q20 40 -10 60 q-50 22 -100 0 q-30 -20 -10 -60z" fill="var(--map-water)" stroke="var(--map-water-line)" stroke-width="2"/>
-      ${trees(300, 640, 170, 70, 60, 7)}${trees(115, 640, 80, 55, 26, 11)}${trees(120, 200, 70, 40, 18, 3)}${trees(900, 640, 80, 50, 20, 5)}${trees(830, 180, 60, 40, 14, 9)}${trees(960, 250, 30, 22, 9, 13)}
-      <path id="river" d="M-40 505 C 120 470, 220 540, 330 520 S 520 470, 600 505 S 800 540, 1040 505" fill="none" stroke="var(--map-water)" stroke-width="22" stroke-linecap="round"/>
-      <path d="M-40 505 C 120 470, 220 540, 330 520 S 520 470, 600 505 S 800 540, 1040 505" fill="none" stroke="var(--map-water-line)" stroke-width="1.5" opacity=".8"/>
-      <path d="M880 600 q12 -40 20 -86" stroke="var(--map-water)" stroke-width="7" fill="none" stroke-linecap="round"/>
-      <path d="M100 485 L 1040 485" stroke="var(--map-ink)" stroke-width="2.5" opacity=".6"/>
-      <path d="M100 485 L 1040 485" stroke="var(--map-ink)" stroke-width="9" stroke-dasharray="2 12" opacity=".45"/>
-      <path id="mainst" d="M470 300 C 520 360, 560 400, 618 440 S 690 540, 720 640" fill="none" stroke="var(--map-road)" stroke-width="9" stroke-linecap="round"/>
-      <path d="M618 440 C 700 430, 860 440, 1040 455" fill="none" stroke="var(--map-road)" stroke-width="6" stroke-linecap="round"/>
-      <path d="M720 640 C 780 650, 820 640, 845 640" fill="none" stroke="var(--map-road)" stroke-width="5" stroke-linecap="round"/>
-      <path d="M470 300 C 420 280, 360 250, 300 205" fill="none" stroke="var(--map-road)" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
-      <circle cx="618" cy="440" r="22" fill="var(--map-park)" stroke="var(--map-road)" stroke-width="7"/>
-      ${blocks([[520, 330], [545, 352], [575, 380], [600, 404], [650, 418], [680, 382], [735, 400], [700, 455], [575, 452], [545, 425]], 21)}
-      <text class="ml big" x="260" y="52" text-anchor="middle" data-pin="marked-mountain">MARKED MOUNTAIN</text>
-      <text class="ml town" x="555" y="245" data-pin="lemon">LEMON</text>
-      <text class="ml" dy="30"><textPath href="#river" startOffset="52%" data-pin="lemon-river">Lemon River</textPath></text>
-      <text class="ml small street" dy="-8"><textPath href="#mainst" startOffset="2%" data-pin="main-street">Main Street</textPath></text>
-      <text class="ml small" x="290" y="476">railway</text>
-      <text class="ml small" x="1030" y="478" text-anchor="end">to Bradleton →</text>
-      ${compass(70, 75)}</g>${vignette(1000, 760)}`,
+  lemon: () => {   // the land first (mountains, water, rail, roads, town), from what the shows say; the pins sit on it
+    const ring = (cx, cy, rx, ry, seed, amp, n = 48) => { const r = rng(seed), k = [0, 0, 0].map(() => r() * 6.28);
+      return "M" + Array.from({ length: n }, (_, i) => { const a = i / n * 6.283, f = 1 + amp * (Math.sin(a * 3 + k[0]) * .5 + Math.sin(a * 5 + k[1]) * .3 + Math.sin(a * 2 + k[2]) * .4);
+        return `${(cx + Math.cos(a) * rx * f).toFixed(1)} ${(cy + Math.sin(a) * ry * f).toFixed(1)}`; }).join("L") + "Z"; };
+    const contours = (cx, cy, rx, ry, seed, steps) => steps.map((t, i) => `<path d="${ring(cx + (1 - t) * 18, cy + (1 - t) * 26, rx * t, ry * t, seed, .07 + .04 * (1 - t))}" fill="${i === 0 ? "var(--map-hill)" : "none"}" stroke="var(--map-ink)" stroke-width="${i === 0 ? 1.6 : 1}" opacity="${i === 0 ? 1 : .22 + i * .06}"/>`).join("");
+    const RIVER = "M-40 470 C 80 452, 170 500, 260 512 S 420 520, 500 500 S 610 478, 680 505 S 800 560, 880 556 S 980 548, 1040 566";
+    const BROOK = "M300 238 C 312 280, 296 330, 330 372 S 390 450, 440 506";
+    const FALLS = "M930 700 C 920 668, 905 640, 900 612 S 890 575, 884 556";
+    const RAIL = "M-40 444 C 120 436, 300 470, 420 470 S 600 452, 690 470 S 790 510, 838 548 S 940 610, 1040 622";
+    return `${ground("var(--map-land)", 1000, 760)}<g class="terrain">
+      <path d="M-40 26 C 200 40, 420 18, 620 30 S 900 24, 1040 34" fill="none" stroke="var(--map-road)" stroke-width="6" stroke-dasharray="14 9" stroke-linecap="round" opacity=".8"/>
+      <text class="ml small" x="460" y="18">OLD TURNPIKE (disused) \u00b7 to Canada \u2192</text>
+      ${contours(255, 165, 230, 150, 11, [1, .8, .6, .42, .26, .12])}
+      ${contours(80, 385, 70, 62, 23, [1, .7, .42])}${contours(138, 378, 52, 46, 29, [1, .62, .3])}
+      <path d="M100 360 Q110 372 118 360" fill="none" stroke="var(--map-ink)" stroke-width="1.2" opacity=".5"/>
+      ${Array.from({ length: 9 }, (_, k) => `<path d="M${178 + k * 7} ${88 + k * 5}l-9 6" stroke="var(--map-ink)" stroke-width="1.1" opacity=".45"/>`).join("")}
+      ${Array.from({ length: 14 }, (_, k) => `<circle cx="${130 + (k * 37) % 46}" cy="${196 + (k * 23) % 50}" r="1.6" fill="var(--map-ink)" opacity=".45"/>`).join("")}
+      <path d="M640 48 q30 -30 60 0 q30 30 60 0 q20 40 -10 60 q-50 22 -100 0 q-30 -20 -10 -60z" fill="var(--map-water)" opacity=".35" stroke="var(--map-water-line)" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <text class="ml small" x="700" y="134" text-anchor="middle" opacity=".7">(only on an old map)</text>
+      ${trees(330, 650, 160, 70, 60, 7)}${trees(110, 650, 90, 60, 28, 11)}${trees(150, 240, 80, 40, 16, 3)}${trees(930, 660, 70, 50, 18, 5)}${trees(840, 170, 70, 46, 16, 9)}${trees(960, 250, 30, 22, 9, 13)}${trees(420, 150, 60, 40, 16, 19)}
+      <path d="${BROOK}" fill="none" stroke="var(--map-water)" stroke-width="5" stroke-linecap="round"/>
+      <path d="${FALLS}" fill="none" stroke="var(--map-water)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M893 606 l14 0 M891 612 l18 0 M893 618 l14 0" stroke="var(--map-water-line)" stroke-width="1.6"/>
+      <path id="river" d="${RIVER}" fill="none" stroke="var(--map-water)" stroke-width="22" stroke-linecap="round"/>
+      <path d="${RIVER}" fill="none" stroke="var(--map-water-line)" stroke-width="1.5" opacity=".8"/>
+      <path d="${RAIL}" fill="none" stroke="var(--map-ink)" stroke-width="2.5" opacity=".6"/>
+      <path d="${RAIL}" fill="none" stroke="var(--map-ink)" stroke-width="9" stroke-dasharray="2 12" opacity=".45"/>
+      <path d="M826 534 l26 26 M842 522 l26 26" stroke="var(--map-ink)" stroke-width="2.4" opacity=".7"/>
+      <path id="mainst" d="M610 760 C 612 680, 600 580, 608 520 S 620 460, 640 430" fill="none" stroke="var(--map-road)" stroke-width="9" stroke-linecap="round"/>
+      <path d="M596 518 h28 M596 494 h28" stroke="var(--map-ink)" stroke-width="2" opacity=".7"/>
+      <path d="M640 430 C 700 420, 820 420, 1040 440" fill="none" stroke="var(--map-road)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M640 430 C 600 410, 560 380, 520 350" fill="none" stroke="var(--map-road)" stroke-width="6" stroke-linecap="round"/>
+      <path id="mtnrd" d="M520 350 C 470 330, 450 300, 420 300 S 380 330, 350 300 S 360 262, 330 250 S 300 232, 302 214" fill="none" stroke="var(--map-road)" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round"/>
+      <path id="rammage" d="M690 520 C 730 560, 780 600, 830 620 S 880 625, 896 618" fill="none" stroke="var(--map-road)" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/>
+      <path d="M520 350 C 440 380, 300 420, 160 430" fill="none" stroke="var(--map-road)" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+      <path d="M612 400 L 690 400 L 652 452 Z" fill="var(--map-park)" stroke="var(--map-road)" stroke-width="5" stroke-linejoin="round"/>
+      ${blocks([[540, 360], [568, 384], [585, 410], [560, 440], [700, 380], [728, 396], [760, 404], [790, 418], [705, 450], [742, 452], [660, 470], [700, 482], [575, 470]], 21)}
+      <text class="ml big" x="255" y="40" text-anchor="middle" data-pin="marked-mountain">MARKED MOUNTAIN</text>
+      <text class="ml town" x="760" y="352" data-pin="lemon">LEMON</text>
+      <text class="ml" dy="32"><textPath href="#river" startOffset="18%" data-pin="lemon-river">Lemon River</textPath></text>
+      <text class="ml small street" dy="-8"><textPath href="#mainst" startOffset="30%" data-pin="main-street">Main Street</textPath></text>
+      <text class="ml small" dy="-7"><textPath href="#mtnrd" startOffset="10%">mountain road</textPath></text>
+      <text class="ml small" dy="-7"><textPath href="#rammage" startOffset="20%">Rammage Rd</textPath></text>
+      <text class="ml small" x="604" y="540" text-anchor="end">Lemon Bridge</text>
+      <text class="ml small" x="300" y="490">railway</text>
+      <text class="ml small" x="1030" y="610" text-anchor="end">to Bradleton \u2192</text>
+      ${compass(940, 80)}</g>${vignette(1000, 760)}`; },
   city: () => { const H = [200, 330, 640], V = [200, 360, 640, 800], r = rng(5), cells = [];
     for (let x = 210; x < 820; x += 38) for (let y = 160; y < 690; y += 34) if (!(x > 410 && x < 590 && y > 370 && y < 530) && r() > .3) cells.push([x, y]);
     return `${ground("var(--map-land)", 1000, 700)}<g class="terrain">
@@ -1003,7 +1031,37 @@ function openViewer(mid, place) {
   el.setAttribute("aria-label", m.title);
   if (place) requestAnimationFrame(() => selectPlace(place, true));
 }
-function closeViewer() { const el = $("#mapfull"); if (el) { el.hidden = true; el.innerHTML = ""; } document.body.classList.remove("mapopen"); MAP = null; }
+function closeViewer() { const el = $("#mapfull"); if (el) { el.hidden = true; el.innerHTML = ""; } document.body.classList.remove("mapopen"); MAP = null; FOLLOW = null; }
+
+/* ---- the living map: the app sends followAt(episode, second) while a show plays; the map shows where the story is ---- */
+let FOLLOW = null;   // {ep, now, mid} while following; null when not
+function startFollow(ep, sec) { FOLLOW = { ep, now: null, mid: null }; followAt(ep, sec); }
+function followAt(ep, sec) {
+  if (!FOLLOW || FOLLOW.ep !== ep && FOLLOW.ep) { if (!FOLLOW) return; FOLLOW = { ep, now: null, mid: null }; }
+  const seq = (X.follow || {})[ep] || [], said = seq.filter(([t]) => t <= sec + 2), cur = said.length ? said[said.length - 1][1] : null;
+  const mid = cur ? homeMap(cur) : FOLLOW.mid || "lemon";
+  if (!MAP || MAP.m.id !== mid) { location.hash = "map/" + mid; openViewer(mid); FOLLOW.now = null; }
+  FOLLOW.mid = mid;
+  const S = MAP; if (!S) return;
+  let pill = $("#mffollow");
+  if (!pill) { pill = document.createElement("button"); pill.type = "button"; pill.id = "mffollow"; pill.className = "mf-follow";
+    pill.onclick = () => { FOLLOW = null; pill.remove(); S.svg.querySelector("#trail")?.remove(); S.svg.querySelectorAll(".pin.now").forEach(g => g.classList.remove("now")); };
+    $("#mapwrap").appendChild(pill); }
+  const label = cur ? short(D.pageById[cur]?.name || cur) : "listening\u2026";
+  pill.innerHTML = `<i></i><span>Following ${esc(shortEp(ep))} \u00b7 <b>${esc(label)}</b></span><em>Stop</em>`;
+  // the trail: the places named so far on this sheet, in order
+  const here = said.map(([, id]) => S.m.places.find(p => p.id === id)).filter(Boolean);
+  const pts = here.filter((p, i) => i === 0 || p !== here[i - 1]).map(p => `${p.x},${p.y}`).join(" ");
+  let tr = S.svg.querySelector("#trail");
+  if (!tr) { tr = document.createElementNS("http://www.w3.org/2000/svg", "polyline"); tr.id = "trail"; S.svg.querySelector("#pins").before(tr); }
+  tr.setAttribute("points", pts);
+  S.svg.querySelectorAll(".pin").forEach(g => { g.classList.toggle("now", g.dataset.pin === cur); g.classList.toggle("been", said.some(([, id]) => id === g.dataset.pin)); });
+  if (cur && cur !== FOLLOW.now) {   // a new place: ease there
+    FOLLOW.now = cur;
+    const at = S.m.places.find(p => p.id === cur);
+    if (at) { const w = Math.min(S.vb.w, S.m.w * .55); S.fly(S.clamp({ w, x: at.x - w / 2, y: at.y - w * S.aspect() / 2 }), 900); }
+  }
+}
 
 function initMap(m) {
   const svg = $("#mapsvg"), wrap = $("#mapwrap"); if (!svg) return;

@@ -996,6 +996,13 @@ public final class MainActivity extends Activity {
         rh.addView(dot, dl2);
         readAt = text(12, DIM);
         rh.addView(readAt, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView rm = text(13, PILL_FG);   // the living map: follow the story on the map while it plays
+        rm.setTypeface(Typeface.DEFAULT_BOLD);
+        rm.setText("\u25ce Map");
+        rm.setPadding(dp(8), dp(6), dp(14), dp(6));
+        rm.setContentDescription("Follow this show on the map");
+        rm.setOnClickListener(v -> openFollow());
+        rh.addView(rm);
         TextView ro = text(13, PILL_FG);
         ro.setTypeface(Typeface.DEFAULT_BOLD);
         ro.setText("Open \u2197");
@@ -2006,6 +2013,23 @@ public final class MainActivity extends Activity {
         svc(sv -> sv.playAt(q, q.indexOf(e), at));
     }
 
+    boolean following; long followSent;
+    /** Open the map following the show on screen: it shows each place as it's named, and the trail so far. */
+    void openFollow() {
+        Episode e = shownEp();
+        if (e == null) return;
+        PlayerService s = PlayerService.current;
+        int sec = (s != null && s.now() != null && s.now().id.equals(e.id) ? s.pos() : savedPos(e)) / 1000;
+        boolean inPlayer = player.getVisibility() == View.VISIBLE;
+        playerReturn = inPlayer ? 1 : 0;
+        if (inPlayer) { returnSection = section; script.setVisibility(View.GONE); player.setVisibility(View.GONE); }
+        showSection(MAP);
+        following = true;
+        int idx = wikiGo(null, "startFollow(" + org.json.JSONObject.quote(e.id.replace(":", "-")) + "," + sec + ");");
+        wikiBase = idx;
+        refresh();
+    }
+
     /** The show on screen: the service's, else the one the player last showed. */
     Episode shownEp() { PlayerService s = PlayerService.current; return s != null && s.now() != null ? s.now() : pEp; }
 
@@ -2073,6 +2097,10 @@ public final class MainActivity extends Activity {
             pSub.setText((e.special ? "Special" : "Episode " + e.n) + "  ·  " + teller(e));
             pDesc.setText(e.desc.replaceAll("(?i)\\s*(with )?music by:?[\\s\\S]*$", ""));   // the songs get their own list below
             if (!e.id.equals(guideFor)) { guideFor = e.id; fillGuide(e); pPage.scrollTo(0, 0); }
+            if (following && wiki.getVisibility() == View.VISIBLE && System.currentTimeMillis() - followSent > 1800) {   // the living map keeps up with the voice
+                followSent = System.currentTimeMillis();
+                wikiView.evaluateJavascript("typeof followAt=='function'&&followAt(" + org.json.JSONObject.quote(e.id.replace(":", "-")) + "," + (p / 1000) + ")", null);
+            }
             if (on) { if (whereCard.getVisibility() == View.VISIBLE) whereCard.setVisibility(View.GONE); }
             else if (!e.id.equals(whereFor)) { whereFor = e.id; showWhere(e); }
             pStickTitle.setText(e.label());

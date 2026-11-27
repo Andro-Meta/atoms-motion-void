@@ -13,20 +13,63 @@ def wiki_ep(key):
 
 N = lambda t: re.sub(r"[^a-z0-9 ]", " ", t.lower())
 
+# What the shows say about where places are (see the wiki pages), as checks on the Lemon pins.
+# (place, relation, other, limit): "W of" = left of the other by at least `limit`; "near" = within `limit` px of a point or of the river.
+RIVER = [(-40, 470), (80, 455), (170, 498), (260, 512), (420, 516), (500, 500), (610, 478), (680, 505), (800, 556), (880, 556), (980, 550), (1040, 566)]
+CLUES = [
+    ("the-promontory", "W of", "sherwins-shed", 15),          # AMV 8: about 100 yards west of the cabin
+    ("the-promontory", "near", "sherwins-shed", 60),
+    ("the-eastern-field", "E of", "sherwins-shed", 15),       # AMV 32: the twenty-acre field to the east
+    ("the-cave", "W of", "marked-mountain", 40),              # AMV 51: on the mountain's western slopes
+    ("the-cave", "near", "marked-mountain", 160),
+    ("sherwins-shed", "near", "marked-mountain", 90),         # the cabin is on the mountain, above the town
+    ("sherwins-shed", "N of", "the-town-square", 120),
+    ("paradox-mountain", "W of", "the-town-square", 300),     # AMV 48: in the western sky, seen from downtown
+    ("mrs-ladys-farm", "W of", "the-town-square", 250),       # AMV 52: the western meadows
+    ("minishing-lake", "N of", "the-town-square", 250),       # at the northern edge
+    ("the-crutch-mill", "river", None, 25),                   # by the river, outside town
+    ("the-crutch-mill", "W of", "the-town-square", 200),
+    ("the-trestle", "river", None, 18),                       # the railway's crossing of the river
+    ("lemon-falls", "near", "rammage-road", 60),              # heard behind the house at the end of Rammage Road
+    ("lemon-train-depot", "near", "the-town-square", 120),
+]
+
+def check_clues(pins):
+    """[] if every Lemon pin fits what the shows say; else one line per broken clue."""
+    def river_d(x, y):
+        best = 1e9
+        for (ax, ay), (bx, by) in zip(RIVER, RIVER[1:]):
+            dx, dy = bx - ax, by - ay
+            t = max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / float(dx * dx + dy * dy)))
+            best = min(best, ((ax + t * dx - x) ** 2 + (ay + t * dy - y) ** 2) ** .5)
+        return best
+    bad = []
+    for a, rel, b, lim in CLUES:
+        ax, ay = pins[a]
+        if rel == "river":
+            if river_d(ax, ay) > lim: bad.append("%s is %.0f px from the river (want <= %d)" % (a, river_d(ax, ay), lim))
+            continue
+        bx, by = pins[b]
+        ok = {"W of": ax <= bx - lim, "E of": ax >= bx + lim, "N of": ay <= by - lim,
+              "near": ((ax - bx) ** 2 + (ay - by) ** 2) ** .5 <= lim}[rel]
+        if not ok: bad.append("%s should be %s %s (%s)" % (a, rel, b, lim))
+    return bad
+
+
 def secs(t):
     p = [int(x) for x in t.split(":")]
     return p[0] * 60 + p[1] if len(p) == 2 else p[0] * 3600 + p[1] * 60 + p[2]
 
 # x, y on a 1000 x 760 sheet, north up. Each position follows what the pages say about the place (see their summaries).
 MAP = [
-    ("marked-mountain", 260, 150), ("sherwins-shed", 300, 205), ("the-promontory", 215, 220), ("the-eastern-field", 385, 210),
-    ("the-petipan-field", 330, 250), ("the-cave", 140, 205), ("valley-transit-tunnel", 255, 285), ("the-bald-ridge", 455, 235),
-    ("maccaw-meadows", 430, 305), ("the-dunns-farmhouse", 520, 290), ("minishing-lake", 700, 80), ("paradox-mountain", 65, 330),
-    ("mrs-ladys-farm", 150, 430), ("antigone-hall", 500, 345), ("barnaby-james-book-store", 530, 372), ("the-lemon-barbershop", 548, 410),
-    ("lemon-park", 618, 440), ("the-town-square", 705, 400), ("lemon-post-office", 770, 362), ("old-town-hall", 655, 340),
-    ("lemon-library", 790, 440), ("lemon-cafe", 575, 470), ("the-territot", 455, 410), ("the-food-hangar", 410, 455),
-    ("lemon-train-depot", 690, 472), ("the-trestle", 835, 528), ("the-crutch-mill", 250, 535), ("grassell-family-field", 370, 570),
-    ("allen-woods", 320, 640), ("rammage-road", 845, 640), ("lemon-falls", 900, 600), ("the-blue-house-on-the-hill", 775, 300),
+    ("marked-mountain", 255, 150), ("sherwins-shed", 302, 210), ("the-promontory", 266, 220), ("the-eastern-field", 352, 206),
+    ("the-petipan-field", 380, 250), ("the-cave", 152, 222), ("valley-transit-tunnel", 420, 300), ("the-bald-ridge", 455, 235),
+    ("maccaw-meadows", 430, 305), ("the-dunns-farmhouse", 520, 290), ("minishing-lake", 700, 80), ("paradox-mountain", 96, 372),
+    ("mrs-ladys-farm", 192, 434), ("antigone-hall", 500, 345), ("barnaby-james-book-store", 530, 372), ("the-lemon-barbershop", 548, 410),
+    ("lemon-park", 680, 492), ("the-town-square", 651, 417), ("lemon-post-office", 735, 404), ("old-town-hall", 628, 386),
+    ("lemon-library", 790, 440), ("lemon-cafe", 588, 456), ("the-territot", 455, 410), ("the-food-hangar", 410, 455),
+    ("lemon-train-depot", 712, 462), ("the-trestle", 838, 546), ("the-crutch-mill", 252, 494), ("grassell-family-field", 370, 570),
+    ("allen-woods", 320, 640), ("rammage-road", 858, 624), ("lemon-falls", 900, 612), ("the-blue-house-on-the-hill", 775, 300),
     ("glister-hall", 905, 300), ("goose-hollow", 115, 650), ("bradleton-fair", 955, 455), ("st-patricks", 742, 572),
 ]
 
@@ -45,10 +88,10 @@ KIND = {
 
 # More of Lemon: (id, x, y, kind, rank) on the same sheet, placed from each page's summary
 LEMON_MORE = [
-    ("sherwins-snack-park", 175, 498, "water", 3), ("the-bridle-path", 395, 268, "nature", 3), ("the-old-dunn-homestead", 498, 252, "farm", 3),
-    ("the-mensen-fields", 440, 600, "farm", 3), ("the-moonshiners-cabin", 772, 100, "home", 3), ("the-artisans-cooperative", 742, 418, "town", 3),
-    ("the-local-high-school", 860, 385, "town", 3), ("sherwin-lane", 585, 345, "town", 3), ("the-rock-by-the-birch-stand", 348, 168, "nature", 3),
-    ("the-abandoned-trailer", 412, 250, "outskirts", 3), ("the-linney", 195, 292, "water", 3), ("ancient-orange", 245, 605, "nature", 3),
+    ("sherwins-snack-park", 190, 512, "water", 3), ("the-bridle-path", 395, 268, "nature", 3), ("the-old-dunn-homestead", 498, 252, "farm", 3),
+    ("the-mensen-fields", 440, 600, "farm", 3), ("the-moonshiners-cabin", 772, 100, "home", 3), ("the-artisans-cooperative", 760, 450, "town", 3),
+    ("the-local-high-school", 860, 385, "town", 3), ("sherwin-lane", 585, 345, "town", 3), ("the-rock-by-the-birch-stand", 372, 168, "nature", 3),
+    ("the-abandoned-trailer", 412, 250, "outskirts", 3), ("the-linney", 318, 300, "water", 3), ("ancient-orange", 245, 605, "nature", 3),
     ("beasley-orchard", 960, 250, "farm", 3),
 ]
 # places inside another place: not pinned; they show in that place's card, and their own card says where they are
@@ -126,6 +169,10 @@ def main():
     places = {"lemon": [(p, x, y) + KIND.get(p, ("town", 3)) for p, x, y in MAP] + LEMON_MORE, "city": CITY, "boyhood": BOYHOOD, "north": NORTH,
               "elsewhere": ELSEWHERE, "world": [(p,) + lonlat(lo, la) + (k, r) for p, lo, la, k, r, _ in WORLD]}
     notes = {p: n for p, lo, la, k, r, n in WORLD if n}
+    pins = {pid: (x, y) for pid, x, y in MAP}
+    pins.update({pid: (x, y) for pid, x, y, _k, _r in LEMON_MORE})
+    bad = check_clues(pins)
+    print("map clues: %s" % ("all %d fit" % len(CLUES) if not bad else "%d broken:\n  " % len(bad) + "\n  ".join(bad)))
     out["atlas"] = []
     for mid, title, eyebrow, blurb, w, h in ATLAS:
         ps = [{"id": p, "x": x, "y": y, "kind": k, "rank": r} for p, x, y, k, r in places[mid]]
@@ -156,6 +203,29 @@ def main():
             out["beats"][ep] = bs
     pinned = {p["id"] for m in out["atlas"] for p in m["places"]} | set(INSIDE)
     out["map"] = out["atlas"][1]["places"]   # the Lemon sheet
+    # the living map: for each episode, [second, place] each time a place on a map is named (a place inside another counts as it)
+    on_map = {p["id"] for m in out["atlas"] for p in m["places"]}
+    names = []
+    for pid, pg in pages.items():
+        if pg.get("type") != "place": continue
+        where = pid if pid in on_map else INSIDE.get(pid)
+        if where not in on_map: continue
+        for n in [pg.get("name", "")] + list(pg.get("aka") or []):
+            n = re.sub(r"^(the|The) ", "", (n or "").strip().strip('"'))
+            if len(n) >= 4 and n[0].isupper() and n not in ("Lemon", "City", "North", "Home", "Main") and "Atoms" not in n and not n[0].isdigit(): names.append((n, where))   # (the show's own title is not a place)
+    names.sort(key=lambda x: -len(x[0]))
+    rx = re.compile(r"(?<![\w'])(" + "|".join(re.escape(n) for n, _ in names) + r")(?![\w])") if names else None
+    where_of = {n: w for n, w in reversed(names)}
+    out["follow"] = {}
+    for ep, rows in out["scripts"].items():
+        if "unputdownable" in ep or rx is None: continue   # its places are its own, not on these maps
+        seq = []
+        for t, text in rows:
+            if text.startswith("\u266a"): continue
+            for m in rx.finditer(text):
+                w = where_of[m.group(1)]
+                if not seq or seq[-1][1] != w: seq.append([t, w])
+        if seq: out["follow"][ep] = seq
     left = sorted(p for p in pages if pages[p].get("type") == "place" and p not in pinned and p not in ("lemon", "main-street", "lemon-river"))
     print("places not on any map:", left or "none")
     js = "window.EXPLORE = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n"
