@@ -1,5 +1,6 @@
-**What's new in 2.6**
+**What's new in 2.6.1**
 
-- The read-along card is easier to follow. The script now scrolls under a fixed window, like song lyrics: the line being read always sits in the same place, second line from the top, and the text glides up smoothly to meet it instead of jumping.
-- No more Download all button. Download any show from its own button; downloaded shows wear a ✓ on their art.
-- A new portrait of Sherwin Sleeves.
+- No more Downloaded tab. Downloads now live on the shows themselves:
+  - Each story heading has a download button: tap it to download the whole story, or (once it's all on your phone, shown with a ✓) to remove it. The heading also says how many are downloaded.
+  - A downloaded show wears a ✓ on its art. Hold any show for its own download option, or use ↓ in the player.
+  - **Downloads**, next to the episode count, shows what's on your phone and the space it takes, to remove one or all.

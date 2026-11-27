@@ -36,8 +36,7 @@ import java.util.List;
 public final class MainActivity extends Activity {
     static final int BG = 0xFF14110F, CARD = 0xFF221D1A, LINE = 0xFF3A322D, FG = 0xFFF2EDE6, DIM = 0xFFA79C92, ACCENT = 0xFFC8553D;
     static final Object TOOLS = new Object();   // the row under the tabs: counts + Download all / Delete all
-    static final String[] TABS = {"Episodes", "Specials", "Downloaded"};
-    static final int DOWNLOADED = 2;   // (stories are markers in the Episodes list now: chapters where they begin, threads on the rows)
+    static final String[] TABS = {"Episodes", "Specials"};
 
     /**
      * Stories told across several shows, in story order: name | short row label (blank = none) | episode ids | note.
@@ -247,13 +246,12 @@ public final class MainActivity extends Activity {
         if (one != null) g.put("Stand-alone specials", one);
         List<Episode> src = new ArrayList<>();
         for (List<Episode> l : g.values()) src.addAll(l);
-        if (tab == DOWNLOADED) src = all;
         shown = new ArrayList<>();
         shownDone = 0; shownBusy = 0;
         for (Episode e : src) {
             int st = Downloads.state(this, e);
             if (st == Downloads.DONE) shownDone++; else if (st != Downloads.NONE) shownBusy++;
-            if (tab != DOWNLOADED || st != Downloads.NONE) shown.add(e);
+            shown.add(e);
         }
         rows.clear();
         rows.add(TOOLS);
@@ -265,7 +263,6 @@ public final class MainActivity extends Activity {
                 if (x.getKey().equals(open)) rows.add(new Win(x.getKey(), x.getValue(), focusIn(x.getValue(), true)));
             }
         } else rows.addAll(shown);
-        if (tab == DOWNLOADED && shown.isEmpty()) rows.add("Nothing downloaded yet.\n\nTap  ↓  next to any show to keep it on this phone for listening without internet - on a plane, in the car, anywhere.");
         updateTabs();
         adapter.notifyDataSetChanged();
         shownKey = "";
@@ -314,6 +311,12 @@ public final class MainActivity extends Activity {
             pl.topMargin = dp(8);
             tx.addView(pb, pl);
             c.addView(tx, new LinearLayout.LayoutParams(0, -2, 1));
+            TextView dl = text(15, FG);   // the story's downloads: tap to download what's left, or remove them
+            dl.setGravity(Gravity.CENTER);
+            dl.setTypeface(Typeface.DEFAULT_BOLD);
+            LinearLayout.LayoutParams dll = new LinearLayout.LayoutParams(dp(40), dp(40));
+            dll.rightMargin = dp(4);
+            c.addView(dl, dll);
             TextView chev = text(26, DIM);
             chev.setText("›");
             chev.setGravity(Gravity.CENTER);
@@ -328,9 +331,18 @@ public final class MainActivity extends Activity {
         ((TextView) tx.getChildAt(0)).setText(h.t);
         int n = h.eps.size();
         String what = n == 1 ? (tab == 0 ? " episode" : " show") : (tab == 0 ? " episodes" : " shows");
-        ((TextView) tx.getChildAt(1)).setText(n + what + "  ·  " + (heardN == n ? "all heard ✓" : heardN + " heard") + (started > 0 ? "  ·  " + started + " started" : ""));
+        int got = 0, busy = 0;
+        for (Episode e : h.eps) { int st = Downloads.state(this, e); if (st == Downloads.DONE) got++; else if (st != Downloads.NONE) busy++; }
+        ((TextView) tx.getChildAt(1)).setText(n + what + "  ·  " + (heardN == n ? "all heard ✓" : heardN + " heard") + (started > 0 ? "  ·  " + started + " started" : "")
+                + (got == n ? "  ·  downloaded" : got > 0 ? "  ·  " + got + " downloaded" : "") + (busy > 0 ? "  ·  " + busy + " downloading" : ""));
         ((ProgressBar) tx.getChildAt(2)).setProgress(heardN * 1000 / Math.max(1, n));
-        TextView chev = (TextView) c.getChildAt(1);
+        TextView dl = (TextView) c.getChildAt(1);
+        dl.setText(got == n ? "✓" : busy > 0 ? "…" : "↓");
+        dl.setTextColor(got == n ? Color.WHITE : got > 0 || busy > 0 ? ACCENT : FG);
+        dl.setBackground(got == n ? round(ACCENT, dp(20)) : outline(got > 0 || busy > 0 ? ACCENT : LINE));
+        dl.setContentDescription(got == n ? "All downloaded. Tap to remove." : "Download " + h.t);
+        dl.setOnClickListener(x -> storyDownloads(h.t, h.eps));
+        TextView chev = (TextView) c.getChildAt(2);
         chev.setRotation(open ? 90 : 0);
         chev.setTextColor(open ? PILL_FG : DIM);
         GradientDrawable bg = new GradientDrawable();
@@ -605,7 +617,7 @@ public final class MainActivity extends Activity {
         });
     }
 
-    /** Episodes / Specials / Downloaded, as one segmented control. */
+    /** Episodes / Specials, as one segmented control. */
     LinearLayout tabs() {
         LinearLayout wrap = new LinearLayout(this);
         wrap.setPadding(dp(16), dp(8), dp(16), dp(8));
@@ -656,21 +668,16 @@ public final class MainActivity extends Activity {
         String what = tab == 0 ? "episodes" : "specials";
         b.setOnClickListener(null);
         b.setEnabled(true);
-        if (tab == DOWNLOADED) {
-            info.setText(shownDone + (shownDone == 1 ? " show" : " shows") + "  ·  " + Downloads.size(Downloads.used(this)) + " on this phone"
-                    + (shownBusy > 0 ? "\n" + shownBusy + " still downloading" : ""));
-            b.setText("Delete all");
-            b.setTextColor(ACCENT);
-            b.setBackground(outline(ACCENT));
-            b.setVisibility(shown.isEmpty() ? View.GONE : View.VISIBLE);
-            b.setOnClickListener(v -> ask("Delete all downloads?", "Frees " + Downloads.size(Downloads.used(this)) + ". You can download them again any time.", "Delete all",
-                    () -> { for (Episode e : all) Downloads.delete(this, e); rebuildRows(); }));
-        } else {
-            int sp = 0; for (Episode e : shown) if (e.special) sp++;   // (a special filed beside its episode, like Captain Atomic, is counted as a special)
-            info.setText((tab == 0 && sp > 0 ? (shown.size() - sp) + " episodes + " + sp + (sp == 1 ? " special" : " specials") : shown.size() + " " + what)
-                    + (shownDone > 0 ? "  ·  " + shownDone + " downloaded" : "") + (shownBusy > 0 ? "  ·  " + shownBusy + " downloading" : ""));
-            b.setVisibility(View.GONE);   // no Download all: each show downloads from its own button, and a downloaded one wears a ✓ on its art
-        }
+        int sp = 0; for (Episode e : shown) if (e.special) sp++;   // (a special filed beside its episode, like Captain Atomic, is counted as a special)
+        info.setText((tab == 0 && sp > 0 ? (shown.size() - sp) + " episodes + " + sp + (sp == 1 ? " special" : " specials") : shown.size() + " " + what)
+                + (shownDone > 0 ? "  ·  " + shownDone + " downloaded" : "") + (shownBusy > 0 ? "  ·  " + shownBusy + " downloading" : ""));
+        // downloads live on the shows themselves (a check on the art, a button on each story's heading); this is the storage
+        boolean any = false; for (Episode e : all) if (Downloads.state(this, e) != Downloads.NONE) { any = true; break; }
+        b.setText("Downloads");
+        b.setTextColor(FG);
+        b.setBackground(outline(LINE));
+        b.setVisibility(any ? View.VISIBLE : View.GONE);
+        b.setOnClickListener(v -> downloadsSheet());
         return r;
     }
 
@@ -2512,6 +2519,54 @@ public final class MainActivity extends Activity {
         for (Arc a : arcs) if (a.parts.contains(e)) storyAction(dlg, c, a);
         action(dlg, c, "\u2713", heard ? "Mark as not heard" : "Mark as heard", null, true, () -> { markHeard(e, !heard); rebuildRows(); });
         action(dlg, c, "\u2630", "About this episode in the wiki", null, true, () -> openWiki(e.id.replace(":", "-")));
+        showSheet(dlg, c);
+    }
+
+    /** A story heading's download button: download what isn't yet, or (all there) remove them. */
+    void storyDownloads(String name, List<Episode> eps) {
+        List<Episode> left = new ArrayList<>(); long bytes = 0; int busy = 0;
+        for (Episode e : eps) {
+            int st = Downloads.state(this, e);
+            if (st == Downloads.DONE) { java.io.File f = Downloads.local(this, e); if (f != null) bytes += f.length(); }
+            else if (st == Downloads.NONE) left.add(e); else busy++;
+        }
+        final long b = bytes;
+        if (left.isEmpty() && busy == 0)
+            ask("Remove “" + name + "” downloads?", eps.size() + " shows will stream from the internet again. Frees " + Downloads.size(b) + ".", "Remove",
+                    () -> { for (Episode e : eps) Downloads.delete(this, e); rebuildRows(); });
+        else if (left.isEmpty())
+            ask("Stop downloading “" + name + "”?", busy + " still downloading.", "Stop", () -> { for (Episode e : eps) if (Downloads.state(this, e) != Downloads.DONE) Downloads.delete(this, e); rebuildRows(); });
+        else
+            ask("Download “" + name + "”?", left.size() + (left.size() == 1 ? " show" : " shows") + (left.size() < eps.size() ? " not yet on this phone" : "")
+                    + ", for listening without internet. Roughly 15-40 MB each, so Wi-Fi is best.", "Download",
+                    () -> { askNotify(); Downloads.startAll(this, left); toast("Downloading “" + name + "”"); rebuildRows(); });
+    }
+
+    /** Everything downloaded, with the space it takes: tap one to remove it, or remove them all. */
+    void downloadsSheet() {
+        android.app.Dialog dlg = new android.app.Dialog(this);
+        LinearLayout c = sheetBody();
+        List<Episode> got = new ArrayList<>(); long bytes = 0;
+        for (Episode e : all) if (Downloads.state(this, e) != Downloads.NONE) { got.add(e); java.io.File f = Downloads.local(this, e); if (f != null) bytes += f.length(); }
+        TextView t = text(17, FG);
+        t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setText("On this phone");
+        t.setPadding(dp(12), 0, dp(12), dp(2));
+        c.addView(t);
+        TextView sub = text(13, DIM);
+        sub.setText(got.size() + (got.size() == 1 ? " show" : " shows") + "  ·  " + Downloads.size(bytes) + ". Tap one to remove it.");
+        sub.setPadding(dp(12), 0, dp(12), dp(10));
+        c.addView(sub);
+        for (Episode e : got) {
+            int st = Downloads.state(this, e);
+            java.io.File f = Downloads.local(this, e);
+            action(dlg, c, st == Downloads.DONE ? "✓" : "↓", e.label(), st == Downloads.DONE ? Downloads.size(f == null ? 0 : f.length()) : "Downloading " + st + "%", true,
+                    () -> { Downloads.delete(this, e); rebuildRows(); });
+        }
+        final long b = bytes;
+        action(dlg, c, "✕", "Remove all downloads", "Frees " + Downloads.size(b), true,
+                () -> ask("Remove all downloads?", "Frees " + Downloads.size(b) + ". You can download them again any time.", "Remove all",
+                        () -> { for (Episode e : all) Downloads.delete(this, e); rebuildRows(); }));
         showSheet(dlg, c);
     }
 
