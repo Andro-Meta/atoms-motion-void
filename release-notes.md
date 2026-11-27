@@ -1,5 +1,4 @@
-**What's new in 1.6.3**
+**What's new in 1.6.4**
 
-- **No more Stories tab.** Stories are now markers in the Episodes list. Barrel-Bain and Mr. Grave mark where they begin inside the First Account; the Race Car Robber, the Orwell Storyteller and the Stalwarts mark where they begin inside the Second Account. Each marker carries its short note.
-- Threads that weave across the list, like Westbrook, still show on each episode's row ("Westbrook · 2 of 3").
-- Press and hold any episode to download its whole story or serial.
+- **The Fingerprints of the Fallen Down is now AMV 48 and 49 only** (Part 1 and Part 2 of 2). The 2020 Montminny special shares the title but isn't Part Three, so it's back with the stand-alone specials, marked "A Lemon story, told by Sean".
+- **Captain Atomic: Rocketing the Void** now sits right after AMV 45 in the Second Account, where Sherwin plays it, marked "The serial played in AMV 45".

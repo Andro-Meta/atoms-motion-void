@@ -52,7 +52,7 @@ public final class MainActivity extends Activity {
         "The Race Car Robber|Race Car Robber|amv:28 amv:29|",
         "The Orwell Storyteller|Orwell Storyteller|amv:36 amv:37|Part 3 (AMV 38) was written in 2009 but never produced.  (radioghost.com/?p=1883)",
         "The Stalwarts|Stalwarts|amv:40 amv:41 amv:42 amv:43 amv:44 amv:45|A six-part series, never before publicly released.",
-        "The Fingerprints of the Fallen Down|Fingerprints|amv:48 amv:49 amv:thefingerprintsofthefallendown1montminny|A metaphysical murder mystery: Part One (AMV 48) and Part Two (AMV 49), then a 2020 story under the same name, #1 Montminny. No Part Three or #2 followed.  (radioghost.com/?p=2053, ?p=2495)",
+        "The Fingerprints of the Fallen Down|Fingerprints|amv:48 amv:49|A metaphysical murder mystery: Part One (AMV 48) and Part Two (AMV 49). No Part Three followed; the 2020 Montminny special only shares the title.  (radioghost.com/?p=2053, ?p=2495)",
         "Night Stories|Night Stories|amv:50 amv:51 amv:52 amv:53 amv:54|Sean calls AMV 50 and 51 “Night Stories”, to be heard at night before bed; the episodes count their chapters through to Chapter Five (AMV 54).  (radioghost.com/?p=2807, ?p=2817)",
         "The Bellwether Dispatch||amv:thebellwetherdispatch1 amv:thebellwetherdispatch2 amv:thebellwetherdispatch3 amv:thebellwetherdispatch4 amv:thebellwetherdispatch5 amv:thebellwetherdispatch6 amv:thebellwetherdispatch7|",
         "The Old Numbers||amv:oldnumber7 amv:oldnumber8 amv:oldnumber9 amv:oldnumber10 amv:oldnumber12|Sherwin before AMV 1 (2007–08), outside the story. Only these five survive: Old Number 5 was never posted, and 1–4, 6 and 11 are gone from Sean's site.",
@@ -62,6 +62,11 @@ public final class MainActivity extends Activity {
     /** Arcs that are whole serials: each is its own fold in the Episodes/Specials list (with every part, specials included), so not repeated under Stories. */
     static final java.util.Set<String> SERIALS = new java.util.HashSet<>(java.util.Arrays.asList(
         "The First Account", "The Fingerprints of the Fallen Down", "Night Stories", "The Bellwether Dispatch", "The Old Numbers", "One Fell Swoop"));
+    /** Specials that belong beside an episode: shown in the Episodes list right after it, with a note on the row. */
+    static final String[][] BESIDE = {{"amv:captainatomic", "amv:45", "The serial played in AMV 45"}};
+    /** Notes for specials that belong to the AMV world but to no serial. */
+    static final String[][] NOTES = {{"amv:thefingerprintsofthefallendown1montminny", "A Lemon story, told by Sean"}};
+    static String besideOf(Episode e) { for (String[] b : BESIDE) if (b[0].equals(e.id)) return b[1]; return null; }
     static final class Arc { String name, label, note; boolean serial; final List<Episode> parts = new ArrayList<>(); }
     /** A section of the Episodes list, folded like an accordion; the open one is followed by its Win. */
     static final class Head { final String t; final List<Episode> eps; Head(String t, List<Episode> eps) { this.t = t; this.eps = eps; } }
@@ -184,6 +189,8 @@ public final class MainActivity extends Activity {
         Downloads.known = eps;
         arcs = new ArrayList<>();
         arcLabel.clear();
+        for (String[] b : BESIDE) arcLabel.put(b[0], b[2]);
+        for (String[] b : NOTES) arcLabel.put(b[0], b[1]);
         java.util.Map<String, Episode> byId = new java.util.HashMap<>();
         for (Episode e : eps) byId.put(e.id, e);
         for (String def : ARCS) {
@@ -213,7 +220,12 @@ public final class MainActivity extends Activity {
         java.util.LinkedHashMap<String, List<Episode>> g = new java.util.LinkedHashMap<>();   // the folds, in order
         if (tab == 0 || tab == 1) for (Episode e : tab == 0 ? episodes : specials) {
             Arc a = serialOf(e);
-            if (a == null) g.computeIfAbsent(section(e), k -> new ArrayList<>()).add(e);
+            if (besideOf(e) != null) continue;   // placed after its episode below
+            if (a == null) {
+                List<Episode> l = g.computeIfAbsent(section(e), k -> new ArrayList<>());
+                l.add(e);
+                if (tab == 0) for (Episode x : specials) if (e.id.equals(besideOf(x))) l.add(x);
+            }
             else if (homeTab(e) == tab && !g.containsKey(a.name)) g.put(a.name, new ArrayList<>(a.parts));   // the whole serial, in story order
         }
         List<Episode> one = g.remove("Stand-alone specials");   // the odds and ends go after the serials
@@ -428,11 +440,13 @@ public final class MainActivity extends Activity {
     String section(Episode e) {
         Arc a = serialOf(e);
         if (a != null) return a.name;
+        String b = besideOf(e);
+        if (b != null) for (Episode x : all) if (x.id.equals(b)) return section(x);
         if (e.special) return "Stand-alone specials";
         return e.n <= 3 ? "Before the First Account" : e.n <= 48 ? "The Second Account" : "Later episodes"; }
     Arc serialOf(Episode e) { for (Arc a : arcs) if (a.serial && a.parts.contains(e)) return a; return null; }
     /** Episodes or Specials: a serial lives where its first part does. */
-    int homeTab(Episode e) { Arc a = serialOf(e); return (a == null ? e : a.parts.get(0)).special ? 1 : 0; }
+    int homeTab(Episode e) { if (besideOf(e) != null) return 0; Arc a = serialOf(e); return (a == null ? e : a.parts.get(0)).special ? 1 : 0; }
 
     void setTab(int t) {
         if (t == tab) return;
