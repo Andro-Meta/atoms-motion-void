@@ -1,0 +1,15 @@
+{
+ "_how": "Pin positions on the painted maps (Muse v3), in map units, where a drawing sits away from the atlas spot. Read off a 50-unit grid over each painting (each pin's tip at the foot of its drawing). Used only when a painted map is shown; the atlas and its clue check keep their own coordinates.",
+ "lemon": {
+  "the-moonshiners-cabin": [713, 152], "glister-hall": [945, 248], "beasley-orchard": [985, 270],
+  "st-patricks": [877, 525], "the-food-hangar": [532, 440], "the-cave": [190, 100], "valley-transit-tunnel": [276, 196]
+ },
+ "city": {
+  "claridge-house": [330, 322], "the-palisades": [812, 120], "bransons-office": [815, 192],
+  "windsor-street": [176, 330], "the-pontiac-vindago-theatre": [535, 322], "st-james-hospital": [177, 526]
+ },
+ "world": { "fort-alert": [360, 48], "the-castle-in-liechtenstein": [553, 120] },
+ "north": { "the-fishing-shack": [575, 255] },
+ "boyhood": { "the-antioch-house": [725, 328] },
+ "elsewhere": { "the-farm": [468, 712], "nathans-oak": [525, 590], "the-docks": [725, 640] }
+}

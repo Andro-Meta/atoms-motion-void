@@ -1123,6 +1123,8 @@ const ART = {
 function heardCount(m) { return m.places.filter(p => D.pageById[p.id] && !unheard(D.pageById[p.id].first)).length; }
 /* the painted maps (the redesign): parchment and ink under the live pins; the drawn maps stay for any without one */
 const painted = m => (D.mapArt || []).includes(m.id);
+// on a painted map the pins move to where the painting drew each place (research/map_pins.json); done once, before any map draws
+for (const m of (X.atlas || [])) if ((D.mapArt || []).includes(m.id)) for (const p of m.places) { const f = ((D.pinFix || {})[m.id] || {})[p.id]; if (f) { p.x = f[0]; p.y = f[1]; } }
 const land = m => painted(m) ? `<image href="maps/map-${m.id}.webp" x="0" y="0" width="${m.w}" height="${m.h}" preserveAspectRatio="none"/>` : ART[m.id]();
 const GOLD_PIN = `<g transform="translate(-13.4 -38.6) scale(.42)"><path class="dot" d="M32 4C16 4 6 17 6 30c0 22 26 62 26 62s26-40 26-62C58 17 48 4 32 4Z" fill="#e8a33d"/></g><circle class="eye" cy="-26" r="4.8" fill="#1a1410"/>`;
 function preview(m) {
