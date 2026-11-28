@@ -42,7 +42,9 @@ CLUES = [
     ("the-crutch-mill", "W of", "the-town-square", 200),
     ("the-trestle", "river", None, 18),                       # the railway's crossing of the river
     ("lemon-falls", "near", "rammage-road", 60),              # heard behind the house at the end of Rammage Road
-    ("lemon-train-depot", "near", "the-town-square", 120),
+    ("lemon-train-depot", "near", "the-trestle", 160),        # AMV 34: set out beyond a lower rusty trestle, by the river
+    ("lemon-park", "near", "lemon-cafe", 90),                 # AMV 35: the cafe at the downward spill of Lemon Street, by the park
+    ("lemon-park", "near", "the-lemon-barbershop", 120),      # AMV 35: the barber shop at the edge of the rotary
 ]
 
 def check_clues(pins):
@@ -75,13 +77,13 @@ def secs(t):
 MAP = [
     ("marked-mountain", 255, 150), ("sherwins-shed", 302, 210), ("the-promontory", 266, 220), ("the-eastern-field", 352, 206),
     ("the-petipan-field", 380, 250), ("the-cave", 152, 222), ("valley-transit-tunnel", 420, 300), ("the-bald-ridge", 455, 235),
-    ("maccaw-meadows", 430, 305), ("the-dunns-farmhouse", 520, 290), ("minishing-lake", 700, 80), ("paradox-mountain", 96, 372),
-    ("mrs-ladys-farm", 192, 434), ("antigone-hall", 500, 345), ("barnaby-james-book-store", 530, 372), ("the-lemon-barbershop", 548, 410),
-    ("lemon-park", 680, 492), ("the-town-square", 651, 417), ("lemon-post-office", 735, 404), ("old-town-hall", 628, 386),
-    ("lemon-library", 790, 440), ("lemon-cafe", 588, 456), ("the-territot", 455, 410), ("the-food-hangar", 410, 455),
-    ("lemon-train-depot", 712, 462), ("the-trestle", 838, 546), ("the-crutch-mill", 252, 494), ("grassell-family-field", 370, 570),
+    ("maccaw-meadows", 405, 340), ("the-dunns-farmhouse", 520, 290), ("minishing-lake", 700, 80), ("paradox-mountain", 96, 372),
+    ("mrs-ladys-farm", 189, 412), ("antigone-hall", 500, 345), ("barnaby-james-book-store", 530, 372), ("the-lemon-barbershop", 548, 410),
+    ("lemon-park", 650, 418), ("the-town-square", 812, 404), ("lemon-post-office", 767, 420), ("old-town-hall", 628, 386),
+    ("lemon-library", 656, 596), ("lemon-cafe", 588, 456), ("the-territot", 455, 410), ("the-food-hangar", 410, 455),
+    ("lemon-train-depot", 956, 612), ("the-trestle", 838, 546), ("the-crutch-mill", 252, 494), ("grassell-family-field", 370, 570),
     ("allen-woods", 320, 640), ("rammage-road", 858, 624), ("lemon-falls", 900, 612), ("the-blue-house-on-the-hill", 775, 300),
-    ("glister-hall", 905, 300), ("goose-hollow", 115, 650), ("bradleton-fair", 955, 455), ("st-patricks", 742, 572),
+    ("glister-hall", 905, 300), ("goose-hollow", 115, 650), ("bradleton-fair", 955, 455),
 ]
 
 # kind (pin colour and icon, filter) and rank (1 = always labelled, 2 = from a little zoom, 3 = when zoomed in)
@@ -94,16 +96,16 @@ KIND = {
     "lemon-library": ("town", 1), "lemon-cafe": ("town", 1), "the-territot": ("town", 3), "the-food-hangar": ("town", 3),
     "lemon-train-depot": ("town", 2), "the-trestle": ("outskirts", 2), "the-crutch-mill": ("outskirts", 1), "grassell-family-field": ("farm", 3),
     "allen-woods": ("nature", 2), "rammage-road": ("outskirts", 3), "lemon-falls": ("water", 3), "the-blue-house-on-the-hill": ("outskirts", 2),
-    "glister-hall": ("outskirts", 2), "goose-hollow": ("outskirts", 3), "bradleton-fair": ("outskirts", 2), "st-patricks": ("town", 2),
+    "glister-hall": ("outskirts", 2), "goose-hollow": ("outskirts", 3), "bradleton-fair": ("outskirts", 2),
 }
 
 # More of Lemon: (id, x, y, kind, rank) on the same sheet, placed from each page's summary
 LEMON_MORE = [
-    ("sherwins-snack-park", 190, 512, "water", 3), ("the-bridle-path", 395, 268, "nature", 3), ("the-old-dunn-homestead", 498, 252, "farm", 3),
+    ("sherwins-snack-park", 247, 278, "water", 3), ("the-bridle-path", 395, 268, "nature", 3), ("the-old-dunn-homestead", 498, 252, "farm", 3),
     ("the-mensen-fields", 440, 600, "farm", 3), ("the-moonshiners-cabin", 772, 100, "home", 3), ("the-artisans-cooperative", 760, 450, "town", 3),
-    ("the-local-high-school", 860, 385, "town", 3), ("sherwin-lane", 585, 345, "town", 3), ("the-rock-by-the-birch-stand", 372, 168, "nature", 3),
-    ("the-abandoned-trailer", 412, 250, "outskirts", 3), ("the-linney", 318, 300, "water", 3), ("ancient-orange", 245, 605, "nature", 3),
-    ("beasley-orchard", 960, 250, "farm", 3),
+    ("the-local-high-school", 930, 416, "town", 3), ("sherwin-lane", 585, 345, "town", 3), ("the-rock-by-the-birch-stand", 356, 284, "nature", 3),
+    ("the-abandoned-trailer", 650, 196, "outskirts", 3), ("the-linney", 269, 315, "water", 3), ("ancient-orange", 245, 605, "nature", 3),
+    ("beasley-orchard", 545, 592, "farm", 3),
 ]
 # places inside another place: not pinned; they show in that place's card, and their own card says where they are
 INSIDE = {

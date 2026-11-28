@@ -125,16 +125,7 @@ def lemon(im):
     for i in range(10):
         p.corn(fx - 70 + i * 15 + p.r.uniform(-3, 3), fy + 40 + p.r.uniform(-4, 4), p.r.uniform(22, 30))
 
-    # Lemon Park: the green lawn inside the town's rotary (AMV 35), with Owen's birch and park boulder and a bench (AMV 40)
-    cx, cy = 2280, 1035
-    for rx, ry in ((76, 50), (62, 38)): p.ellipse(cx, cy, rx, ry, 2.4, wob=.25)          # the rotary: a ring of road
-    for a0 in (2.95, 1.75):                                                               # two streets leaving it, as double lines
-        for d in (-.09, .09):
-            a = a0 + d; p.line([(cx + math.cos(a) * 76, cy + math.sin(a) * 50), (cx + math.cos(a) * 150, cy + math.sin(a) * 100)], 2.2, 1.2)
-    for x, y, r in ((cx - 26, cy + 6, 11), (cx + 24, cy + 2, 12), (cx - 2, cy - 4, 9)): p.tree(x, y, r)
-    p.stone(cx + 2, cy + 22, 6)                                                           # the park boulder
-    p.line([(cx - 34, cy + 22), (cx - 18, cy + 22)], 2.2); p.line([(cx - 32, cy + 22), (cx - 32, cy + 27)], 1.4); p.line([(cx - 20, cy + 22), (cx - 20, cy + 27)], 1.4)   # a bench
-    for x, y in ((cx + 40, cy + 18), (cx - 46, cy - 8), (cx + 14, cy + 28)): p.tuft(x, y)
+    # (Lemon Park is Muse's own green triangle at the centre, where the roads ring it beside the bridge: AMV 35; nothing to draw)
 
     # The Maccaw Meadows: threshed farmland below the mountain path, hay wheels toppled about, a rock wall along the edge (AMV 33)
     mx, my = 1215, 1010
@@ -147,27 +138,52 @@ def lemon(im):
         w = p.r.uniform(7, 12); y = my + 66 + math.sin(x / 40) * 4
         p.stone(x, y, w * .6); p.stone(x + w * .5, y - 6, w * .45) if p.r.random() < .7 else None; x += w + p.r.uniform(1, 4)
 
-    # Sherwin's snack-park: a stream from the woods pools into a patch of ice; a collapsed trailer under pine boughs, birches about (AMV 30)
-    sx, sy = 510, 1668
-    for off in (0, 22):   # the stream, winding up from the woods into the pool and on into the river
-        p.line([(sx + 50 + off, sy + 160), (sx + 34 + off, sy + 128), (sx + 52 + off, sy + 96), (sx + 30 + off, sy + 62), (sx + 26 + off, sy + 30)], 2.0, 1.6)
-        p.line([(sx + 8 + off, sy - 26), (sx - 4 + off, sy - 60), (sx + 10 + off, sy - 92), (sx + 2 + off, sy - 116)], 2.0, 1.6)
-    p.ellipse(sx + 6, sy, 80, 32, 2.4, gaps=6)                                               # the pool of ice
-    p.water(sx + 6, sy, 80, 32, rows=3)
-    for k in range(3): p.ellipse(sx - 14 + k * 20, sy + 2, 20, 8, 1.0, wob=.2)               # skate loops
-    tx, ty = sx + 128, sy - 2                                                                # the trailer, sagging, roof caved in
-    p.d.polygon([((tx - 34) * SS, (ty + 12) * SS), ((tx + 34) * SS, (ty + 14) * SS), ((tx + 30) * SS, (ty - 8) * SS), ((tx - 30) * SS, (ty - 12) * SS)], fill=(233, 220, 196, 255))
-    p.line([(tx - 34, ty + 12), (tx + 34, ty + 14), (tx + 30, ty - 8), (tx + 2, ty - 2), (tx - 30, ty - 12), (tx - 34, ty + 12)], 2.4)
-    p.line([(tx - 18, ty - 1), (tx - 8, ty - 1), (tx - 8, ty + 6), (tx - 18, ty + 6), (tx - 18, ty - 1)], 1.4)
-    for k in range(5): p.pine(tx - 26 + k * 13, ty - 4, 16, tilt=p.r.uniform(-.5, .5))      # cut pine boughs heaped on it
-    for x, y in ((sx - 74, sy - 22), (sx - 100, sy + 26), (sx + 96, sy + 44), (sx + 176, sy + 26), (sx - 44, sy + 56)): p.tree(x, y, p.r.uniform(7, 9))   # birches
-    for x, y in ((sx - 130, sy + 70), (sx + 150, sy + 80), (sx + 210, sy - 10)): p.pine(x, y, 34)
-    return p.onto(im)
+    # Sherwin's snack-park, a mile down the Marked Mountain road: the stream from behind the cabin pools into ice;
+    # a collapsed trailer under pine boughs, birches about (AMV 30)
+    sx, sy = 742, 826
+    p.line([(sx - 70, sy - 120), (sx - 52, sy - 80), (sx - 40, sy - 40), (sx - 26, sy - 14)], 1.8, 1.4)   # the stream coming down
+    p.line([(sx - 56, sy - 122), (sx - 38, sy - 82), (sx - 26, sy - 42), (sx - 12, sy - 16)], 1.8, 1.4)
+    p.ellipse(sx, sy, 46, 18, 2.2, gaps=5); p.water(sx, sy, 46, 18, rows=2)
+    for k in range(2): p.ellipse(sx - 8 + k * 16, sy + 1, 12, 5, 1.0, wob=.2)                # skate loops
+    tx, ty = sx + 74, sy - 2
+    p.d.polygon([((tx - 22) * SS, (ty + 8) * SS), ((tx + 22) * SS, (ty + 9) * SS), ((tx + 19) * SS, (ty - 5) * SS), ((tx - 19) * SS, (ty - 8) * SS)], fill=(233, 220, 196, 255))
+    p.line([(tx - 22, ty + 8), (tx + 22, ty + 9), (tx + 19, ty - 5), (tx + 1, ty - 1), (tx - 19, ty - 8), (tx - 22, ty + 8)], 2.0)
+    for k in range(4): p.pine(tx - 18 + k * 12, ty - 3, 11, tilt=p.r.uniform(-.5, .5))
+    for x, y in ((sx - 70, sy + 10), (sx + 40, sy + 30), (sx + 112, sy + 18)): p.birch(x, y, 26)
+
+    # the rock by the birch stand: 20 yards past the mailbox, halfway down the mountain road (AMV 26)
+    rx, ry = 1068, 846
+    p.stone(rx, ry, 14); p.stone(rx + 15, ry + 4, 8)
+    for x in (rx + 32, rx + 46, rx + 62): p.birch(x, ry + 6, p.r.uniform(36, 46))
+    p.d.rectangle(((rx - 34) * SS, (ry - 20) * SS, (rx - 30) * SS, (ry + 6) * SS), fill=(46, 25, 16, 255))   # the mailbox on its post
+    p.d.rounded_rectangle(((rx - 42) * SS, (ry - 30) * SS, (rx - 22) * SS, (ry - 18) * SS), radius=4 * SS, fill=(46, 25, 16, 255))
+
+    # the abandoned trailer by the road at the north edge of town, on the way to Minishing Lake (AMV 27)
+    tx, ty = 1950, 588
+    p.d.rounded_rectangle(((tx - 46) * SS, (ty - 26) * SS, (tx + 46) * SS, ty * SS), radius=8 * SS, fill=(233, 220, 196, 255))
+    p.d.rounded_rectangle(((tx - 46) * SS, (ty - 26) * SS, (tx + 46) * SS, ty * SS), radius=8 * SS, outline=(46, 25, 16, 255), width=int(2.4 * SS))
+    for wx in (tx - 34, tx + 12): p.line([(wx, ty - 18), (wx + 14, ty - 18), (wx + 14, ty - 9), (wx, ty - 9), (wx, ty - 18)], 1.4)
+    p.line([(tx - 8, ty), (tx - 8, ty - 18), (tx + 2, ty - 18), (tx + 2, ty)], 1.4)          # its door
+    p.line([(tx - 60, ty + 10), (tx + 64, ty + 7)], 1.6, .6)                                 # the road beside it
+    for x in (tx - 36, tx + 34): p.stone(x, ty + 3, 4)                                           # blocks under it
+
+    # the Beasley orchard: across the Lemon Bridge from the centre, rows of fruit trees down a valley (AMV 35)
+    ox, oy = 1560, 1700
+    for row in range(3):
+        for k in range(5): p.tree(ox + k * 40 + row * 12, oy + row * 32, 12)
+    im = p.onto(im)
+    import map_stamps as MS   # Muse's own drawings, cut from her other maps
+    MS.put(im, "manor", (1968, 1788), width=132)       # the library, across the bridge (AMV 34)
+    MS.put(im, "barn-long", (2868, 1836), width=140)   # the depot, beyond the trestle by the river (AMV 34)
+    return im
 
 
 EDITS = {"lemon": lemon}
 PINS = {"lemon": {"the-linney": [269, 315], "mrs-ladys-farm": [189, 412],   # map units: where the new drawings are
-                  "lemon-park": [760, 352], "maccaw-meadows": [405, 340], "sherwins-snack-park": [170, 556]}}
+                  "lemon-park": [650, 418], "maccaw-meadows": [405, 340], "sherwins-snack-park": [247, 278],
+                  "the-rock-by-the-birch-stand": [356, 284], "the-abandoned-trailer": [650, 196], "beasley-orchard": [545, 592],
+                  "lemon-library": [656, 596], "lemon-train-depot": [956, 612], "the-town-square": [812, 404],
+                  "lemon-post-office": [767, 420], "the-local-high-school": [930, 416]}}   # no St. Patrick's: One Fell Swoop's city, not Lemon
 
 
 def main(src, dst):
