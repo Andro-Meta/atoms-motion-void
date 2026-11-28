@@ -1,5 +1,5 @@
 {
- "_how": "Pin positions on the painted maps (Muse v3), in map units, where a drawing sits away from the atlas spot. Read off a 50-unit grid over each painting (each pin's tip at the foot of its drawing). Used only when a painted map is shown; the atlas and its clue check keep their own coordinates.",
+ "_how": "Pin positions on the painted maps (Muse v3), in map units, where a drawing sits away from the atlas spot. Read off a 50-unit grid over each painting (each pin's tip at the foot of its drawing). Used only when a painted map is shown; the atlas and its clue check keep their own coordinates. The City and the Far North are redrawn by research/map_stamped.py, which writes its own pin spots (map-<id>.pins.json).",
  "lemon": {
   "the-moonshiners-cabin": [
    713,
@@ -52,28 +52,52 @@
  },
  "city": {
   "claridge-house": [
-   330,
-   322
+   430,
+   160
+  ],
+  "the-white-cliffs": [
+   620,
+   160
   ],
   "the-palisades": [
-   812,
-   120
-  ],
-  "bransons-office": [
-   815,
-   192
-  ],
-  "windsor-street": [
-   176,
-   330
+   205,
+   160
   ],
   "the-pontiac-vindago-theatre": [
-   535,
-   322
+   543,
+   320
+  ],
+  "the-william-pines": [
+   650,
+   548
+  ],
+  "183-hollowing": [
+   790,
+   660
+  ],
+  "bransons-office": [
+   858,
+   260
+  ],
+  "the-alley": [
+   262,
+   452
   ],
   "st-james-hospital": [
-   177,
-   526
+   330,
+   660
+  ],
+  "gresham-park": [
+   540,
+   420
+  ],
+  "windsor-street": [
+   300,
+   170
+  ],
+  "lake-regent": [
+   70,
+   500
   ]
  },
  "world": {
@@ -87,9 +111,21 @@
   ]
  },
  "north": {
+  "fort-alert": [
+   300,
+   486
+  ],
+  "westbrook": [
+   332,
+   129
+  ],
   "the-fishing-shack": [
-   575,
-   255
+   196,
+   216
+  ],
+  "rudolf-island": [
+   838,
+   566
   ]
  },
  "boyhood": {
