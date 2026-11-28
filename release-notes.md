@@ -1,3 +1,3 @@
-**What's new in 3.6.2**
+**What's new in 3.7**
 
-- A new picture of Westbrook, true to the story: the great wall of ice, the stairwell up to its door, and the fishing shack out on the frozen sea.
+- New maps of the City and the Far North, drawn in the same hand as Lemon's and laid out from the stories: Windsor Street, the theatre across from Gresham Park, Fourth Street and Hollowing Avenue; Fort Alert on Ellesmere's tip, the long run north over the ice to the wall of Westbrook, and Rudolf Island at the ice edge.
