@@ -1,3 +1,3 @@
-**What's new in 3.6.1**
+**What's new in 3.6.2**
 
-- More hardening from GitHub's code scanning: faster, safer reading of new episode titles from the feed, and a Wander fix.
+- A new picture of Westbrook, true to the story: the great wall of ice, the stairwell up to its door, and the fishing shack out on the frozen sea.
