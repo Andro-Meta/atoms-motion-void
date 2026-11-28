@@ -93,7 +93,16 @@ public final class MainActivity extends Activity {
     BaseAdapter adapter;
     LinearLayout header, headerTabs, stickyTabs, mini, contCard;
     ImageView miniArt, bigArt, bgArt, headArt, contArt;
-    TextView pScript, sTitle, pMusic, pWiki;
+    TextView pScript, sTitle, pMusic, pWiki, pAuto, sPlay, sTime;
+
+    /** The Autoplay switch: on (gold outline) carries on to the next show when one ends. */
+    void markAuto() {
+        boolean on = prefs().getBoolean("auto_next", true);
+        pAuto.setText(on ? "Autoplay: On" : "Autoplay: Off");
+        pAuto.setTextColor(on ? PILL_FG : DIM);
+        pAuto.setBackground(outline(on ? ACCENT : LINE));
+        pAuto.setContentDescription("Autoplay " + (on ? "on" : "off") + ": carry on to the next show. Tap to turn " + (on ? "off" : "on") + ".");
+    }
     // the player scrolls as one page: the art shrinks away, a compact bar keeps the controls, the story and the wiki follow
     ScrollView pPage; LinearLayout pStick, pGuide, pCtl; ImageView pStickArt; TextView pStickTitle, pStickTime, pStickPlay;
     org.json.JSONObject guide; String guideFor = "";
@@ -1164,9 +1173,18 @@ public final class MainActivity extends Activity {
         LinearLayout more = column();
         pNext = text(13, DIM);
         pNext.setOnClickListener(v -> svc(sv -> sv.skip(1)));
-        pNext.setPadding(0, dp(16), 0, 0);
         oneLine(pNext);
-        more.addView(pNext);
+        LinearLayout nextRow = new LinearLayout(this);   // Up next, with the Autoplay switch beside it
+        nextRow.setGravity(Gravity.CENTER_VERTICAL);
+        nextRow.setPadding(0, dp(12), 0, 0);
+        nextRow.addView(pNext, new LinearLayout.LayoutParams(0, -2, 1));
+        pAuto = text(13, PILL_FG);
+        pAuto.setTypeface(Typeface.DEFAULT_BOLD);
+        pAuto.setPadding(dp(12), dp(6), dp(12), dp(6));
+        pAuto.setOnClickListener(v -> { prefs().edit().putBoolean("auto_next", !prefs().getBoolean("auto_next", true)).apply(); markAuto(); });
+        markAuto();
+        nextRow.addView(pAuto);
+        more.addView(nextRow);
         pDesc = text(14, DIM);
         pDesc.setLineSpacing(0, 1.25f);
         pDesc.setPadding(0, dp(10), 0, dp(8));
@@ -1960,6 +1978,23 @@ public final class MainActivity extends Activity {
         tt.addView(lab); tt.addView(sTitle);
         bar.addView(tt, new LinearLayout.LayoutParams(0, -2, 1));
         c.addView(bar);
+        LinearLayout ctl = new LinearLayout(this);   // the player, at the top of the script: back 15, play/pause, forward 30, the time
+        ctl.setGravity(Gravity.CENTER_VERTICAL);
+        ctl.setPadding(dp(16), dp(2), dp(16), dp(8));
+        ctl.addView(fit(button("↺15", 14, v -> svc(s -> s.seekBy(-15))), 10, 14), new LinearLayout.LayoutParams(dp(46), dp(46)));
+        sPlay = text(18, ON_GOLD);
+        sPlay.setGravity(Gravity.CENTER);
+        sPlay.setBackground(round(ACCENT, dp(23)));
+        sPlay.setOnClickListener(v -> playPause());
+        LinearLayout.LayoutParams spl = new LinearLayout.LayoutParams(dp(46), dp(46));
+        spl.setMargins(dp(4), 0, dp(4), 0);
+        ctl.addView(sPlay, spl);
+        ctl.addView(fit(button("30↻", 14, v -> svc(s -> s.seekBy(30))), 10, 14), new LinearLayout.LayoutParams(dp(46), dp(46)));
+        sTime = text(13, DIM);
+        sTime.setTypeface(MONO_R);
+        sTime.setGravity(Gravity.END);
+        ctl.addView(sTime, new LinearLayout.LayoutParams(0, -2, 1));
+        c.addView(ctl);
         sList = new ListView(this);
         sList.setDivider(null);
         sList.setSelector(new android.graphics.drawable.ColorDrawable(0x22FFFFFF));
@@ -2675,6 +2710,7 @@ public final class MainActivity extends Activity {
             miniProg.setProgress(d > 0 ? (int) (p * 1000L / d) : 0);
             pPlay.setText(on ? "❚❚" : "▶");
             pPlay.setContentDescription(on ? "Pause" : "Play");
+            if (sPlay != null) { sPlay.setText(on ? "❚❚" : "▶"); sPlay.setContentDescription(on ? "Pause" : "Play"); sTime.setText(Episode.clock(p / 1000) + (d > 0 ? " / " + Episode.clock(d / 1000) : "")); }
             pTitle.setText(e.title);
             pSub.setText((e.special ? "Special" : "Episode " + e.n) + "  ·  " + teller(e));
             pDesc.setText(e.desc.replaceAll("(?i)\\s*(with )?music by:?[\\s\\S]*$", ""));   // the songs get their own list below

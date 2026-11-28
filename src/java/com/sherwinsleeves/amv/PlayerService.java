@@ -98,12 +98,14 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
         start();
     }
 
+    boolean ended;   // the last show played to its end (or Autoplay is off): the player is idle, not loading
+
     void start() {
         Episode e = now();
         if (e == null) return;
         if (mp != null) { mp.release(); mp = null; }
         if (boost != null) { try { boost.release(); } catch (Exception ignored) {} boost = null; }
-        prepared = false; wantPlay = true; fading = 0; lastSec = -1; userSeek = -1;
+        prepared = false; ended = false; wantPlay = true; fading = 0; lastSec = -1; userSeek = -1;
         mp = new MediaPlayer();
         mp.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
         mp.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK);
@@ -129,8 +131,8 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
     @Override public void onCompletion(MediaPlayer m) {
         Episode e = now();
         if (e != null) prefs.edit().putBoolean("done_" + e.id, true).remove("pos_" + e.id).apply();
-        if (at + 1 < queue.size()) { at++; start(); }
-        else { prepared = false; changed(); stopForeground(STOP_FOREGROUND_DETACH); }
+        if (autoNext() && at + 1 < queue.size()) { at++; start(); }   // on to the next show unless Autoplay is off (player switch)
+        else { prepared = false; ended = true; changed(); stopForeground(STOP_FOREGROUND_DETACH); }   // stopped at the end: Play starts this show again
     }
 
     @Override public boolean onError(MediaPlayer m, int what, int extra) {
@@ -142,7 +144,8 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
 
     void toggle() {
         resumeAfterCall = false;
-        if (mp == null || !prepared) { if (now() != null && mp == null) start(); return; }
+        if (ended || mp == null) { if (now() != null) start(); return; }   // nothing loaded, or the show has ended: (re)start it
+        if (!prepared) return;   // still loading
         if (mp.isPlaying()) { mp.pause(); save(); dropFocus(); } else if (focus()) { mp.start(); applySpeed(); }
         foreground(); changed();
     }
@@ -227,6 +230,7 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
         } catch (Exception x) { sound = new org.json.JSONObject(); return null; }
     }
     int musicMode() { return prefs.getInt("music_mode", PLAY_ALL); }
+    boolean autoNext() { return prefs.getBoolean("auto_next", true); }   // Autoplay: on by default
     boolean evenVolume() { return prefs.getBoolean("even_volume", true); }
 
     /** This episode's level: quiet ones boosted (LoudnessEnhancer), loud ones cut (player volume). */

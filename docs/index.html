@@ -41,6 +41,9 @@ a { color:var(--pill); }
 .k { font-size:.72rem; letter-spacing:.14em; font-weight:700; color:var(--acc); }
 .t { font-weight:700; }
 .d { color:var(--dim); font-size:.9rem; }
+.nextrow { display:flex; align-items:center; gap:10px; margin-top:14px; } .nextrow .d { flex:1; min-width:0; }
+.autonext { flex:none; font:700 .8rem system-ui, sans-serif; padding:6px 12px; border-radius:16px; border:1.5px solid var(--acc); color:var(--acc); background:none; cursor:pointer; }
+.autonext.off { border-color:var(--line, #2a2e35); color:var(--dim); }
 .big { width:52px; height:52px; border-radius:50%; background:var(--acc); color:var(--ongold); font-size:1.3rem; flex:none; }
 .tabs { display:flex; background:var(--card); border-radius:22px; padding:4px; margin:10px 0 14px; }
 .tabs button { flex:1; padding:9px; border-radius:18px; font-weight:700; color:var(--dim); }
@@ -99,7 +102,12 @@ input[type=range] { width:100%; accent-color:var(--acc); }
 #raCol { padding-bottom:calc(1.3em * 5); }
 .note { color:var(--dim); font-size:.9rem; }
 #script { position:fixed; inset:0; background:var(--bg); z-index:20; display:none; overflow-y:auto; }
-#script .bar { position:sticky; top:0; background:var(--bg); display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--line); z-index:1; }
+#script .schead { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); z-index:1; }
+#script .bar { display:flex; align-items:center; gap:10px; padding:12px 16px 4px; }
+#script .sctl { display:flex; align-items:center; gap:6px; padding:2px 16px 10px; }
+#script .sctl button { width:46px; height:46px; border-radius:23px; border:0; background:none; color:var(--fg, #e9e3d8); font:600 14px system-ui, sans-serif; cursor:pointer; }
+#script .sctl .scplay { background:var(--acc); color:#1a1410; font-size:17px; }
+#scTime { flex:1; text-align:right; font:13px "IBM Plex Mono", ui-monospace, monospace; color:var(--dim); }
 #script .bar .m { flex:1; min-width:0; }
 #scBody { max-width:720px; margin:0 auto; padding:8px 8px 40vh; font:18px/1.55 Literata, Georgia, serif; }
 #scBody .sp { padding:10px 12px; border-radius:12px; cursor:pointer; color:var(--next); }
@@ -203,12 +211,12 @@ input[type=range] { width:100%; accent-color:var(--acc); }
   <div class="ctl"><button id="back" aria-label="Back 15 seconds">&#8634; 15</button><button class="big" id="pPlay" aria-label="Play">&#9654;</button><button id="fwd" aria-label="Forward 30 seconds">30 &#8635;</button></div>
   <div id="ra" class="card" hidden><div class="h"><span class="k">READ ALONG</span><span class="d" id="raAt"></span><a href="#" id="raMap">&#9678; Map</a> <a href="#" id="raWiki">Wiki</a> <a href="#" id="raOpen">Open &#8599;</a></div><div id="raWin"><div id="raCol"></div></div></div>
   <div id="hereBox" hidden><div class="kick">WHO&#39;S HERE NOW</div><div class="chips here" id="here"></div></div>
-  <div class="d" id="upNext" style="margin-top:14px"></div>
+  <div class="nextrow"><div class="d" id="upNext"></div><button type="button" id="autoNext" class="autonext"></button></div>
   <div id="premBox" hidden><div class="kick">THIS EPISODE</div><div class="serif" id="prem" style="font-size:1.15rem;line-height:1.45"></div></div>
   <p class="note" id="pDesc"></p>
   <div id="guide"></div>
 </div></div>
-<div id="script"><div class="bar"><button class="chip" id="scClose" aria-label="Close the script">&#8964;</button><div class="m"><div class="k" style="color:var(--dim)">SCRIPT</div><div class="t" id="scTitle"></div></div></div><div id="scBody"></div></div>
+<div id="script"><div class="schead"><div class="bar"><button class="chip" id="scClose" aria-label="Close the script">&#8964;</button><div class="m"><div class="k" style="color:var(--dim)">SCRIPT</div><div class="t" id="scTitle"></div></div></div><div class="sctl"><button type="button" id="scBack" aria-label="Back 15 seconds">&#8634;15</button><button type="button" id="scPlay" class="scplay" aria-label="Play or pause">&#9654;</button><button type="button" id="scFwd" aria-label="Forward 30 seconds">30&#8635;</button><span id="scTime"></span></div></div><div id="scBody"></div></div>
 <div id="sheetBg"><div id="sheet" role="dialog"></div></div>
 <audio id="au" preload="metadata"></audio>
 <script>
@@ -335,15 +343,19 @@ if ("mediaSession" in navigator) {
   navigator.mediaSession.setActionHandler("seekbackward", () => $("#back").onclick());
   navigator.mediaSession.setActionHandler("seekforward", () => $("#fwd").onclick());
 }
-au.onplay = au.onpause = () => { const s = au.paused ? "&#9654;" : "&#10074;&#10074;"; $("#pPlay").innerHTML = s; $("#mPlay").innerHTML = s; };
-au.onended = () => { heardMaybe(cur); store.set("pos:" + cur.id, 0); const g = [...groups(homeTab(cur)).values()].flat(), i = g.findIndex(x => x.id === cur.id); render(); if (g[i + 1] && inline(g[i + 1])) play(g[i + 1]); };
+au.onplay = au.onpause = () => { const s = au.paused ? "&#9654;" : "&#10074;&#10074;"; $("#pPlay").innerHTML = s; $("#mPlay").innerHTML = s; $("#scPlay").innerHTML = s; };
+$("#scPlay").onclick = toggle; $("#scBack").onclick = () => $("#back").click(); $("#scFwd").onclick = () => $("#fwd").click();   // the player at the top of the script
+function markAuto() { const on = store.get("autoNext", true), b = $("#autoNext"); if (!b) return; b.textContent = "Autoplay: " + (on ? "On" : "Off"); b.classList.toggle("off", !on); b.setAttribute("aria-pressed", on); }
+$("#autoNext").onclick = () => { store.set("autoNext", !store.get("autoNext", true)); markAuto(); };
+markAuto();
+au.onended = () => { heardMaybe(cur); store.set("pos:" + cur.id, 0); const g = [...groups(homeTab(cur)).values()].flat(), i = g.findIndex(x => x.id === cur.id); render(); if (store.get("autoNext", true) && g[i + 1] && inline(g[i + 1])) play(g[i + 1]); };   // Autoplay (on by default; the player's switch)
 let lastSave = 0;
 function tick() {
   if (!cur) return;
   const t = au.currentTime, d = au.duration || cur.dur || 0;
   $("#tNow").textContent = clock(t); $("#tLeft").textContent = "-" + clock(d - t);
   if (d && document.activeElement !== $("#seek")) $("#seek").value = t / d * 1000;
-  $("#mini .t").textContent = label(cur); $("#mini .d").textContent = clock(t) + " / " + clock(d);
+  $("#mini .t").textContent = label(cur); $("#mini .d").textContent = clock(t) + " / " + clock(d); $("#scTime").textContent = clock(t) + " / " + clock(d);
   $("#mini img").src = art(cur);
   if (Date.now() - lastSave > 4000) { lastSave = Date.now(); store.set("pos:" + cur.id, t); if (d && t > d * 0.95 && !heard.has(cur.id)) heardMaybe(cur); }
   readAlong(t * 1000);
