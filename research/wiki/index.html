@@ -1,3 +1,4 @@
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Sherwin Sleeves Notebooks</title>
@@ -211,10 +212,10 @@ a.play::before { content:"▶"; font-size:.65rem; }
 html:not(.app) .banner.apponly { display:none; }
 .divider { display:block; width:220px; max-width:60%; height:auto; margin:-6px 0 14px; }
 h2.feat { border:0; margin-bottom:6px; }
-.feats { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin:0 0 20px; }
+.feats { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; margin:0 0 20px; }
 .feats a { display:block; text-decoration:none; color:var(--ink); padding:10px 10px 12px; text-align:center; }
 .feats img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; display:block; background:var(--rule); }
-.feats b { display:block; font:600 .95rem var(--body); margin-top:8px; }
+.feats b { display:block; font:600 .95rem var(--body); margin-top:8px; hyphens:auto; overflow-wrap:anywhere; }
 @media (max-width:420px) { .feats { gap:8px; } .feats a { padding:7px 7px 9px; } .feats b { font-size:.82rem; } }
 .homechips { display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 10px; }
 .homechips a, .fchips button { font:600 .88rem var(--body); padding:8px 16px; border-radius:20px; border:1.5px solid var(--dial); color:var(--ink); text-decoration:none; background:none; cursor:pointer; }
@@ -346,6 +347,9 @@ textPath[data-pin] { cursor:pointer; }
 .mf-seg { display:flex; gap:4px; margin:6px 12px 8px; padding:4px; border-radius:22px; background:var(--paper); border:1px solid #e8a33d55; }
 .mf-seg button { flex:1; font:700 .95rem var(--body); padding:8px; border-radius:18px; border:0; background:none; color:var(--ink); cursor:pointer; }
 .mf-seg button.on { background:var(--dial); color:#1a1410; }
+.mf-seg.ord { margin:0 0 16px; max-width:420px; }
+h2.tocome { display:flex; align-items:center; gap:12px; font-size:1rem; color:var(--dim); margin:26px 0 12px; }
+h2.tocome::before, h2.tocome::after { content:""; flex:1; height:1px; background:var(--dial); opacity:.5; }
 .pin .halo { fill:var(--dial); opacity:0; transition:opacity .2s; }
 .pin .dot { stroke:var(--paper); stroke-width:3; filter:drop-shadow(0 1px 2px rgba(0,0,0,.35)); transition:transform .15s; }
 .pin text { font:600 15px var(--body); fill:var(--ink); paint-order:stroke; stroke:var(--map-land); stroke-width:4.5px; stroke-linejoin:round; pointer-events:none; }
@@ -481,7 +485,23 @@ function resolve(target) {
    {amv_<special>} is shown openly once its episode is heard. */
 const HEARD = new Set((new URLSearchParams(location.search).get("heard") || "").split(",").filter(Boolean).map(x => "amv-" + x));
 const epOf = tag => tag ? "amv-" + tag.trim().replace(/^amv[\s_-]*0*/i, "").toLowerCase() : "";
-function setHeard(list) { HEARD.clear(); list.forEach(x => HEARD.add("amv-" + x)); route(); }
+function setHeard(list, at) { HEARD.clear(); list.forEach(x => HEARD.add("amv-" + x)); if (at != null) AT = at; noted = false; route(); }
+/* where you are in the listening: the app passes the last show you played (?at=24); with what you've heard it orders "Recent" */
+let AT = new URLSearchParams(location.search).get("at") || "";
+const met = ep => HEARD.has(ep) || (AT && ep === "amv-" + AT);
+/* when you heard each show: stamped the first time the wiki sees it heard; the show you're on is always newest. Shows
+   heard before this existed get no time and fall back to show order (specials, whose place in the run is unknown, last). */
+let MET_AT = {}, noted = false; try { MET_AT = JSON.parse(localStorage.getItem("amv-met") || "{}"); } catch (e) {}
+function noteMet() {
+  if (noted) return; noted = true;
+  const fresh = !Object.keys(MET_AT).length, now = Date.now();
+  HEARD.forEach(ep => { if (!(ep in MET_AT)) MET_AT[ep] = fresh ? 0 : now; });
+  if (AT) MET_AT["amv-" + AT] = now;
+  try { localStorage.setItem("amv-met", JSON.stringify(MET_AT)); } catch (e) {}
+}
+const metRank = ep => (MET_AT[ep] || 0) * 1000 + (D.byId[ep] && D.byId[ep].n != null ? epIndex(ep) : 0);
+const lastMet = p => { noteMet(); return Math.max(-1, ...(p.episodes || []).filter(met).map(metRank)); };   // how recently you met it; -1 never
+const firstIdx = p => { const i = p.first ? epIndex(p.first) : -1; return i < 0 ? 1e9 : i; };
 /* hidden features: the app says which are found ("stalwart:3,member:217,numbers,post:1,post:2,door:1764000000,christmas:2026+2027,admiral:217") */
 let SECRETS = {};
 function setSecrets(str) { SECRETS = {}; (str || "").split(",").filter(Boolean).forEach(x => { const [k, v] = x.split(":"); if (k === "post") (SECRETS.post = SECRETS.post || []).push(+v); else SECRETS[k] = v === undefined ? true : v; }); }
@@ -578,17 +598,42 @@ function episodePage(e) {
     <div class="pager">${prev ? `<a href="#${prev.id}">← ${esc(epLabel(prev))}</a>` : "<span></span>"}${next ? `<a href="#${next.id}">${esc(epLabel(next))} →</a>` : ""}</div>`;
 }
 
-function category(title, lede, types) {
-  const ps = D.pages.filter(p => types.includes(p.type)).sort((a, b) => a.name.replace(/^The /, "").localeCompare(b.name.replace(/^The /, "")));
-  return `<div class="eyebrow">${ps.length} pages</div><h1>${title}</h1><p class="lede">${lede}</p>
-    ${ps.length ? `<div class="grid">${ps.map(p => `<a class="card" href="#${p.id}"><b>${esc(p.name)}</b><span>${esc(p.summary)}</span>${p.episodes?.length ? `<span class="dimtxt">${p.episodes.length} show${p.episodes.length > 1 ? "s" : ""}</span>` : ""}</a>`).join("")}</div>` : `<p class="note">Nothing here yet.</p>`}`;
+/* a section's order: show order (AMV 1-62 and the specials, by first appearance), A-Z, or recent (what you've met
+   in your listening, latest first, then a divider and the rest starting from what's coming next) */
+const ORDERS = { show: "By show", az: "A\u2013Z", recent: "Recent" };
+let ORDER = "show"; try { ORDER = localStorage.getItem("amv-order") || "show"; } catch (e) {}
+function setOrder(o) { ORDER = o; try { localStorage.setItem("amv-order", o); } catch (e) {} const y = scrollY; route(); scrollTo(0, y); }
+const az = (a, b) => a.name.replace(/^The /, "").localeCompare(b.name.replace(/^The /, ""));
+function ordered(ps) {   // -> [pages met (or all), pages still to come (recent only)]
+  if (ORDER === "az") return [[...ps].sort(az), []];
+  const byShow = [...ps].sort((a, b) => firstIdx(a) - firstIdx(b) || az(a, b));
+  if (ORDER !== "recent") return [byShow, []];
+  const seen = byShow.filter(p => lastMet(p) >= 0).sort((a, b) => lastMet(b) - lastMet(a) || firstIdx(b) - firstIdx(a));
+  const on = D.byId["amv-" + AT], pos = on && on.n != null ? epIndex(on.id) : Math.max(-1, ...D.list.filter(e => e.n != null && met(e.id)).map(e => epIndex(e.id))), N = D.list.length + 1;   // where you are in the numbered run
+  const ahead = p => firstIdx(p) === 1e9 ? 1e9 : (firstIdx(p) - pos - 1 + N) % N;   // next up first, wrapping round to any earlier unheard ones
+  return [seen, byShow.filter(p => lastMet(p) < 0).sort((a, b) => ahead(a) - ahead(b) || az(a, b))];
 }
+function category(title, lede, types) {
+  const ps = D.pages.filter(p => types.includes(p.type));
+  if (ORDER === "recent" && !APP) ORDER = "show";   // a plain browser doesn't know what you've heard
+  const [a, b] = ordered(ps);
+  const card = p => `<a class="card" href="#${p.id}"><b>${esc(p.name)}</b><span>${esc(p.summary)}</span>${p.episodes?.length ? `<span class="dimtxt">${p.first && D.byId[p.first] ? esc(shortEp(p.first)) + " \u00b7 " : ""}${p.episodes.length} show${p.episodes.length > 1 ? "s" : ""}</span>` : ""}</a>`;
+  const seg = `<div class="mf-seg ord" role="group" aria-label="Order">${Object.entries(ORDERS).filter(([k]) => k !== "recent" || APP).map(([k, v]) => `<button type="button" data-ord="${k}" class="${k === ORDER ? "on" : ""}" aria-pressed="${k === ORDER}">${v}</button>`).join("")}</div>`;
+  const body = ORDER === "recent"
+    ? (a.length ? `<div class="grid">${a.map(card).join("")}</div>` : `<p class="note">Nothing met yet: start listening and they'll gather here.</p>`)
+      + (b.length ? `<h2 class="tocome">Still to come</h2><div class="grid">${b.map(card).join("")}</div>` : "")
+    : `<div class="grid">${a.map(card).join("")}</div>`;
+  return `<div class="eyebrow">${ps.length} pages</div><h1>${title}</h1><p class="lede">${lede}</p>${ps.length ? seg + body : `<p class="note">Nothing here yet.</p>`}`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-ord]"); if (b) setOrder(b.dataset.ord); });
 
 const views = {
   "": () => {
     const real = D.episodes.filter(e => !e.missing).length, done = D.episodes.filter(e => e.summary).length;
     const feat = ["story-first-account", "sherwin-sleeves", "the-lost-episodes", "the-stalwarts", "westbrook", "theme-fire"].map(id => D.pageById[id]).filter(Boolean);
-    const faces = ["sherwin-sleeves", "goodwin-sand", "captain-atomic"].filter(id => (D.portraits || []).includes(id) && D.pageById[id]).map(id => D.pageById[id]);
+    const withFace = p => p && (D.portraits || []).includes(p.id);
+    const recent = APP ? D.pages.filter(p => p.type === "character" && withFace(p) && lastMet(p) >= 0).sort((a, b) => lastMet(b) - lastMet(a) || firstIdx(b) - firstIdx(a)) : [];   // the people you've met most recently
+    const faces = [...recent, ...["sherwin-sleeves", "goodwin-sand", "captain-atomic"].map(id => D.pageById[id]).filter(withFace)].filter((p, i, all) => all.indexOf(p) === i).slice(0, 3);
     const nChar = D.pages.filter(p => p.type === "character").length;
     return `<img class="banner apponly" src="ui/banner-notebooks.webp" alt="The Notebooks">
       <div class="eyebrow">From a cabin on Marked Mountain, Lemon, New Hampshire</div>

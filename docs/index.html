@@ -435,13 +435,13 @@ $("#ra").onclick = ev => { if (ev.target.id === "raWiki") return; ev.preventDefa
 /* ---------- views: Listen, and the wiki (its own page, told what you've heard) ---------- */
 const wiki = $("#wiki");
 const heardParam = () => [...heard].map(id => id.replace(/^amv:/, "")).join(",");
-function pushHeard() { try { wiki.contentWindow.setHeard([...heard].map(id => id.replace(/^amv:/, ""))); } catch (e) {} }
+function pushHeard() { try { wiki.contentWindow.setHeard([...heard].map(id => id.replace(/^amv:/, "")), (store.get("last") || "").replace(/^amv:/, "")); } catch (e) {} }
 function show(v, hash) {
   if (ST.v !== v || ST.player || ST.script) go({ v, h: hash || "", player: false, script: false }); else apply(Object.assign({}, ST, { h: hash || "" }));
   if (v !== "wiki") return;
   const search = hash === "search";
   if (search) hash = (wiki.src && (() => { try { return wiki.contentWindow.location.hash.slice(1); } catch (e) { return ""; } })()) || "";
-  if (!wiki.src) { wiki.src = "wiki/index.html?heard=" + heardParam() + (hash ? "#" + hash : ""); if (search) wiki.addEventListener("load", () => setTimeout(() => { try { wiki.contentWindow.appSearch(); } catch (e) {} }, 200), { once: true }); }
+  if (!wiki.src) { wiki.src = "wiki/index.html?heard=" + heardParam() + "&at=" + encodeURIComponent((store.get("last") || "").replace(/^amv:/, "")) + (hash ? "#" + hash : ""); if (search) wiki.addEventListener("load", () => setTimeout(() => { try { wiki.contentWindow.appSearch(); } catch (e) {} }, 200), { once: true }); }
   else try { if (!search) wiki.contentWindow.location.hash = hash || ""; else wiki.contentWindow.appSearch(); } catch (e) {}
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.v, b.dataset.h));
