@@ -1,3 +1,3 @@
-**What's new in 3.1**
+**What's new in 3.2**
 
-- Every place on the maps now has its own watercolour: 67 new pictures (91 in all), on each place's page, in the map's place card and on Wander.
+- The last 18 place pictures: every place in the wiki (109) now has its own watercolour, from Lemon itself and Main Street to the storybook stairs, the Sangre di Cristo and the Underground Post Office.
