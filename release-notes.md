@@ -1,4 +1,3 @@
-**What's new in 3.4.1**
+**What's new in 3.5**
 
-- The wiki now keeps pace with the story itself: people, places and things from the show you're on appear in "Just discovered", Featured and Recent once Sherwin has named them, not when the episode starts.
-- Sherwin leaves Featured after AMV 1, since he narrates every show.
+- 131 new watercolours for the wiki's Things: every object, writing and role now has its own picture, in the lists, on its page and in Wander. The secret societies follow in the next update.
