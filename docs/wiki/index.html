@@ -996,11 +996,13 @@ function webSvg(p) {
 }
 
 /* ---- 5. wander ---- */
-let dealt = [];
+let dealt = [], WANDERED = new Set();
+try { WANDERED = new Set(JSON.parse(localStorage.getItem("amv-wandered") || "[]")); } catch (e) {}
+function markWandered(id) { if (WANDERED.has(id)) return; WANDERED.add(id); try { localStorage.setItem("amv-wandered", JSON.stringify([...WANDERED])); } catch (e) {} }
 function dealPage() {
   const pool = D.pages.filter(p => !["topic"].includes(p.type) && !/^a-z/.test(p.id) && p.summary && !dealt.includes(p.id));
   const safe = pool.filter(p => !unheard(p.first)), base = safe.length ? safe : pool;   // pages you've met first
-  const fresh = base.filter(p => !SEEN.has(p.id)), from = fresh.length ? fresh : base;
+  const fresh = base.filter(p => !SEEN.has(p.id) && !WANDERED.has(p.id)), from = fresh.length ? fresh : base;
   const linked = new Set([...SEEN].flatMap(id => [...(D.backlinks[id] || [])]));
   const weighted = from.flatMap(p => linked.has(p.id) ? [p, p, p] : [p]);
   const p = weighted[Math.floor(Math.random() * weighted.length)];
@@ -1008,8 +1010,8 @@ function dealPage() {
   return p;
 }
 function wanderView() {
-  const p = dealPage(); markSeen(p.id);   // a card you've been dealt counts as wandered to, not only pages you open
-  const n = D.pages.length, got = SEEN.size, q = unheard(p.first);
+  const p = dealPage(); markWandered(p.id);   // Wander keeps its own count: cards dealt. "Explored" stays pages you opened
+  const n = D.pages.length, got = WANDERED.size, q = unheard(p.first);
   const art = !q && (D.placeArt || []).includes(p.id) ? `<img class="wimg" src="places/${p.id}.webp" alt="">`
     : !q && (D.portraits || []).includes(p.id) ? `<img class="wimg face" src="portraits/${p.id}.webp" alt="">` : "";
   const isms = (X.sayings || []).filter(x => x.meaning && !unheard(x.first)), ism = isms.length ? isms[Math.floor(Math.random() * isms.length)] : null;
