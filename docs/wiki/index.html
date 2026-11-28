@@ -697,7 +697,8 @@ function category(title, lede, types, keep, pre) {
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-ord]"); if (b) setOrder(b.dataset.ord); });
 
-const isView = h => Object.prototype.hasOwnProperty.call(views, h);   // only the wiki's own views, never #constructor / #toString
+let VIEWS = null;   // the wiki's own views by address, as a Map: never #constructor / #toString
+const isView = h => (VIEWS = VIEWS || new Map(Object.entries(views))).has(h);
 const views = {
   "": () => {
     const real = D.episodes.filter(e => !e.missing).length, done = D.episodes.filter(e => e.summary).length;
@@ -783,7 +784,7 @@ function route() {
   if (mp && atlasMap(mp[1])) { if (!$("#page .atlas")) $("#page").innerHTML = views.map(); openViewer(mp[1], mp[2]); markTabs("map"); closeSheet(); return; }
   closeViewer();
   if (h.startsWith("search-")) html = searchPage(h.slice(7).replace(/-/g, " "));
-  else if (isView(h)) html = views[h]();
+  else if (isView(h)) html = VIEWS.get(h)();
   else if (D.pageById[h]) html = entityPage(D.pageById[h]);
   else if (D.byId[h]) html = episodePage(D.byId[h]);
   else if (D.byId[h.replace(/_/g, "-")]) { location.replace("#" + h.replace(/_/g, "-")); return; }
@@ -1041,7 +1042,7 @@ function dealPage() {
   const pool = D.pages.filter(p => !["topic"].includes(p.type) && !/^a-z/.test(p.id) && p.summary && !dealt.includes(p.id));
   const safe = pool.filter(p => !unheard(p.first)), base = safe.length ? safe : pool;   // pages you've met first
   const fresh = base.filter(p => !SEEN.has(p.id) && !WANDERED.has(p.id)), from = fresh.length ? fresh : base;
-  const linked = new Set([...SEEN].flatMap(id => [...(D.backlinks[id] || [])]));
+  const linked = new Set([...SEEN].filter(id => D.pageById[id]).flatMap(id => [...(D.backlinks[id] || [])]));   // only real pages (an old #constructor visit is ignored)
   const weighted = from.flatMap(p => linked.has(p.id) ? [p, p, p] : [p]);
   const p = weighted[Math.floor(Math.random() * weighted.length)];
   dealt = [p.id, ...dealt].slice(0, 40);
@@ -1683,7 +1684,7 @@ function selectPlace(id, fly, ghost) {
   const kids = Object.keys(X.inside).filter(c => X.inside[c] === id && D.pageById[c]);
   const others = mapsOf(id).filter(x => x !== S.m.id);
   const note = ghost ? ghost.note : entry && entry.note;
-  const chip = c => `<a href="#" data-near="${c}">${esc(short(D.pageById[c].name))}</a>`, hd = t => `<h5>${t}</h5>`;
+  const chip = c => `<a href="#" data-near="${esc(c)}">${esc(short(D.pageById[c].name))}</a>`, hd = t => `<h5>${t}</h5>`;
   const c = $("#mfcard");
   c.innerHTML = `<button type="button" class="mf-x" aria-label="Close">×</button>
     ${!q && !ghost && (D.placeArt || []).includes(p.id) ? `<img class="mf-pic" src="places/${esc(p.id)}.webp" alt="" loading="lazy">` : ""}
@@ -1692,7 +1693,7 @@ function selectPlace(id, fly, ghost) {
     ${q ? `<p class="dimtxt">You haven't heard of this place yet. It first turns up in ${esc(shortEp(p.first))}; listen to that and it'll be filled in here.</p>` : `<p>${esc(p.summary)}</p>`}
     ${(p.episodes || []).length ? `<div class="chipl">${p.episodes.slice(0, 4).map(e => `<a href="#${e}">${esc(shortEp(e))}</a>`).join("")}${p.episodes.length > 4 ? `<a href="#${p.id}">+${p.episodes.length - 4} more</a>` : ""}</div>` : ""}
     ${FOLLOW && FOLLOW.ep && APP ? ((X.follow || {})[FOLLOW.ep] || []).filter(([, w]) => w === pinId).slice(0, 3).map(([t]) => playLink(FOLLOW.ep, t, "Hear it named · " + mmss(t))).join(" ") : ""}
-    <div class="btnrow" style="justify-content:flex-start"><a class="btn" href="#${p.id}">Open page</a>${others.map(o => `<a class="btn ghost" href="#map/${o}/${id}">On ${esc(atlasMap(o).title)}</a>`).join("")}</div>
+    <div class="btnrow" style="justify-content:flex-start"><a class="btn" href="#${p.id}">Open page</a>${others.map(o => `<a class="btn ghost" href="#map/${esc(o)}/${esc(p.id)}">On ${esc(atlasMap(o).title)}</a>`).join("")}</div>
     ${kids.length ? hd("Inside") + `<div class="chipl">${kids.map(chip).join("")}</div>` : ""}
     ${inside && inside !== id ? hd("Inside") + `<div class="chipl">${chip(inside)}</div>` : ""}
     ${near.length ? hd("Nearby") + `<div class="chipl">${near.map(([o]) => chip(o.id)).join("")}</div>` : ""}

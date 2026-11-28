@@ -76,7 +76,7 @@ final class Episode {
         } catch (Exception ignored) {}
     }
 
-    static final Pattern NUM = Pattern.compile("AMV\\s*#?\\s*(\\d+)", Pattern.CASE_INSENSITIVE);
+    static final Pattern NUM = Pattern.compile("AMV\\s*(?:#\\s*)?(\\d+)", Pattern.CASE_INSENSITIVE);   // "AMV 14", "AMV #14": one way to match spaces (no \s*#?\s* backtracking)
 
     /** A feed title after its "AMV 14:" prefix (the whole title when it has none). Found with NUM once, then cut:
      *  no backtracking pattern over text from the network (CodeQL java/polynomial-redos). */
