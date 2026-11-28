@@ -79,8 +79,8 @@ def main(src):
             if stem.startswith("nav-") or stem == "gold-corner":
                 open(os.path.join(APP, "src", "res", "drawable", name + ".xml"), "w", encoding="utf-8", newline="\n").write(to_vector(t, name))
     for f in sorted(os.listdir(os.path.join(src, "places"))):
-        im = Image.open(os.path.join(src, "places", f)).convert("RGB").resize((960, 640), Image.LANCZOS)   # shown at most 720 px wide
-        for d in (places, prev_pl): im.save(os.path.join(d, f.rsplit(".", 1)[0] + ".webp"), "WEBP", quality=74, method=6)
+        im = Image.open(os.path.join(src, "places", f)).convert("RGB").resize((840, 560), Image.LANCZOS)   # about a phone card's width in device pixels (91 pictures: 7.8 MB; 960 px would be 9.9)
+        for d in (places, prev_pl): im.save(os.path.join(d, f.rsplit(".", 1)[0] + ".webp"), "WEBP", quality=72, method=6)
         total += os.path.getsize(os.path.join(places, f.rsplit(".", 1)[0] + ".webp"))
     fonts = os.path.join(APP, "assets", "fonts"); os.makedirs(fonts, exist_ok=True)
     for w2, ttf in (("SpecialElite-4", "SpecialElite.ttf"), ("Literata-3", "Literata.ttf"), ("Literata-2", "Literata-Italic.ttf"), ("IBMPlexMono-0", "IBMPlexMono.ttf"), ("IBMPlexMono-1", "IBMPlexMono-Medium.ttf")):

@@ -1,5 +1,3 @@
-**What's new in 3.0.2**
+**What's new in 3.1**
 
-- Fixes the wiki not opening in 3.0.1.
-- The Linney (Sherwin's hidden bog-pond) and Mrs. Lady's farm (old motel cabins in the corn) are drawn on the Lemon map.
-- Phones on their side and every tablet size: the side rail fits the screen, and the cover shows whole.
+- Every place on the maps now has its own watercolour: 67 new pictures (91 in all), on each place's page, in the map's place card and on Wander.
