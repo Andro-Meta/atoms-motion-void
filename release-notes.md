@@ -1,3 +1,5 @@
-**What's new in 3.5.1**
+**What's new in 3.5.2**
 
-- Hardening from GitHub's code scanning: the wiki ignores odd addresses instead of breaking, its built-in browser can no longer reach files on the phone, and new episode titles from the feed are read more safely.
+- Autoplay: a switch next to "Up next" in the player, on by default, to carry straight on to the next show (or stop at the end of each).
+- The full script page now has the player at the top: back 15, play/pause, forward 30 and the time.
+- Play works again after a show has finished.
