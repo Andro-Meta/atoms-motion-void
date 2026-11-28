@@ -1,3 +1,3 @@
-**What's new in 3.5**
+**What's new in 3.5.1**
 
-- 131 new watercolours for the wiki's Things: every object, writing and role now has its own picture, in the lists, on its page and in Wander. The secret societies follow in the next update.
+- Hardening from GitHub's code scanning: the wiki ignores odd addresses instead of breaking, its built-in browser can no longer reach files on the phone, and new episode titles from the feed are read more safely.
