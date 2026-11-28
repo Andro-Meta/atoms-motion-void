@@ -154,6 +154,7 @@ def main():
         "pages": pages(),
         "postcards": json.loads(read(os.path.join(HERE, "postcards.json")) or "[]"),
         "portraits": json.loads(read(os.path.join(HERE, "portraits.json")) or "[]"),
+        "thingGroup": json.load(open(os.path.join(HERE, "thing_groups.json"), encoding="utf-8")),   # Things & societies split: objects / writing / roles / societies
         "placeArt": sorted(f[:-5] for f in os.listdir(os.path.join(HERE, "..", "assets", "wiki", "places")) if f.endswith(".webp")) if os.path.isdir(os.path.join(HERE, "..", "assets", "wiki", "places")) else [],   # page ids with a place picture (make_ui_art.py)
         "pinFix": json.loads(read(os.path.join(HERE, "map_pins.json")) or "{}"),   # where pins sit on the painted maps
         "mapArt": sorted(f[4:-5] for f in os.listdir(os.path.join(HERE, "..", "assets", "wiki", "maps")) if f.endswith(".webp")) if os.path.isdir(os.path.join(HERE, "..", "assets", "wiki", "maps")) else [],   # maps with a painted background   # page ids with a portrait (make_portraits.py)   # the Bellwether postcards (a hidden feature)

@@ -110,5 +110,19 @@ def maps(src):
     print("maps: %d KB" % (tot // 1024))
 
 
+def pictures(folder):
+    """more page pictures (e.g. Muse's things/*.png, named by page id) -> assets/wiki/places/<id>.webp beside the place
+    pictures: any page with a picture there shows it (page, Wander, thumbnails). usage: --pictures <folder>"""
+    from PIL import Image
+    out, prev = os.path.join(APP, "assets", "wiki", "places"), os.path.join(HERE, "wiki", "places")
+    n = tot = 0
+    for f in sorted(os.listdir(folder)):
+        if not f.lower().endswith(".png"): continue
+        im = Image.open(os.path.join(folder, f)).convert("RGB").resize((840, 560), Image.LANCZOS)   # same size and quality as the places
+        for d in (out, prev): im.save(os.path.join(d, f.rsplit(".", 1)[0] + ".webp"), "WEBP", quality=72, method=6)
+        n += 1; tot += os.path.getsize(os.path.join(out, f.rsplit(".", 1)[0] + ".webp"))
+    print("pictures: %d, %d KB" % (n, tot // 1024))
+
+
 if __name__ == "__main__":
-    test() if "--test" in sys.argv else maps(sys.argv[2]) if sys.argv[1] == "--maps" else main(sys.argv[1])
+    test() if "--test" in sys.argv else maps(sys.argv[2]) if sys.argv[1] == "--maps" else pictures(sys.argv[2]) if sys.argv[1] == "--pictures" else main(sys.argv[1])
