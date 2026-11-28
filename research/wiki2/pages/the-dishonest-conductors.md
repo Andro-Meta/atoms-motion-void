@@ -16,7 +16,7 @@ summary: A play by Corridell in which the young Sherwin played a train conductor
 - In 1957-1959 Sherwin lived at the Matersley Arms on 33rd Street and was a regular cast member at the Stansfield Theatre (31:19-31:45); the episode does not say the play was staged there.
 
 ## The speech
-- It begins: "I run trains for a living. That's what I do" (37:28, 50:19). The conductor once dreamed of being an artist, but said yes to shovelling coal, fixing an engine, driving; at the front of the train he watches the track a quarter mile ahead, knowing that by the time he sees a cow, a tree or a little girl it is too late to stop, so he throws the brakes and hopes for the best (50:37-54:48).
+- It begins: "I run trains for a living", then "That's what I do" (37:28, 50:19). The conductor once dreamed of being an artist, but said yes to shovelling coal, fixing an engine, driving; at the front of the train he watches the track a quarter mile ahead, knowing that by the time he sees a cow, a tree or a little girl it is too late to stop, so he throws the brakes and hopes for the best (50:37-54:48).
 - ||{AMV 34} A conductor hired for a night in New Hampshire heard Sherwin give it and asked to borrow it; Sherwin went along and delivered it himself as the toast at [[dinner-in-the-dark|the 1958 dinner in the dark]] (40:16-41:23). The Lemon Times printed a snippet beneath his photo (37:28).||
 - ||{AMV 34} Leaving the library fifty years later, he finds the complete speech "inside me, alive and well" (42:05), and gives it again in the tunnel, using [[harry-balfours-sketchbook|Harry Balfour's own boyhood sketchbook]] as the prop (46:40, 53:50).||
 

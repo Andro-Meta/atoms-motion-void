@@ -70,7 +70,7 @@ relents: "Get in, dummy dum-dum" ([[AMV 9]] 23:33). She likes people who can be 
 do the same to his own replacement, to make sure they are flesh and blood ([[AMV 9]] 24:17–24:23).
 
 Ten minutes on, she climbs a white iron stairwell that zigzags up the cliff like a fire escape ([[AMV 9]] 25:16):
-"We're here, really this time, home" ([[AMV 9]] 24:48). Inside is the top deck of a thirty-storey cylinder, a dim
+"We're here," she says, "really this time. Home." ([[AMV 9]] 24:48). Inside is the top deck of a thirty-storey cylinder, a dim
 catwalk lit by a small
 orange bulb every thirty yards ([[AMV 9]] 27:11–27:41). Her room is a picnic under a painted sky, with a Stars and
 Planets comforter, a green shag rug, a fish tank and a fake tree ([[AMV 9]] 28:12–29:22). The library is an
@@ -105,7 +105,7 @@ Sherwin rides north hidden inside Grave's mind, by ship to Franz Josef Land and 
 a hundred young [[the-bilderberg-children|Bilderberg children]] in black snow cruisers ([[AMV 23]] 19:16). It has been
 nearly 30 years since Sherwin was at Westbrook ([[AMV 23]] 24:45). Grave skis the last miles alone, finds the fishing
 shack still intact, and knows his way around it ([[AMV 23]] 26:20–26:42). On its wall is a telephone, a direct line to the station:
-"It's me, Errol. It's Sherwin. Would you be so kind as to let me in?" ([[AMV 23]] 27:50). The trick Errol taught
+"It's me, Errol... It's Sherwin," Grave says, asking to be let in ([[AMV 23]] 27:50). The trick Errol taught
 Sherwin, fooling the next arrival, has come back round.
 
 She runs down to the balcony, calling Sherwin's name, arms already out ([[AMV 23]] 29:03). As Grave reaches for her
@@ -248,7 +248,7 @@ trawler and its compass · the Westbrook Lantern · [[the-book-of-privy-counsel|
 
 - **Fooling the next one.** Errol's rule that each Exponent must fool the next ([[AMV 9]] 24:17) is turned against her
   by Grave's phone call ([[AMV 23]] 27:50). See [[theme-identity]].
-- **"Really this time, home."** Errol's words on the stairs ([[AMV 9]] 24:48) come back in Part 3, where the catwalk
+- **"Really this time. Home."** Errol's words on the stairs ([[AMV 9]] 24:48) come back in Part 3, where the catwalk
   feels like the half-memory of a childhood home ([[AMV 43]] 31:48), and in AMV 44, where the station leads to the
   house he grew up in. See [[theme-home]].
 - **The stairs and the lights.** The orange bulb every thirty yards ([[AMV 9]] 27:11) and the "zippered" iron stairs

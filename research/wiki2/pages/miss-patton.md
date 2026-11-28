@@ -33,4 +33,4 @@ At the very end, as Sherwin leaves the old trailer for a last pass around the ic
 - Whether the figure at the end is Miss Patton or a dream is not settled.
 
 ## Related
-[[mr-bricketts|Mr. Bricketts]] was the old piano player at the rink; see also [[Lemon River]] for the river Sherwin skates. For the episode overall, see [[AMV 30]].
+[[mr-bricketts|Mr. Bricketts]] was the old piano player at the rink. The river Sherwin skates is not named. For the episode overall, see [[AMV 30]].

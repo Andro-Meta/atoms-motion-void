@@ -33,7 +33,7 @@ eventually asks about itself: who is writing these stories down, and when?
   says time comes from the future (21:40); its title page names Sherwin as editor (22:47). See
   [[streamlines-of-the-futurist]].
 - **[[AMV 13]]–[[AMV 19]] – writing the book.** [[artur-barrel-bain|Barrel-Bain]] calls him the author of a book yet to
-  be written (25:24). [[tristam-barrel-bain|Tristam]] types the title page and Sherwin types the only line he remembers
+  be written ([[AMV 13]] 25:24). [[tristam-barrel-bain|Tristam]] types the title page and Sherwin types the only line he remembers
   ([[AMV 15]] 28:29–29:05). [[mr-cassidy|Cassidy]] keeps a notebook of Sherwin's nightly routine ([[AMV 16]] 20:51).
   The [[bodhi-seti-satva|book of the Bodhi Seti Satva]] is alive, kept in a dish, and its roots wrap his wrist
   ([[AMV 18]] 14:43, 17:30). ||{AMV 19} Tristam's note says she transcribed his unconscious dictation while he slept
@@ -59,7 +59,7 @@ In Lemon the writing is smaller and more human: letters, poems, a newspaper, an 
 - **[[AMV 35]] – the unfinished novel.** [[gordon-beasley|Gordon Beasley]]'s last mystery lacks its ending; his widow
   [[harriet-beasley|Harriet]], a poet, wants it buried. ||{AMV 35} Sherwin copies the first line of her last poem in as the
   novel's last line (29:17–29:32).|| Sherwin is himself a character in the book.
-- **[[AMV 36]]–[[AMV 37]] – *The Way of Keir Lowry*.** Sherwin follows a book about being carried along (07:10), and loses
+- **[[AMV 36]]–[[AMV 37]] – *The Way of Keir Lowry*.** Sherwin follows a book about being carried along ([[AMV 36]] 07:10), and loses
   the notebooks of his one-man show on the train ([[AMV 37]] 03:17). The sheriff locks him up to read the forbidden
   Chapter 30. What the chapter holds is never told; the story breaks off there: see
   [[the-lost-episodes|The Lost Episodes]] and [[the-way-of-keir-lowry]].
@@ -72,7 +72,7 @@ In Lemon the writing is smaller and more human: letters, poems, a newspaper, an 
 - **[[AMV 44]]–[[AMV 45]] – the Book of Privy Counsel and the loop.**
   :::spoiler The book from the bottom of the station
   At the bottom of [[westbrook|Westbrook Station]] Sherwin finds a soft book whose blank pages are well-thumbed, as if
-  stories had been written and erased there many times (14:23–15:14). When his pencil touches it, his pain stops, and it
+  stories had been written and erased there many times ([[AMV 44]] 14:23–15:14). When his pencil touches it, his pain stops, and it
   writes down the five-year-old Sherwin's life as the boy calls it out from the ice (16:44–17:04). The boy draws
   [[captain-atomic|Captain Atomic]] on its third page (34:26), and the old man remembers that as a boy he spent months
   drawing Captain Atomic himself: "He was my own creation," which somehow came back to him over the radio (35:09–35:15).
@@ -95,7 +95,7 @@ In Lemon the writing is smaller and more human: letters, poems, a newspaper, an 
 - **[[AMV 55]]** — [[dudgeon-lurie|Dudgeon Lurie]] writes his name on everything (07:50–08:07); what rises at his tree
   is a transcribed eulogy (22:47).
 - **[[AMV 56]]–[[AMV 57]], [[AMV 59]]** — the listener-mail shows. An anonymous correspondent, noone8million7, moves from
-  emails to paper letters with no return address (56 03:16–03:47); "Kedzo" writes from a sickbed (57 00:48); [[parkman|Parkman]]
+  emails to paper letters with no return address (56 03:16–03:47); "Kedzo" writes from a sickbed (57 04:22–05:32); [[parkman|Parkman]]
   sends an audio question (59 00:00).
 - **[[AMV 58]]** — a misdelivered parcel: Sherwin imagines his neighbour reading the book of poems Sherwin ordered while
   he opens the neighbour's box (15:24, 20:05).

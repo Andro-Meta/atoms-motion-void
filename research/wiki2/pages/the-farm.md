@@ -19,7 +19,7 @@ The family travels slowly over a bumpy, disused highway with ice-cream cones, "h
 - It always smelled of fresh-cut grass, spoiled milk, and manure in the barns (05:45).
 
 ## The barns
-"It was the barns that I loved so much back then" ([[AMV 1]] 05:55). They tipped to one side, their warped boards stripped of paint. "These barns had been abandoned, but they had been abandoned to beauty. They were no longer barns, they were themselves" (06:00-06:13).
+"It was the barns that I loved so much back then" ([[AMV 1]] 05:55). They tipped to one side, their warped boards stripped of paint. "These barns had been abandoned, but they had been abandoned to beauty." They were no longer barns, "they were themselves" (06:00-06:13).
 
 ## Connections
 The love of things left to decay into themselves comes back in [[the-ford-clumpster|the Ford Clumpster]], the old car rusting in the Petipan field in [[AMV 25]] ([[AMV 25]] 04:00-04:26). See [[theme-home]] and [[theme-death-and-rebirth]].

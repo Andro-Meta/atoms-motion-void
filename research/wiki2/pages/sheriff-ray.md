@@ -8,7 +8,7 @@ first: amv_47
 related: [chesskers, flashlight-jaspers, sherwin-sleeves, helen-eleanor, avis-hearne, story-fingerprints-of-the-fallen-down, lemon, tommy-till]
 summary: Lemon's one-man police force, a frail young sheriff with a deep campfire voice, and Sherwin's monthly Chesskers opponent.
 ---
-**Sheriff Ray** is the sheriff of [[lemon|Lemon]] and, by his own account, its entire police force: "I'm all there is here in Lemon, and to answer your earlier question, I am my own supervisor" ([[AMV 47]] 14:45–14:52). Once a month he plays [[chesskers|Chesskers]], the game he and [[Sherwin Sleeves]] invented together. He first appears in [[AMV 47]], "The Flashlight Jaspers".
+**Sheriff Ray** is the sheriff of [[lemon|Lemon]] and, by his own account, its entire police force: "I'm all there is here in Lemon," he tells a caller, and he is his own supervisor ([[AMV 47]] 14:45–14:52). Once a month he plays [[chesskers|Chesskers]], the game he and [[Sherwin Sleeves]] invented together. He first appears in [[AMV 47]], "The Flashlight Jaspers".
 
 ## Appearance and manner
 - He is one of those laconic old-time persons who, though young and frail, has a deep cowboy-flavoured voice that does the whole work of his being ([[AMV 47]] 03:51–03:59). He cannot be anyone's physical idea of a sheriff, yet he is thought essential to the well-being of Lemon, and he keeps his job and his town safe through the smoky temper of his throat, a stick-waving-in-the-campfire sort of voice (03:59–04:33).
@@ -21,7 +21,7 @@ summary: Lemon's one-man police force, a frail young sheriff with a deep campfir
 
 ## Relationships
 - [[sherwin-sleeves|Sherwin]]: both have somewhat fallen off the radar screen, immune to friendship and by their own estimation generally better off alone. Without the game they would never meet ([[AMV 47]] 01:07–01:25). They still disagree about who first moved the queen that made Chesskers (05:42–06:10).
-- Tom Allnut, who calls him on the tin can.
+- Mr. Allnut, the Jaspers' neighbour, who calls him when Vernon cannot be raised on the tin-can telephone ([[AMV 47]] 21:39–22:11).
 
 ## Trivia
 - He tells a caller that a robbery in progress would be a 211 in police code, if there were anyone else to call it to ([[AMV 47]] 14:38–14:45).

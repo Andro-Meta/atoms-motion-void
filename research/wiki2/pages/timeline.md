@@ -70,7 +70,7 @@ into years, and the other candidates are listed under Contradictions.
   ([[AMV 34]] 31:19).
 - **The day before Thanksgiving, 1958.** The [[the-lemon-railway-club|Lemon Railway Club]]'s dinner in the dark in
   the condemned [[valley-transit-tunnel|Valley Transit Tunnel]] under [[marked-mountain|Marked Mountain]]
-  ([[AMV 34]] 34:47). ||{AMV 34} "Captain Sherwin Sleeves" speaks in a conductor's costume, and the photograph is plainly him
+  ([[AMV 34]] 34:47). ||{AMV 34} "Captain Sherwin Sleeves", a conductor hired out of New York, gives the toast, and the photograph is plainly him
   ([[AMV 34]] 35:58-37:58).|| He works out that he was 29 at the time (37:58).
 - **1961.** The year of Sherwin's black Ford Galaxie Starliner, which came with the cabin
   ([[AMV 28]] 30:19; see [[the-ford-galaxy]]).
@@ -94,8 +94,8 @@ into years, and the other candidates are listed under Contradictions.
   Vindago]] ([[AMV 16]] 03:27). The year comes from a 40-year-old clipping about the 1950 fire ([[AMV 18]] 06:46).
   ||{AMV 18} [[artur-barrel-bain|Artur Barrel-Bain]] takes Sherwin's place; the stand-in dies ([[AMV 18]]).||
 - **That winter.** ||{AMV 20} The morphine ghost, [[edna|Edna]] and the radios that were a wedding present; "forty years
-  later" they make sense ([[AMV 20]] 02:58). [[mr-grave|Mr. Grave]], "almost eighty years old", keeps Sherwin as the
-  [[bildeberg-silka|Bildeberg Silka]] ([[AMV 21]] 22:40).||
+  later" they make sense ([[AMV 20]] 02:58). [[mr-grave|Mr. Grave]], "almost eighty years old", is the
+  [[bildeberg-silka|Bildeberg Silka]], Sherwin's keeper ([[AMV 21]] 22:40).||
 - **c. 1990–93 (inferred).** ||{AMV 23} Nearly thirty years after his first visit, Sherwin returns to Westbrook
   ([[AMV 23]] 24:45). The station launches and he becomes [[the-technologist|the Technologist]] ([[AMV 24]]).||
 

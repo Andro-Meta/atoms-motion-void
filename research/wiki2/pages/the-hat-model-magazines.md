@@ -8,7 +8,7 @@ first: amv_thefingerprintsofthefallendown1montminny
 related: [montminny, the-hat-arm, lemon]
 summary: The glossy, perfumed magazines on whose back covers the town of Lemon discovered Montminny modelling hats.
 ---
-**The hat-model magazines** are how [[lemon|Lemon]] learns what became of [[montminny|Charles Montminny]] after he left town, in *[[amv_thefingerprintsofthefallendown1montminny|The Fingerprints of the Fallen Down #1: Montminny]]*.
+**The hat-model magazines** are how [[lemon|Lemon]] learns what became of [[montminny|Montminny]] after he left town, in *[[amv_thefingerprintsofthefallendown1montminny|The Fingerprints of the Fallen Down #1: Montminny]]*.
 
 ## Discovery
 At 23 Montminny walked down [[main-street|Main Street]] with a small suitcase and an even smaller smile, so clean and upright that people were not sure it was him ([[amv_thefingerprintsofthefallendown1montminny|Montminny]] 31:47–32:33). Soon "someone at the coffee shop" found his image on the back of "a fragrant and shiny magazine" and asked whether the man in the old-timey hat could be their Montminny. Many people were crowded into the coffee shop that day (33:19–33:52).

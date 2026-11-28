@@ -12,7 +12,7 @@ The **snow cruisers** are the convoy of ten or twelve "large, black, unstyled" v
 
 ## Description
 - Each has a large open hold at the back for luggage and a windowless main cabin. A front cabin seats the driver. The engine labours against the vehicle's sheer size ([[AMV 23]] 18:38-19:03, 22:21).
-- Each carries a driver and about a dozen passengers ([[AMV 23]] 23:26-23:33). [[AMV 24]] gives a convoy of "a dozen snow-cruisers" with blue-white headlights ([[AMV 24]] 14:40).
+- Each carries a driver and about a dozen passengers ([[AMV 23]] 23:26-23:33). [[AMV 24]] gives a convoy of a "dozen snow-cruisers" with blue-white headlights ([[AMV 24]] 14:40).
 - Each has a complete medical kit, including small vials of injectable morphine ([[AMV 24]] 19:01-19:08).
 
 ## In the story

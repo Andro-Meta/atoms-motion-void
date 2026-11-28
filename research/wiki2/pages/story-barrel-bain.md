@@ -135,7 +135,7 @@ Sherwin hears an inner bell tone and a far-off railway thunder ([[AMV 18]] 02:25
 can no longer keep up with Sherwin Sleeves, who is himself stumbling.
 
 **The first discovery.** Tristam shows him a framed clipping headlined with the midnight fire at the Antioch
-homestead ([[AMV 18]] 06:08). Forty years ago he ran into that fire to save two babies and, as he has always
+homestead ([[AMV 18]] 06:08). As a feverish boy he ran into that fire to save two babies and, as he has always
 believed, failed; he has carried it ever since ([[AMV 18]] 07:17–07:21; see [[AMV 5]]). With her hands on his face he
 understands: "Tristam and Artur Barrel-Bain were the Antioch twins" ([[AMV 18]] 08:26). Somehow they had not died
 ([[AMV 18]] 08:31). Tristam speaks aloud for the first time, two words of thanks ([[AMV 18]] 09:18).

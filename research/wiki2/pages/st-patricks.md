@@ -8,7 +8,7 @@ first: amv_onefellswoopchapters58
 related: [story-one-fell-swoop, alistair-smoke, edward-ashbery, rebecca-ashbery, rodericks-neck]
 summary: The abandoned, fire-scarred church in whose spire Alistair Smoke makes his home and rings the bell once a week.
 ---
-**St. Patrick's** is an abandoned church in *[[story-one-fell-swoop|One Fell Swoop]]*, in "the burnt-up corner of Lemon Park, still ravaged from the fires of the Great War". The crow narrator [[alistair-smoke|Alistair Smoke]] has his aerie in its spire ([[amv_onefellswoopchapters58|OFS 5–8]] 27:14–27:28). (The story's Lemon Park is in its unnamed city, not the [[lemon-park|Lemon Park]] of [[lemon|Lemon]], New Hampshire; no link is stated.)
+**St. Patrick's** is an abandoned church in *[[story-one-fell-swoop|One Fell Swoop]]*, in "the burnt-up corner of Lemon Park", still ravaged by the fires of the Great War. The crow narrator [[alistair-smoke|Alistair Smoke]] has his aerie in its spire ([[amv_onefellswoopchapters58|OFS 5–8]] 27:14–27:28). (The story's Lemon Park is in its unnamed city, not the [[lemon-park|Lemon Park]] of [[lemon|Lemon]], New Hampshire; no link is stated.)
 
 ## Description
 - Up by the old bell is a blackened clock whose gears still grind along, sending orders on the hour to sound the bell, "which orders the bell ignores" (27:28–27:53).

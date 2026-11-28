@@ -12,7 +12,7 @@ The Carry-Corder is the small cassette recorder that [[branson|Mr. Branson]] lea
 
 ## The device
 - **Description.** Branson takes from his valise a small piece of black-and-silver equipment that seemed to Sherwin imported from the future ([[AMV 4]] 03:36). He calls it a portable cordless recording device made by Norelco, the latest and smallest of its kind, and produces a separate microphone from his inner pocket ([[AMV 4]] 04:50-05:06). It comes with instructions in a little leather sleeve ([[AMV 4]] 06:11).
-- **Name.** Sherwin calls it his carry-corder in [[AMV 6]] ([[AMV 6]] 09:17) and a Caricorder in [[AMV 40]] ([[AMV 40]] 18:40); [[AMV 4]] just calls it the recorder. It is the same machine throughout.
+- **Name.** Sherwin calls it his carry-corder in [[AMV 6]] ([[AMV 6]] 09:17) and a Caricorder in [[AMV 40]] ([[AMV 40]] 18:40); Branson already calls it the carry-corder in [[AMV 4]] (06:11). It is the same machine throughout.
 - **Operation.** It takes two-hour cassettes; its battery, as usual, is dead when he retrieves it ([[AMV 6]] 28:59). The microphone can be corded out beneath a door and hidden behind books or in greenery ([[AMV 6]] 17:11-17:23).
 
 ## The terms

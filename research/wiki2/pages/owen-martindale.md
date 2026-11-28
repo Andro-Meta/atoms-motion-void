@@ -31,7 +31,7 @@ stations (06:59):
   today (10:26-10:33).
 
 ## In the story
-:::spoiler {AMV 41} AMV 40
+:::spoiler {AMV 40} AMV 40
 Sherwin tries to ignore him. From the first bench he watches the infuriating Owen carry out his duties (10:11). When
 Sherwin sets off for the second bench, Owen, heaving under his workout tree, murmurs that it is the second bench, he
 gathers, and adds grandly that Sherwin should keep looking when he gets there, because it is not just what he sees now

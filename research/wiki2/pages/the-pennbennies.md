@@ -34,14 +34,14 @@ his recorder in the fold of a newspaper. They come home early, and he escapes on
 he trips over a glass box of notebooks. Through the window he watches the three writing furiously, Burt still checking
 his watch, then rising every clock hour in musical-chairs formation to continue each other's books (19:49–21:39).
 
-The notebooks are Nancy Drew mysteries ("Dru" in their spelling):
+The notebooks are Nancy Drew mysteries:
 - *Nancy Drew and the Case of the Slippery Spider*, by Burt (25:54).
 - *Nancy Drew and the Case of the Cold Crackers*, by Caldonia (26:30).
 - *Nancy Drew and the case of the Formed Frame*, by Freddie (27:39).
 
 All three feature [[the-three-officers|Officers George Gowdy, George Cloudy and George Coldy]], trapped in small rooms, who refer to each
 other only as Uncle or Aunt (27:18–28:06). The tape, meanwhile, holds only three words, in endless tones: uncle,
-aunt, and aunt again. "Uncle" in a certain voice means, Sherwin works out, a request to take out the chicken and start the oven
+aunt, and aunt again. "Uncle", said a certain way by Caldonia at dinnertime, means, Sherwin works out, a request to take out the chicken and start the oven
 (29:59–30:27).
 
 :::spoiler {AMV 6} The fourth chair

@@ -72,11 +72,11 @@ the cuff, drop the ball, and rise "with the softened speed of a helium balloon" 
 
 ## Quotes
 - "I like secrets. I like to listen to secrets of all kinds." ([[AMV 4]] 06:03)
-- "I am a stalwart… And so are you, Mr. Sherwin Sleeves. Welcome to the club." ([[AMV 4]] 08:38)
+- "I am a Stalwart… And so are you, Mr. Sherwin Sleeves. Welcome to the club." ([[AMV 4]] 08:38)
 - "It's all in the book, Sherwin, if you've forgotten." ([[AMV 12]] 09:08)
 
 ## Trivia
-- The recorder he hands out is the device Sherwin calls a "care recorder" ([[AMV 4]] 05:40). Decades later Sherwin
+- The recorder he hands out is the device Branson calls a "carry-corder" ([[AMV 4]] 05:34). Decades later Sherwin
   finds a "Caricorder" in an owl-hole in a stump by a bench, hissing back to life with a damaged recording ([[AMV 40]] 18:25-19:10). See
   [[the-carry-corder]].
 - ||{AMV 12} The cannonball that holds Branson down echoes the restraints Sherwin saw on him all along. He seems to have been

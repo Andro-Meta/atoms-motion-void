@@ -3,7 +3,7 @@ id: the-three-officers
 type: character
 name: Officers Gowdy, Cloudy and Coldy
 aka: ["Officer George Gowdy", "George Gowdy", "Officer George Cloudy", "George Cloudy", "Officer George Coldy", "George Coldy", "Officer George Golden", "the three officers", "the officers"]
-episodes: [amv_6, amv_onefellswoopchapters58]
+episodes: [amv_6]
 first: amv_6
 related: [the-pennbennies, sherwin-sleeves, the-notebooks, theme-notebooks-and-writing, theme-identity]
 summary: The three trapped policemen, all named George, who star in the Pennbennies' home-made Nancy Drew notebooks.
@@ -22,5 +22,5 @@ The officers' Uncle-and-Aunt talk is exactly how the Pennbennies speak at home (
 
 ## Notes
 - Three officers trapped in a room, speaking only in family words, look a lot like the three siblings at their table. That is an inference; Sherwin never says the stories are about the Pennbennies.
-- ||{amv_onefellswoopchapters58} George Golden is presumably Sherwin himself, the fourth writer at the fourth chair.|| This is also an inference.
+- ||{AMV 6} George Golden is presumably Sherwin himself, the fourth writer at the fourth chair.|| This is also an inference.
 - See [[the-notebooks]] for the glass box and the show's other notebooks.

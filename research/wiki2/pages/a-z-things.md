@@ -324,7 +324,7 @@ Named objects, vehicles, devices, societies, festivals and storms. 309 entries, 
 - **St. Christopher statuette** (also St. Christopher statue). ||{AMV 28} Plastic statuette on the Galaxy's dashboard|| [[AMV 28]] 30:26, 34:28
 - [[the-honolican|the Stalwart suit]] (also night-shade costume, suit of invisibility and imperviousness). [[AMV 40]] 31:31, 31:41
 - **the stalwart toaster**. ||{AMV 50} Named as the hero of the following episode|| [[AMV 50]] 14:47
-- [[the-stalwarts|Stalwarts]] (also Stalwart, The Stalwarts, stalwarts, the Stalwart). [[AMV 9]] 00:00; [[AMV 12]] 01:00, 09:50; [[AMV 13]] 24:08, 25:05; [[AMV 15]] 29:34; [[AMV 16]] 03:53, 21:36; [[AMV 17]] 02:43; [[AMV 18]] 18:11, 24:38; [[AMV 19]] 02:48; [[AMV 20]] 29:45; [[AMV 22]] 31:07, 32:24; [[AMV 24]] 08:32; [[AMV 4]] 08:15, 08:20; [[AMV 40]] 31:41, 31:55; [[AMV 41]] 02:33, 05:00; [[AMV 44]]; [[AMV 6]] 03:49; [[amv_oldnumber10|Old Number 10]] 10:03, 10:14
+- [[the-stalwarts|Stalwarts]] (also Stalwart, The Stalwarts, stalwarts, the Stalwart). [[AMV 9]] 00:00; [[AMV 12]] 01:00, 09:50; [[AMV 13]] 24:08, 25:05; [[AMV 15]] 29:34; [[AMV 16]] 03:53, 21:36; [[AMV 17]] 02:43; [[AMV 18]] 18:11, 24:38; [[AMV 19]] 02:48; [[AMV 20]] 29:45; [[AMV 22]] 31:07, 32:24; [[AMV 24]] 08:32; [[AMV 4]] 08:15, 08:20; [[AMV 40]] 31:41, 31:55; [[AMV 41]] 02:33, 05:00; [[AMV 44]]; [[AMV 6]] 03:49
 - **Stansfield Theatre**. ||{AMV 34} New York theatre where Sherwin was a regular cast member 1957-1959|| [[AMV 34]] 31:19
 - **Street and Smith**. ||{AMV 45} Publishers of Astounding Science Fiction, named in the radio introduction|| [[AMV 45]] 16:46
 - [[the-subscriber-list|the subscriber list]]. [[amv_thebellwetherdispatch2|The Bellwether Dispatch 2]] 17:45, 18:54

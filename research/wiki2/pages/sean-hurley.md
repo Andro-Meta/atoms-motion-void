@@ -8,7 +8,7 @@ first: amv_62
 related: [sherwin-sleeves, montminny, marked-mountain, lemon, road-lane, story-fingerprints-of-the-fallen-down, story-aglet-of-overton]
 summary: Sherwin's helper at the foot of Marked Mountain, his valet, secretary and "amanuensis", who is now and then allowed to tell a story of his own.
 ---
-**Sean** is [[Sherwin Sleeves]]'s helper: his valet and secretary, his "ombudsman and amanuensis", who lives at the
+**Sean** is [[Sherwin Sleeves]]'s helper: his valet and secretary, his "ombudsman and amanuensis", who very probably lives at the
 foot of [[Marked Mountain]] near [[lemon|Lemon]] and from time to time is allowed to tell a story of his own.
 Sherwin introduces him properly in [[AMV 62]], "The Aglet of Overton".
 

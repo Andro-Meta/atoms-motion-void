@@ -3,7 +3,7 @@ id: the-radio-ghost
 type: character
 name: The Radio Ghost
 aka: ["the radio ghost", "the ghost of the radio", "the ghost of the world", "the old ghost", "the ghost", "Radio Ghost"]
-episodes: [amv_44, amv_45, amv_captainatomic, amv_19, amv_26, amv_33, amv_54, amv_57, amv_58, amv_61]
+episodes: [amv_44, amv_45, amv_captainatomic, amv_5, amv_15, amv_18, amv_19, amv_34, amv_42]
 first: amv_44
 related: [sherwin-sleeves, young-sherwin, captain-atomic, n-11, the-book-of-privy-counsel, the-numbers-station, washington-street, story-stalwarts-series, theme-identity, theme-twins-and-doubles, theme-secrets-and-recording]
 summary: The unseen radio voice at the heart of the last two parts of the Stalwarts series, and the title of AMV 45.
@@ -77,10 +77,3 @@ Void", which was waiting for him ([[AMV 42]] 19:47, 21:11). That is an interpret
 - **A ghostly life.** In [[AMV 34]] Sherwin calls his life a ghostly life full of ghostly things (39:35).
 :::
 
-## Appearances
-- [[AMV 26]]: 07:08
-- [[AMV 33]]: 43:52
-- [[AMV 54]]: 01:52
-- [[AMV 57]]: 07:47
-- [[AMV 58]]: 34:11
-- [[AMV 61]]: 14:50

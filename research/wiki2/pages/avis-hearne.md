@@ -22,12 +22,12 @@ On the promontory near the summit of [[Paradox Mountain]], what Sherwin first ta
 :::
 
 ## Relationships
-- [[sherwin-sleeves|Sherwin]]: an acquaintance, who knows her coop story firsthand (18:28). ||{AMV 48} He is "happy to see the old chicken owner" before he realises she is dead ([[AMV 48]] 47:25–47:34).||
-- [[sheriff-ray|The sheriff]]: ||{AMV 49} he is phoning her about the chickens, perhaps about the coop investigation (inference).||
-- [[helen-eleanor|Helen Eleanor]]: ||{AMV 49} calls the dead woman "a stranger" and says she would not remember her even if she had known her once (45:05-45:10).||
+- [[sherwin-sleeves|Sherwin]]: an acquaintance, who knows her coop story firsthand ([[AMV 48]] 18:28). ||{AMV 48} He is "happy to see the old chicken owner" before he realises she is dead ([[AMV 48]] 47:25–47:34).||
+- [[sheriff-ray|The sheriff]]: ||{AMV 48} he is phoning her about the chickens, perhaps about the coop investigation (inference).||
+- [[helen-eleanor|Helen Eleanor]]: ||{AMV 48} calls the sleeper in her painting "a stranger" and says she would not remember her even if she had known her once ([[AMV 48]] 45:05-45:10).||
 
 ## Trivia
-- Not to be confused with [[mrs-lady]], the show-chicken breeder of [[AMV 52]]. Avis is a private keeper of chickens who now houses them indoors (18:35-18:40).
+- Not to be confused with [[mrs-lady]], the show-chicken breeder of [[AMV 52]]. Avis is a private keeper of chickens who now houses them indoors ([[AMV 48]] 18:35-18:40).
 
 ## Open questions
 - ||{AMV 49} Who shot her, and why she was on Paradox Mountain at all.||

@@ -15,7 +15,7 @@ The town council of [[lemon|Lemon]] is the body that, in [[sherwin-sleeves|Sherw
 - Public opinion was strongly for finishing it. The council "rightly pointed out" that rail travel showed signs of obsolescence: trains were not the future of personal travel, car ownership rose every year, lines were shutting and companies failing, and the job would take two years or more and almost $2 million (33:17-33:59).
 - The debate became "citizens versus town council" (33:59).
 - **The secret quorum.** In a surprise late-November manoeuvre, the council called a secret midnight quorum and voted the project down "in a roundabout way": it condemned the tunnel as an unsafe construction and hired a company from Maine to demolish it (33:59-34:24).
-- The railwaymen answered with demonstrations and engineers who certified the tunnel safe, and finally with the protest of [[dinner-in-the-dark|the dinner in the dark]], held "to protest the city council" (34:24-35:13).
+- The railwaymen answered with demonstrations and engineers who certified the tunnel safe, and finally with the protest of [[dinner-in-the-dark|the dinner in the dark]], held "to protest the city council's ruling" (34:24-35:13).
 
 ## Connections
 - After the railroad company closed, its former employees formed the club Harry Balfour now leads ([[AMV 34]] 23:53). See [[the-lemon-railway-club]].

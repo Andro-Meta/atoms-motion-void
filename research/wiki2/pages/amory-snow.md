@@ -6,7 +6,7 @@ aka: ["the treasure of Amory Snow", "Mr. Amory Snow"]
 episodes: [amv_thebellwetherdispatch1, amv_thebellwetherdispatch2, amv_thebellwetherdispatch3, amv_thebellwetherdispatch4, amv_thebellwetherdispatch5, amv_thebellwetherdispatch6, amv_thebellwetherdispatch7]
 first: amv_thebellwetherdispatch1
 related: [story-bellwether-dispatch, ronald-vinegar, mary-bellwether, deacon-day, lemon]
-summary: The long-dead owner of a buried treasure in New Hampshire, whose lost hoard drives the treasure hunt attached to the Bellwether Dispatch.
+summary: The man whose long-missing, long-rumoured buried treasure lends its name to the treasure hunt attached to the Bellwether Dispatch.
 ---
 Amory Snow is known only as the man whose treasure was lost. He never appears in person. He is named in all seven parts of [[story-bellwether-dispatch|The Bellwether Dispatch]].
 
@@ -24,5 +24,5 @@ Amory Snow is known only as the man whose treasure was lost. He never appears in
 - [[amv_thebellwetherdispatch6|The Bellwether Dispatch 6]]: 21:07, 21:46
 
 ## More from the transcripts
-- The forecasts keep promising the same treasure. In each part the calligraph ends with a line about "a bag of doubloons" as what the contents "most resemble from the days of Amory Snow" ([[amv_thebellwetherdispatch1|Dispatch 1]] 16:28; [[amv_thebellwetherdispatch3|Dispatch 3]] 31:32; [[amv_thebellwetherdispatch4|Dispatch 4]] 22:43; [[amv_thebellwetherdispatch5|Dispatch 5]] 23:15; [[amv_thebellwetherdispatch6|Dispatch 6]] 21:46).
-- The treasure is never seen. Its only description is the doubloons, and the show never says what Snow owned or where it was hidden.
+- The sign-up notice for the postcard treasure hunt, read near the end of each part, says "a bag of doubloons" is what the contents of the small New Hampshire treasure "most resemble from the days of Amory Snow" ([[amv_thebellwetherdispatch1|Dispatch 1]] 16:28; [[amv_thebellwetherdispatch3|Dispatch 3]] 31:32; [[amv_thebellwetherdispatch4|Dispatch 4]] 22:43; [[amv_thebellwetherdispatch5|Dispatch 5]] 23:15; [[amv_thebellwetherdispatch6|Dispatch 6]] 21:46).
+- Snow's own treasure is never seen or described (the doubloons describe the postcard prize), and the show never says what Snow owned or where it was hidden.

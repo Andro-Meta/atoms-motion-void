@@ -8,7 +8,7 @@ first: amv_34
 related: [harry-balfour, sherwin-sleeves, the-lemon-railway-club, marked-mountain, valley-transit-tunnel, the-lemon-times]
 summary: The name pencilled on Sherwin's invitations from Lemon's railway club, who the club remembers for a speech at a dinner in 1958.
 ---
-"Captain S." is the name written in pencil on invitations from [[harry-balfour|Harry Balfour]] and the [[the-lemon-railway-club|Lemon Railway Club]] in [[AMV 34]], "The Dinner in the Dark". [[sherwin-sleeves|Sherwin Sleeves]] does not understand why they address him this way: "Why did he refer to me as Captain S., and what was it that they were remembering when they remembered 58?" ([[AMV 34]] 05:47).
+"Captain S." is the name written in pencil on invitations from [[harry-balfour|Harry Balfour]] and the [[the-lemon-railway-club|Lemon Railway Club]] in [[AMV 34]], "The Dinner in the Dark". [[sherwin-sleeves|Sherwin Sleeves]] does not understand why they address him this way: "Why did he refer to me as Captain S.?" he wonders, and what the club remembers about 58 ([[AMV 34]] 05:47).
 
 ## What the club says
 The club remembers a "great debate of 58" and a Thanksgiving dinner held in the dark inside a train stopped in a tunnel. A conductor from New York gave a speech there that the club never forgot; Balfour's note says it described the human plight and freed them, as far as such things can, from the burden of what then seemed an enormous calamity (23:06-25:13). The club has restored three cars of the Flying Yankee and wants him to give the speech again in the same tunnel, fifty years on.
@@ -25,4 +25,4 @@ The captain is a case of the show's habit of making [[sherwin-sleeves|Sherwin Sl
 
 ## Open questions
 - Sherwin cannot say how much of the 1958 evening he really remembers, and the story never confirms the club's dates beyond the newspaper photograph.
-- Contradiction: "29 in 1958" puts Sherwin's birth around 1929, which fits the later episodes but not the roughly 1937 birth implied by the main line of the First Account. The show gives several birth years; none is settled.
+- Contradiction: being 29 in 1958 puts Sherwin's birth around 1929, which fits the later episodes but not the roughly 1937 birth implied by the main line of the First Account. The show gives several birth years; none is settled.

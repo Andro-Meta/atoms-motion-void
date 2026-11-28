@@ -11,7 +11,7 @@ summary: A channel of sand and buck rock under the railway trestle, which runs a
 **The dry river** is a sandy channel under the railway trestle in the flat farmland of *[[story-starlight-express|The Starlight Express]]*. In a land Carl calls the only place in the world without a hill, it is one of the few breaks in the flatness. Timestamps are from [[amv_thestarlightexpress|the reading]].
 
 ## Description
-"The trestle runs over a channel of sand and buck rock that is a river during the summer flood season" (136:57). The silver railroad tracks cut through the line of trees along the horizon, and through that gap [[mary-lou|Mary Lou]] first sees that the "forest" is only a strip of trees with more fields and white houses beyond (137:16-137:59). The riverbed holds sticks, tied-up piles and "the shipwrecked bones of fish", and the book calls it "a taken picture of how the river died" (161:17-161:24).
+The trestle runs over "a channel of sand and buck rock" that is a river only in the summer flood season (136:57). The silver railroad tracks cut through the line of trees along the horizon, and through that gap [[mary-lou|Mary Lou]] first sees that the "forest" is only a strip of trees with more fields and white houses beyond (137:16-137:59). The riverbed holds sticks, tied-up piles and "the shipwrecked bones of fish", and the book calls it "a taken picture of how the river died" (161:17-161:24).
 
 ## What happens here
 - On the route, Mary Lou rolls beside the dry river "looking for a spot with a tree for Carl", while watching the officer ([[charlie-the-postman|Charlie]]) unload boxes from a train at the crossing (140:19-140:39).

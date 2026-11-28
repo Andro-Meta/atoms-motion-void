@@ -18,7 +18,7 @@ The **black glass vehicle** is a small craft fixed to the outside of [[Westbrook
 :::spoiler {AMV 24} After the launch
 Just before the station lifts off, Errol tells Sherwin, "I've put the notebooks in the vehicle" ([[AMV 24]] 26:04). In Grave's body and the foam suit, Sherwin swings to it on the wire, rolls into the seat and straps in. The station arcs up through the atmosphere, but he sees none of it, only his hands, his breath on the helmet glass, and his own shadowy reflection as the stars sharpen around him (28:47-29:33).
 
-In the epilogue he steps out of the vehicle onto the station. He can drive it here or there, sleep or rest in it. He goes to a jammed part at a place he calls "the Baptist Intake" and records each repair in one of "the technical notebooks I keep" ([[AMV 24]] 33:16-33:49). From the station's outside he sometimes lies against the old balcony door, wishing he could go in and see Errol's green eyes (34:02-34:21).
+In the epilogue he steps out of the vehicle onto the station. He can drive it here or there, sleep or rest in it. He goes to a jammed part at a place he calls "the Baptist Intake" and records each repair in one of "the technical notebooks I keep" ([[AMV 24]] 33:16-33:49). From the station's outside he sometimes lies against the station door, feet propped on the old balcony floor, wishing he could go in and see Errol's green eyes (34:02-34:21).
 :::
 
 ## Connections

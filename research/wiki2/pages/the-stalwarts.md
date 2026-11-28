@@ -50,13 +50,13 @@ The "National Corps", the support unit that takes Sherwin into [[fort-alert|Fort
 ### Open questions
 - **Their aim.** Sherwin never learns it. Grave's speech suggests that it concerns shaping the universe's "last thoughts" ([[AMV 22]] 31:16-31:35); Errol's concerns survival.
 - **How members are chosen.** Branson tells Sherwin that he already is one. Barrel-Bain says that if Sherwin is the author of a particular book yet to be written, he will agree to the plan ([[AMV 13]] 25:24-25:38).
-- **Afterwards.** Outside [[AMV 40]] and [[AMV 41]] the organisation is never named again: later uses of the word are the ordinary adjective ("my stalwart toaster", [[AMV 50]] 14:47; a blue whale called Juergen, "a stalwart ally", in *One Fell Swoop*, 85:13).
+- **Afterwards.** Outside [[AMV 40]] and [[AMV 41]] the organisation is never named again: later uses of the word are the ordinary adjective ("my stalwart toaster", [[AMV 50]] 14:47; a blue whale called Juergen, "a stalwart ally", [[amv_onefellswoopchapters58|One Fell Swoop]] 85:13).
 
 ## In the Stalwarts series (AMV 40-45)
-The six-part [[story-stalwarts-series|Stalwarts series]] is named after the organisation, and each episode opens by calling itself part N of the "Stalwarts" series. But in the audio the Stalwarts are named only in the first two episodes, and they never appear in person.
+The six-part [[story-stalwarts-series|Stalwarts series]] is named after the organisation, and each episode's description calls it part N of 6 of the "Stalwarts" series. But in the audio the Stalwarts are named only in the first two episodes, and they never appear in person.
 
 - **The summons.** A trail of [[the-three-benches|three benches]] in Lemon leads Sherwin to a cardboard box holding his old [[the-honolican|Honolican]], which he "had not worn or considered in many years" ([[AMV 40]] 31:24-31:41).
-- **The order.** The note tucked inside reads "Do nothing until it is required" ([[AMV 40]] 31:46-31:51). He strips off his coat and boots to put the suit on: "The Stalwart, apparently, once more" ([[AMV 40]] 32:56-33:00).
+- **The order.** The note tucked inside reads "Do nothing until it is required" ([[AMV 40]] 31:46-31:51). He strips off his coat and boots to put the suit on: "A Stalwart, apparently, once more" ([[AMV 40]] 32:56-33:00).
 - **Interpreting it.** In [[AMV 41]] he decides "do nothing" is not a call for paralysis: stiff legs or hunger might themselves be the requirement ([[AMV 41]] 04:07-04:23). He rereads the note and checks the box for hidden instructions ([[AMV 41]] 04:00).
 - **Their method.** They lay groundwork and withdraw, the only clue being that a clue would follow ([[AMV 41]] 05:00-05:10).
 - **A possible agent.** The old runner [[owen-martindale|Owen Martindale]] clearly knows about the benches and points Sherwin on ([[AMV 40]] 14:33-15:21, 21:18-21:40), but Sherwin thinks even Owen probably "had no idea what might be next" ([[AMV 41]] 04:53). He is never called a Stalwart.

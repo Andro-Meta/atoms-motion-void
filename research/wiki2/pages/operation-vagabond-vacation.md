@@ -8,7 +8,7 @@ first: amv_whisperpraymakeroomlive
 related: [story-whisper-pray-make-room, steve-king, gary-in-brooklyn]
 summary: Steve King's most notorious on-air rant, a mock plan for dealing with the homeless, revived by request on his last show.
 ---
-**Operation Vagabond Vacation**, also called "the homeless rant", is the most infamous piece of [[steve-king|Steve King]]'s radio act in *[[story-whisper-pray-make-room|Whisper, Pray, Make Room]]*. [[gary-in-brooklyn|Gary in Brooklyn]] asks for it on the Christmas Eve broadcast because "we haven't heard your famous homeless rant in a while" ([[amv_whisperpraymakeroomlive|WPMR Live]] 27:04–27:07). King calls it "a little Christmas wish for the scum of the earth" (27:14).
+**Operation Vagabond Vacation**, also called "the homeless rant", is the most infamous piece of [[steve-king|Steve King]]'s radio act in *[[story-whisper-pray-make-room|Whisper, Pray, Make Room]]*. [[gary-in-brooklyn|Gary in Brooklyn]] asks for it on the Christmas Eve broadcast because "we haven't heard your famous homeless rant in a while" ([[amv_whisperpraymakeroomlive|WPMR Live]] 27:04–27:07). It is billed as "a little Christmas wish for the scum of the earth" (27:14).
 
 ## The rant
 King sets it up as his answer to a woman who once called in to say that if the homeless were gathered under one roof and given doctors, food, clothes, beds and jobs, "everything else will fall into place" (27:24–27:57). He called that sweet, then offered his "better idea" (28:01–28:15):

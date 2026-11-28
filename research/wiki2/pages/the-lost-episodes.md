@@ -3,7 +3,7 @@ id: the-lost-episodes
 type: topic
 name: The Lost Episodes
 aka: ["AMV 38", "AMV 39", "Old Number 5", "the lost Old Numbers", "The Orwell Storyteller, Part 3", "the four lost episodes", "Chapter 30"]
-episodes: [amv_24, amv_36, amv_37, amv_38, amv_39, amv_51, amv_oldnumber5, amv_oldnumber11]
+episodes: [amv_24, amv_36, amv_37, amv_38, amv_39, amv_51, amv_oldnumber5, amv_oldnumber9, amv_oldnumber11, amv_whisperpraymakeroomlive]
 first: amv_36
 related: [the-old-numbers, story-orwell-storyteller, the-way-of-keir-lowry, neve-kimble, tommy-till, the-stalwarts, story-stalwarts-series, westbrook, the-technologist]
 summary: The missing chapters of Sherwin's story: AMV 38 and 39, and the lost Old Numbers. What the surrounding stories say about them, and what they might have held.
@@ -33,8 +33,8 @@ Everything in Part 2 points at one chapter of one book, and then stops.
   ([[AMV 36]]).
 - He stopped reading at the end of Chapter 29, which ends with a warning: put the book down, and only come back
   for Chapter 30 if, a week or a month later, you still feel inclined to go further ([[AMV 37]] 28:37).
-- [[tommy-till|Sheriff Tommy Till]] is astonished that anyone has arrived without reading it: "He didn't read chapter
-  30, did you?" ([[AMV 37]] 27:42). He has Sherwin's name in a reservation book before Sherwin gives it.
+- [[tommy-till|Sheriff Tommy Till]] is astonished that anyone has arrived without reading it: "You didn't read chapter
+  30, did you?" ([[AMV 37]] 27:42). He writes Sherwin's name into his reservation book and then "discovers" it there ([[AMV 37]] 23:33).
 - Till locks him in a cell in the cliff with a candle and tells him to read Chapter 30, which "should give you all
   the context your heart desires" ([[AMV 37]] 37:41).
 - The episode's last spoken words of story are the chapter heading: "Chapter 30, A Pilgrimage to the Sangre di
@@ -88,7 +88,7 @@ he forgot, or a notebook he hasn't written yet.
 Sherwin was recording other people's secrets ([[AMV 4]], [[AMV 6]]). The very next stories after the gap, AMV 40–45,
 are the Stalwarts' own series, in which the society summons him back. The theory: the Stalwarts keep their own
 archive, and 38 and 39 are in it. What was in Chapter 30 that the society didn't want told? Note that Sheriff Till
-already had Sherwin's name in his book.
+"found" Sherwin's name in his book only after writing it there.
 
 **5. AMV 39 was the Girl in the Sack Cloth's first story.** [[the-girl-in-the-sackcloth|The Girl in the Sack Cloth]]
 has already turned up in two stories: in [[story-whisper-pray-make-room|Whisper, Pray, Make Room]] the radio host
@@ -99,19 +99,19 @@ who moves from story to story might have walked through the missing stand-alone 
 this beyond the pattern.
 
 **6. The suitor theory.** Neve Kimble tells Sherwin she nearly married three times, and that each suitor boarded her
-train by accident, as he did. Her button box has a setting for exactly this: "emergency, suitor on board" ([[AMV 36]]).
+train by accident, as he did. Her button box has a setting for exactly this: "emergency, emergency, suitor on board" ([[AMV 36]]).
 She sends him off with the book and a bun and the words "welcome home." One could imagine that the sheriff's
 reservation book, the "Mr. Corwick" he was expecting, and the cells in the cliff are where Neve's accidental suitors
 all end up, and that Part 3 would have told us who else is in the other cells.
 
 **7. The notebooks-before-the-notebooks theory.** The First Account turns out to be notebooks written from
-[[westbrook|Westbrook]], "out of order and out of time." The Old Numbers come from before the story began, a man at a
+[[westbrook|Westbrook]], out of order and out of time. The Old Numbers come from before the story began, a man at a
 microphone before he became Sherwin's narrator. One reading: what was lost is what Sherwin chose not to keep.
 :::
 
 ## What Part 3 might have held
 
-:::spoiler {amv_oldnumber5} Extrapolation from Parts 1–2 and the preview (no spoilers beyond AMV 37)
+:::spoiler {AMV 37} Extrapolation from Parts 1–2 and the preview (no spoilers beyond AMV 37)
 - **Chapter 30 itself**, "A Pilgrimage to the Sangre di Cristo," read in the cell by candlelight. *The Way of Keir
   Lowry* has been quoted in pieces since Part 1; the chapter would likely explain the cliff dwelling, the sheriff, and
   why the book sends its readers there.

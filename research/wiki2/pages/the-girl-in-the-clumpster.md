@@ -3,7 +3,7 @@ id: the-girl-in-the-clumpster
 type: character
 name: The girl in the Clumpster
 aka: ["the girl in the Clumpster", "the barefoot girl", "the girl's father", "Daddy"]
-episodes: [amv_25, amv_11]
+episodes: [amv_25]
 first: amv_25
 related: [the-ford-clumpster, the-petipan-field, the-furry-bag-creature, sherwin-sleeves]
 summary: A barefoot young woman who appears in the Ford Clumpster's passenger seat during Sherwin's hailstorm daydream.
@@ -23,6 +23,3 @@ summary: A barefoot young woman who appears in the Ford Clumpster's passenger se
 ## Connections
 - The hole the spike makes matches a real one. Earlier Sherwin found a gaping hole in the truck's roof right above his head, which a mass of hail had plugged ([[AMV 25]] 23:58-24:32).
 - See [[the-ford-clumpster]] and [[the-petipan-field]].
-
-## Appearances
-- [[AMV 11]]: 10:50

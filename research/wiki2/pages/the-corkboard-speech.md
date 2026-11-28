@@ -19,7 +19,7 @@ He told the town that anyone could come to the kiosk as often as they liked and 
 Even a few words in, his listeners had begun to hum and tap, because of his voice (28:48–29:00). Afterwards a "storm of sound" followed as people echoed his words (30:27–30:41).
 
 ## Afterlife
-"To this day" several townsfolk can recite "the corkboard speech, as it's come to be called" without effort. They recite it at certain meetings or times of year, and to friends who ask (30:47–31:04). The narrator then recites it again in full, with slight changes, for example "despair of myself" for "disapproval of myself" (31:10–31:38).
+"To this day" several townsfolk can recite "the corkboard speech, as it's come to be called" without effort. They recite it at certain meetings or times of year, and to friends who ask (30:47–31:04). The narrator then recites its closing lines again, with slight changes, for example "despair of myself" for "disapproval of myself" (31:10–31:38).
 
 ## Related
 - Montminny's voice: see [[montminny]].

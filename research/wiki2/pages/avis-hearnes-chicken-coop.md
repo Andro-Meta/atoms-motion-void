@@ -19,7 +19,7 @@ summary: The chicken coop that Avis Hearne burned down by accident with a secret
 Sherwin gathers up his "few old tin cans to barter" before meeting Amelia (17:54). He expects that a story pitting chickens against cigars has already reached her, and better than he knows it (18:45–18:49). He is right. When he says Avis's name, Amelia tuts, says she is sorry about the coop, and adds that cigars hold "a lesson for us there" (24:13–24:18). The coop does not buy him anything. In the end he has to pay with the story of his own omen, the [[the-whippoorwill-clock|Whippoorwill Clock]] he found in a pansy field (25:28–25:56).
 
 :::spoiler {AMV 48} What follows (AMV 48)
-When Sherwin finds Avis dead on [[paradox-mountain|Paradox Mountain]], her cell phone rings. It is the sheriff, calling her "again" with "more bad news about the chickens" ([[AMV 48]] 48:55–49:02). He probably means the coop inquiry, but that is an inference; the show never says what the news was. Lying beside her, Sherwin thinks of her chickens clucking in dark rooms stashed with unsmoked cigars (48:15–48:18).
+When Sherwin finds Avis dead on [[paradox-mountain|Paradox Mountain]], her cell phone rings. It is the sheriff, calling her "again" with "more bad news about the chickens" ([[AMV 48]] 48:55–49:02). He probably means the coop inquiry, but that is an inference; the show never says what the news was. Beside her body, Sherwin thinks of her chickens clucking in dark rooms stashed with unsmoked cigars (48:15–48:18).
 :::
 
 ## Connections

@@ -3,7 +3,7 @@ id: the-furry-bag-creature
 type: character
 name: The furry bag creature
 aka: ["the furry bag creature", "the little weirdo", "the creature"]
-episodes: [amv_25, amv_48]
+episodes: [amv_25]
 first: amv_25
 related: [the-ford-clumpster, the-petipan-field, the-girl-in-the-clumpster, sherwin-sleeves]
 summary: An unidentifiable small animal tearing round Sherwin's field in a hailstorm, which he runs out to rescue.
@@ -19,6 +19,3 @@ The **furry bag creature** is the small animal [[Sherwin Sleeves]] sees from his
 :::spoiler {AMV 25} What becomes of it
 When he finally reaches a hand toward the creature, a voice speaks, and a young woman is sitting in the passenger seat instead ([[AMV 25]] 26:29-26:43). See [[the-girl-in-the-clumpster]]. After the storm he looks toward the creature, "but it was gone" (29:11). Whether it was ever more than part of the dream, the show leaves open.
 :::
-
-## Appearances
-- [[AMV 48]]: 32:56

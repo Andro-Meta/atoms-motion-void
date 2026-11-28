@@ -20,7 +20,7 @@ The **fishing shack** (or fishing hut) is a ramshackle ice-fishing hut on the fr
 **Remembered.** In [[AMV 22]], hearing Errol's name from [[mr-grave|Mr. Grave]], Sherwin remembers her as a lone sentry waiting on the ice outside a fishing shack with a bottle of wine ([[AMV 22]] 34:22-34:29).
 
 :::spoiler {AMV 23} The return in AMV 23
-Mr. Grave, with Sherwin riding along in his perceptions, skis to the shack in the dark and goes in. He clearly knows it: he finds the heater without searching ([[AMV 23]] 26:28-26:42). He heats and eats a can of soup, rests for half an hour, then picks up the direct line. Errol answers, and he says, "It's me, Errol. It's Sherwin" (27:50). She runs to open the door, and he hurries the last 80 yards to the stairwell on the ice wall (27:58-28:23).
+Mr. Grave, with Sherwin riding along in his perceptions, skis to the shack in the dark and goes in. He clearly knows it: he finds the heater without searching ([[AMV 23]] 26:28-26:42). He heats and eats a can of soup, rests for half an hour, then picks up the direct line. Errol answers, and he says, "It's me, Errol... It's Sherwin" (27:50). She runs to open the door, and he hurries the last 80 yards to the stairwell on the ice wall (27:58-28:23).
 :::
 
 ## Connections

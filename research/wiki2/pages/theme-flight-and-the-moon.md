@@ -34,11 +34,11 @@ on this planet (27:02). The series spends years explaining what he meant.
   "with the softened speed of a helium balloon," floats up into the sky (19:20–19:26). Sherwin watches until he blinks
   away (20:47). Branson has said he is being sent to "Bolly High" (06:02); nobody explains where that is.
 - **[[AMV 15]]** — the coping trick of childhood: as the boy in the tree, he flew back into bed as himself (07:42).
-- **[[AMV 19]]** — Sherwin flies as the blackbird across the yellow-black sky (27:23, 32:52).
+- **[[AMV 19]]** — the thieving blackbird that carried off his key flies across the yellow-black sky (27:23, 32:52).
 - **[[AMV 22]]** — [[mr-grave|Mr. Grave]] reveals what Westbrook is: an escape capsule that alone will float in space as
   the universe burns (32:55–33:04).
 - **[[AMV 23]]** — Sherwin throws Grave's body off the station balcony, out over space and eighty feet down (30:03).
-  ||{AMV 3} Grave gets back up.|| The eighty feet echo Nathan's fall in AMV 3.
+  ||{AMV 23} Grave gets back up.|| The eighty feet echo Nathan's fall in AMV 3.
 - **[[AMV 24]]** — the launch.
   :::spoiler The end of the First Account
   [[errol-mccluskey|Errol]] wears a silver glass helmet (15:28). With the engines fired, the station plunges into the

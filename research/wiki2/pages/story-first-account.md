@@ -286,7 +286,7 @@ spent his whole life on this planet (27:02).
 
 The frame is never squared with the old man in Lemon. Nothing in the First Account explains how the Technologist ends
 up in a cabin on Marked Mountain, and the [[story-second-account|Second Account]] carries on in Lemon as if the launch
-never happened. Some readers take Errol's "each is based on each" as licence not to read the chronology literally.
+never happened. Some readers take Sherwin's "each is based on each" as licence not to read the chronology literally.
 Others read the Lemon Sherwin as one of the notebook stories. A third reading notes that Sherwin ends the Account
 living in Grave's body, and Grave was almost eighty; compare the 79-year-old of AMV 2. All three are readings, not
 facts. The [[story-stalwarts-series|Stalwarts series]] ([[AMV 40]]–[[AMV 45]]) returns to Westbrook from the Lemon

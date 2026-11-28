@@ -51,8 +51,8 @@ The street is not named in AMV 1–24, but it is the same childhood:
   corner from No. 57. ||{AMV 5} It is the house that burned in the fire of [[AMV 5]].|| In [[AMV 44]], with Sherwin aged five, it is still
   standing.
 - **The window and the tree.** The feverish boy in [[AMV 5]] is watched from a tree outside his bedroom window, and walks "along
-  the dark street" to the fire ([[AMV 5]] 12:57–13:48). [[AMV 15]] has the boy in the bed and the imagined boy in the tree.
-- **The bedroom rebuilt.** In old age Sherwin converts a room of his cabin into my old bedroom as it was when he was
+  the dark street" to the fire ([[AMV 5]] 12:57–13:48). [[AMV 15]] has the boy in the bed and the boy in the tree.
+- **The bedroom rebuilt.** In old age Sherwin converts a room of his cabin into his old bedroom as it was when he was
   thirteen ([[AMV 10]] 03:15). See [[the-antioch-house]] and [[story-first-account]].
 
 ## Connections

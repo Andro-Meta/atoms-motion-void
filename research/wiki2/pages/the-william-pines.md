@@ -19,7 +19,7 @@ The William Pines is a rooming house in the unnamed city of the [[story-first-ac
 
 ## What happens here
 - [[AMV 16]]: The nightly watching. Sherwin, dressed as Barrel-Bain, trails his replacement home from [[the-pontiac-vindago-theatre|the theatre]] and sees him drink cheap whiskey alone in the dark apartment, repeating It's awful ([[AMV 16]] 26:11-27:25).
-- [[AMV 18]]: ||{AMV 18} The Stalwarts carry the dying "Sherwin Sleeves" here on a gurney ([[AMV 18]] 19:31). The end of the Barrel-Bain story takes place in these rooms.||
+- [[AMV 18]]: ||{AMV 18} The Stalwarts carry Sherwin here on a makeshift gurney, toward the dying "Sherwin Sleeves" in the rooming house ([[AMV 18]] 18:17-19:31). The end of the Barrel-Bain story takes place in these rooms.||
 - [[AMV 19]]: ||{AMV 19} Sherwin, convalescing in his old apartment in a "morphine ghost" state, slips into Edna's mind through her radio and window|| ([[AMV 19]] 14:38-15:35).
 - [[AMV 20]]: Mr. Bowman knocks and says "You have crossed the threshold" ([[AMV 20]] 28:39). ||{AMV 21} Two men in suits come up the stairs and enter the apartment with guns raised; the scene ends in gunshots (30:34-31:00). Sherwin flees inside Bowman's body, running "down Windsor, then to Fourth Street, direct through Gresham Park" (31:30).||
 

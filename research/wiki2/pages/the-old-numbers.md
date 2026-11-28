@@ -61,7 +61,7 @@ computer keeps blinking at him, and the music cuts out. He calls the show "a glo
 What's in it: a mash-up a friend has made of the host complaining that he is bored; a long and uneasy review of the
 1940s comedy *Sitting Pretty*; a song from *The Courtship of Eddie's Father*; and a friend's song to close.
 
-:::spoiler {amv_oldnumber9} Details of Old Number 7
+:::spoiler {amv_oldnumber7} Details of Old Number 7
 - He narrates the host lying on the ground after a fall, as if off a cliff, checking whether his toes still move and whether he can
   "continue breathing and living" (08:26–09:38).
 - *Sitting Pretty*'s Mr. Belvedere troubles him: a lodger whose intelligence lets him be as cruel as he likes, who
@@ -76,12 +76,12 @@ What's in it: a mash-up a friend has made of the host complaining that he is bor
 The telephone rings as he starts, and he narrates the sound of not answering it. Then *The Queen*, a heavy snowfall,
 a wild orange cat in the moonlit yard, and two songs at the piano that he can't quite remember how to play.
 
-:::spoiler {amv_oldnumber9} Details of Old Number 8
+:::spoiler {amv_oldnumber8} Details of Old Number 8
 - The unanswered phone: he listens to every ring as if the caller might teleport through the lines into the room
   (00:00–01:20).
 - James Cromwell's accent is "like a loose tooth" (01:54); Helen Mirren's Oscar puzzles him next to Meryl Streep's
   work in *The Devil Wears Prada*.
-- Woken at 2:30 a.m. by his cat, Desko, spotting the orange outdoor cat, "a wild woods snow walker", in deep snow
+- Woken at 2:30 a.m. by his cat, Desko, spotting the orange outdoor cat ("Wild. Woods. Snow walker.") in deep snow
   under a big moon (07:01–08:13).
 - Forgetting how to play his own notes is like forgetting, at the sink, what a sponge is (10:45–11:26).
 - A sad song for a friend, David, and an unfinished catalogue song, "Brooklyn Blowhard", for the Blowhard, who prefers Roger Corman and
@@ -101,7 +101,7 @@ cross-country trails are full of tall men with mustaches, "Jeff Foxworthys on sk
   sociopath (04:22–08:13). *The Holiday* follows (09:11–11:24).
 - He declares that the listener has been in "Asia Minor" all along (11:31–11:50), then praises a friend he met
   at a party (12:00–15:16).
-- He improvises an "Arctic song" at the piano: "Here we are in the Arctic, wandering around" (17:05–18:50).
+- He improvises an "Arctic song" at the piano about wandering around in the Arctic (17:05–18:50).
 - He signs off calling the show an audio blog, a diary of small ideas (19:10–19:31).
 :::
 
@@ -109,7 +109,7 @@ cross-country trails are full of tall men with mustaches, "Jeff Foxworthys on sk
 A double act. Sherwin and a second, unnamed voice (very likely the partner who failed to turn up in Old Number 7)
 improvise for half an hour, starting from a news story about a pianist's faked recordings.
 
-:::spoiler {amv_oldnumber9} Details of Old Number 10
+:::spoiler {amv_oldnumber10} Details of Old Number 10
 - The Joyce Hatto hoax, in which a husband passed off other pianists' recordings as his late wife's (00:00–01:14), turns into a
   mock-gothic "Mr. Bones" with "bad news about a box" (01:22–02:06).
 - Sherwin dictates a letter to "Hero Magazine" and explains that "et cetera, et cetera" tells the boy who types his
@@ -128,7 +128,7 @@ The last Old Number, and the one that sounds most like the show to come. On a wi
 headlamp past an icy river and into the woods, five minutes from his house, talking quietly as he goes. He is looking
 for a place to take a nap in the snow.
 
-:::spoiler {amv_oldnumber9} Details of Old Number 12
+:::spoiler {amv_oldnumber12} Details of Old Number 12
 - He can't tell whether a bright light in the sky is a star or a planet, and always supposes it is the North Star
   (00:47–01:43).
 - He hates inadvertent rhyme and using the same word twice close together, and then does it with "point"
@@ -213,7 +213,7 @@ lines of descent, some are probably coincidence, and the entries say which.
   into the woods "to be erased" ([[AMV 40]] 02:12) and burrows through the snowy woods at night ([[AMV 58]] 01:28).
   The feeling of inner latches undoing, and an inside person tumbling out into "long restful caves"
   ([[amv_oldnumber12|Old Number 12]] 13:02–13:08), comes very close to the later show's habit of letting go of the
-  self (see [[theme-surrender]]). ||{AMV 51} In [[AMV 51]] Sherwin gives up his cabin to sleep wild in a cave (12:50–13:23).||
+  self (see [[theme-surrender]]). ||{AMV 51} In [[AMV 51]] Sherwin takes his pillow and blanket from the cabin to sleep for a night in a cave (12:50–13:23).||
 - **Snow, ice and water.** "Snow is just water trying to become like rock" ([[amv_oldnumber12|Old Number 12]] 04:36).
   Later Sherwin never trusts ice, "the least reliable form of water" ([[AMV 40]] 26:19).
 - **Madmen.** He imagines a madman loose in the woods, a man who "wasn't a madman yesterday" ([[amv_oldnumber12|Old Number 12]]
@@ -228,7 +228,7 @@ lines of descent, some are probably coincidence, and the entries say which.
 - **The diner.** People "down at the diner" worry about him ([[amv_oldnumber12|Old Number 12]] 11:24): the first sign
   of a town below him. The Lemon of the later show has its diner on the main street ([[AMV 28]] 05:23).
 - **The frozen tundra.** Old Number 9 invents an Arctic as a joke, with wind and footsteps on the soundtrack, soup in
-  hand, "Here we are in the Arctic, wandering around" ([[amv_oldnumber9|Old Number 9]] 02:42–02:54, 18:24). Later the Arctic becomes the series' great landscape: training on Ellesmere Island ([[AMV 9]] 04:04–04:22), the
+  hand, and a made-up song about wandering in the Arctic ([[amv_oldnumber9|Old Number 9]] 02:42–02:54, 18:24). Later the Arctic becomes the series' great landscape: training on Ellesmere Island ([[AMV 9]] 04:04–04:22), the
   ski run to [[Westbrook]] ([[AMV 23]] 23:02–23:55), and the walk over the ice towards the station light
   ([[AMV 43]] 01:00–04:31).
 - **Skiers.** The cross-country trails of tall mustached men ([[amv_oldnumber9|Old Number 9]] 01:15–02:32) may be the

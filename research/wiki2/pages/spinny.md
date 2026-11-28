@@ -9,7 +9,7 @@ related: [young-sherwin, washington-street, captain-atomic, the-book-of-privy-co
 summary: The five-year-old Sherwin's favourite blue rock, named for the way it spins on the table.
 ---
 **Spinny** is a blue rock, the "main treasure" of [[sherwin-sleeves|Sherwin Sleeves]] at the age of five. It is first
-named in [[AMV 44]], *The Book of Privy Counsel*, and reappears, renamed, in the Captain Atomic story of [[AMV 45]].
+named in [[AMV 44]], *The Book of Privy Counsel*, and reappears in the Captain Atomic story of [[AMV 45]].
 
 ## Description
 The boy's favourite rock is blue, his main treasure, and he calls it Spinny "because it can spin on the table" ([[AMV 44]] 16:44). It

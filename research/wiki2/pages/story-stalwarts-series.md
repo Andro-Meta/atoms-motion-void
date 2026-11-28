@@ -194,7 +194,7 @@ it spins (13:09–13:17).
 Heard on its own, it is what the five-year-old heard on the cathedral radio in [[AMV 44]] (28:54–31:06): a serial
 with a theme song and commercials, about a Captain who was once a friendless boy on [[washington-street|Washington Street]]
 (02:45) and who finds, on the planet [[old-ironsides|Old Ironsides]], a boy living alone with a blue rock called Spinny.
-The old man writes it in AMV 45 as the first story of the Book of Privy Counsel, the cabin turned rocket (14:56): there Sherwin and Captain Atomic reveal their likeness.
+The old man writes it in AMV 45 as the first story of the Book of Privy Counsel, the cabin turned rocket ([[AMV 45]] 14:56): there Sherwin and Captain Atomic reveal their likeness.
 :::
 
 ## The time loop

@@ -15,7 +15,7 @@ summary: The private night train, home and business of Neve Kimble, which Sherwi
 - **The coach.** At the back, a narrow cabinet with two card-sized windows; three high steps lead to two warm rows of open seats in flowery, baroque fabric (14:22–14:50). Sherwin takes the seat that picks him as the "great black train" pulls out (15:00–15:06).
 - **The sleeper.** The next car has six private cabins with shining silver latches. They are not locked: the latch must be pulled out and turned like a knob (17:12–17:31, 19:42–20:11).
 - **The galley.** A car of small open rooms: refrigerators and freezers, a massive gas stove, tools, coffee machines, toasters, and one room hung entirely with pots and pans, smelling of meat, cabbage and rosemary. The door to the frontmost car is locked (18:40–19:22).
-- **Neve's bedroom.** ||{AMV 37} The "cabin" Sherwin slips into opens onto a room with no near walls: Neve Kimble's bedroom, with a vast bed of pillows, layered rugs, reading chairs and tables piled with books (21:23–22:43, 28:15–29:14).|| A crank in the baseboard opens an emergency doorway in the wall, with a springing wooden stairway beneath it (41:46–41:58).
+- **Neve's bedroom.** ||{AMV 36} The "cabin" Sherwin slips into opens onto a room with no near walls: Neve Kimble's bedroom, with a vast bed of pillows, layered rugs, reading chairs and tables piled with books (21:23–22:43, 28:15–29:14).|| A crank in the baseboard opens an emergency doorway in the wall, with a springing wooden stairway beneath it (41:46–41:58).
 - There are four cars by Sherwin's count: his coach and "three cars in front" (16:51).
 
 ## How it runs
@@ -28,7 +28,7 @@ Neve presses the black button ("suitor on board") by mistake while acting it out
 
 ## Connections
 - The train fits a long run of strange trains in the series; see [[theme-trains]].
-- Sherwin has promised himself that wherever the train ends will be his home ([[AMV 36]] 12:22–12:33). Neve calls it "my home" (30:54), ||{AMV 37} and as she puts him off she says "welcome home" (42:30)||. See [[theme-home]].
+- Sherwin has promised himself that wherever the train ends will be his home ([[AMV 36]] 12:22–12:33). Neve calls it "my home" (30:54), ||{AMV 36} and as she puts him off she says "welcome home" (42:30)||. See [[theme-home]].
 
 ## Open questions
 - Where the train runs, and where it was heading, are never said; Kat herself had "no idea" ([[AMV 36]] 06:48).

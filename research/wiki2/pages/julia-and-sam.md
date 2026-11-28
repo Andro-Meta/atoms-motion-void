@@ -21,5 +21,3 @@ Julia and Sam are two children of three or four whom [[sherwin-sleeves|Sherwin]]
 - On their visits over the years, one of them always brings up Sam and Julia and wonders whether they married and whether they remember their first kiss (31:57-32:13).
 - ||{AMV 30} In the episode's final lines Sherwin casts himself and Miss Patton as the two children: "Me of the white apartment. Her of the blue building" (42:39-42:44).||
 
-## More from the transcripts
-- Sherwin's later reflections on the pair are in the sections above. The index has no further lines beyond those already quoted, so nothing more about them is given here.

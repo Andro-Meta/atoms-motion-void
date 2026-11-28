@@ -3,7 +3,7 @@ id: charlie-the-postman
 type: character
 name: Charlie the Postman
 aka: ["Charlie", "the officer", "the postman"]
-episodes: [amv_thestarlightexpress, amv_26, amv_onefellswoopchapters1through4]
+episodes: [amv_thestarlightexpress]
 first: amv_thestarlightexpress
 related: [mary-lou, story-starlight-express, the-starlight-express-station, carl-the-burial-man, theme-trains]
 summary: A red-haired man in a police-like car, forever losing his hat, who keeps passing the Starlight Express filling station.
@@ -27,8 +27,4 @@ Charlie is the red-haired "officer" who first appears in [[story-starlight-expre
 His name matches that of the imaginary pen pal "Charlie" in [[AMV 32]] (26:56), but no part of the text links them; treat it as coincidence unless stated. He functions in the book as another link in a chain of trains carrying provisions to the dying ([[story-starlight-express]]).
 
 ## Open questions
-- What he types in the field is not given ([[story-starlight-express|Loose ends]]). He first feeds a sheet from his own envelope into the typewriter (30:33-30:39); ||{amv_thestarlightexpress} the paper Mary Lou later finds in it is the hospital letter she left for Walter, which means Walter found the typewriter too (158:41-159:22). The book does not say how Charlie's typing and Walter's note are connected.||
-
-## Appearances
-- [[AMV 26]]: 03:04, 03:41, 03:54
-- [[amv_onefellswoopchapters1through4|One Fell Swoop - Chapters 1 through 4]]: 12:21, 12:45
+- What he types in the field is not given ([[story-starlight-express|Loose ends]]). He first feeds a sheet from his own envelope into the typewriter ([[amv_thestarlightexpress|Starlight Express]] 30:33-30:39); ||{amv_thestarlightexpress} the paper Mary Lou later finds in it is the hospital letter she left for Walter, which means Walter found the typewriter too (158:41-159:22). The book does not say how Charlie's typing and Walter's note are connected.||

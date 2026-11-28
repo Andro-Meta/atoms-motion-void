@@ -23,11 +23,11 @@ gets the answer, "He's got you to a tee, sir" ([[AMV 16]] 20:22–20:39).
 The stranger pulls out a notebook and reads Sherwin's own nightly routine back to him, to the minute: "October 24,
 [[the-jewelry-store-christmas-village|Christmas window]], four minutes, starts singing, stops next at 183…" (20:51). "Every night exactly the same, sir, like
 clockwork, to the second even, most nights" (21:13). He reminds him to keep his distance, calling him "Mr.
-Barrel-Bain". Sherwin realises, "You're a stalwart". The answer: "Names Cassidy". Then he is gone before Sherwin can
+Barrel-Bain". Sherwin realises, "You're a Stalwart". The answer: "Name's Cassidy". Then he is gone before Sherwin can
 shake his hand (21:36–21:49).
 
 Later, as Sherwin edges toward his double shivering in the dark room at the [[the-william-pines|William Pines]], a hand
-touches his shoulder: "that's close enough, sir". Cassidy pulls him gently back. Sherwin feels the touch as a
+touches his shoulder: "That's close enough, sir". Cassidy pulls him gently back. Sherwin feels the touch as a
 "mothering pressure", and finds that he is consoled (28:49–29:02).
 
 ### AMV 17: the referee
@@ -37,7 +37,7 @@ on the nightly vigil ([[AMV 17]] 02:43–02:56).
 ### AMV 18: the gurney
 :::spoiler {AMV 18} Cassidy at the end
 When the living book of the Bodhi Seti Satva has paralysed Sherwin, men enter the reading room, "and I was pleased
-to recognize Mr. Cassidy among them". Three, then four, then eight Stalwarts lift him onto a makeshift gurney and
+to recognize Mr. Cassidy among them". Three or four, then up to eight Stalwarts lift him onto a makeshift gurney and
 carry him down Fourth Avenue to the dying double at the William Pines ([[AMV 18]] 18:05–18:29).
 :::
 

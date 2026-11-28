@@ -28,5 +28,5 @@ In [[AMV 24]] [[errol-mccluskey|Errol]] gives [[mr-grave|Mr. Grave]] a thin book
 - The two roles may be related: both look after the station. The Exponent, as described in [[AMV 9]], is charged with releasing the station from its locks ([[AMV 9]] 31:53); the Technologist maintains the engines afterwards. The show does not say how they connect.
 
 ## Open questions
-- Whether Sherwin is the Technologist because Errol chose him, because Grave's body assumed the role, or because it was always fated (Errol's line to Grave, "You did. You do? You will," [[AMV 24]] 09:00).
+- Whether Sherwin is the Technologist because Errol chose him, because Grave's body assumed the role, or because it was always fated (compare Errol's answer to who wrote the notebooks, "You did. You do? You will," [[AMV 24]] 08:51-09:00).
 - How the Technologist survives outside the station for years; the show gives no explanation.

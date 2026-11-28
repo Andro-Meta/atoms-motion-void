@@ -16,7 +16,7 @@ summary: The reclusive master of Glister Hall, a stone "castle" behind a four-mi
 - **Dainty Marblehead**: given by the local children, through [[jane-cross|Jane Cross]] (05:10, 12:37).
 - **Pasha**: what the romantic, elderly, single women of the town call him (05:16).
 - **Gerald Fielder**: from the "roving squad of Lemon bird watchers", who have seen him weeding on hands and knees (05:21–05:32).
-"All who spot him or hear of him seem to name him for want of getting to understand him better" (05:46–05:52).
+All who spot him seem to name him "for want of getting to understand him better" (05:46–05:52).
 
 ## Appearance and manner
 - Old, thin, bald and paper-white, in a handkerchief, bathing suit or "elderly diaper" ([[AMV 54]] 09:49–09:57).
@@ -28,14 +28,14 @@ summary: The reclusive master of Glister Hall, a stone "castle" behind a four-mi
 - He is said to be "an artist with a capital A". Some say he wrote one book that became a film. Others say he was a painter, a poet or a composer: "none of us really has a clue what he was or whether he was" ([[AMV 54]] 17:53–18:35).
 - His brother, known in town only as [[butler|Butler]], fell into "hazy poverty and obscurity" while Sand rose, and lived alone in a shack in the wilderness. Then Sand came back rich and built the castle and the great wall around himself, his brother and the shack. Whether he did it to hide Butler, to save him, or "simply to trap himself a butler" is unclear (18:43–19:51).
 - He is said to drive a 1957 Studebaker along the top of his wall. Because the wall has a gap, the joke goes that he drives out and leaves "the miserable reversing to Butler" (27:26–28:29).
-- "No one's seen the pair of them together in quite a long time or possibly ever" (20:10–20:26). The town suspects one brother is dead. A still, "dead-like man" can be seen slumped in a chair in the shack (21:37–21:49).
+- In town it is said that "no one's seen the pair of them together" in a long time, "or possibly ever" (20:10–20:26). The town suspects one brother is dead. A still, "dead-like man" can be seen slumped in a chair in the shack (21:37–21:49).
 
 ## In the story
-- In the shared dream, Mrs. Lady recognises the great sea wall as "the work of Mr. Goodwin Sand... an almost exact replica of the wall that surrounds his Glister Hall" ([[AMV 53]] 23:52–24:06). She sends Sherwin to ask him where her body is (24:26).
-- Sherwin doubts the errand. No one has spoken to Sand in years, and there is a rumour "that he, or perhaps his brother, was dead, perhaps even that they were the same person and dead" ([[AMV 53]] 31:28–31:43).
+- In the shared dream, Mrs. Lady recognises the great sea wall as "the work of Mr. Goodwin Sand", an almost exact replica of the wall around Glister Hall ([[AMV 53]] 23:52–24:06). She sends Sherwin to ask him where her body is (24:26).
+- Sherwin doubts the errand. No one has spoken to Sand in years, and there is a rumour that he or his brother was dead, "perhaps even that they were the same person and dead" ([[AMV 53]] 31:28–31:43).
 
 :::spoiler {AMV 54} The meeting (AMV 54)
-After the Studebaker has passed over Sherwin on the wall and the crowd with it, he looks down and sees a lone figure below: a tall, barefoot man in a white bathing towel or diaper, with a great bold skull of a pale head (41:08). The man slips his naked foot into Sherwin's one remaining shoe and says "Well... if it isn't Gruel McGee" (41:17-41:26). So he already knows the nickname the children gave Sherwin. The serial ends here.
+After the Studebaker has passed over Sherwin on the wall and the crowd with it, he looks down and sees a lone figure below: a tall, barefoot man in a white bathing towel or diaper, with a great bold skull of a pale head ([[AMV 54]] 41:08). The man slips his naked foot into Sherwin's one remaining shoe and says "Well... if it isn't Gruel McGee" (41:17-41:26). So he already knows the nickname the children gave Sherwin. The serial ends here.
 :::
 
 ## Relationships

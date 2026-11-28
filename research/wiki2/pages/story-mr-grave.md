@@ -159,7 +159,7 @@ in to tea and painkillers. The wall between Grave and Sherwin has collapsed; She
 In the library Errol feeds Grave pills and tells him the truth. The ice will break any time; when the locks are
 released the engines fire. The station is four miles across and fifteen long ([[AMV 24]] 08:25). The Stalwarts did
 not make it; they found it in 1956 and have learned what they know from the hundred or so notebooks in this library
-([[AMV 24]] 08:37–08:44). The notebooks, Grave slurs, were written by Errol. To the best of their knowledge, she
+([[AMV 24]] 08:37–08:44). Who wrote them, Grave slurs. To the best of their knowledge, she
 answers, "You did. You do? You will." ([[AMV 24]] 08:51–09:00). From a bone-like scale model she slides a thin book,
 *The Technologist and the Hummingbird* ([[AMV 24]] 09:35). The Hummingbird lives inside with the children as their
 spiritual mother; the [[the-technologist|Technologist]] lives outside on the shell, keeping the machines alive, and

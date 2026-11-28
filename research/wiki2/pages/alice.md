@@ -19,7 +19,7 @@ Alice is a blind old woman who lives alone next door to [[old-frederick|Old Fred
 ## In the story
 - **Mary Lou's care.** Mary Lou cleans her, dresses her, remakes the bed and helps her to the bathroom twice (68:02-68:57). Alice sings a few notes that sound more like memories than music, and reaches to feel Mary Lou's face; Mary Lou pulls away, then lets herself be held cheek to cheek, as though they were fretting together aboard a sinking ship (68:34-70:02).
 - **The big call.** She tells Mary Lou about the phone on her bedside plate. Two buttons start what she calls [[the-big-call|the "big call"]], more roll call than phone call: eighty numbers ring, and each person only has to answer and hang up (70:40-71:19). A phone that keeps ringing shows who has died, and Carl may be digging that person a grave (71:19-72:04). Some of those called grumble that they are not dead yet (71:46). This sends Mary Lou out to [[emmeline|Emmeline]]'s burning house (73:22-74:49).
-- **Her role.** Old Frederick calls her "General Root", the one in charge of who needs water out here (62:19-62:32).
+- **Her role.** Old Frederick says she can tell Mary Lou Carl's general route, as she is the one in charge of who needs water out here (62:19-62:32).
 - **Roll-call talk.** Old Frederick says Alice always thinks he will go first and he thinks she will; each hopes to outlast the other so as not to have to mourn (88:51-89:04).
 - **Phone booth.** At the end of Mary Lou's day the ringing booth is Alice or Old Frederick calling, though no one speaks (143:32-143:39).
 - **The last morning.** ||{amv_thestarlightexpress} She is the "special guest" Old Frederick expects, pulling herself along the ropes in her wheelchair; Mary Lou pushes her to his house (151:24-151:45).||

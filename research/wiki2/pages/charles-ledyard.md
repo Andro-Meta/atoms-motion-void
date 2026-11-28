@@ -24,4 +24,4 @@ It seems he lost: Barnaby won several million dollars, which paid for *[[122]]* 
 - Without meaning to, Ledyard names the dream that Barnaby later fulfils, of being a world-famous author (09:57; 19:30–19:48).
 
 ## More from the transcripts
-- Sherwin reports Ledyard's argument and disputes it: Barnaby was "not, as Charles Ledyard, the main defence attorney, stated, up in arms" over falling, but "ecstatically relieved" ([[AMV 60]] 08:57). The narrator's view is the opposite of the defence's.
+- Sherwin reports Ledyard's argument in one tangled sentence: Barnaby was "not ... up in arms" over falling, but "ecstatically relieved" ([[AMV 60]] 08:57). Barnaby's own account in Chapter One is the opposite of the defence's (10:14).

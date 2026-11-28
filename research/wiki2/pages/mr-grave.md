@@ -20,7 +20,7 @@ after is [[Sherwin Sleeves]] himself.
 - **His age.** He says he is almost eighty and has spent his whole life specialising for the task ([[AMV 21]] 22:40).
 - **His title.** In Liechtenstein a frightened maid calls him "Baron" ([[AMV 22]] 03:52). He expects the Willoughbys,
   Robinsons, Hapsburgs, Buckleys and Morgans as guests (04:21), at what he calls "the party to end all parties" (18:46).
-- **His manner** is gracious menace. He is openly proud of his powers and his lies (22:31).
+- **His manner** is gracious menace. He is openly proud of his powers and his lies ([[AMV 21]] 20:56, 22:40).
 
 ## Powers
 - **Taking bodies.** He pulls Sherwin's essence out of [[mr-bowman|Mr. Bowman]]'s dying body by pushing his hand into the

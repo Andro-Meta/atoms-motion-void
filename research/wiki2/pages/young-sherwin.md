@@ -3,7 +3,7 @@ id: young-sherwin
 type: character
 name: Young Sherwin
 aka: ["Sherwin at five", "the small boy at Westbrook", "the boy", "the small boy", "the little boy", "the boy on the stairs", "Sherwin Sleeves, five years old", "the five-year-old"]
-episodes: [amv_43, amv_44, amv_45, amv_5, amv_15, amv_19, amv_41, amv_52, amv_53, amv_62, amv_captainatomic, amv_oldnumber10, amv_oldnumber7, amv_thebellwetherdispatch4, amv_thestarlightexpress]
+episodes: [amv_43, amv_44, amv_45, amv_5, amv_15, amv_41, amv_42, amv_captainatomic]
 first: amv_43
 related: [sherwin-sleeves, washington-street, spinny, captain-atomic, n-11, the-radio-ghost, the-book-of-privy-counsel, westbrook, spencer-chatton, story-stalwarts-series, theme-identity, theme-twins-and-doubles]
 summary: Sherwin Sleeves as a small boy of 57 Washington Street, the child at the centre of the last three parts of the Stalwarts series.
@@ -80,12 +80,4 @@ The Stalwarts series fills in more of Sherwin's childhood in memory:
 - Why can't he see the old man, when he can hear him?
 
 ## Appearances
-- [[AMV 19]]: 10:19
-- [[AMV 52]]: 28:32
-- [[AMV 53]]: 04:15
-- [[AMV 62]]: 29:57, 30:55, 31:41, 34:34
 - [[amv_captainatomic|Captain Atomic: Rocketing the Void]]: 13:02, 13:41, 13:57
-- [[amv_oldnumber10|Old Number 10]]: 17:12
-- [[amv_oldnumber7|Old Number 7]]: 28:44
-- [[amv_thebellwetherdispatch4|The Bellwether Dispatch 4]]: 05:04
-- [[amv_thestarlightexpress|The Starlight Express]]: 41:13

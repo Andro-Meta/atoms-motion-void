@@ -3,7 +3,7 @@ id: the-buttercup-killer
 type: character
 name: The killer (One Fell Swoop)
 aka: ["the killer", "black boots", "Miriam's killer", "the murderer"]
-episodes: [amv_onefellswoopchapters1through4, amv_onefellswoopchapters58, amv_7, amv_20, amv_29, amv_35, amv_thebellwetherdispatch3]
+episodes: [amv_onefellswoopchapters1through4, amv_onefellswoopchapters58]
 first: amv_onefellswoopchapters1through4
 related: [story-one-fell-swoop, miriam-lettsky, regina-field, alistair-smoke, mister, the-buttercup-inn, royal-star-teacup, box, pierre-henri-laurent, anne-sylvie]
 summary: The unseen murderer of Miriam Lettsky in One Fell Swoop, who keeps coming back to rework the scene and is still unidentified when the story stops.
@@ -27,12 +27,9 @@ summary: The unseen murderer of Miriam Lettsky in One Fell Swoop, who keeps comi
 - They are patient and deliberate. They keep coming back to revise the scene, and each revision tells a different story. Smoke recalls a saying, "how you do things is what they are", and wonders whether the way the killer works reveals who they are (OFS 5–8 22:58–23:15).
 
 ## Open questions
-- Who the killer is, and why ||{amv_thebellwetherdispatch3} Regina is framed and Box killed||.
+- Who the killer is, and why ||{amv_onefellswoopchapters58} Regina is framed and Box killed||.
 - What the poison was, and who made the phone call.
 - How someone got off the roof unseen, if Box was pushed.
 
-## Appearances
-- [[AMV 7]]: 11:35
-- [[AMV 20]]: 30:02
-- [[AMV 29]]: 15:08, 22:51
-- [[AMV 35]]: 11:43, 20:55, 32:11
+## Echoes elsewhere
+The words "black boots" also turn up in other shows, with no link to this killer: [[AMV 7]] 11:35, [[AMV 20]] 30:02 and [[AMV 29]] 15:08, 22:51. [[AMV 35]] (11:43, 20:55) has a different murder story.

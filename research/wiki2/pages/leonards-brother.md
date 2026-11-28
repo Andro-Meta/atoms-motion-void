@@ -16,11 +16,11 @@ Leonard's brother is the police chief of [[lemon|Lemon]] in the two-part [[story
 - **Arrival.** As Sherwin backs his [[the-ford-galaxy|Ford Galaxie]] out from Diggett's Hardware, police cruisers pull up and three men hop out, "short Tuttle, tall Leonard, and Leonard's police chief brother", looking for their criminal ([[AMV 28]] 33:38-33:47).
 - **The chase.** Recapping, Sherwin calls him "the local Lemon Police Chief" at the head of a posse ([[AMV 29]] 05:27). His car's blue and red lights swirl behind Sherwin down the interstate as Sherwin pushes past 100 miles an hour ([[AMV 29]] 06:29-06:49), and follow him down the fairground road (11:44-11:49).
 - **At the track.** The police car crests the hill during the practice laps and later pulls down onto the track, blocking the only exit (24:40-26:22).
-- ||{AMV 29} **The pond.** When [[the-number-99-car|the shark car]] and the Galaxy end up at the pond below the track, Leonard and the chief come stumbling down the hill; Leonard stops, but "the police officer kept coming", and later trips over his own feet into a stand of weeds while Neve and Leonard shout out what was really a mix-up over a hired, unqualified car ([[AMV 29]] 34:49-35:29, 35:47-36:08, 36:30-36:36).||
+- ||{AMV 29} **The pond.** When [[the-number-99-car|the shark car]] and the Galaxie end up at the pond below the track, Leonard and the chief come stumbling down the hill; Leonard stops, but "the police officer kept coming", and later trips over his own feet into a stand of weeds while Neve and Leonard shout out what was really a mix-up over a hired, unqualified car ([[AMV 29]] 34:49-35:29, 35:47-36:08, 36:30-36:36).||
 
 ## Open questions
 - He is presumably the same officer as "the police officer" at the pond, though Sherwin does not use his title there.
 - It is not said how he relates to [[sheriff-ray|Sheriff Ray]] or other law in Lemon.
 
 ## More from the transcripts
-- Sherwin's first plan for the chase was modest: "Would it be enough, I wondered, just to bring Tuttle and Leonard and Leonard's police chief brother to the track?" ([[AMV 29]] 13:40). The chief's car is among the ones that follow him.
+- Sherwin's first plan for the chase was modest: he wonders whether it would be enough just to bring "Tuttle and Leonard and Leonard's police chief brother" to the track ([[AMV 29]] 13:40). The chief's car is among the ones that follow him.

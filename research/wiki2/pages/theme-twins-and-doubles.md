@@ -29,7 +29,7 @@ ceasing to be oneself, is on [[theme-identity|Identity]].
   house. The narrator and the boy who acts are two people, and at the end the watcher creeps back into the boy's arms
   (19:30).
 - **[[AMV 7]]–[[AMV 8]] – Winchester.** The old man at the [[the-linney|Linney]] shares Sherwin's favourite colour, his
-  love of long trips in empty trains (25:17–25:20), and his secret name for the pond. In [[AMV 8]] Sherwin wears his coat,
+  love of long trips in empty trains ([[AMV 7]] 25:17–25:20), and his secret name for the pond. In [[AMV 8]] Sherwin wears his coat,
   and both men speak the same wish not to have to breathe. Whether [[winchester|Winchester]] is a double in the strict
   sense is never said (inference).
 - **[[AMV 10]] – Harvey Porter.** Sherwin is rebuilding his room at thirteen; [[harvey-porter|Harvey Porter]] is trying
@@ -99,7 +99,7 @@ ceasing to be oneself, is on [[theme-identity|Identity]].
 - **[[AMV 61]] – the borrowed self.** He repeats strangers' words and then copies [[gerald-cutler|Gerald Cutler]] so
   closely that he is soon pushing a ghost car of his own alongside him (14:42–14:57).
 - **[[AMV 62]] – the Overtons.** In [[sean-hurley|Sean]]'s story the town seems to hold [[carl-overton|Carl Overtons]]
-  of every age: a boy named Carl at the pump (24:32), a middle-aged Carl, a smiling old doctor (39:05–39:27). The
+  of every age: a boy named Carl at the pump (24:32), a smiling old Dr. Overton (33:59–34:29), a middle-aged Dr. Carl Overton (39:05–39:27). The
   narrator, reaching the mountain cabin, recognises it as the cabin he drew as a boy in the corner of every notebook page
   (53:20–53:31).
 

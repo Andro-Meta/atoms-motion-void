@@ -25,7 +25,7 @@ K raises the jib and mainsail and sails it "more expertly than I ever did" towar
 :::
 
 :::spoiler {amv_unputdownablechapter5} "His unputdownable"
-Allison remembers walking down the dock to the sailboat with Richard the day an interceptor craft came down over the wharf ([[amv_unputdownablechapter5|Ch 5]] 23:51–24:00). After describing how the stone kept her awake, she thinks: "Richard had his unputdownable, and now she did too" (25:57).
+Allison remembers walking down the dock to the sailboat with Richard the day the interceptor's craft rose over the city ([[amv_unputdownablechapter5|Ch 5]] 23:51–24:00). After describing how the stone kept her awake, she thinks: "Richard had his unputdownable, and now she did too" (25:57).
 :::
 
 ## Open questions

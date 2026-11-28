@@ -8,7 +8,7 @@ first: amv_2
 related: [the-sandpit-tractor, young-sherwin, sherwin-sleeves]
 summary: The pair of moose that charged the boy Sherwin near the sand pits, and his insistence on their proper plural.
 ---
-**The meese** are the two moose that the boy [[young-sherwin|Sherwin]] meets in the woods, in the story that opens [[AMV 2]]. The moose, he warns, is "one of the most criminally dangerous animals alive... the land-based equivalent of the great white shark" ([[AMV 2]] 01:24-01:33).
+**The meese** are the two moose that the boy [[young-sherwin|Sherwin]] meets in the woods, in the story that opens [[AMV 2]]. The moose, he warns, is one of the most dangerous animals alive, "the land-based equivalent of the great white shark" ([[AMV 2]] 01:24-01:33).
 
 ## The word
 "The plural form of moose is meese" ([[AMV 2]] 01:44). Sherwin says he has consulted lexicographers. They admit that "meese" has never been formally adopted but call it the proper form, and his "professional linguineers" say there is no consensus on why it is not allowed (01:50-02:08). One argument holds that a plural must sound bigger than the singular, as "wolves" dramatises increase and "meese" does not (02:13-02:28).
@@ -23,5 +23,5 @@ summary: The pair of moose that charged the boy Sherwin near the sand pits, and 
 The encounter gives Sherwin his lifelong motto, "Get to the tractor!"; see [[the-sandpit-tractor]].
 
 ## More from the transcripts
-- Sherwin's own counter-argument against the rules is that "meese does not sonically dramatize the multiplying factor" ([[AMV 2]] 02:28). The argument is his, and the show does not settle it.
-- He thinks the moose would not "tolerate such a sign of civilization" (03:52), which is why he is surprised when they charge.
+- The standing argument against the word is that "meese does not sonically dramatize the multiplying factor" ([[AMV 2]] 02:28). Sherwin reports it from his "linguineers", and the show does not settle it.
+- He thinks the moose would not "tolerate such a sign of civilization" (03:52), which is why he runs for it.

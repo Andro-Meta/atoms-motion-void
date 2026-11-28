@@ -11,7 +11,7 @@ summary: The island in Franz Josef Land, on the edge of the Arctic ice shelf, wh
 **Rudolf Island** is the last stop by sea on [[mr-grave|Mr. Grave]]'s journey north to [[Westbrook]] in [[AMV 23]]. [[Sherwin Sleeves]], riding inside Grave's perceptions, learns the name from a sailor on the boat.
 
 ## Description
-- "The packet of islands north of Siberia is known collectively as the Franz Josef Land." Rudolf Island lies on the edge of the permanent ice shelf of the Arctic Ocean. It is "a transition point", where the boat stops and open sea meets hard ice ([[AMV 23]] 07:08-07:27). Sherwin knows this northern geography from his long-ago time at [[fort-alert|Fort Alert]] on Ellesmere Island (07:28).
+- The packet of islands north of Siberia is "known collectively as the Franz Josef Land". Rudolf Island lies on the edge of the permanent ice shelf of the Arctic Ocean. It is "a transition point", where the boat stops and open sea meets hard ice ([[AMV 23]] 07:08-07:27). Sherwin knows this northern geography from his long-ago time at [[fort-alert|Fort Alert]] on Ellesmere Island (07:28).
 - Grave walks down the island's rocky crags past a row of makeshift buildings, thickly frosted on their windward sides. A steep path leads down to the ice. Beyond lies the white, lifeless plateau of the Arctic shelf ([[AMV 23]] 16:50-17:09).
 
 ## The boat

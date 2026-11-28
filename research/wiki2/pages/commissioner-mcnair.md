@@ -6,9 +6,9 @@ aka: ["McNair", "the Commissioner"]
 episodes: [amv_29]
 first: amv_29
 related: [the-green-jacket-judges, neve, bradleton-fair, story-race-car-robber, sherwin-sleeves]
-summary: The stock car rally commissioner at the Bradleton fairgrounds whom Sherwin is twice mistaken for, and who never shows up.
+summary: The stock car rally commissioner at the Bradleton fairgrounds whom Neve mistakes Sherwin for, and who never shows up.
 ---
-Commissioner McNair is an official of the stock car rally at the [[bradleton-fair|Bradleton Fair]] in [[AMV 29]], part two of [[story-race-car-robber|The Race Car Robber]]. He never appears; he matters only because people take [[sherwin-sleeves|Sherwin]] for him.
+Commissioner McNair is an official of the stock car rally at the [[bradleton-fair|Bradleton Fair]] in [[AMV 29]], part two of [[story-race-car-robber|The Race Car Robber]]. He never appears; he matters only because Neve takes [[sherwin-sleeves|Sherwin]] for him, and the judges assume Sherwin belongs to the rally's administration.
 
 ## In the story
 - **Neve.** The photographer [[neve|Neve]] walks up to Sherwin by the track and announces, "You're the Commissioner." It is not a question; she has no time for the inconvenience of his not being him ([[AMV 29]] 15:44-15:53).
@@ -19,4 +19,4 @@ Commissioner McNair is an official of the stock car rally at the [[bradleton-fai
 
 ## More from the transcripts
 - Neve's line is the whole of his on-screen presence: "You're the Commissioner," she says "in an exotic military voice" ([[AMV 29]] 15:44).
-- The judge asks for him by surname first, "Where's McNair?" (21:20), and only then uses the title, "Commissioner McNair" (21:27). The rally seems to expect a man it can name but has never seen, which is probably why Sherwin is accepted in his place (inference).
+- The judge asks for him by surname first, "Where's McNair?" (21:20), and only then uses the title, "Commissioner McNair" (21:27).

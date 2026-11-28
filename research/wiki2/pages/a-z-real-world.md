@@ -21,7 +21,7 @@ Real figures the shows mention: actors, writers, singers, presidents. 116 entrie
 - **Ben Franklin**. ||{AMV 49} Sherwin imagines Franklin writing a maxim about his housekeeping|| [[AMV 49]] 04:52
 - **Bernie Kopell** (also Doc). ||{amv_oldnumber10} Love Boat's Doc; also in charge of KAOS on Get Smart|| [[amv_oldnumber10|Old Number 10]] 31:01, 31:19
 - **Bill Bixby**. ||{amv_oldnumber7} Star of The Courtship of Eddie's Father; 'the Incredible Hulk'|| [[amv_oldnumber7|Old Number 7]] 26:48, 31:18
-- **Bob Hope**. ||{AMV 59} Iron Eyes Cody played Indian chiefs in his films|| [[AMV 59]] 27:16
+- **Bob Hope**. ||{AMV 59} Iron Eyes Cody played Indian chiefs in his films|| [[AMV 59]] 27:08
 - **Boris Karloff**. ||{AMV 57} Actor in the old Butternut coffee commercial clip at the open|| [[AMV 57]] 01:55
 - **Boxcar Willie**. ||{AMV 2} Sherwin compares the meese's legs to 'Boxcar Willie legs'|| [[AMV 2]] 05:04
 - **Brandon Cruz** (also Eddie). ||{amv_oldnumber7} Child star of The Courtship of Eddie's Father who became a hardcore punk singer|| [[amv_oldnumber7|Old Number 7]] 28:18, 28:44
@@ -35,7 +35,7 @@ Real figures the shows mention: actors, writers, singers, presidents. 116 entrie
 - **Charles Madge**. ||{AMV 12} Named as author of Mass Observation|| [[AMV 12]] 17:47
 - **Charlotte Rae**. ||{amv_oldnumber10} Facts of Life actress; the interviewer's knowledge of her is called 'disgusting'|| [[amv_oldnumber10|Old Number 10]] 20:01, 20:35
 - **Christian Bale**. ||{amv_oldnumber10} Named in The Prestige cast|| [[amv_oldnumber10|Old Number 10]] 27:12
-- **Christina**. ||{amv_whisperpraymakeroomlive} Listener Sean says has a strange dictionary; supplies 'vank-cious'|| [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 91:12
+- **Christina**. ||{amv_whisperpraymakeroomlive} Listener Sherwin says has a strange dictionary; supplies 'vank-cious'|| [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 91:12
 - **Columbus**. ||{amv_thebellwetherdispatch7} The postcard service was meant to be like Columbus sending a warm note home|| [[amv_thebellwetherdispatch7|The Bellwether Dispatch 7]] 17:13
 
 ## D
@@ -67,7 +67,7 @@ Real figures the shows mention: actors, writers, singers, presidents. 116 entrie
 ## H
 
 - **Hank Williams**. ||{amv_thestarlightexpress} His song about lonely places plays on the station's small radio|| [[amv_thestarlightexpress|The Starlight Express]] 32:39, 38:24
-- **Harry Nilsson**. ||{amv_oldnumber7} Wrote the show's theme, Best Friend|| [[amv_oldnumber7|Old Number 7]] 26:48, 26:54
+- **Harry Nilsson**. ||{amv_oldnumber7} Wrote the theme of The Courtship of Eddie's Father, 'Best Friend'|| [[amv_oldnumber7|Old Number 7]] 26:48, 26:54
 - **Helen Mirren**. ||{amv_oldnumber8} Star of The Queen; Sherwin finds her performance workmanlike and is surprised by the award excitement|| [[amv_oldnumber8|Old Number 8]] 01:30, 04:12
 - **Henry David Thoreau** (also Thoreau). ||{AMV 7} Sherwin likens himself and Winchester to two Thoreaus at the pond|| [[AMV 7]] 05:48
 - **Herman Melville**. ||{AMV 45} Author of Bartleby the Scrivener|| [[AMV 45]] 25:50
@@ -77,7 +77,7 @@ Real figures the shows mention: actors, writers, singers, presidents. 116 entrie
 
 ## I
 
-- **Iron Eyes Cody** (also Espera Oscar de Corti, the crying Indian). ||{AMV 59} Star of the 1971 Earth Day anti-litter advertisement; really a Sicilian-American actor named Espera Oscar de Corti|| [[AMV 59]] 06:51, 24:38
+- **Iron Eyes Cody** (also Espera Oscar de Corti, the crying Indian). ||{AMV 59} Star of the 1971 Earth Day anti-litter advertisement; really a Sicilian-American actor named Espera Oscar de Corti|| [[AMV 59]] 06:51, 25:11, 26:59
 
 ## J
 
@@ -122,7 +122,7 @@ Real figures the shows mention: actors, writers, singers, presidents. 116 entrie
 - **Michael Caine**. ||{amv_oldnumber10} Named in The Prestige cast|| [[amv_oldnumber10|Old Number 10]] 27:12, 29:53
 - **the Monk of Phan Thiet** (also self-immolating Buddhist monk). ||{AMV 9} Monk who set himself on fire on August 16th 1963; his act drew Sherwin to try to enlist|| [[AMV 9]] 01:50, 03:25
 - **Mr. Boswell**. ||{amv_thebellwetherdispatch2} His 'meat grinder' in Ackers's insult|| [[amv_thebellwetherdispatch2|The Bellwether Dispatch 2]] 08:12
-- [[mr-cassidy|Mr. Mooch Cassidy]] (also Cassidy, Mooch, Mooch Cassidy). [[amv_oldnumber7|Old Number 7]] 09:47, 10:09; [[amv_oldnumber9|Old Number 9]] 11:52, 12:16
+- **Mooch Cassidy** (also Mr. Mooch Cassidy, Mooch). ||{amv_oldnumber7} RonFez.net member who went over some of Sherwin's earlier recordings|| [[amv_oldnumber7|Old Number 7]] 09:47, 10:09; [[amv_oldnumber9|Old Number 9]] 11:52, 12:16
 - **Muhammad Ali**. ||{amv_oldnumber10} Wrongly named in The Prestige cast|| [[amv_oldnumber10|Old Number 10]] 27:12
 
 ## N
@@ -138,7 +138,7 @@ Real figures the shows mention: actors, writers, singers, presidents. 116 entrie
 - **Paris Hilton**. ||{amv_oldnumber8} Named as a modern thing in the catalogue song idea|| [[amv_oldnumber8|Old Number 8]] 17:45
 - **Pontius Pilate** (also Pilate). ||{AMV 4} Sherwin casts himself as Pilate to Roy's Christ|| [[AMV 4]] 18:15, 19:26
 - **the Pope** (also His Holiness the Pope). ||{AMV 11} Sends Max Fox Christmas gifts in the play|| [[AMV 11]] 08:00
-- [[montminny|Prince Charles]] (also Charles, Charles Montminny, Montminny, Montminny farm stand). [[amv_oldnumber10|Old Number 10]] 15:48, 17:19; [[amv_oldnumber8|Old Number 8]] 03:24, 03:45; [[amv_thefingerprintsofthefallendown1montminny|The Fingerprints of the Fallen Down #1:  Montminny]] 21:58, 22:14
+- **Prince Charles** (also Charles). ||{amv_oldnumber8} The actor playing him in The Queen gives 'a very simpering portrayal'; in Old Number 10 his sons' names are muddled|| [[amv_oldnumber10|Old Number 10]] 15:48, 17:19; [[amv_oldnumber8|Old Number 8]] 03:24, 03:45
 - **Prince Philip**. ||{amv_oldnumber8} Played by James Cromwell|| [[amv_oldnumber8|Old Number 8]] 20:08
 - **Princes William and Harry** (also Henry and William, William and Charlie). ||{amv_oldnumber10} Prince Charles's sons; one is said to be 'in the army now'|| [[amv_oldnumber10|Old Number 10]] 17:19, 17:22
 - **Princess Diana**. ||{amv_oldnumber8} Her death is the subject of The Queen|| [[amv_oldnumber8|Old Number 8]] 02:30
@@ -149,7 +149,7 @@ Real figures the shows mention: actors, writers, singers, presidents. 116 entrie
 - **Ralph Waldo Emerson** (also Emersonian). ||{AMV 10} Sherwin cites an Emersonian insistence that all things find their own best way|| [[AMV 10]] 31:30
 - **Ricky Gervais**. ||{amv_oldnumber9} Mooch's antics compared to a Gervais-style comic routine|| [[amv_oldnumber9|Old Number 9]] 14:20
 - **Riley Luck**. ||{amv_oldnumber7} Sherwin tried to speak with him that evening without success|| [[amv_oldnumber7|Old Number 7]] 35:49
-- **Rob**. ||{amv_whisperpraymakeroomlive} Live-chat listener Sean answers ('You old clutch')|| [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 98:02, 98:07
+- **Rob**. ||{amv_whisperpraymakeroomlive} Live-chat listener Sherwin answers ('You old clutch')|| [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 98:02, 98:07
 - **Robby Benson**. ||{amv_oldnumber9} Sherwin suggests he be brought back for a CSI|| [[amv_oldnumber9|Old Number 9]] 17:47
 - **Robert Young**. ||{amv_oldnumber7} Plays the dashing young attorney in Sitting Pretty; Sherwin knew him mainly from TV and the Sanka ads|| [[amv_oldnumber7|Old Number 7]] 13:40, 13:55
 - **Roy Rogers**. ||{AMV 37} TV cowboy cited as fantasy in the interview|| [[AMV 37]] 50:24

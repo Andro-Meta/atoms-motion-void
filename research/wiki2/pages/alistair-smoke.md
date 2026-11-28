@@ -3,7 +3,7 @@ id: alistair-smoke
 type: character
 name: Alistair Smoke
 aka: ["Smoke", "the crow", "Alistair", "the crow detective", "the raven detective", "Alastair"]
-episodes: [amv_onefellswoopchapters1through4, amv_onefellswoopchapters58, amv_thestarlightexpress]
+episodes: [amv_onefellswoopchapters1through4, amv_onefellswoopchapters58]
 first: amv_onefellswoopchapters1through4
 related: [story-one-fell-swoop, regina-field, anne-sylvie, edward-ashbery]
 summary: A crow with an exceptional sense of smell who investigates murders on his own, narrator of One Fell Swoop.
@@ -15,7 +15,7 @@ He is a matte black crow (OFS 5–8 54:42); he splashes ink from a jar over his 
 
 ## History
 - He lives in a hole in a tree with a very old owl, where he keeps his phone and a watch and wallet taken from Carl, a killer who escaped him after a murder ([[the-knifed-old-man]]) (OFS 1–4 15:27–16:50). His proper aerie is the spire of St. Patrick's, an abandoned church, where he rings the bell once a week (OFS 5–8 27:14, 30:07).
-- He writes notes with the quill of his beak, dipped in the ink on his belly feathers, and can say aloud only "yes", "no" and "silly" (OFS 5–8 29:24–29:57); he signs them "Alistair Smoke" and the recipients wonder who that is (OFS 5–8 28:45–29:31).
+- He writes notes with the quill of his beak, dipped in the ink on his belly feathers, and though he speaks every word aloud, Ashbery can understand only "yes", "no" and "silly" (OFS 5–8 29:24–29:57); he signs them "Alistair Smoke" and the recipients wonder who that is (OFS 5–8 28:45–29:31).
 - [[edward-ashbery|Edward Ashbery]] named him Smoke; Ashbery's wife Rebecca named his body "Alistair" (or "Alastair"), and he uses either, saying his body and his self are two things (OFS 5–8 09:05–09:53, 31:59–33:11).
 - He is a "traitor" to other crows for helping humans, breaking the [[treaty-of-the-fields|Treaty of the Fields]], and is periodically driven out to sea and nearly eaten by sharks (OFS 5–8 81:19–86:52). His ally is [[juergen|Juergen]], an old blue whale, and his "dear" friend is a white crow in a lighthouse (83:59–85:13).
 

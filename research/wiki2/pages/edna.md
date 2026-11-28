@@ -41,7 +41,7 @@ soap.
 In her container at the Bristol storage facility, a trim man in a charcoal suit and spectacles, whose eyes turn mercury silver, introduces himself as [[mr-grave|Mr.
 Grave]] and says the facility is under watch ([[AMV 20]] 07:50). He tells her that her husband "used to be a silker".
 It is a word she has not heard in years, which Albert used to whisper to her under the covers about "the meetings
-with the burg and the billon". She remembers now: "The Bilderbergs" (11:58–12:47). Grave asks again and again what
+with the burg and the billon". She cannot remember the name, and Grave supplies it: "The Bilderbergs" (11:58–12:47). Grave asks again and again what
 sort of bird it was. Sherwin sees her again outside the storage facility, propped against Grave near a compound of barracks and soldiers in the Bristol forest by [[lake-regent|Lake Regent]] (25:05-25:35).
 
 Sherwin, flung out of her by Grave's eyes, follows in the bird. He sees a guard carry her, unconscious, into the

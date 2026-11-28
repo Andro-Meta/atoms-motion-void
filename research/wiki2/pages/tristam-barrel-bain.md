@@ -18,7 +18,7 @@ does not speak. She communicates by notes, small gestures and a warm hand laid o
 - **Her face** will not stay fixed. Sherwin cannot tell whether her nose is wide or narrow, or where her cheeks sit.
   It seems to alter and expand and shift, tidily, as though to a liquid kind of rule ([[AMV 15]] 20:23–21:01).
 - **Her age.** She has dark hair, a white-frilled dress and blue eyes. She is in her middle age and quite pretty
-  ([[AMV 15]] 12:57, 20:45). Up close she is about fifty, not the young woman he first took her for ([[AMV 14]]).
+  ([[AMV 15]] 12:57, 20:45). She is not the young woman he first took her for ([[AMV 14]] 18:34).
 - **Her mouth** is slightly off-centre, as though the right side of her face were slack with palsy
   ([[AMV 15]] 23:53).
 - **Her health.** She shares her brother's spinal disease. According to his note she must sometimes self-medicate

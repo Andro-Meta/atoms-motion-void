@@ -18,7 +18,7 @@ summary: Edward Ashbery's prison-written guide to the ways of getting into a loc
 - **Sequel.** Ashbery is writing a follow-up, [[the-eighteenth-way|The Eighteenth Way]] (30:08).
 
 ## Three Ways Out
-Chapter 3 is titled "Three Ways Out" ([[amv_onefellswoopchapters1through4|OFS 1–4]] 37:11). Circling a hundred yards above [[the-buttercup-inn|the Buttercup Inn]], the crow watches its exits: "Front door, back door, roof. Three ways out." (57:04-57:08). He wonders whether there would be a market for a companion book on escaping from rooms with seventeen ways in, and hopes there are not seventeen ways out. He imagines Ashbery answering, "A common mistake... There are only three ways out, my friend." (57:10-57:47). ||{amv_onefellswoopchapters58} The thought ends with his conclusion that the killer needs none of the three ways out, being a resident of the Buttercup (62:59-63:06).||
+Chapter 3 is titled "Three Ways Out" ([[amv_onefellswoopchapters1through4|OFS 1–4]] 37:11). Circling a hundred yards above [[the-buttercup-inn|the Buttercup Inn]], the crow watches its exits: "Front door, back door, roof. Three ways out." (57:04-57:08). He wonders whether there would be a market for a companion book on escaping from rooms with seventeen ways in, and hopes there are not seventeen ways out. He imagines Ashbery answering, "A common mistake... There are only three ways out, my friend." (57:10-57:47). ||{amv_onefellswoopchapters1through4} The thought ends with his conclusion that the killer needs none of the three ways out, being a resident of the Buttercup (62:59-63:06).||
 
 ## Echoes
 - The crow's own two ways in are his working method: the window he breaks into [[miriam-lettsky|Miriam Lettsky]]'s flat ends chapter 2 (18:49, 37:04).

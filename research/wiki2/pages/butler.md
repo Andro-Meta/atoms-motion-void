@@ -34,7 +34,7 @@ This is why the villagers gather with binoculars and snack stands at the gap in 
 - [[AMV 54]]: the wall. From the top of the wall, Sherwin looks for Fortinbras's grounds and sees only forest and, some twenty yards away, the weather-bombed roof of Butler's shack (36:06-36:13). He calls out "Butler", then "Fortinbras", then "Pasha" and "Dainty Marblehead", and hears no answer but a faint shuffling rattle in the distance (36:19-36:46). Then the Studebaker comes along the wall (36:53).
 
 :::spoiler {AMV 54} The end of AMV 54
-The man who finally appears below the wall is a tall, barefoot, bald figure in a towel who calls Sherwin "Gruel McGee" ([[AMV 54]] 41:08-41:26). The episode does not say whether he is Goodwin Sand, Butler, or both; Sherwin has never seen either brother, so he cannot tell. He sees the Studebaker pass along the wall but does not say who was driving it, and he never looks into the shack.
+The man who finally appears below the wall is a tall, barefoot, bald figure in a towel who calls Sherwin "Gruel McGee" ([[AMV 54]] 41:08-41:26). Sherwin's narration calls him Fortinbras ("'Well,' Fortinbras said", 41:17), but Sherwin has never seen either brother, so whether the man is Goodwin Sand or Butler is not settled. He sees the Studebaker pass along the wall but does not say who was driving it, and he never looks into the shack.
 :::
 
 ## Relationships

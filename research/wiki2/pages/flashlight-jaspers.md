@@ -18,7 +18,7 @@ summary: A family in a little blue house on the hill who have lived by flashligh
 
 ## History
 - Twenty years ago a storm brought half a forest down on their power lines and cut them off the grid ([[AMV 47]] 16:01–16:14). Their supporters say they then made a stand against the modern world. Their critics say Vernon refused to clear the trees the power company required. Either way a stubborn feud began in which nothing happened except that the trees grew (16:14–16:51).
-- **The museum.** Every Friday and Saturday from four to eight, it costs five dollars a head. They spend thirty dollars a week on batteries and collect only thirty, "so only six people ever get in. Each visitor gets a flashlight and may roam the dark house, watching the family cook, fetch water from the well and visit the outhouse (17:43–18:23).
+- **The museum.** Every Friday and Saturday from four to eight, it costs five dollars a head. They spend thirty dollars a week on batteries and collect only thirty, so only six people ever get in. Each visitor gets a flashlight and may roam the dark house, watching the family cook, fetch water from the well and visit the outhouse (17:43–18:23).
 - **Rumours.** Some call them entrepreneurial pioneers, others frauds. Television glow has been spotted on their walls and toilets heard flushing, but undercover tours by zealous locals have found nothing. Little smoke rises from their chimney in winter, yet the family is seen going about half naked (18:31–19:32).
 - **The phone calls.** Two or three times a year a stranger passing through sees flashlight beams in all four windows, takes them for lightsaber battles and then a robbery in progress, and calls the sheriff, who answers that it is just the Flashlight Jaspers and they are doing fine (12:31–15:19).
 
@@ -32,7 +32,7 @@ The last room has no windows. Sherwin strikes one of the matches he carries for 
 ## Trivia
 - The ending turns the episode's two halves into one image. In [[chesskers|Chesskers]] you win by paralysing your opponent's pieces where they stand and then calling "Madrigal" ([[AMV 47]] 07:02–07:15). It seems the frozen family has become the board.
 - "A Jasper Street" appears in the street list of [[AMV 36]], but it is unrelated.
-- On the drive up to the house, the song "There's a House in Eden" plays ([[AMV 47]] 10:42-12:11).
+- On the drive up to the house, the song "House in Eden" plays ([[AMV 47]] 10:42-12:11).
 - The episode's closing song carries the phrase "These are the fingerprints of the falling down" ([[AMV 47]] 35:09), which became the title of the following mystery, [[story-fingerprints-of-the-fallen-down]].
 
 ## Open questions

@@ -25,5 +25,5 @@ Wanting to know where the boy came from, Sherwin goes down the stairs, holding b
 :::
 
 ## Connections
-- **Candlelight.** At the bottom he says that candlelight is "the most human light", his companion in the cabin on the mountain ([[AMV 44]] 12:48). The lit beads and the lamps "that marked themselves, and nothing else" lead down to a real flame. See [[the-westbrook-lantern]].
+- **Candlelight.** At the bottom he says that candlelight is "the most human light", his companion in the cabin on the mountain ([[AMV 44]] 12:48). The lit beads and the lamps that "marked themselves, and nothing else" ([[AMV 43]] 30:24) lead down to a real flame. See [[the-westbrook-lantern]].
 - **Birth imagery (interpretation).** The narrowing, warm, flesh-like funnel that the boy runs up out of and the old man finds a book at the bottom of reads like a womb or birth passage. The show does not say so.

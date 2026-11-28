@@ -81,7 +81,7 @@ the train as his image for his own creative life: a train charging down the trac
   train is a freight line [[mary-lou|Mary Lou]] meets on her rounds. Watching it, she decides that the mule, the car and
   she herself are trains too, a series of trains of ever looser and more human design (137:16–141:32). Near the end the
   mule stops dead at the tracks (161:04).
-- **[[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room]]** — Steve King follows Katherine to an [[the-railroad-shack|old train shack]] by the
+- **[[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room]]** — Steve King follows Catherine to an [[the-railroad-shack|old train shack]] by the
   railroad tracks (43:27–45:26), and later waits there for her (55:52–56:06). Her side, heard late: she rushed off to the
   train station to reach her dying mother, and they missed each other (80:32–81:03).
 - **[[amv_onefellswoopchapters1through4|One Fell Swoop 1–4]]** — background: the rattle of an underground train in a

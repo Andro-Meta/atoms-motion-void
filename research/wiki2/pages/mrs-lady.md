@@ -23,7 +23,7 @@ summary: A reclusive breeder of exotic show chickens whose farm is hidden in the
 There is no road or path to it. It is a dozen or more camp-style huts. Fifty years ago, it is said, they were a motel court, and when she planted corn over the curved drive she somehow pushed and pulled her little cabins out of their geometry into their current sloppy jumble ([[AMV 52]] 22:40–23:56). The evidence is an ancient postcard of the Peter Pan Motor Court pinned on the library notice board, showing twelve cabins in a neat arc (23:56–24:19). Visitors are told to listen for clucking to find their way through the corn (14:53).
 
 ## Mr. Lady and Mrs. Sleeves
-Town gossip makes her and Sherwin something of an item, each one half of a completed set. He is called Mr. Lady and she Mrs. Sleeves, which raises a sigh from him and, he hears, a vital rage from her ([[AMV 52]] 25:36–26:19). They had never met before. He greets her as "Mrs. Sleeves" in irony, and she answers "Mrs. Lady" with a little venom (28:07–28:23).
+Town gossip makes her and Sherwin something of an item, each one half of a completed set. He is called Mr. Lady and she Mrs. Sleeves, which raises a sigh from him and, he hears, a vital rage from her ([[AMV 52]] 25:36–26:19). They had never met before. He greets her as "Mrs. Sleeves" in irony, and she answers "Mr. Lady" with a little venom (28:07–28:23).
 
 ## In the story
 - **The corn hut.** She has lived for nearly a month in a hut of corn stalks, which comes unfastened every night and has to be re-knitted every day. She eats hard kernels and drinks meadow muck-water filtered through her socks. She envies Sherwin his cave, berries and stream ([[AMV 53]] 08:22–10:48).

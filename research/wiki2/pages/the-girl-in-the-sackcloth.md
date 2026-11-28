@@ -26,7 +26,7 @@ At her neck, the tiniest of [[the-green-necklight|green lights]] winks through t
 :::
 
 ## The song
-[[AMV 51]] closes on the song "The Girl in the Sack Cloth" (19:13–22:14). In it a piano player at the old town hall sees a girl from a cracked house "down near the railroad tracks" singing along, follows her home, and finds that she has gone for good. Nothing in the spoken story connects that girl to Sherwin's watcher.
+[[AMV 51]] closes on the song "The Girl in the Sack Cloth" (19:13–22:14). In it a piano player at the old town hall sees a girl from a cracked house "down near the railroad tracks" singing along, later goes to her shack, and finds that she has gone for good. Nothing in the spoken story connects that girl to Sherwin's watcher.
 - The same song appears in the live musical [[story-whisper-pray-make-room|Whisper, Pray, Make Room]], sung by the narrator Steve King, whose girl wears a dress of sacking cloth and curtains ([[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room]] 41:16, 45:26). So the sack cloth girl image is older than Night Stories and belongs to at least two different stories.
 
 ## Relationships

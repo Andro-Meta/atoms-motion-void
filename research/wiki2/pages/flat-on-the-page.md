@@ -20,7 +20,7 @@ summary: Carl's wife Gail's phrase for a man who only follows the rules, as if h
 Carl turns the question on her. She says no one ever tried to say anything about her, and she didn't want them to: "I wasn't ready to be spoken of and I'm still not" (93:10-93:17). When he asks whether she had rules at all, she says, "I don't know what a rule is" (93:50).
 
 :::spoiler {amv_thestarlightexpress} The echo at the end
-The phrase comes back in the book's last image. As the rain begins, a thin line of water runs down the sandy channel of [[the-dry-river|the dry river]] where Mary Lou has propped Carl's body, "like a river on a map, flat on the page now but a crick soon" (163:03-163:18).
+The phrase comes back in the book's last image. As the rain begins, a thin line of water runs down the sandy channel of [[the-dry-river|the dry river]] where Mary Lou has propped Carl's body, like "a river on a map, flat on the page now but a crick soon" (163:03-163:18).
 :::
 
 ## Related themes

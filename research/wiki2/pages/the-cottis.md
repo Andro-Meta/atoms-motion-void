@@ -3,8 +3,8 @@ id: the-cottis
 type: place
 name: The Cottis
 aka: ["Cottis", "the hole in the mill"]
-episodes: [amv_thebellwetherdispatch3, amv_thebellwetherdispatch4, amv_thebellwetherdispatch5, amv_thebellwetherdispatch6]
-first: amv_thebellwetherdispatch3
+episodes: [amv_thebellwetherdispatch4, amv_thebellwetherdispatch5, amv_thebellwetherdispatch6]
+first: amv_thebellwetherdispatch4
 related: [story-bellwether-dispatch, anna-lee-cottis, the-underground-post-office, moonfellow, sarah-bellwether, sherwin-sleeves, lemon]
 summary: A legendary bottomless hole in the abandoned crutch mill, according to Lemon's children, named for a girl who fell in.
 ---

@@ -20,9 +20,9 @@ She is poisoned but survives; the killer stages the room so she looks like Miria
 :::
 
 ## Relationships
-- [[miriam-lettsky|Miriam Lettsky]]: the dead friend; the crow narrator and Mister call them "Lady Miriam" and "Lady Regina" ([[amv_onefellswoopchapters58|OFS 5-8]] 02:22, 05:21). Whether they are flatmates, partners or friends is not stated (the narrator notes only that there is one bed, one stick and no second set of belongings, OFS 1–4 75:17–76:56, so the relationship is inferred).
+- [[miriam-lettsky|Miriam Lettsky]]: the dead friend; the crow narrator and Mister call them "Lady Miriam" and "Lady Regina" ([[amv_onefellswoopchapters58|OFS 5-8]] 02:22, 05:21). Whether they are flatmates, partners or friends is not stated (the narrator notes only that there is one bed, one stick, and a lamp and books on Miriam's side of the bed, OFS 1–4 75:17–76:56, so the relationship is inferred).
 - Mister the cat.
 
 ## Open questions
 - Who phoned her, and what the voice wanted.
-- Why she seems to know Miriam is dead before being told (OFS 1–4 79:46).
+- Why she seems to sense Miriam is there, and whether she knows Miriam is dead (OFS 1–4 79:46, 80:53).

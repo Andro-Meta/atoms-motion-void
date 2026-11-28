@@ -81,7 +81,7 @@ teddy bears he has to own up to.
 
 ### Lemon tales and The Fingerprints of the Fallen Down (AMV 46–49)
 - **[[AMV 46]]** — the [[the-goose-hollow-sisters|Goose Hollow sisters]] light a weekend bonfire on a metal tower,
-  once by a visiting child on a zipline, now by Emma or Bim sliding down the wire with a blowtorch (17:50–18:14).
+  once by a visiting child on a zipline, now by Emma or Bim sliding along the wire (17:50–18:14).
 - **[[AMV 47]]** — in the windowless fourth room of the [[flashlight-jaspers|Flashlight Jaspers]]' house Sherwin
   remembers the matches he carries for the chess candle, and strikes one (32:08–32:24). ||{AMV 47} Its light shows him the
   family's secret.||

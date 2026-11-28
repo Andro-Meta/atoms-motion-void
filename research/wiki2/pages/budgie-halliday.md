@@ -14,7 +14,7 @@ Elizabeth "Budgie" Halliday is the town clerk of [[lemon]] in [[AMV 26]], "The M
 - A late middle-aged woman, possibly sixty, with a bird's nest of grey hair and a small cat-like face almost hidden by enormous drug-store sunglasses ([[AMV 26]] 14:55-15:07).
 - She is legally blind. She rattles off glaucoma, cataracts, macular degeneration, light sensitivity and night blindness, nine significant eye problems in all, plus constricted fields (14:15-14:45). Her office is therefore lit by blazing ultra-spectrum fluorescents which she cuts down with the sunglasses: bright, then dark, because of her limited-spectrum vision (15:14-15:26). She is subsidised because she files as legally blind (15:41).
 - To guide visitors across the room when she switches the lights off, she sings "dooby dooby doo" so they can walk to her voice (13:39-13:57). Sherwin finds it excruciating and likes her greatly all the same (14:03, 15:47).
-- Forceful in a gentle way: she shakes Sherwin's thumb, then his forehead, saying her brother had asked her to do the same (16:26-16:53), and she commands "Open!" as she pushes a piece of cake against his lips (17:20-17:29).
+- Forceful in a gentle way: she takes Sherwin's thumb from where it is pressed to his forehead and shakes it in greeting (16:26-16:32), and she commands "Open!" as she pushes a piece of cake against his lips (17:20-17:29).
 
 ## In the story
 - **The form** (05:12-07:36). Sherwin finds in his mailbox a hand-penciled "[[form-287-b|Form 287-B]]", a confirmation of residency signed "Town Clerk, Elizabeth Budgie Halliday". The language is circular, the boxes badly drawn, the paper torn from a notebook, the envelope free of postage and smeared with chocolate cake. Underneath, he sees the ghost of an erased message (07:08).

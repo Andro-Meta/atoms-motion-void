@@ -57,7 +57,7 @@ moonlit basin Sherwin finds Winchester lying under his rock with the bottle. The
 
 ## Quotes
 
-- "Then prepare yourself, Sherwin, for an illusion as conjured by the Demon of Lemon of Repulsive Addition."
+- "...for an illusion as conjured by the Demon of Lemon of Repulsive Addition."
   ([[AMV 8]] 13:00)
 
 ## Trivia

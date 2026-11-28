@@ -23,4 +23,4 @@ The crow [[alistair-smoke|Alistair Smoke]] knows him a little: he often sits on 
 - What else did he hear, or see leaving the building? Smoke guesses at "Another sound, perhaps. A stranger departing" (51:14–51:21).
 
 ## More from the transcripts
-- Smoke disagrees with him about the night. Mitchell says he heard a shot and "lots of pounding around"; Smoke says "I didn't hear a gunfire nor any pounding as Mr. Mitchell suggested" ([[amv_onefellswoopchapters58|OFS 5–8]] 53:11). Mitchell's own account is therefore not corroborated.
+- Smoke's own experience differs, though he does not doubt Mitchell's word. Mitchell says he heard a shot and "lots of pounding around"; Smoke says "I didn't hear a gunfire nor any pounding as Mr. Mitchell suggested" ([[amv_onefellswoopchapters58|OFS 5–8]] 53:11). Mitchell's own account is therefore not corroborated.

@@ -9,8 +9,8 @@ related: [sherwin-sleeves, winchester, the-linney, mr-bowman, theme-death-and-re
 summary: Sherwin's damaged lungs and burned voice, his barely detectable breathing, and the recurring wish to stop needing air at all.
 ---
 Breath is a small, stubborn motif in *Atoms, Motion & the Void*, and it is tied to [[sherwin-sleeves|Sherwin]]'s body.
-The fire of his boyhood left him with a burned-sounding voice ([[AMV 2]] 26:12); doctors later find his breathing so
-faint they can hardly hear it ([[AMV 7]] 11:42). From there the show keeps returning to the edge between breathing and
+The fire of his boyhood left him with a burned-sounding voice ([[AMV 2]] 26:12); a doctor later finds his breathing so
+faint he can hardly hear it ([[AMV 7]] 11:42). From there the show keeps returning to the edge between breathing and
 not breathing: a wish not to have to breathe, a body that lies breathless and yet feels alive, a pond where no breath
 need ever be taken again. Not breathing is rarely a horror here. More often it is a glimpse of peace.
 
@@ -32,12 +32,12 @@ need ever be taken again. Not breathing is rarely a horror here. More often it i
   breathes deeply without noticing that his breath has come back (22:05–22:12) and finds himself running as swiftly as
   ever (23:34–24:11). The episode ends with Sherwin repeating Winchester's line, "I wish I didn't have to breathe"
   (30:04), and the words "everlasting joy" (30:12).
-- **[[AMV 18]]** — ||{AMV 18} as the stand-in dies, even the inner tone and railway thunder are swallowed by a breathtaking
+- **[[AMV 18]]** — ||{AMV 18} as the book paralyses him, even the inner tone and railway thunder are swallowed by a breathtaking
   silence (17:59).||
 - **[[AMV 21]]** — ||{AMV 21} inside [[mr-bowman|Mr. Bowman]]'s shot body, Sherwin notes that it is not breathing and its heart is
   not beating, and yet he feels peaceful and alive (09:08–09:17).||
-- **[[AMV 24]]** — ||{AMV 24} strapped to the hull of the rising station, he is aware only of his own breath huffing inside the
-  helmet and fogging its glass (28:32, 29:13).||
+- **[[AMV 24]]** — ||{AMV 24} strapped into the black glass vehicle as the station rises, he is aware only of his own breath huffing inside the
+  helmet and against its glass (28:32, 29:13).||
 
 ### The Second Account (AMV 25–37)
 - **[[AMV 35]]** — in the dead husband's novel the detective [[lemay|Lemay]] struggles to breathe against the pressure at
@@ -46,7 +46,7 @@ need ever be taken again. Not breathing is rarely a horror here. More often it i
 ### The Stalwarts series (AMV 40–45)
 - **[[AMV 43]]** — after the near-fatal crossing to [[westbrook|Westbrook]], he stands inside the door and breathes, just
   to breathe, to prove he is alive (36:21).
-- **[[AMV 44]]** — in the station's well his heart seems barely to beat, as though he needed no further breath (09:41).
+- **[[AMV 44]]** — after the boy runs off to the ice, his heart seems barely to beat, as though he needed no further breath (09:41).
 
 ### Later episodes (AMV 55–62)
 - **[[AMV 57]]** — Sherwin's cold arrives as a throat like a swallowed bird's nest of needles (06:35–07:28); his cure is to

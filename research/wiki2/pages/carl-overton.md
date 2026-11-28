@@ -3,7 +3,7 @@ id: carl-overton
 type: character
 name: Dr. Carl Overton
 aka: ["Dr. Overton", "Carl Overton", "Carl", "the good doctor", "Overton", "middle-aged Carl", "another Carl Overton", "middle-aged Dr. Carl Overton", "the old Dr. Overton", "the white-haired man"]
-episodes: [amv_62, amv_onefellswoopchapters1through4, amv_thestarlightexpress]
+episodes: [amv_62, amv_thestarlightexpress]
 first: amv_62
 related: [sean-hurley, sherwin-sleeves, story-later-episodes, carl-the-burial-man, story-starlight-express, theme-death-and-rebirth, theme-home, alice]
 summary: The friendless doctor whose body the narrator of "The Aglet of Overton" drives north to bury, and whose name is also a town.
@@ -33,13 +33,10 @@ He climbs the trail anyway to bury what is left, and decides the hole is now his
 
 ## Echoes
 - [[story-starlight-express|The Starlight Express]] has another Carl, the owner of a filling station who digs graves for the dying farmers around him, a blind woman named [[alice|Alice]], and bare feet ([[carl-the-burial-man]]). Both stories are set at an isolated station with a Carl, an Alice and a burial at the end of the line. No link between them is stated.
-- The story's opening subject, the aglet, the little tape piece on a shoelace that most people cannot name (02:51-03:31), belongs with Sherwin's long habit of naming overlooked things, and with the naming of [[goodwin-sand|Fortinbras]] and [[gruel-mcgee|Gruel McGee]] in [[AMV 54]]. Its last question is what the aglet of the narrator's own life was (63:13).
-- Like [[barnaby-james|Barnaby James]] ([[AMV 60]]), the narrator finds his joy naked and still, and wonders why he had not gone naked through the world before (60:44-60:56).
-- The telling ends on the words "thinking of Stephen King" (64:37). Whether this has anything to do with [[steve-king|Steve "The Sledgehammer" King]] of [[story-whisper-pray-make-room|Whisper, Pray, Make Room]] is not said.
+- The story's opening subject, the aglet, the little tape piece on a shoelace that most people cannot name (02:51-03:31), belongs with Sherwin's long habit of naming overlooked things, and with the naming of [[fortinbras|Fortinbras]] and [[gruel-mcgee|Gruel McGee]] in [[AMV 54]]. Its last question is what the aglet of the narrator's own life was ([[AMV 62]] 63:13).
+- Like [[barnaby-james|Barnaby James]] ([[AMV 60]]), the narrator finds his joy naked and still, and wonders why he had not gone naked through the world before ([[AMV 62]] 60:44-60:56).
+- The telling ends on the words "thinking of Stephen King" ([[AMV 62]] 64:37). Whether this has anything to do with [[steve-king|Steve "The Sledgehammer" King]] of [[story-whisper-pray-make-room|Whisper, Pray, Make Room]] is not said.
 
 ## Open questions
 - ||{AMV 62} Is Overton the afterlife, a town of one man at many ages, or a story of the narrator's own death? The story names none of these.||
 - Is Alice alive? She "left", yet she is beside him throughout, and ||{AMV 62} she buries him at the end||.
-
-## Appearances
-- [[amv_onefellswoopchapters1through4|One Fell Swoop - Chapters 1 through 4]]: 15:07, 16:45, 16:47, 17:18, 66:25

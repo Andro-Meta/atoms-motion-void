@@ -23,7 +23,7 @@ The Moonshiner is the unnamed woman at the heart of [[AMV 27]], "The Moonshiner 
 - **The walk**. Sherwin, drunk on her moonshine and playing the spirit she imagines him to be, sees [[the-bear|a bear]] she cannot see, then [[the-blue-jay|a blue jay]] lands on his finger and leads them through a hallucinatory walk (32:38-36:08). ||{AMV 27} They reach a glass mansion where Dill and Anna watch the same ball game, now with sound. The jay turns into a knife in Sherwin's hand; she takes it to their window, it bursts back into wings as she presses up against the glass, and Sherwin finds himself driving home (36:08-37:30).||
 
 ## Relationships
-[[sherwin-sleeves]] is a fraud in her eyes and in his own, playing the astral guide she needs; as he says, he is part of something bigger, something cloudy and vast (14:57-15:01). Dill and Anna never speak.
+To her, [[sherwin-sleeves]] is a kind of astral spirit summoned by her fire (29:01-29:11), and he plays the guide she needs; as he says, he is part of something bigger, something cloudy and vast (14:57-15:01). Dill and Anna never speak.
 
 ## Open questions
 - ||{AMV 27} Whether she ever acts on her threats: the story ends as the pair look up at the window. Sherwin's drunkenness could also mean the whole encounter, the glass house included, was hallucination.||

@@ -11,7 +11,7 @@ summary: The typewriter in its case that is the only luggage Mary Lou takes when
 **Mary Lou's typewriter** is the only luggage [[mary-lou|Mary Lou]] carries when she leaves home at the start of *[[story-starlight-express|The Starlight Express]]*. She never types on it herself in the story. Timestamps are from [[amv_thestarlightexpress|the reading]].
 
 ## Leaving with it
-She waits on the stairs with an umbrella and the case (00:32). She likes the idea of leaving "with an antique valise in one hand" and disappearing into the fog in three shapes: "the triangle of her dress, the square of the case, the crescent of the umbrella" (09:23-09:40). "It will be necessary that she use the typewriter. Everything she takes, she will use" (09:47-09:51). She has not brought a toothbrush (09:57).
+She waits on the stairs with an umbrella and the case (00:32). She likes the idea of leaving "with an antique valise in one hand" and disappearing into the fog in three shapes: "the triangle of her dress, the square of the case", the crescent of the umbrella (09:23-09:40). She will have to use the typewriter: "Everything she takes, she will use" (09:47-09:51). She has not brought a toothbrush (09:57).
 
 ## In the field
 When her Valiant wanders off from the station lot, the red-haired officer ([[charlie-the-postman|Charlie]]) steers it into the field. Searching it, he finds "A typewriter, an umbrella, nothing more" (30:07-30:18). He unbuckles the case, sits in the grass "astounded", types some practice sentences, then takes a sheet from an envelope in his pocket, feeds it in and types again (30:18-30:39). He runs back to it once more, "maybe to write something new" (31:02-31:09). The typewriter stays out in the field from then on.

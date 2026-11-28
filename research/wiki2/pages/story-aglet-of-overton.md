@@ -23,7 +23,7 @@ An aglet is the little tape tip on the end of a shoelace. Most people do not kno
 1. **The job.** The narrator collects [[dr-overtons-trinkets|the trinkets]] Overton wants to be buried with, and smokes one of his pipes on the sparrow deck (07:52–09:21). Overton wants no stone, no marker and no words, only a grave by his mountain cabin. In lieu of payment the narrator gets the cabin: "Consider it a tip" (10:20–10:49).
 2. **The road.** The body travels under a sheriff's [[corpse-on-board|"corpse on board"]] slip with an 18-hour limit (13:49–14:24). The narrator talks about Beetles: they smell of gas, their floors rust thin so you feel the road through your feet, and driving one is "like going barefoot through the grass" (18:27–21:15).
 3. **The Two-Bit.** He stops at an old two-pump station, where a boy named Carl insists on full service and the map rack is labelled "Maps of Overton". The boy says this is Dr. Overton's town, "just his land" (22:15–33:12). See [[the-two-bit]].
-4. **The Overtons.** ||{AMV 62} An older Dr. Overton, barefoot in a dark suit, buys a train ticket and leaves by the back door. Back on the road the car feels lighter; at the town sign the body is gone from the bag. A middle-aged Carl Overton swims across the lake with flowers, and the sign's population goes from 23 to 24|| (33:32–41:05). See [[carl-overton]].
+4. **The Overtons.** ||{AMV 62} An older Dr. Overton, barefoot in a dark suit, buys a train ticket and leaves by the back door. Back on the road the car feels lighter; at the town sign the body is gone from the bag. A middle-aged Carl Overton rows across the lake with flowers, and the sign's population goes from 23 to 24|| (33:32–41:05). See [[carl-overton]].
 5. **The cellar.** Climbing the trail, the narrator remembers the night he and Alice heard noises in their cellar. He found a naked old man who had once lived in the house, playing Old Farmer, a naming game from his childhood. The man died there beside him (46:58–52:48).
 6. **The grotto.** At the top he finds a cabin like the one he drew in the corner of every school notebook, and a pond with an arching bridge (53:05–53:42). The cabin's contents match the things the dying man named in the cellar (56:31–57:11).
 7. **Beholding.** He feels the place is his. His senses open: "Beholding, I am fully beholding" (55:20–59:33). ||{AMV 62} He strips, swims, digs a hole with his hands, lies down in it with the pipe, and Alice draws the blanket of grass over him|| (59:39–64:37).
@@ -41,7 +41,7 @@ The narrator decides the hole is "not his hole anymore. It's mine" (42:21–42:2
 
 ## Echoes
 - [[story-starlight-express|The Starlight Express]] has a filling station, a Carl who digs graves ([[carl-the-burial-man]]), an [[alice|Alice]], bare feet and a train. No link is stated.
-- In [[AMV 60]] [[barnaby-james|Barnaby James]] also finds joy naked and still. The narrator wonders why he had not gone naked through the world before (60:44–60:56).
+- In [[AMV 60]] [[barnaby-james|Barnaby James]] also finds joy naked and still. The narrator of [[AMV 62]] wonders why he had not gone naked through the world before (60:44–60:56).
 - The naming game Old Farmer fits Sherwin's own habit of naming overlooked things, such as his names for the hidden parts of furniture in [[AMV 58]].
 
 ## Loose ends
@@ -49,4 +49,4 @@ The narrator decides the hole is "not his hole anymore. It's mine" (42:21–42:2
 - ||{AMV 62} Who takes the body out of the bag: the boy Carl, or Overton himself? The narrator offers both|| (38:14–38:30).
 - Is Alice alive, gone, or dead? She "left", yet she is always beside him, ||{AMV 62} and she buries him||.
 - Why Alice cried at the "tip". The narrator had a sense she knew Overton (10:53–11:05).
-- What the doctor did when the old man in the cellar died is garbled in the telling (52:48).
+- Who is the doctor who kneels over the old man in the cellar and closes his eyes when he dies (52:48)?

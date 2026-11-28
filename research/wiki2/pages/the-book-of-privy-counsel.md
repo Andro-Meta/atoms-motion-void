@@ -16,7 +16,7 @@ it; he names it in [[AMV 45]].
 - **Where.** The station's "[[the-storybook-stairs|storybook stairs]]" narrow into a funnel with warm, almost soft walls, ending in a single
   candle flame. Below the flame, through the last grate of the stair, is a warmed, soft brick of a book
   ([[AMV 44]] 12:04–14:05).
-- **Cover and pages.** The cover is a darkened lead grey; inside is only a sheaf of empty, yellowed pages ([[AMV 44]] 14:23).
+- **Cover and pages.** The cover is a darkened lead; inside is only a sheaf of empty, yellowed pages ([[AMV 44]] 14:23).
 - **Worn.** The pages are well-fingered and dog-eared, as though stories had many times been written and read true there
   and then erased by some means Sherwin cannot fathom ([[AMV 44]] 14:44).
 - **The pencil.** A small wooden pencil is set against the spine. When it touches the first page the pain in his head and
@@ -64,7 +64,7 @@ which fits a book of secret guidance from an older self.
   everything one needs to know about Westbrook ([[AMV 9]] 30:50). It is not identified on air with this one.
 - **Streamlines of the Futurist.** The Stalwart guide that Sherwin finds "organized and edited by Sherwin Sleeves" before he
   has written it ([[AMV 12]] 22:47). See [[streamlines-of-the-futurist]].
-- **The schedule book.** The island cabin's notebook headed "atoms, motion, and the void" ([[AMV 42]] 17:07). See
+- **The schedule book.** The island cabin's notebook headed "Atoms, Motion & the Void" ([[AMV 42]] 17:07). See
   [[the-numbers-station]].
 
 See [[theme-notebooks-and-writing]].

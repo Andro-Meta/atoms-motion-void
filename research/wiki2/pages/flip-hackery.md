@@ -8,7 +8,7 @@ first: amv_46
 related: [lemon, lemon-cafe, sherwin-sleeves, the-goose-hollow-sisters, story-later-episodes, theme-lemon-small-town-life]
 summary: A Lemon eccentric who stands on the yellow median line of Main Street and eats his lunch from his pockets.
 ---
-**Flip Hackery** stands in the middle of the road in the centre of [[lemon|Lemon]], "between the yellow writing paper lines of the median strip like a misspelled word" ([[AMV 46]] 00:49–00:55). He calls this "amid streets" and eats his lunch from his pockets as the cars go by, like a self-sufficient pigeon (00:58–01:05). He is the first of the two local celebrities in [[AMV 46]].
+**Flip Hackery** stands in the middle of the road in the centre of [[lemon|Lemon]], "between the yellow writing paper lines of the median strip like a misspelled word" ([[AMV 46]] 00:49–00:55). He calls this "amidst street" and eats his lunch from his pockets as the cars go by, like a self-sufficient pigeon (00:58–01:05). He is the first of the two local celebrities in [[AMV 46]].
 
 ## Appearance and manner
 - Probably fifty, with the ragged, youthful look of an old man boy (01:48–01:50).

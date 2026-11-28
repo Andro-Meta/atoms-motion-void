@@ -21,7 +21,7 @@ summary: Harriet Beasley's notebook of unpublished poems, which also turns up, m
 - ||{AMV 35} On the last page Lemay digs it up from her grave and accuses Herman Leaves. Dying, he hears Leaves say she wrote her murderer's name in her final poem, and Leaves takes the notebook to read it out (19:46-21:38). The sentence that would reveal the poem is the one Gordon could never write.||
 
 :::spoiler {AMV 35} How the book ends (AMV 35)
-When the notebook tumbles from Harriet's fingers at the grave, Sherwin slips it into his hands and copies "the first line of her final poem into the last line of his last book" (29:03-29:43). He reads the finished page aloud and the real notebook supplies the twist the fictional one was hiding. Harriet then digs the manuscript back up (30:10-30:26).
+When the notebook tumbles from Harriet's fingers at the grave, Sherwin slips it into his hands and copies "the first line of her final poem" into the last line of Gordon's last book (29:03-29:43). He reads the finished page aloud and the real notebook supplies the twist the fictional one was hiding. Harriet then digs the manuscript back up (30:10-30:26).
 :::
 
 ## Connections

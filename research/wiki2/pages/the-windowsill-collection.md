@@ -25,7 +25,7 @@ summary: The small objects on the windowsill above Sherwin's sink: a stranger's 
 He longs to add [[the-whittled-figurine|the figure he whittled]] from the block of wood found on his floor, making "this ancient magic triumvirate of diamond, metal and wood" (27:43-28:11). He even wonders what might happen if he added a fin of fire and a falling drop of water (28:11-28:18). He feels the collection was designed to await this completing figure (28:18-28:30).
 
 ## What it means
-Sherwin reads the three as "Old ring, rotting car, whittled wood, the untouched other, a former possession, a new creation, a wife, a child, a life" (28:30-28:49, repeated 39:07). In his rehearsed plea to [[henry-ronald-jones|Henry Ronald Jones]] he says they tell "the untellable story of the inside of my life", a story only he can understand, the story "of what did not happen" (36:16-36:58). He has just said he never married nor had children (32:50-32:58), so the wife and child of the collection are, it seems, the life he did not have. Compare [[the-inside-of-things]].
+Sherwin reads the three, "Old ring, rotting car, whittled wood", as the untouched other, a former possession and a new creation: "a wife, a child, a life" (28:30-28:49, repeated 39:07). In his rehearsed plea to [[henry-ronald-jones|Henry Ronald Jones]] he says they tell "the untellable story of the inside of my life", a story only he can understand, the story "of what did not happen" (36:16-36:58). He has just said he never married nor had children (32:50-32:58), so the wife and child of the collection are, it seems, the life he did not have. Compare [[the-inside-of-things]].
 
 ## Related
 - [[theme-home]]: the ring is a trace of the cabin's earlier household.

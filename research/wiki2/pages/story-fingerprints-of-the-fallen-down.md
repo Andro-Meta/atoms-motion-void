@@ -13,7 +13,7 @@ premise: A homemade clock gives Sherwin a frightening reading, and he sets out t
 
 ## Overview
 - **Part One ([[AMV 48]])** is a quest story. Sherwin learns about the [[the-whippoorwill-clock|Whippoorwill Clocks]] and their maker [[russ-taylor|Russ Taylor]], trades gossip with [[amelia-bloombird|Amelia Bloombird]], and climbs to find the forest-dwelling painter [[helen-eleanor|Helen Eleanor]].
-- **Part Two ([[AMV 49]])** starts like an ordinary Lemon comedy about Sherwin's habit of mimicry and the town's craze for [[redmond-moxley|Redmond Moxley]]'s cash boxes. ||{AMV 49} Only in its final minute does it turn back into Part One.|| It opens with Sherwin admitting, "Yes, I know it's been two years, but this is a metaphysical murder mystery, and such things take time" ([[AMV 49]] 03:04–03:12).
+- **Part Two ([[AMV 49]])** starts like an ordinary Lemon comedy about Sherwin's habit of mimicry and the town's craze for [[redmond-moxley|Redmond Moxley]]'s cash boxes. ||{AMV 49} Only in its final minute does it turn back into Part One.|| It opens with Sherwin admitting that it has been two years, "and such things take time" ([[AMV 49]] 03:04–03:12).
 
 ## Parts (in story order)
 1. [[AMV 48]]: *The Whippoorwill to Paradox*. The clock, the gossip, the climb, ||{AMV 48} the painter, the body||.
@@ -34,14 +34,14 @@ A camouflaged woman at an easel asks, "are you the police?" and takes him for [[
 
 **The mimic.** Part Two opens in Sherwin's cabin and his "argued state of near stillness" ([[AMV 49]] 03:24–05:51). Then he confesses that he is a natural mimic (06:20). In the theatre he made use of the habit, and when he retired he forbade it (14:35–14:45). One morning in town Redmond Moxley, the most odious person in town by Sherwin's account, catches Sherwin unconsciously swinging a stick exactly as he does, and booms "Are you mocking me, Norman Foster?" (06:35–07:52). The habit spreads. Sherwin takes up Moxley's slow motion, goes hatless, and carries his gloves instead of wearing them (19:18–20:58).
 
-**The boxes.** Moxley builds brick-sized wooden boxes and sells some at the artisans' cooperative (21:06–21:30). [[marjorie-malander|Marjorie Malander]] follows him home from the bank and works out that the boxes are for storing cash (22:14–22:45). The [[the-moxley-boxes|Moxley boxes]] become a "full-on Moxley madness" (24:31). The town hoards its savings in them, walks around with pine switches, and seems to slow down altogether (31:05–32:03). Sherwin, by his own admission the first fool at the fair, fills his own box with fourteen soft old dollar bills (26:04, 27:25–27:28).
+**The boxes.** Moxley builds brick-sized wooden boxes and sells some at the artisans' cooperative (21:06–21:30). [[marjorie-malander|Marjorie Malander]] follows him home from the bank and works out that the boxes are for storing cash (22:14–22:45). The [[the-moxley-boxes|Moxley boxes]] become a "full-on Moxley madness" (24:31). The town hoards its savings in them, walks around with pine switches, and seems to slow down altogether (31:05–32:03). Sherwin, by his own admission the first fool at the fair, fills his own box with fourteen or so soft old dollar bills (26:04, 27:15–27:18).
 
 :::spoiler {AMV 49} The fire and the return (AMV 49)
 Three months in, Sherwin breaks the spell on his cliffs and hurries to Moxley's house (32:07–33:22). He follows Moxley across the snow to a fire on a hill. Dozens of townspeople are converging on it and throwing in their boxes and money; Marjorie throws in her birdhouse (36:17–38:11). By the fire Moxley tells his story. As a boy dock foreman he could bend anyone to his will, and the one man immune to him was a stick-carrying, hatless crane operator who threw his pay into the sea. Moxley had his men beat that man to death. Then he tried to drown himself, and came out of the water wearing the dead man's name and habits: "His name was Redmond Moxley, as mine was Norman Foster" (39:36–48:38). He wants a world where there is nothing to be gained (49:40). He throws in his last box and Sherwin throws in his own (51:26–51:51). Sherwin lies down in the snow beside Marjorie and takes her cold hand, then blinks: "No hill was this but Paradox Mountain", and the hand is Avis Hearne's. Above him Helen Eleanor asks: "Did you see who did it?" (51:56–52:53)
 :::
 
 ## Timeline
-- **Before the story.** Helen Eleanor came to Lemon to study Russ Taylor's clocks and went missing "some years back" ([[AMV 48]] 26:27–27:14). Moxley arrived in Lemon at 16 ([[AMV 49]] 23:41).
+- **Before the story.** Helen Eleanor came to Lemon to study under Russ Taylor himself and went missing "some years back" ([[AMV 48]] 26:27–27:14). Moxley arrived in Lemon at 16 ([[AMV 49]] 23:41).
 - **Hunting season.** Avis's coop fire and the police inquiry into it. The pansy field, the climb, ||{AMV 48} the body|| ([[AMV 48]]).
 - **"Early this winter"**, three months of box-mania, then the fire in the snow ([[AMV 49]] 06:28, 32:13). How this sits beside the autumn of Part One is never explained. See Open questions.
 

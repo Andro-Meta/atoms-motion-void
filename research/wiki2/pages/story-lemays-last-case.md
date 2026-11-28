@@ -22,7 +22,7 @@ premise: Sherwin is asked to finish the last mystery novel of a local author who
 **The book.** Sherwin reads the novel: Detective [[lemay|Lemay]] finds the dead woman in a storm and doubting it was murder (16:13-16:40), her white notebook missing (17:39). ||{AMV 35} On the last page Lemay, with a pain in his chest, finds the buried notebook at the grave and accuses Herman Leaves, then dies before the old man reads the poem aloud, never learning how his last case ended (18:45-21:38).||
 
 :::spoiler {AMV 35} The ending
-Sherwin decides the ending must be Harriet's own words, not his or Gordon's ([[AMV 35]] 22:04-22:26). At the Beasley orchard graveyard she buries the box before Gordon's grave, thanks him for trying, and collapses (28:21-28:45). Sherwin copies the first line of her final poem into the last line of the book and reads the last page aloud; her body shakes once in acknowledgement (29:32-29:51). The book, "end the book he couldn't, that she might start the life she hadn't yet" (31:05). He imagines she either takes the books to the publisher or buries them where only she knows.
+Sherwin decides the ending must be Harriet's own words, not his or Gordon's ([[AMV 35]] 22:04-22:26). At the Beasley orchard graveyard she buries the box before Gordon's grave, thanks him for trying, and collapses (28:21-28:45). Sherwin copies the first line of her final poem into the last line of the book and reads the last page aloud; her body shakes once in acknowledgement (29:32-29:51). With a final twist written by his wife, Gordon could "end the book he couldn't, that she might start the life she hadn't yet" (30:55-31:05). He imagines she either takes the books to the publisher or buries them where only she knows.
 :::
 
 ## Characters
