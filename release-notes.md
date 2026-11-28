@@ -1,3 +1,3 @@
-**What's new in 3.7.2**
+**What's new in 3.7.3**
 
-- A new Washington Street map, true to the stories: the little blue house at No. 57, the creek behind it and the forbidden woods going on beyond; the school with the secret pond in its woods; and the Antioch house round the corner on Elm Street.
+- Polished maps: houses and buildings on Washington Street, the City and the Far North keep their full outlines, and the forbidden woods are planted tree by tree like the rest of the notebooks' drawings.
