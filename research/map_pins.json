@@ -125,9 +125,21 @@
   ]
  },
  "boyhood": {
+  "washington-street": [
+   480,
+   452
+  ],
+  "the-forbidden-woods": [
+   500,
+   220
+  ],
   "the-antioch-house": [
-   725,
-   328
+   704,
+   608
+  ],
+  "the-secret-tree-in-the-pond": [
+   196,
+   652
   ]
  },
  "elsewhere": {

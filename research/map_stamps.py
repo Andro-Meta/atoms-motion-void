@@ -27,6 +27,10 @@ STAMPS = {   # name: (map, x0, y0, x1, y1)
     "house-2":     ("boyhood", 1110, 870, 1230, 980),
     "gothic":      ("boyhood", 2080, 710, 2270, 990),
     "forest":      ("boyhood", 0, 1560, 3000, 2100),
+    "forest-l":    ("boyhood", 0, 1560, 1140, 2100),     # the woods' left third: no clearing in it
+    "blue-house":  ("boyhood", 1376, 760, 1580, 992),    # No. 57: the blue house, its tree and bird feeder
+    "pond-birch":  ("boyhood", 464, 280, 780, 490),      # the pond with the great birch at its centre
+    "creek":       ("boyhood", 0, 1336, 3000, 1480),
     # Elsewhere
     "lighthouse":  ("elsewhere", 280, 950, 480, 1070),
     "radio-tower": ("elsewhere", 2150, 390, 2230, 550),
@@ -71,7 +75,7 @@ def cut(name, trim=True):
     a = ImageChops.subtract(paper_of(im), g).point(lambda v: 0 if v < 22 else min(255, (v - 22) * 5))   # faint paper differences stay clear
     r_, g_, b_ = im.split()
     sat = ImageChops.lighter(ImageChops.subtract(b_, r_), ImageChops.subtract(g_, r_))   # blue water / green park rise above red; cream paper never does
-    a = ImageChops.lighter(a, sat.point(lambda v: 0 if v < 28 else min(200, (v - 28) * 4)))
+    a = ImageChops.lighter(a, sat.point(lambda v: 0 if v < 6 else min(210, (v - 6) * 14)))
     for y0, y1 in HLINES.get(name, ()):   # a straight border line drawn through the drawing: drop its horizontal dashes only
         px = a.load(); W = a.width
         for y in range(y0, y1 + 1):
@@ -89,7 +93,7 @@ def cut(name, trim=True):
         ImageDraw.Draw(a).rectangle(rect, fill=0)
     edge = Image.new("L", im.size, 0); ImageDraw.Draw(edge).rectangle((6, 6, im.width - 7, im.height - 7), fill=255)
     a = ImageChops.multiply(a, edge.filter(ImageFilter.GaussianBlur(4)))   # no hard box edge where a cut runs through a line
-    washm = sat.point(lambda v: 0 if v < 28 else min(255, (v - 28) * 6))   # coloured washes keep their colour; all else is ink
+    washm = sat.point(lambda v: 0 if v < 6 else min(255, (v - 6) * 24))   # coloured washes keep their colour; all else is ink
     out = Image.composite(im, Image.new("RGB", im.size, (46, 27, 18)), washm); out.putalpha(a)
     if trim:
         b = a.point(lambda v: 255 if v > 40 else 0).getbbox()
@@ -100,7 +104,8 @@ def cut(name, trim=True):
 HLINES = {}   # (rows to strip a dashed border from; the big Lemon range is no longer used)   # rows (within the cut) of a dashed border to strip
 
 ERASE = {"tower": [(0, 0, 13, 70), (112, 0, 124, 70), (86, 34, 124, 52)],   # corners of Muse's street-block outlines
-         "fort": [(0, 118, 44, 160), (16, 0, 40, 30)]}       # a piece of the old route line
+         "fort": [(0, 118, 44, 160), (16, 0, 40, 30)],
+         "manor": [(128, 0, 145, 150)]}                       # the street-block line beside the hospital       # a piece of the old route line
 _cache = {}
 def stamp(name):
     if name not in _cache: _cache[name] = cut(name, trim=name not in ("waves", "forest"))

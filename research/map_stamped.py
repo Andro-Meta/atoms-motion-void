@@ -263,9 +263,70 @@ def city():
     return paper.convert("RGB"), pins
 
 
+# ---------------------------------------------------------------- Washington Street (Sherwin's boyhood)
+BOYHOOD_FACTS = """Washington Street: Sherwin's boyhood street; No. 57 is the little blue house with a great wooden bird feeder (AMV 44).
+The forbidden woods: beyond the creek behind the little blue house; a silent creek slinks away in the backyard; the woods go on forever (AMV 44, 45).
+The Antioch house: the huge gothic home on a street close to Sherwin's, spoken of as Elm Street; it has a pool below its second-floor window (AMV 5).
+The secret tree: a pond in the woods behind Sherwin's elementary school, with a great birch at its centre (AMV 17)."""
+
+
+def boyhood():
+    W, H = 1000, 700
+    street = ([(0, 470), (1000, 470)], 8)
+    elm = ([(620, 470), (620, 700)], 7)
+    roads = [street, elm]
+    creek_y = 352
+    no57, antioch, school = (480, 452), (704, 608), (190, 586)
+    pool = (672, 628, 740, 656)   # x0, y0, x1, y1
+    pond = (196, 662)
+    assert abs(no57[1] - (street[0][0][1] - street[1])) < 12, "No. 57 stands on Washington Street"
+    assert creek_y < no57[1] - 60, "the creek runs behind the houses"
+    assert abs(antioch[0] - elm[0][0][0]) < 110 and antioch[1] > street[0][0][1] + 60, "the Antioch house is on Elm Street, off Washington"
+    assert math.hypot(antioch[0] - no57[0], antioch[1] - no57[1]) < 300, "the Antioch house is close to Sherwin's street (AMV 5)"
+    assert pool[0] < antioch[0] < pool[2] + 30 and pool[1] > antioch[1] - 30, "its pool beside the house, below its windows"
+    assert pond[1] > school[1] and abs(pond[0] - school[0]) < 60, "the pond is in the woods behind the school"
+    paper = parchment(W * K, H * K, 31)
+    wash = Wash(W * K, H * K)
+    wash.ellipse((pool[0] + pool[2]) / 2, (pool[1] + pool[3]) / 2, (pool[2] - pool[0]) / 2, (pool[3] - pool[1]) / 2, (176, 206, 224))
+    paper = wash.onto(paper, 4).convert("RGBA")
+    p = Pen(W * K, H * K, seed=12)
+    draw_roads(p, roads)
+    pc, pr = ((pool[0] + pool[2]) / 2, (pool[1] + pool[3]) / 2), ((pool[2] - pool[0]) / 2, (pool[3] - pool[1]) / 2)
+    p.ellipse(X(pc[0]), X(pc[1]), X(pr[0]), X(pr[1]), 1.8, wob=.3); p.water(X(pc[0]), X(pc[1]), X(pr[0]), X(pr[1]), rows=2)
+    paper = p.onto(paper)
+    # the woods beyond the creek, on and on to the top of the map
+    rr = random.Random(21)   # the woods: Muse's own trees scattered densely beyond the creek, smaller toward the back (on and on)
+    for _ in range(330):
+        y = rr.uniform(14, creek_y - 6); x = rr.uniform(-10, W + 10)
+        put(paper, rr.choice(["pines", "pines-2"]), (x, y), (26 + y / creek_y * 46) * rr.uniform(.85, 1.1), flip=rr.random() < .5)
+    # the creek, behind the houses, the full width
+    put(paper, "creek", (W / 2, creek_y + 22), W)
+    # Washington Street's row of houses, No. 57 the blue one
+    r = random.Random(8); x = 40
+    while x < W - 20:
+        if abs(x - no57[0]) > 60: put(paper, r.choice(["house", "house-2"]), (x, no57[1]), 52)
+        x += r.uniform(78, 92)
+    put(paper, "blue-house", no57, 74)
+    # south of the street: the school, its woods and the pond behind; Elm Street and the Antioch house
+    put(paper, "manor", school, 104)
+    for x, y, w in ((70, 690, 120), (320, 698, 120), (60, 640, 64), (326, 640, 64), (196, 700, 70)): put(paper, "pines-2", (x, y), w)
+    put(paper, "pond-birch", pond, 90)
+    put(paper, "gothic", antioch, 62)
+    for x in (430, 530): put(paper, r.choice(["house", "house-2"]), (x, 560), 46)   # the far side of Washington Street
+    for x in (430, 530): put(paper, r.choice(["house", "house-2"]), (x, 660), 46)
+    for x, y in ((800, 560), (890, 560), (970, 560), (820, 670), (920, 670)): put(paper, r.choice(["house", "house-2"]), (x, y), 44)
+    for x, y in ((580, 690),): put(paper, "tall-pines", (x, y), 26)
+    for nm, (st, ft, w) in {"school": ("manor", school, 104), "antioch": ("gothic", antioch, 62), "no57": ("blue-house", no57, 74)}.items():
+        h = MS.stamp(st).height * (w * K / MS.stamp(st).width) / K
+        assert not box_hits_road((ft[0] - w / 2 + 3, ft[1] - h + 3, ft[0] + w / 2 - 3, ft[1] - 2), roads, 0), nm + " stands clear of the roads"
+    pins = {"washington-street": [no57[0], no57[1]], "the-forbidden-woods": [500, 220], "the-antioch-house": list(antioch),
+            "the-secret-tree-in-the-pond": [pond[0], pond[1] - 10]}
+    return paper.convert("RGB"), pins
+
+
 if __name__ == "__main__":
     which = sys.argv[1]
-    im, pins = {"city": city, "north": north}[which]()
+    im, pins = {"city": city, "north": north, "boyhood": boyhood}[which]()
     out = os.path.join(APP, "..", "redesign-brief", "maps-composed", "map-%s.png" % which)
     os.makedirs(os.path.dirname(out), exist_ok=True); im.save(out)
     json.dump(pins, open(out[:-4] + ".pins.json", "w"), indent=1)

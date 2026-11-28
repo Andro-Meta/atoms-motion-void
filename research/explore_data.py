@@ -25,7 +25,7 @@ CLUES = [
     ("bransons-office", "E of", "the-pontiac-vindago-theatre", 200), # near the boardwalk, on the river side
     ("lake-regent", "W of", "the-pontiac-vindago-theatre", 250),     # outside the city
     # Washington Street (AMV 44-45)
-    ("the-forbidden-woods", "S of", "washington-street", 150),      # beyond the creek behind the house
+    ("the-forbidden-woods", "N of", "washington-street", 150),      # beyond the creek behind the house (AMV 44): the back of the street is up
     ("the-secret-tree-in-the-pond", "W of", "washington-street", 150), # in the woods behind the school, to the west
     ("the-antioch-house", "near", "washington-street", 300),        # in the boyhood neighbourhood
     ("the-promontory", "W of", "sherwins-shed", 15),          # AMV 8: about 100 yards west of the cabin
@@ -131,9 +131,9 @@ CITY = [   # 1000 x 700: Windsor Street across the middle, the river and boardwa
     ("183-hollowing", 330, 625, "home", 3), ("the-alley", 300, 455, "town", 2), ("bransons-office", 815, 215, "town", 2),
     ("st-james-hospital", 150, 520, "town", 2), ("lake-regent", 115, 110, "water", 1),   # (no Palisades: it is in Philadelphia, AMV 4, not this city)
 ]
-BOYHOOD = [   # 1000 x 700: Washington Street, the creek behind it, the woods beyond, the school to the west
-    ("washington-street", 480, 330, "home", 1), ("the-antioch-house", 730, 300, "home", 1), ("the-forbidden-woods", 560, 590, "nature", 1),
-    ("the-secret-tree-in-the-pond", 205, 140, "water", 1),
+BOYHOOD = [   # 1000 x 700, as research/map_stamped.py draws it: the woods beyond the creek behind the houses (top), Washington Street, the school and its pond to the west, Elm Street and the Antioch house
+    ("washington-street", 480, 452, "home", 1), ("the-antioch-house", 704, 608, "home", 1), ("the-forbidden-woods", 500, 220, "nature", 1),
+    ("the-secret-tree-in-the-pond", 196, 652, "water", 1),
 ]
 NORTH = [   # 1000 x 760, a true polar view (17 px a degree, 45 W down): Alert on Ellesmere's tip, Greenland across Nares Strait, Svalbard and Franz Josef Land to the right
     ("fort-alert", 508, 464, "ice", 1), ("westbrook", 640, 185, "ice", 1), ("the-fishing-shack", 592, 232, "ice", 2), ("rudolf-island", 743, 257, "ice", 1),
