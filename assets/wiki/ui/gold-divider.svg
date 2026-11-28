@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 24">
+  <!-- Flourish divider, gold #e8a33d, one colour. -->
+  <g fill="none" stroke="#e8a33d" stroke-width="2" stroke-linecap="round">
+    <path d="M8 12 H150"/>
+    <path d="M250 12 H392"/>
+    <path d="M150 12 Q172 4 200 12 Q228 4 250 12" stroke-width="1.5"/>
+    <path d="M150 12 Q172 20 200 12 Q228 20 250 12" stroke-width="1.5"/>
+  </g>
+  <path d="M200 3 L209 12 L200 21 L191 12 Z" fill="#e8a33d"/>
+  <circle cx="168" cy="12" r="2.5" fill="#e8a33d"/>
+  <circle cx="232" cy="12" r="2.5" fill="#e8a33d"/>
+</svg>

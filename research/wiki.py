@@ -153,7 +153,9 @@ def main():
         "sites": re.sub(r"^# .*\n", "", sites).strip(),
         "pages": pages(),
         "postcards": json.loads(read(os.path.join(HERE, "postcards.json")) or "[]"),
-        "portraits": json.loads(read(os.path.join(HERE, "portraits.json")) or "[]"),   # page ids with a portrait (make_portraits.py)   # the Bellwether postcards (a hidden feature)
+        "portraits": json.loads(read(os.path.join(HERE, "portraits.json")) or "[]"),
+        "placeArt": sorted(f[:-5] for f in os.listdir(os.path.join(HERE, "..", "assets", "wiki", "places")) if f.endswith(".webp")) if os.path.isdir(os.path.join(HERE, "..", "assets", "wiki", "places")) else [],   # page ids with a place picture (make_ui_art.py)
+        "mapArt": sorted(f[4:-5] for f in os.listdir(os.path.join(HERE, "..", "assets", "wiki", "maps")) if f.endswith(".webp")) if os.path.isdir(os.path.join(HERE, "..", "assets", "wiki", "maps")) else [],   # maps with a painted background   # page ids with a portrait (make_portraits.py)   # the Bellwether postcards (a hidden feature)
     }
     os.makedirs(os.path.join(HERE, "wiki"), exist_ok=True)
     json.dump(data, open(os.path.join(HERE, "wiki", "data.json"), "w", encoding="utf-8"), ensure_ascii=False)

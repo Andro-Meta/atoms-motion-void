@@ -29,7 +29,7 @@ final class Sheet {
         root = new LinearLayout(a);
         root.setOrientation(LinearLayout.VERTICAL);
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0xFF1E1A17);
+        bg.setColor(0xFF1A1D22);
         float r = dp(24);
         bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
         root.setBackground(bg);
@@ -41,7 +41,7 @@ final class Sheet {
         hl.bottomMargin = dp(14);
         root.addView(handle, hl);
         TextView t = text(22, MainActivity.FG);
-        t.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        t.setTypeface(MainActivity.SERIF_B);
         t.setText(title);
         root.addView(t);
         if (sub != null) {
@@ -104,7 +104,7 @@ final class Sheet {
         }
         tx.setPadding(0, 0, dp(12), 0);
         c.addView(tx, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView tick = text(16, Color.WHITE);
+        TextView tick = text(16, MainActivity.ON_GOLD);
         tick.setGravity(Gravity.CENTER);
         c.addView(tick, new LinearLayout.LayoutParams(dp(28), dp(28)));
         TextView[] parts = {t, tick};
@@ -129,7 +129,7 @@ final class Sheet {
 
     /** A pill button in the footer. primary = filled accent; otherwise a quiet text button. */
     Sheet button(String label, boolean primary, Runnable run) {
-        TextView b = text(15, primary ? Color.WHITE : MainActivity.FG);
+        TextView b = text(15, primary ? MainActivity.ON_GOLD : MainActivity.FG);
         b.setTypeface(Typeface.DEFAULT_BOLD);
         b.setText(label);
         b.setGravity(Gravity.CENTER);

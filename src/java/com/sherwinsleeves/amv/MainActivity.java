@@ -34,7 +34,7 @@ import java.util.List;
  * and the full player.
  */
 public final class MainActivity extends Activity {
-    static final int BG = 0xFF14110F, CARD = 0xFF221D1A, LINE = 0xFF3A322D, FG = 0xFFF2EDE6, DIM = 0xFFA79C92, ACCENT = 0xFFC8553D;
+    static final int BG = 0xFF0F1114, CARD = 0xFF16191E, LINE = 0xFF2A2E35, FG = 0xFFE9E3D8, DIM = 0xFF9A9184, ACCENT = 0xFFE8A33D, ON_GOLD = 0xFF1A1410;   // the redesign palette (tokens in the redesign brief)
     static final Object TOOLS = new Object();   // the row under the tabs: counts + Download all / Delete all
     static final String[] TABS = {"Episodes", "Specials"};
 
@@ -99,7 +99,7 @@ public final class MainActivity extends Activity {
     org.json.JSONObject guide; String guideFor = "";
     android.widget.ScrollView readScroll; android.animation.ObjectAnimator readGlide; String raDocFor = ""; int[] raParaStart = new int[0];
     final Object raPast = new android.text.style.ForegroundColorSpan(0xFF7A6F66), raNow = new android.text.style.ForegroundColorSpan(0xFFF7F2EC),
-            raBg = new android.text.style.BackgroundColorSpan(0x38C8553D), raNext = new android.text.style.ForegroundColorSpan(0xFFB3A89E);
+            raBg = new android.text.style.BackgroundColorSpan(0x38E8A33D), raNext = new android.text.style.ForegroundColorSpan(0xFFB3A89E);
     LinearLayout onAirCard, lostCard; String lostKey = "";
     LinearLayout readCard; TextView readText, readAt, pPremise, pPremiseK; String readKey = "";
     Episode pEp; TextView pMusicK;
@@ -128,7 +128,7 @@ public final class MainActivity extends Activity {
     static final int LISTEN = 0, WIKI = 1, SEARCH = 2, WANDER = 3, MAP = 4;
     static final String[] BAR = {"Listen", "Wiki", "Search", "Wander", "Map"};
     static final String[] BAR_TAB = {"listen", "wiki", "search", "wander", "map"};   // the wiki's names for its sections (see tellApp() in index.html)
-    static final int BAR_BG = 0xFF1B1714, PILL = 0xFF3D2620, PILL_FG = 0xFFF0A08C;
+    static final int BAR_BG = 0xFF241E1A, PILL = 0xFF2E2416, PILL_FG = 0xFFF0B860;   // BAR_BG: the torn-paper nav's own colour
     LinearLayout bar;
     final List<LinearLayout> barItems = new ArrayList<>();
     int section = LISTEN;
@@ -138,8 +138,26 @@ public final class MainActivity extends Activity {
     int playerReturn, returnSection;   // opened from the player (1) or the script (2): Back returns there
     boolean imeUp, miniShown;
 
+    // the redesign's fonts (assets/fonts, from the wiki's own; make_ui_art.py). Fallbacks: the system's.
+    static Typeface SERIF_R = Typeface.SERIF, SERIF_B = Typeface.create(Typeface.SERIF, Typeface.BOLD), SERIF_I = Typeface.create(Typeface.SERIF, Typeface.ITALIC),
+            MONO_R = Typeface.MONOSPACE, MONO_B = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD), TYPE_R = Typeface.MONOSPACE;
+    static boolean fontsLoaded;
+    static void loadFonts(android.content.res.AssetManager a) {
+        if (fontsLoaded) return;
+        fontsLoaded = true;
+        try {
+            SERIF_R = new Typeface.Builder(a, "fonts/Literata.ttf").setFontVariationSettings("'wght' 400").build();
+            SERIF_B = new Typeface.Builder(a, "fonts/Literata.ttf").setFontVariationSettings("'wght' 700").build();
+            SERIF_I = Typeface.createFromAsset(a, "fonts/Literata-Italic.ttf");
+            MONO_R = Typeface.createFromAsset(a, "fonts/IBMPlexMono.ttf");
+            MONO_B = Typeface.createFromAsset(a, "fonts/IBMPlexMono-Medium.ttf");
+            TYPE_R = Typeface.createFromAsset(a, "fonts/SpecialElite.ttf");
+        } catch (Exception ignored) {}
+    }
+
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        loadFonts(getAssets());
         images = new Images(this);
         getWindow().setStatusBarColor(BG);
         getWindow().setNavigationBarColor(BG);
@@ -304,7 +322,7 @@ public final class MainActivity extends Activity {
             c.setPadding(dp(18), dp(14), dp(14), dp(14));
             LinearLayout tx = column();
             TextView t = text(19, FG), sub = text(12, DIM);
-            t.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+            t.setTypeface(SERIF_B);
             sub.setPadding(0, dp(3), 0, 0);
             tx.addView(t); tx.addView(sub);
             ProgressBar pb = bar();
@@ -345,7 +363,7 @@ public final class MainActivity extends Activity {
         ((ProgressBar) tx.getChildAt(2)).setProgress(heardN * 1000 / Math.max(1, n));
         TextView dl = (TextView) c.getChildAt(1);
         dl.setText(got == n ? "✓" : busy > 0 ? "…" : "↓");
-        dl.setTextColor(got == n ? Color.WHITE : got > 0 || busy > 0 ? ACCENT : FG);
+        dl.setTextColor(got == n ? ON_GOLD : got > 0 || busy > 0 ? ACCENT : FG);
         dl.setBackground(got == n ? round(ACCENT, dp(20)) : outline(got > 0 || busy > 0 ? ACCENT : LINE));
         dl.setContentDescription(got == n ? "All downloaded. Tap to remove." : "Download " + h.t);
         dl.setOnClickListener(x -> storyDownloads(h.t, h.eps));
@@ -480,17 +498,17 @@ public final class MainActivity extends Activity {
         m.setPadding(dp(18), dp(16), dp(18), dp(4));
         boolean chapter = a.name.contains("chapter)");
         TextView k = text(11, ACCENT), t = text(17, FG);
-        k.setTypeface(Typeface.DEFAULT_BOLD);
+        k.setTypeface(MONO_B);
         k.setLetterSpacing(0.12f);
         k.setText(chapter ? "CHAPTER" : "A STORY IN " + a.parts.size() + " PARTS");
-        t.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        t.setTypeface(SERIF_B);
         t.setText(a.name.replace(" (a First Account chapter)", ""));
         t.setPadding(0, dp(2), 0, 0);
         m.addView(k); m.addView(t);
         String note = a.note.replaceAll("\\s*\\((radioghost|from the episodes)[^)]*\\)\\s*$", "").replace(" A chapter of the First Account, from the episodes themselves.", "").replace(" The First Account's last chapter, from the episodes themselves.", "").trim();
         if (!note.isEmpty()) {
             TextView d = text(13, DIM);
-            d.setTypeface(Typeface.defaultFromStyle(Typeface.ITALIC));
+            d.setTypeface(SERIF_I);
             d.setText(note);
             d.setPadding(0, dp(3), 0, 0);
             m.addView(d);
@@ -540,16 +558,28 @@ public final class MainActivity extends Activity {
         list.setClipToPadding(false);
         header = column();
         FrameLayout top = new FrameLayout(this);
-        headArt = new ImageView(this);
-        headArt.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        headArt = new ImageView(this) {   // fills the width and keeps the top (the wood banner), cropping from the bottom
+            @Override protected boolean setFrame(int l, int t, int r, int bo) {
+                android.graphics.drawable.Drawable d = getDrawable();
+                if (d != null && d.getIntrinsicWidth() > 0) {
+                    float sc = Math.max((r - l) / (float) d.getIntrinsicWidth(), (bo - t) / (float) d.getIntrinsicHeight());
+                    android.graphics.Matrix mx = new android.graphics.Matrix(); mx.setScale(sc, sc);
+                    mx.postTranslate(((r - l) - d.getIntrinsicWidth() * sc) / 2f, 0);
+                    setImageMatrix(mx);
+                }
+                return super.setFrame(l, t, r, bo);
+            }
+            @Override public void setImageDrawable(android.graphics.drawable.Drawable d) { super.setImageDrawable(d); requestLayout(); }
+        };
+        headArt.setScaleType(ImageView.ScaleType.MATRIX);
         top.addView(headArt, new FrameLayout.LayoutParams(-1, -1));
         View shade = new View(this);
         shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x00000000, 0x66000000, BG}));
         top.addView(shade, new FrameLayout.LayoutParams(-1, -1));
         LinearLayout over = column();
         over.setPadding(dp(20), 0, dp(20), dp(6));
-        TextView t = text(32, FG);
-        t.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        TextView t = text(32, 0xFFF0C27A);   // gold, as the redesign's Listen screen
+        t.setTypeface(SERIF_B); t.setIncludeFontPadding(false); t.setLineSpacing(0, 0.92f);
         t.setText("Atoms, Motion\n& the Void");
         t.setShadowLayer(dp(8), 0, dp(2), 0xAA000000);
         over.addView(t);
@@ -571,14 +601,14 @@ public final class MainActivity extends Activity {
         // Continue card: the obvious next thing to listen to
         contCard = new LinearLayout(this);
         contCard.setGravity(Gravity.CENTER_VERTICAL);
-        contCard.setBackground(round(CARD, dp(16)));
-        contCard.setPadding(dp(12), dp(12), dp(12), dp(12));
+        contCard.setBackground(Theme.framed(this));   // a hero card: dark paper, gold rule and corners
+        contCard.setPadding(dp(18), dp(18), dp(18), dp(18));
         contArt = art(dp(8));
         contCard.addView(contArt, new LinearLayout.LayoutParams(dp(60), dp(60)));
         LinearLayout ct = column();
         ct.setPadding(dp(14), 0, dp(8), 0);
         contLabel = text(11, ACCENT);
-        contLabel.setTypeface(Typeface.DEFAULT_BOLD);
+        contLabel.setTypeface(MONO_B);
         contLabel.setLetterSpacing(0.12f);
         contTitle = text(16, FG);
         contTitle.setTypeface(Typeface.DEFAULT_BOLD);
@@ -592,7 +622,7 @@ public final class MainActivity extends Activity {
         contMore.setOnClickListener(v -> unfinishedSheet());
         ct.addView(contMore);
         contCard.addView(ct, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView go = text(20, Color.WHITE);
+        TextView go = text(20, ON_GOLD);
         go.setText("▶");
         go.setGravity(Gravity.CENTER);
         go.setBackground(round(ACCENT, dp(26)));
@@ -728,7 +758,7 @@ public final class MainActivity extends Activity {
             TextView t = tabViews.get(i);
             int k = i % TABS.length;
             t.setText(TABS[k]);   // (the counts are in the line under the tabs)
-            t.setTextColor(k == tab ? Color.WHITE : DIM);
+            t.setTextColor(k == tab ? ON_GOLD : DIM);
             t.setBackground(k == tab ? round(ACCENT, dp(18)) : null);
         }
     }
@@ -832,7 +862,7 @@ public final class MainActivity extends Activity {
         TextView play = (TextView) r.getChildAt(2);   // plays right here (the mini player takes over); the row itself opens the full player
         play.setText(on ? "\u275a\u275a" : "\u25b6");
         play.setTextSize(on ? 13 : 15);
-        play.setTextColor(now ? Color.WHITE : FG);
+        play.setTextColor(now ? ON_GOLD : FG);
         play.setBackground(now ? round(ACCENT, dp(22)) : outline(LINE));
         play.setContentDescription((on ? "Pause " : "Play ") + e.label());
         play.setOnClickListener(v -> { if (now) svc(PlayerService::toggle); else play(e, shown, false); });
@@ -845,6 +875,7 @@ public final class MainActivity extends Activity {
         b.setVisibility(View.VISIBLE);
         boolean done = st == Downloads.DONE;
         b.setText(done ? "\u2713" : String.valueOf(st));
+        b.setTextColor(done ? ON_GOLD : FG);
         b.setTextSize(done ? 12 : 9);
         GradientDrawable g = round(done ? ACCENT : 0xE6141110, dp(12));
         if (!done) g.setStroke(dp(1.5f), ACCENT);
@@ -863,8 +894,8 @@ public final class MainActivity extends Activity {
     void dlButton(TextView b, Episode e, int st, boolean wide) {
         if (st == Downloads.DONE) {
             b.setText(wide ? "✓  Downloaded" : "✓");
-            b.setTextColor(Color.WHITE);
-            b.setBackground(wide ? round(0x33C8553D, dp(18)) : round(ACCENT, dp(22)));
+            b.setTextColor(wide ? FG : ON_GOLD);
+            b.setBackground(wide ? round(0x33E8A33D, dp(18)) : round(ACCENT, dp(22)));
             b.setContentDescription("Downloaded - tap to delete");
         } else if (st != Downloads.NONE) {
             b.setText(wide ? "Downloading " + st + "%" : st + "%");
@@ -941,7 +972,7 @@ public final class MainActivity extends Activity {
             bgArt.setRenderEffect(android.graphics.RenderEffect.createBlurEffect(dp(40), dp(40), android.graphics.Shader.TileMode.CLAMP));
         player.addView(bgArt, new FrameLayout.LayoutParams(-1, -1));
         View shade = new View(this);
-        shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x66140F0D, 0xCC14110F, BG, BG}));
+        shade.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0x660F1114, 0xCC0F1114, BG, BG}));
         player.addView(shade, new FrameLayout.LayoutParams(-1, -1));
         LinearLayout c = column();
         c.setPadding(dp(24), dp(8), dp(24), dp(12));
@@ -957,7 +988,7 @@ public final class MainActivity extends Activity {
         TextView np = text(11, DIM);
         np.setText("NOW PLAYING");
         np.setLetterSpacing(0.18f);
-        np.setTypeface(Typeface.DEFAULT_BOLD);
+        np.setTypeface(MONO_B);
         np.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         np.setPadding(dp(6), 0, 0, 0);
         final int[] taps = {0}; final long[] lastTap = {0};
@@ -1007,7 +1038,7 @@ public final class MainActivity extends Activity {
         LinearLayout ht = column();
         ht.setPadding(dp(16), 0, 0, dp(2));
         pTitle = text(21, FG);
-        pTitle.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        pTitle.setTypeface(SERIF_B);
         pTitle.setMaxLines(3);
         pTitle.setEllipsize(TextUtils.TruncateAt.END);
         ht.addView(pTitle);
@@ -1045,7 +1076,7 @@ public final class MainActivity extends Activity {
         ctl.setPadding(0, dp(10), 0, dp(10));
         ctl.addView(fit(button("⏮", 26, v -> svc(s -> s.skip(-1))), 12, 26), new LinearLayout.LayoutParams(0, dp(64), 1));
         ctl.addView(fit(button("↺15", 17, v -> svc(s -> s.seekBy(-15))), 10, 17), new LinearLayout.LayoutParams(0, dp(64), 1));
-        pPlay = text(30, Color.WHITE);
+        pPlay = text(30, ON_GOLD);
         pPlay.setGravity(Gravity.CENTER);
         pPlay.setBackground(round(ACCENT, dp(40)));
         pPlay.setElevation(dp(6));
@@ -1067,7 +1098,7 @@ public final class MainActivity extends Activity {
         rh.setGravity(Gravity.CENTER_VERTICAL);
         TextView rk = text(11, PILL_FG);
         rk.setText("READ ALONG");
-        rk.setTypeface(Typeface.DEFAULT_BOLD);
+        rk.setTypeface(MONO_B);
         rk.setLetterSpacing(0.14f);
         rh.addView(rk);
         View dot = new View(this);
@@ -1090,7 +1121,7 @@ public final class MainActivity extends Activity {
         rh.addView(ro);
         readCard.addView(rh);
         readText = text(18, FG);
-        readText.setTypeface(Typeface.SERIF);
+        readText.setTypeface(SERIF_R);
         readText.setLineSpacing(0, 1.3f);
         // The whole script in one column under a fixed window, as lyrics apps do: the text never re-wraps, only the light
         // moves, and the phrase being said always starts on the window's second line, gliding up to it.
@@ -1118,7 +1149,7 @@ public final class MainActivity extends Activity {
         // who's here now: the characters, places and things named in the paragraph being read (and the one before)
         hereLabel = text(11, ACCENT);
         hereLabel.setText("WHO'S HERE NOW");
-        hereLabel.setTypeface(Typeface.DEFAULT_BOLD);
+        hereLabel.setTypeface(MONO_B);
         hereLabel.setLetterSpacing(0.12f);
         hereLabel.setPadding(dp(4), dp(14), 0, dp(6));
         c.addView(hereLabel);
@@ -1139,7 +1170,7 @@ public final class MainActivity extends Activity {
         pDesc.setLineSpacing(0, 1.25f);
         pDesc.setPadding(0, dp(10), 0, dp(8));
         pPremise = text(17, FG);   // this show's own setup, no spoilers (research/premises_*.json)
-        pPremise.setTypeface(Typeface.SERIF);
+        pPremise.setTypeface(SERIF_R);
         pPremise.setLineSpacing(0, 1.3f);
         pPremise.setPadding(0, 0, 0, dp(4));
         pPremiseK = kicker("THIS EPISODE");
@@ -1185,7 +1216,7 @@ public final class MainActivity extends Activity {
         st.addView(pStickTitle); st.addView(pStickTime);
         pStick.addView(st, new LinearLayout.LayoutParams(0, -2, 1));
         pStick.addView(fit(button("↺15", 14, v -> svc(s -> s.seekBy(-15))), 10, 14), new LinearLayout.LayoutParams(dp(46), dp(46)));
-        pStickPlay = text(18, Color.WHITE);
+        pStickPlay = text(18, ON_GOLD);
         pStickPlay.setGravity(Gravity.CENTER);
         pStickPlay.setBackground(round(ACCENT, dp(23)));
         pStickPlay.setOnClickListener(v -> playPause());
@@ -1306,7 +1337,7 @@ public final class MainActivity extends Activity {
                 LinearLayout top = new LinearLayout(this);
                 top.setGravity(Gravity.CENTER_VERTICAL);
                 TextView n = text(16, FG);
-                n.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+                n.setTypeface(SERIF_B);
                 n.setText(o.optString("name"));
                 top.addView(n, new LinearLayout.LayoutParams(0, -2, 1));
                 if (o.optInt("of") > 0) {
@@ -1363,7 +1394,7 @@ public final class MainActivity extends Activity {
         r2.setPadding(0, dp(2), dp(8), 0);
         rt.addView(r1); rt.addView(r2);
         reveal.addView(rt, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView pill = text(14, Color.WHITE);
+        TextView pill = text(14, ON_GOLD);
         pill.setTypeface(Typeface.DEFAULT_BOLD);
         pill.setText("Show");
         pill.setGravity(Gravity.CENTER);
@@ -1378,7 +1409,7 @@ public final class MainActivity extends Activity {
     TextView kicker(String s) {
         TextView k = text(11, ACCENT);
         k.setText(s);
-        k.setTypeface(Typeface.DEFAULT_BOLD);
+        k.setTypeface(MONO_B);
         k.setLetterSpacing(0.12f);
         k.setPadding(dp(2), dp(18), 0, dp(8));
         return k;
@@ -1451,12 +1482,9 @@ public final class MainActivity extends Activity {
     void buildBar() {
         int[] icons = {R.drawable.nav_listen, R.drawable.nav_wiki, R.drawable.nav_search, R.drawable.nav_wander, R.drawable.nav_map};
         bar = new LinearLayout(this);
-        android.graphics.drawable.LayerDrawable bg = new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{
-                new android.graphics.drawable.ColorDrawable(LINE), new android.graphics.drawable.ColorDrawable(BAR_BG)});
-        bg.setLayerInset(1, 0, 1, 0, 0);   // a hairline along the top
-        bar.setBackground(bg);
-        bar.setElevation(dp(10));
-        bar.setPadding(dp(4), dp(6), dp(4), dp(4));
+        bar.setBackground(Theme.tornBar(this, BAR_BG));   // aged paper with a torn top edge (the redesign)
+        bar.setElevation(dp(10)); bar.setOutlineProvider(null);   // above the pages (the wiki has its own elevation), with no square shadow over the torn edge
+        bar.setPadding(dp(4), dp(16), dp(4), dp(4));
         bar.setBaselineAligned(false);
         bar.setClickable(true);   // taps between the buttons don't fall through to the page
         for (int i = 0; i < BAR.length; i++) {
@@ -1479,7 +1507,7 @@ public final class MainActivity extends Activity {
             bar.addView(it, new LinearLayout.LayoutParams(0, -1, 1));
             barItems.add(it);
         }
-        root.addView(bar, new FrameLayout.LayoutParams(-1, dp(66), Gravity.BOTTOM));
+        root.addView(bar, new FrameLayout.LayoutParams(-1, dp(76), Gravity.BOTTOM));   // its top 10 dp is the torn edge, over the page
         getWindow().setNavigationBarColor(BAR_BG);   // the bar runs on into the system's
         // the keyboard (searching the wiki, Fill the gaps) gets the screen; the bar and mini player step aside
         root.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
@@ -1489,6 +1517,7 @@ public final class MainActivity extends Activity {
             boolean up = h - r.bottom > h * 0.15;
             if (up != imeUp) { imeUp = up; layoutBottom(); }
         });
+        root.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> { if (r - l != or - ol) ui.post(this::applyLayout); });   // turning, resizing
         markBar();
         layoutBottom();
     }
@@ -1500,10 +1529,9 @@ public final class MainActivity extends Activity {
             LinearLayout it = barItems.get(i);
             ImageView ic = (ImageView) it.getChildAt(0);
             TextView l = (TextView) it.getChildAt(1);
-            boolean was = ic.getBackground() != null;
-            ic.setBackground(on ? round(PILL, dp(15)) : null);
-            ic.setImageTintList(android.content.res.ColorStateList.valueOf(on ? PILL_FG : DIM));
-            l.setTextColor(on ? FG : DIM);
+            boolean was = it.isSelected();
+            ic.setImageTintList(android.content.res.ColorStateList.valueOf(on ? ACCENT : DIM));   // the active tab in gold, the rest all the same dim
+            l.setTextColor(on ? ACCENT : DIM);
             l.setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
             it.setSelected(on);
             if (on && !was) { ic.setScaleX(0.55f); ic.animate().scaleX(1f).setDuration(180).setInterpolator(new android.view.animation.DecelerateInterpolator()).start(); }
@@ -1517,13 +1545,59 @@ public final class MainActivity extends Activity {
         View m = miniCard();
         boolean mini = miniShown && !imeUp;
         m.setVisibility(mini ? View.VISIBLE : View.GONE);
-        int barH = imeUp ? 0 : dp(66);
+        int barH = imeUp || rail ? 0 : dp(66);   // a side rail (wide screens) takes no height
         FrameLayout.LayoutParams ml = (FrameLayout.LayoutParams) m.getLayoutParams();
         if (ml.bottomMargin != barH + dp(8)) { ml.bottomMargin = barH + dp(8); m.setLayoutParams(ml); }
         int miniH = mini ? (m.getHeight() > 0 ? m.getHeight() : dp(71)) + dp(8) : 0;
         list.setPadding(0, 0, 0, barH + miniH + dp(8));
         FrameLayout.LayoutParams wl = (FrameLayout.LayoutParams) wikiView.getLayoutParams();   // the wiki ends above them, so nothing of it hides behind
         if (wl.bottomMargin != barH + miniH) { wl.bottomMargin = barH + miniH; wikiView.setLayoutParams(wl); }
+        applyLayout();
+    }
+
+    // ---- wide screens (tablets, phones in landscape): a centred column; over 840 dp a side rail, and the list and player side by side ----
+    boolean rail; int layoutKey;
+    void applyLayout() {
+        int w = root.getWidth();
+        if (w == 0 || bar == null) return;
+        float dpW = w / getResources().getDisplayMetrics().density;
+        boolean wide = dpW >= 840, open = player.getVisibility() == View.VISIBLE || script.getVisibility() == View.VISIBLE;
+        int key = w * 4 + (wide ? 2 : 0) + (open ? 1 : 0);
+        if (key == layoutKey) return;
+        layoutKey = key;
+        if (wide != rail) { rail = wide; buildRail(); layoutKey = 0; layoutBottom(); return; }
+        int railW = rail ? dp(92) : 0, content = w - railW;
+        boolean split = rail && open;   // the list stays beside the player
+        int listW = split ? content - Math.min(content / 2, dp(560)) : content, playW = content - (split ? listW : 0);
+        int col = Math.min(listW, dp(rail ? 720 : 680)), side = Math.max(0, (listW - col) / 2);
+        margins(list, railW, content - listW); margins(stickyTabs, railW, content - listW);
+        list.setPadding(side, list.getPaddingTop(), side, list.getPaddingBottom());
+        stickyTabs.setPadding(side, stickyTabs.getPaddingTop(), side, stickyTabs.getPaddingBottom());
+        margins(wiki, railW, 0);
+        for (FrameLayout f : new FrameLayout[]{player, script}) {
+            margins(f, railW + (split ? listW : 0), 0);
+            View c = f.getChildAt(f.getChildCount() - 1);   // the player's (or script's) column, held to a readable width
+            FrameLayout.LayoutParams cl = (FrameLayout.LayoutParams) c.getLayoutParams();
+            cl.width = playW > dp(720) ? dp(720) : -1; cl.gravity = Gravity.CENTER_HORIZONTAL; c.setLayoutParams(cl);
+        }
+        View m = miniCard();
+        FrameLayout.LayoutParams ml = (FrameLayout.LayoutParams) m.getLayoutParams();
+        ml.leftMargin = railW + side + dp(10); ml.rightMargin = content - listW + side + dp(10); m.setLayoutParams(ml);
+    }
+    void margins(View v, int left, int right) {
+        FrameLayout.LayoutParams l = (FrameLayout.LayoutParams) v.getLayoutParams();
+        if (l.leftMargin == left && l.rightMargin == right) return;
+        l.leftMargin = left; l.rightMargin = right; v.setLayoutParams(l);
+    }
+    /** The bar as a bottom strip (phones) or a side rail (wide screens). */
+    void buildRail() {
+        bar.setOrientation(rail ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+        bar.setBackground(Theme.tornBar(this, BAR_BG));
+        bar.setPadding(rail ? dp(4) : dp(4), rail ? dp(24) : dp(16), rail ? dp(14) : dp(4), dp(4));
+        bar.setGravity(rail ? Gravity.CENTER_HORIZONTAL : Gravity.NO_GRAVITY);
+        for (LinearLayout it : barItems) it.setLayoutParams(rail ? new LinearLayout.LayoutParams(-1, dp(76)) : new LinearLayout.LayoutParams(0, -1, 1));
+        root.updateViewLayout(bar, rail ? new FrameLayout.LayoutParams(dp(92), -1, Gravity.START) : new FrameLayout.LayoutParams(-1, dp(76), Gravity.BOTTOM));
+        for (LinearLayout it : barItems) it.setGravity(rail ? Gravity.CENTER : Gravity.CENTER_HORIZONTAL);
     }
 
     /** A tap on the bar. Tapping the section you're in takes it back to its start. */
@@ -1589,7 +1663,7 @@ public final class MainActivity extends Activity {
     static class WikiLink extends android.text.style.CharacterStyle {
         final String id;
         WikiLink(String id) { this.id = id; }
-        @Override public void updateDrawState(android.text.TextPaint tp) { tp.setColor(0xFFD9A48F); tp.setUnderlineText(false); tp.bgColor = 0x1FC8553D; }
+        @Override public void updateDrawState(android.text.TextPaint tp) { tp.setColor(0xFFF0B860); tp.setUnderlineText(false); tp.bgColor = 0x1FE8A33D; }
     }
 
     java.util.regex.Pattern linkRe;
@@ -1862,9 +1936,9 @@ public final class MainActivity extends Activity {
         TextView lab = text(11, DIM);
         lab.setText("SCRIPT");
         lab.setLetterSpacing(0.18f);
-        lab.setTypeface(Typeface.DEFAULT_BOLD);
+        lab.setTypeface(MONO_B);
         sTitle = text(16, FG);
-        sTitle.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        sTitle.setTypeface(SERIF_B);
         oneLine(sTitle);
         tt.addView(lab); tt.addView(sTitle);
         bar.addView(tt, new LinearLayout.LayoutParams(0, -2, 1));
@@ -1891,7 +1965,7 @@ public final class MainActivity extends Activity {
                     TextView at = text(12, ACCENT), tx = text(17, FG);
                     at.setTypeface(Typeface.DEFAULT_BOLD);
                     tx.setLineSpacing(0, 1.3f);
-                    tx.setTypeface(Typeface.SERIF);
+                    tx.setTypeface(SERIF_R);
                     final TextView tv = tx;
                     tx.setOnTouchListener((tv0, ev) -> {   // a tap on a linked name opens its wiki page; elsewhere seeks as before
                         WikiLink w = linkAt(tv, ev.getX(), ev.getY());
@@ -1906,7 +1980,7 @@ public final class MainActivity extends Activity {
                 String t = sText.get(i);
                 boolean song = t.startsWith("♪");   // lyrics: italic, set apart from Sherwin's narration
                 tx.setText(song ? Fixer.styled(t) : linked(Fixer.styled(t)));   // filled-in words underlined; names link to the wiki
-                tx.setTypeface(Typeface.create(Typeface.SERIF, song ? Typeface.ITALIC : Typeface.NORMAL));
+                tx.setTypeface(Typeface.create(SERIF_R, song ? Typeface.ITALIC : Typeface.NORMAL));
                 tx.setTextSize(song ? 15 : 17);
                 tx.setTextColor(i == sNow ? (song ? 0xFFE0B9A8 : FG) : (song ? 0xFF7A6A60 : 0xFF8A8079));
                 at.setTextColor(i == sNow ? ACCENT : 0xFF6E655F);
@@ -2005,11 +2079,12 @@ public final class MainActivity extends Activity {
         }
         sFoot.setText(fb);
         script.setVisibility(View.VISIBLE);
+        applyLayout();
         sTouched = 0; sNow = -1;
         refresh();
     }
 
-    void closeScript() { script.setVisibility(View.GONE); }
+    void closeScript() { script.setVisibility(View.GONE); applyLayout(); }
 
     /** Highlight the paragraph being read, and keep it in view unless the reader is scrolling around. */
     void followScript(int posMs) {
@@ -2053,7 +2128,7 @@ public final class MainActivity extends Activity {
             chip.setGravity(Gravity.CENTER);
             chip.setPadding(dp(14), 0, dp(14), 0);
             chip.setMinHeight(dp(40));
-            chip.setBackground(round(0x26C8553D, dp(20)));
+            chip.setBackground(round(0x26E8A33D, dp(20)));
             chip.setContentDescription(f.getValue() + ", open in the wiki");
             final String id = f.getKey();
             chip.setOnClickListener(v -> openWiki(id));
@@ -2065,7 +2140,7 @@ public final class MainActivity extends Activity {
         hereLabel.setVisibility(n > 0 ? View.VISIBLE : View.GONE);
     }
 
-    void openPlayer() { player.setVisibility(View.VISIBLE); refresh(); }
+    void openPlayer() { player.setVisibility(View.VISIBLE); refresh(); applyLayout(); }
 
     boolean dev() { return prefs().getBoolean("dev", false); }
 
@@ -2170,13 +2245,12 @@ public final class MainActivity extends Activity {
     LinearLayout creamCard(String top, String big, String body) {
         LinearLayout c = column();
         c.setPadding(dp(22), dp(18), dp(22), dp(20));
-        GradientDrawable g = round(0xFFEFE7D6, dp(6));
-        c.setBackground(g);
+        c.setBackground(Theme.parchment(this, 6));
         c.setElevation(dp(8));
         c.setRotation(-1.2f);
-        TextView t = text(11, 0xFF6B6259); t.setText(top); t.setLetterSpacing(0.3f); t.setTypeface(Typeface.MONOSPACE); c.addView(t);
-        TextView b = text(30, 0xFF2B2622); b.setText(big); b.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)); b.setPadding(0, dp(8), 0, dp(4)); c.addView(b);
-        TextView d = text(15, 0xFF2B2622); d.setText(body); d.setTypeface(Typeface.MONOSPACE); d.setLineSpacing(0, 1.3f); c.addView(d);
+        TextView t = text(11, 0xFF6B6259); t.setText(top); t.setLetterSpacing(0.3f); t.setTypeface(MONO_R); c.addView(t);
+        TextView b = text(30, 0xFF2B2622); b.setText(big); b.setTypeface(MONO_B); b.setPadding(0, dp(8), 0, dp(4)); c.addView(b);
+        TextView d = text(15, 0xFF2B2622); d.setText(body); d.setTypeface(MONO_R); d.setLineSpacing(0, 1.3f); c.addView(d);
         return c;
     }
 
@@ -2221,7 +2295,7 @@ public final class MainActivity extends Activity {
         prefs().edit().putString("numbers_night", night).apply();
         numbersShowing = true;
         final CharSequence was = readAt.getText();
-        readAt.setTypeface(Typeface.MONOSPACE);
+        readAt.setTypeface(MONO_R);
         readAt.setText("4 \u00b7 8 \u00b7 15 \u00b7 16 \u00b7 23 \u00b7 42");
         readAt.setAlpha(0f);
         readAt.animate().alpha(.8f).setDuration(1500).start();
@@ -2286,17 +2360,17 @@ public final class MainActivity extends Activity {
         blink.setDuration(700); blink.setRepeatMode(android.animation.ValueAnimator.REVERSE); blink.setRepeatCount(android.animation.ValueAnimator.INFINITE); blink.start();
         TextView k = text(12, 0xFFFF6B5E);
         k.setText("  ON AIR  \u00b7  CHRISTMAS EVE");
-        k.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
+        k.setTypeface(MONO_B);
         k.setLetterSpacing(0.2f);
         top.addView(k);
         c.addView(top);
         TextView dial = text(12, 0xFF9E6A60);   // the tuning dial, the needle on his frequency
-        dial.setTypeface(Typeface.MONOSPACE);
+        dial.setTypeface(MONO_R);
         dial.setText("540  \u00b7  600  \u00b7  700  \u2503  900  \u00b7  1200  \u00b7  1600");
         dial.setPadding(0, dp(10), 0, 0);
         c.addView(dial);
         TextView t = text(22, FG);
-        t.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        t.setTypeface(SERIF_B);
         t.setText("Steve \u201cThe Sledgehammer\u201d King");
         t.setPadding(0, dp(10), 0, 0);
         c.addView(t);
@@ -2304,7 +2378,7 @@ public final class MainActivity extends Activity {
         d.setText("His last broadcast, live tonight. Three calls are coming in.");
         d.setPadding(0, dp(4), 0, dp(12));
         c.addView(d);
-        TextView go = text(15, Color.WHITE);
+        TextView go = text(15, ON_GOLD);
         go.setTypeface(Typeface.DEFAULT_BOLD);
         go.setText("\u25b6  Tune in");
         go.setGravity(Gravity.CENTER);
@@ -2335,18 +2409,18 @@ public final class MainActivity extends Activity {
         lostCard.removeAllViews();
         lostCard.setVisibility(lost.isEmpty() ? View.GONE : View.VISIBLE);
         if (lost.isEmpty()) return;
-        GradientDrawable bg = round(0xFF1E1A17, dp(18));
+        GradientDrawable bg = round(0xFF1A1D22, dp(18));
         bg.setStroke(dp(1.5f), 0xFF5A4A3E, dp(6), dp(5));   // dashed, like a lost-property shelf label
         lostCard.setBackground(bg);
         lostCard.setPadding(dp(16), dp(14), dp(6), dp(14));
         TextView k = text(11, ACCENT);
         k.setText("THE LOST AND FOUND");
-        k.setTypeface(Typeface.DEFAULT_BOLD);
+        k.setTypeface(MONO_B);
         k.setLetterSpacing(0.14f);
         lostCard.addView(k);
         TextView q = text(14, DIM);
         q.setText("\u201cThat's where everything ends up.\u201d  \u2014 Steve King");
-        q.setTypeface(Typeface.create(Typeface.SERIF, Typeface.ITALIC));
+        q.setTypeface(SERIF_I);
         q.setPadding(0, dp(2), dp(10), dp(10));
         lostCard.addView(q);
         android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
@@ -2360,7 +2434,7 @@ public final class MainActivity extends Activity {
             images.show(iv, e.art, dp(110));
             artBox.addView(iv, new FrameLayout.LayoutParams(dp(110), dp(110)));
             TextView tag = text(10, 0xFF2B2622);   // a luggage tag
-            tag.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
+            tag.setTypeface(MONO_B);
             tag.setText("LOST " + Episode.clock(savedPos(e) / 1000));
             tag.setPadding(dp(6), dp(2), dp(6), dp(2));
             tag.setBackground(round(0xFFEFE7D6, dp(3)));
@@ -2397,14 +2471,13 @@ public final class MainActivity extends Activity {
     LinearLayout buildWhere() {
         LinearLayout w = column();
         w.setPadding(dp(18), dp(14), dp(18), dp(14));
-        GradientDrawable bg = round(0xFF2A211D, dp(20));
-        bg.setStroke(dp(1), 0xFF5A3A2E);
-        w.setBackground(bg);
+        w.setBackground(Theme.framed(this));
+        w.setPadding(dp(22), dp(18), dp(22), dp(18));
         LinearLayout h = new LinearLayout(this);
         h.setGravity(Gravity.CENTER_VERTICAL);
         TextView k = text(11, PILL_FG);
         k.setText("WHERE WAS I?");
-        k.setTypeface(Typeface.DEFAULT_BOLD);
+        k.setTypeface(MONO_B);
         k.setLetterSpacing(0.14f);
         h.addView(k);
         whereAt = text(12, DIM);
@@ -2418,7 +2491,7 @@ public final class MainActivity extends Activity {
         h.addView(x, new LinearLayout.LayoutParams(dp(32), dp(32)));
         w.addView(h);
         whereText = text(16, 0xFFCFC6BC);
-        whereText.setTypeface(Typeface.SERIF);
+        whereText.setTypeface(SERIF_R);
         whereText.setLineSpacing(0, 1.3f);
         whereText.setPadding(0, dp(8), 0, 0);
         w.addView(whereText);
@@ -2427,7 +2500,7 @@ public final class MainActivity extends Activity {
         w.addView(whereWho);
         LinearLayout b = new LinearLayout(this);
         b.setPadding(0, dp(12), 0, 0);
-        TextView pick = text(14, Color.WHITE);
+        TextView pick = text(14, ON_GOLD);
         pick.setText("\u25b6  Pick up here");
         pick.setTypeface(Typeface.DEFAULT_BOLD);
         pick.setGravity(Gravity.CENTER);
@@ -2475,7 +2548,7 @@ public final class MainActivity extends Activity {
         if (end < cur.length()) b.append(" \u2026");
         int hl = a0 + (lastPhrase > 0 ? lastPhrase + 2 : 0);
         b.setSpan(new android.text.style.ForegroundColorSpan(0xFF8C8177), 0, hl, 0);
-        b.setSpan(new android.text.style.BackgroundColorSpan(0x33C8553D), hl, a0 + last.length(), 0);
+        b.setSpan(new android.text.style.BackgroundColorSpan(0x33E8A33D), hl, a0 + last.length(), 0);
         b.setSpan(new android.text.style.ForegroundColorSpan(FG), hl, a0 + last.length(), 0);
         whereText.setText(b);
         long h = away / 3600000;
@@ -2531,7 +2604,7 @@ public final class MainActivity extends Activity {
         if (!q.contains(e)) q.add(e);
         svc(sv -> sv.play(q, q.indexOf(e)));
     }
-    void closePlayer() { player.setVisibility(View.GONE); whereFor = ""; refresh(); ui.postDelayed(this::checkSecrets, 400); }   // reopening the player looks again
+    void closePlayer() { player.setVisibility(View.GONE); whereFor = ""; refresh(); applyLayout(); ui.postDelayed(this::checkSecrets, 400); }   // reopening the player looks again
 
     @Override public void onBackPressed() {
         if (fixer.visible()) fixer.close();
@@ -2840,7 +2913,7 @@ public final class MainActivity extends Activity {
         android.app.Dialog dlg = new android.app.Dialog(this);
         LinearLayout c = sheetBody();
         TextView h = text(20, FG);
-        h.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        h.setTypeface(SERIF_B);
         h.setText("Unfinished");
         h.setPadding(dp(12), 0, dp(12), dp(2));
         c.addView(h);
@@ -2928,7 +3001,7 @@ public final class MainActivity extends Activity {
     LinearLayout sheetBody() {
         LinearLayout c = column();
         GradientDrawable bg = new GradientDrawable();
-        bg.setColor(0xFF1E1A17);
+        bg.setColor(0xFF1A1D22);
         float r = dp(22);
         bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
         c.setBackground(bg);

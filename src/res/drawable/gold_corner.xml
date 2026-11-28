@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gold_corner: from the redesign art (make_ui_art.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="96" android:viewportHeight="96">
+  <path android:pathData="M92 8 H26 Q8 8 8 26 V92" android:fillColor="#00000000" android:strokeColor="#FFE8A33D" android:strokeWidth="3" android:strokeLineCap="round"/>
+  <path android:pathData="M92 20 H34 Q20 20 20 34 V92" android:fillColor="#00000000" android:strokeColor="#FFE8A33D" android:strokeWidth="1.5" android:strokeLineCap="round" android:fillAlpha="0.7" android:strokeAlpha="0.7"/>
+  <path android:pathData="M8 44 Q8 30 22 30" android:fillColor="#00000000" android:strokeColor="#FFE8A33D" android:strokeWidth="2" android:strokeLineCap="round"/>
+  <path android:pathData="M44 8 Q30 8 30 22" android:fillColor="#00000000" android:strokeColor="#FFE8A33D" android:strokeWidth="2" android:strokeLineCap="round"/>
+  <path android:pathData="M4.5 8a3.5 3.5 0 1 1 7 0a3.5 3.5 0 1 1 -7 0Z" android:fillColor="#FFE8A33D"/>
+  <path android:pathData="M27.5 30a2.5 2.5 0 1 1 5 0a2.5 2.5 0 1 1 -5 0Z" android:fillColor="#FFE8A33D"/>
+</vector>

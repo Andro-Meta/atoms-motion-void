@@ -202,6 +202,34 @@ a.play::before { content:"▶"; font-size:.65rem; }
 .onair { display:inline-flex; align-items:center; gap:10px; padding:8px 16px; border-radius:6px; background:#2a0f0d; color:#ff6b5e; font:700 .85rem var(--mono); letter-spacing:.3em; box-shadow:0 0 0 2px #5a1d18; }
 .onair i { width:12px; height:12px; border-radius:50%; background:#ff4a3d; box-shadow:0 0 12px 4px #ff4a3d99; animation:air 1.4s infinite; }
 @keyframes air { 50% { opacity:.35; box-shadow:none } }
+/* ---- the redesign: framed hero cards, banners, featured portraits, place pictures ---- */
+.framed { border:1px solid #e8a33d55; border-radius:16px; padding:22px 24px;
+  background:url(ui/corner-tl.svg) left 7px top 7px/28px no-repeat, url(ui/corner-tr.svg) right 7px top 7px/28px no-repeat,
+    url(ui/corner-bl.svg) left 7px bottom 7px/28px no-repeat, url(ui/corner-br.svg) right 7px bottom 7px/28px no-repeat, url(ui/paper-dark.webp) var(--paper);
+  box-shadow:inset 0 0 0 5px #16191e, inset 0 0 0 6px #e8a33d77, 0 10px 28px rgba(0,0,0,.35); }
+.banner { display:block; width:100%; max-width:640px; height:auto; margin:-6px auto 14px; }
+html:not(.app) .banner.apponly { display:none; }
+.divider { display:block; width:220px; max-width:60%; height:auto; margin:-6px 0 14px; }
+h2.feat { border:0; margin-bottom:6px; }
+.feats { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin:0 0 20px; }
+.feats a { display:block; text-decoration:none; color:var(--ink); padding:10px 10px 12px; text-align:center; }
+.feats img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; display:block; background:var(--rule); }
+.feats b { display:block; font:600 .95rem var(--body); margin-top:8px; }
+@media (max-width:420px) { .feats { gap:8px; } .feats a { padding:7px 7px 9px; } .feats b { font-size:.82rem; } }
+.homechips { display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 10px; }
+.homechips a, .fchips button { font:600 .88rem var(--body); padding:8px 16px; border-radius:20px; border:1.5px solid var(--dial); color:var(--ink); text-decoration:none; background:none; cursor:pointer; }
+.homechips a:first-child, .fchips button[aria-pressed="true"] { background:var(--dial); color:#1a1410; }
+.statline { font:.82rem var(--mono); color:var(--dim); margin:4px 0 18px; }
+.fchips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+.recent { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 4px; } .recent a { padding:7px 14px; border-radius:18px; background:#3a1d1a; border:1px solid #e5776c88; color:var(--ink); text-decoration:none; font:600 .88rem var(--body); }
+.placeart { display:block; width:100%; max-width:720px; aspect-ratio:3/2; object-fit:cover; border-radius:14px; margin:0 0 18px; box-shadow:0 10px 28px rgba(0,0,0,.35); }
+.wandercard { max-width:560px; margin:10px auto 0; text-align:center; }
+.wandercard h2 { border:0; margin:4px 0 14px; padding:0; font-size:1.9rem; }
+.wandercard .wimg { width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:12px; display:block; margin:0 0 14px; background:var(--rule); }
+.wandercard .wimg.face { width:58%; margin:0 auto 14px; aspect-ratio:1; border-radius:50%; }
+.wandercard p.sum { font:1.05rem/1.45 var(--type); margin:0 0 16px; }
+.wandercard .count { font:600 1rem var(--body); color:var(--link); margin:14px 0 6px; }
+.wandercard .ism { font:italic 1rem/1.4 var(--body); color:#e5776c; margin:10px 0 2px; } .wandercard .ism-by { color:var(--dim); font-size:.88rem; }
 .stalcard { max-width:380px; margin:14px 0 22px; padding:22px 24px; background:#efe7d6; color:#2b2622; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.35); font-family:var(--type); transform:rotate(-1.2deg); }
 .sc-top { letter-spacing:.3em; font-size:.8rem; opacity:.7 } .sc-no { font-size:2.2rem; margin:8px 0 2px } .sc-rank { display:inline-block; border:2px solid #8a2c22; color:#8a2c22; padding:2px 10px; transform:rotate(-4deg); margin:6px 0 10px; letter-spacing:.2em }
 .sc-line { font-size:.95rem; margin-top:6px }
@@ -307,6 +335,17 @@ body.mapopen { overflow:hidden; }
 .ml.big { font-size:22px; letter-spacing:.3em; cursor:pointer; } .ml.town { font:400 44px var(--type); letter-spacing:.35em; opacity:.55; cursor:pointer; } .ml.small { font-size:12px; letter-spacing:.08em; font-weight:500; }
 textPath[data-pin] { cursor:pointer; }
 .pin { cursor:pointer; outline:none; }
+/* painted maps: gold pins and ink labels on parchment */
+.mapwrap.painted { background:#e9dcc0; }
+.mapwrap.painted .pin .dot { stroke:#7a4d0d; stroke-width:5; transform-box:fill-box; transform-origin:50% 100%; }   /* selected pins grow from their tip */
+.mapwrap.painted .pin text { fill:#2b1d12; stroke:#efe4cc; font-weight:700; }
+.mapwrap.painted .pin.faint text { fill:#6b5a48; }
+.mapwrap.painted .pin.faint .dot { opacity:.6; }
+.mf-pic { display:block; width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin:2px 0 10px; }
+@media (min-width:720px) { .mf-pic { max-height:240px; } }
+.mf-seg { display:flex; gap:4px; margin:6px 12px 8px; padding:4px; border-radius:22px; background:var(--paper); border:1px solid #e8a33d55; }
+.mf-seg button { flex:1; font:700 .95rem var(--body); padding:8px; border-radius:18px; border:0; background:none; color:var(--ink); cursor:pointer; }
+.mf-seg button.on { background:var(--dial); color:#1a1410; }
 .pin .halo { fill:var(--dial); opacity:0; transition:opacity .2s; }
 .pin .dot { stroke:var(--paper); stroke-width:3; filter:drop-shadow(0 1px 2px rgba(0,0,0,.35)); transition:transform .15s; }
 .pin text { font:600 15px var(--body); fill:var(--ink); paint-order:stroke; stroke:var(--map-land); stroke-width:4.5px; stroke-linejoin:round; pointer-events:none; }
@@ -510,8 +549,9 @@ const catOf = t => ({ character: "characters", place: "places", thing: "things",
 
 function entityPage(p) {
   const back = [...(D.backlinks[p.id] || [])].filter(id => id !== p.id).map(id => D.pageById[id]).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
+  const pic = (D.placeArt || []).includes(p.id) ? `<img class="placeart" src="places/${p.id}.webp" alt="${esc(p.name)}" loading="lazy">` : "";
   const face = (D.portraits || []).includes(p.id) ? `<img class="portrait" src="portraits/${p.id}.webp" alt="Portrait of ${esc(p.name)}" width="132" height="132" loading="lazy" onerror="this.remove()">` : "";
-  return `${face ? `<div class="phead">${face}<div>` : ""}<div class="eyebrow">${TYPES[p.type] || "Page"}</div><h1>${esc(p.name)}</h1>${face ? "</div></div>" : ""}
+  return `${pic}${face ? `<div class="phead">${face}<div>` : ""}<div class="eyebrow">${TYPES[p.type] || "Page"}</div><h1>${esc(p.name)}</h1>${face ? "</div></div>" : ""}
     ${p.summary ? `<p class="lede">${esc(p.summary)}</p>` : ""}
     ${p.type === "place" && homeMap(p.id) ? `<p><a class="btn ghost" href="#map/${homeMap(p.id)}/${p.id}">See it on the map</a></p>` : ""}
     ${APP && p.type === "story" && (p.episodes || []).some(id => D.byId[id] && !D.byId[id].missing) ? `<p class="listen">${playLink((p.episodes || []).find(id => D.byId[id] && !D.byId[id].missing), null, "Listen from the beginning")}</p>` : ""}
@@ -549,24 +589,29 @@ const views = {
   "": () => {
     const real = D.episodes.filter(e => !e.missing).length, done = D.episodes.filter(e => e.summary).length;
     const feat = ["story-first-account", "sherwin-sleeves", "the-lost-episodes", "the-stalwarts", "westbrook", "theme-fire"].map(id => D.pageById[id]).filter(Boolean);
-    return `<div class="eyebrow">From a cabin on Marked Mountain, Lemon, New Hampshire</div>
+    const faces = ["sherwin-sleeves", "goodwin-sand", "captain-atomic"].filter(id => (D.portraits || []).includes(id) && D.pageById[id]).map(id => D.pageById[id]);
+    const nChar = D.pages.filter(p => p.type === "character").length;
+    return `<img class="banner apponly" src="ui/banner-notebooks.webp" alt="The Notebooks">
+      <div class="eyebrow">From a cabin on Marked Mountain, Lemon, New Hampshire</div>
       <h1>The Sherwin Sleeves Notebooks</h1>
       <p class="lede">A fan wiki for Sean Hurley's <i>Atoms, Motion &amp; the Void</i>. Every story, character, place and theme, linked the way a wiki should be, built from the shows themselves and from Sean's own notes. Spoilers are hidden until you tap them.</p>
-      <p class="note">From Sean himself: <a href="http://www.atomsmotion.com/" target="_blank" rel="noopener">atomsmotion.com</a>, the show's home, and <a href="https://radioghost.com/" target="_blank" rel="noopener">radioghost.com</a>, Sean Hurley's site.</p>
-      <div class="stats"><div><b>${real}</b>shows</div><div><b>${D.pages.length}</b>wiki pages</div><div><b>${done}</b>shows written up</div><div><b>${D.episodes.length - real}</b>lost</div></div>
-      <a class="card" href="#wander" style="display:block;text-decoration:none;color:var(--ink);margin:18px 0 0"><b style="font:1.05rem var(--type);font-weight:400;color:var(--link)">Wander: take me somewhere →</b>
+      <div class="homechips"><a href="#characters">Characters</a><a href="#episodes">Episodes</a><a href="#places">Places</a><a href="#themes">Themes</a><a href="#sherwinisms">Sayings</a></div>
+      <p class="statline">${nChar} characters \u00b7 ${real} shows \u00b7 ${D.pages.length} pages \u00b7 ${done} written up \u00b7 ${D.episodes.length - real} lost</p>
+      ${faces.length ? `<h2 class="feat">Featured</h2><img class="divider" src="ui/gold-divider.svg" alt=""><div class="feats">${faces.map(p => `<a class="framed" href="#${p.id}"><img src="portraits/${p.id}.webp" alt="" loading="lazy"><b>${esc(p.name)}</b></a>`).join("")}</div>` : ""}
+      <a class="framed" href="#wander" style="display:block;text-decoration:none;color:var(--ink);margin:18px 0 0"><b style="font:1.15rem var(--type);font-weight:400;color:var(--link)">Wander: take me somewhere \u2192</b>
         <span class="explored" style="display:block;text-align:left;margin-top:4px">You've explored ${SEEN.size} of ${D.pages.length} pages</span><div class="bar" style="margin:6px 0 0;max-width:none"><span style="width:${(SEEN.size * 100 / D.pages.length).toFixed(1)}%"></span></div></a>
       ${feat.length ? `<h2>Start here</h2><div class="grid">${feat.map(p => `<a class="card" href="#${p.id}"><b>${esc(p.name)}</b><span>${esc(p.summary)}</span></a>`).join("")}</div>` : ""}
       ${marginsHtml()}
       <h2>Browse</h2><div class="grid">
         <a class="card" href="#stories"><b>Stories</b><span>The long serial of the First Account, the two-parters, the specials.</span></a>
-        <a class="card" href="#characters"><b>Characters</b><span>${D.pages.filter(p => p.type === "character").length} people, from Branson to Mr. Grave.</span></a>
+        <a class="card" href="#characters"><b>Characters</b><span>${nChar} people, from Branson to Mr. Grave.</span></a>
         <a class="card" href="#places"><b>Places</b><span>Lemon, Marked Mountain, Westbrook and beyond.</span></a>
         <a class="card" href="#themes"><b>Themes</b><span>Fire, doubles, notebooks, surrender, flight.</span></a>
         <a class="card" href="#timeline"><b>Timeline</b><span>Sherwin's life, Lemon's history and the show's, in order.</span></a>
         <a class="card" href="#episodes"><b>Episode guide</b><span>Every show, with who's in it.</span></a>
         <a class="card" href="#music"><b>Music</b><span>Every song heard in the shows, and where it plays.</span></a>
       </div>
+      <p class="note">From Sean himself: <a href="http://www.atomsmotion.com/" target="_blank" rel="noopener">atomsmotion.com</a>, the show's home, and <a href="https://radioghost.com/" target="_blank" rel="noopener">radioghost.com</a>, Sean Hurley's site.</p>
 `;
   },
   characters: () => category("Characters", "Everyone in Sherwin's notebooks.", ["character"]),
@@ -731,6 +776,12 @@ function findAll(q) {
   const hits = []; for (const l of lines()) { if (words.every(w => l.low.includes(w))) { hits.push(l); if (hits.length >= 60) break; } }
   return { words, pages: scored.map(x => x[0]), best, eps, lines: hits };
 }
+let FILTER = "all";
+const RECENT_KEY = "amv.recent";
+const recentList = () => { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]"); } catch (e) { return []; } };
+function rememberSearch(q) { q = (q || "").trim(); if (q.length < 3) return; try { localStorage.setItem(RECENT_KEY, JSON.stringify([q, ...recentList().filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6))); } catch (e) {} }
+const filterChips = () => `<div class="fchips" role="group" aria-label="Show only">${[["all", "All"], ["character", "Characters"], ["episodes", "Episodes"], ["place", "Places"], ["lines", "Lines"]].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${FILTER === k}">${l}</button>`).join("")}</div>`;
+const recentHtml = () => { const r = recentList(); return r.length ? `<h5>Recent searches</h5><div class="recent">${r.map(q => `<a href="#search-${encodeURIComponent(q.replace(/\s+/g, "-"))}">${esc(q)}</a>`).join("")}</div>` : ""; };
 function resultsHtml(q, full) {
   if (HEARD.has("amv-42") && (q || "").replace(/[^0-9]/g, "") === NUMBERS && /^[\s\d.,·\-]+$/.test(q || "")) return `<a class="hit" href="#numbers"><i></i><span><b>A station is broadcasting</b><span>Ten o'clock. A notebook open at the radio desk.</span></span></a>`;
   const r = findAll(q);
@@ -739,18 +790,21 @@ function resultsHtml(q, full) {
   let h = "";
   groups.sort((a, b) => (r.best[b[0]] || 0) - (r.best[a[0]] || 0));   // the group holding the best match comes first
   for (const [t, label] of groups) {
+    if (FILTER !== "all" && FILTER !== t) continue;
     const ps = r.pages.filter(p => p.type === t).slice(0, full ? 30 : 4);
     if (ps.length) h += `<h5>${label}</h5>` + ps.map(p => `<a class="hit" href="#${p.id}"><i style="background:${typeColor(p.type)}"></i><span><b>${mark(p.name, r.words)}</b><span>${esc(p.summary)}</span></span></a>`).join("");
   }
-  if (r.eps.length) h += `<h5>Episodes</h5>` + r.eps.map(e => `<a class="hit" href="#${e.id}"><i></i><span><b>${mark(epLabel(e) + (e.n != null ? ": " + e.title : ""), r.words)}</b><span>${esc(e.blurb)}</span></span></a>`).join("");
-  if (r.lines.length) h += `<h5>Heard in the shows${r.lines.length >= 60 ? " (first 60)" : ""}</h5>` + r.lines.slice(0, full ? 60 : 6).map(l =>
+  if (r.eps.length && (FILTER === "all" || FILTER === "episodes")) h += `<h5>Episodes</h5>` + r.eps.map(e => `<a class="hit" href="#${e.id}"><i></i><span><b>${mark(epLabel(e) + (e.n != null ? ": " + e.title : ""), r.words)}</b><span>${esc(e.blurb)}</span></span></a>`).join("");
+  if (r.lines.length && (FILTER === "all" || FILTER === "lines")) h += `<h5>Heard in the shows${r.lines.length >= 60 ? " (first 60)" : ""}</h5>` + r.lines.slice(0, full ? 60 : 6).map(l =>
     `<a class="hit line" href="${APP ? `amv://play?ep=${l.ep.replace(/^amv-/, "amv:")}&t=${l.t}` : "#" + l.ep}"><i></i><span><b>${esc(shortEp(l.ep))} · ${mmss(l.t)}${APP ? " ▶" : ""}</b><span>${mark(l.text.length > 220 ? l.text.slice(0, 220) + "…" : l.text, r.words)}</span></span></a>`).join("");
   if (!h) return `<p class="note" style="padding:0 8px">Nothing called “${esc(q)}” yet.</p>`;
   if (!full) h += `<a class="more" href="#search-${encodeURIComponent(q.trim().replace(/\s+/g, "-"))}">All results for “${esc(q)}” →</a>`;
   return h;
 }
 function searchPage(q) {
-  return `<div class="eyebrow">Search</div><h1>“${esc(q)}”</h1><div class="sr" style="box-shadow:none;max-height:none">${resultsHtml(q, true)}</div>`;
+  rememberSearch(q);
+  setTimeout(() => document.querySelectorAll(".fchips button").forEach(b => b.onclick = () => { FILTER = b.dataset.f; route(); }), 0);
+  return `<div class="eyebrow">Search</div><h1>“${esc(q)}”</h1>${filterChips()}<div class="sr" style="box-shadow:none;max-height:none">${resultsHtml(q, true)}</div>`;
 }
 
 /* ---- the search sheet (phones) and the rail's live box (wider screens) ---- */
@@ -769,10 +823,13 @@ function closeSheet() {
 }
 function openSearch() {
   if (matchMedia("(min-width: 720px)").matches) { $("#find").focus(); return; }
-  openSheet(`<input class="search" id="sq" type="search" placeholder="Search people, places, lines…" aria-label="Search the wiki" autocomplete="off"><div class="sr" id="sqr"></div>`, s => {
+  openSheet(`<input class="search" id="sq" type="search" placeholder="Search people, places, lines…" aria-label="Search the wiki" autocomplete="off"><div id="sqf">${filterChips()}</div><div class="sr" id="sqr">${recentHtml()}</div>`, s => {
     const i = s.querySelector("#sq"); i.focus();
-    i.addEventListener("input", () => { s.querySelector("#sqr").innerHTML = resultsHtml(i.value, false); });
-    i.addEventListener("keydown", ev => { if (ev.key === "Enter" && i.value.trim()) { location.hash = "search-" + i.value.trim().replace(/\s+/g, "-"); closeSheet(); } });
+    const show = () => { s.querySelector("#sqr").innerHTML = i.value.trim() ? resultsHtml(i.value, false) : recentHtml(); };
+    s.querySelector("#sqf").addEventListener("click", ev => { const b = ev.target.closest("[data-f]"); if (!b) return; FILTER = b.dataset.f; s.querySelector("#sqf").innerHTML = filterChips(); show(); });
+    s.querySelector("#sqr").addEventListener("click", ev => { if (ev.target.closest("a")) rememberSearch(i.value); });
+    i.addEventListener("input", show);
+    i.addEventListener("keydown", ev => { if (ev.key === "Enter" && i.value.trim()) { rememberSearch(i.value); location.hash = "search-" + i.value.trim().replace(/\s+/g, "-"); closeSheet(); } });
   });
 }
 
@@ -863,12 +920,16 @@ function dealPage() {
 }
 function wanderView() {
   const p = dealPage(), n = D.pages.length, got = SEEN.size, q = unheard(p.first);
-  return `<div class="eyebrow">Wander</div><h1>Take me somewhere</h1><p class="lede">A page dealt at random, from the ones you haven't opened yet.</p>
-    <div class="deal anim"><div class="card" style="border-left-color:${typeColor(p.type)}"><div class="eyebrow" style="color:${typeColor(p.type)}">${TYPES[p.type] || "Page"}</div>
-      <h2>${esc(p.name)}</h2><p>${q ? "Someone or something you haven't met yet. Open it if you don't mind a spoiler." : esc(p.summary)}</p>
-      ${(p.episodes || []).length ? `<div class="chipl">${p.episodes.slice(0, 6).map(id => `<a href="#${id}">${esc(shortEp(id))}</a>`).join("")}</div>` : ""}</div></div>
-    <div class="btnrow"><a class="btn" href="#${p.id}">Open page</a><button class="btn ghost" id="again" type="button">Deal again</button></div>
-    <p class="explored">You've explored ${got} of ${n} pages</p><div class="bar"><span style="width:${(got * 100 / n).toFixed(1)}%"></span></div>
+  const art = !q && (D.placeArt || []).includes(p.id) ? `<img class="wimg" src="places/${p.id}.webp" alt="">`
+    : !q && (D.portraits || []).includes(p.id) ? `<img class="wimg face" src="portraits/${p.id}.webp" alt="">` : "";
+  const isms = (X.sayings || []).filter(x => x.meaning && !unheard(x.first)), ism = isms.length ? isms[Math.floor(Math.random() * isms.length)] : null;
+  return `<img class="banner apponly" src="ui/banner-wander.webp" alt="Wander">
+    <div class="deal anim"><div class="framed wandercard"><div class="eyebrow" style="color:${typeColor(p.type)}">${TYPES[p.type] || "Page"}</div>
+      <h2>${esc(p.name)}</h2>${art}
+      <p class="sum">${q ? "Someone or something you haven't met yet. Open it if you don't mind a spoiler." : esc(p.summary)}</p>
+      <div class="btnrow"><button class="btn" id="again" type="button">Wander again</button><a class="btn ghost" href="#${p.id}">Open page</a></div>
+      <p class="count">You have wandered to ${got} of ${n} pages</p><div class="bar"><span style="width:${(got * 100 / n).toFixed(1)}%"></span></div>
+      ${ism ? `<p class="ism">\u201c${esc(ism.name)}\u201d: ${esc(ism.meaning)}</p><p class="ism-by">A Sherwin-ism, first heard in ${esc(shortEp(ism.first))}</p>` : ""}</div></div>
     <div class="badges">${[...MILESTONES, n].map(m => `<span class="badge${got >= m ? " got" : ""}">${m === n ? "every page" : m + " pages"}</span>`).join("")}</div>`;
 }
 
@@ -1060,8 +1121,12 @@ const ART = {
 
 /* the atlas page: one card per map, each with a live little picture of it */
 function heardCount(m) { return m.places.filter(p => D.pageById[p.id] && !unheard(D.pageById[p.id].first)).length; }
+/* the painted maps (the redesign): parchment and ink under the live pins; the drawn maps stay for any without one */
+const painted = m => (D.mapArt || []).includes(m.id);
+const land = m => painted(m) ? `<image href="maps/map-${m.id}.webp" x="0" y="0" width="${m.w}" height="${m.h}" preserveAspectRatio="none"/>` : ART[m.id]();
+const GOLD_PIN = `<g transform="translate(-13.4 -38.6) scale(.42)"><path class="dot" d="M32 4C16 4 6 17 6 30c0 22 26 62 26 62s26-40 26-62C58 17 48 4 32 4Z" fill="#e8a33d"/></g><circle class="eye" cy="-26" r="4.8" fill="#1a1410"/>`;
 function preview(m) {
-  return `<svg viewBox="0 0 ${m.w} ${m.h}" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${DEFS}${ART[m.id]()}${m.places.map(p => `<circle cx="${p.x}" cy="${p.y}" r="${m.w / 110}" fill="${KINDS[p.kind][1]}" stroke="var(--paper)" stroke-width="${m.w / 400}"/>`).join("")}</svg>`;
+  return `<svg viewBox="0 0 ${m.w} ${m.h}" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${DEFS}${land(m)}${m.places.map(p => `<circle cx="${p.x}" cy="${p.y}" r="${m.w / 110}" fill="${KINDS[p.kind][1]}" stroke="var(--paper)" stroke-width="${m.w / 400}"/>`).join("")}</svg>`;
 }
 function atlasView() {
   const card = (m, big) => `<a class="atlascard${big ? " big" : ""}" href="#map/${m.id}"><div class="pv">${preview(m)}</div><div class="tx"><div class="eyebrow">${esc(m.eyebrow)}</div><b>${esc(m.title)}</b><span>${esc(m.blurb)}</span>
@@ -1077,15 +1142,16 @@ function viewerHtml(m) {
   const pins = m.places.map(p => ({ ...p, pg: D.pageById[p.id] })).filter(p => p.pg);
   const kinds = Object.keys(KINDS).filter(k => pins.some(p => p.kind === k));
   const pin = p => `<g class="pin${unheard(p.pg.first) ? " faint" : ""}" data-pin="${p.id}" data-x="${p.x}" data-y="${p.y}" data-rank="${p.rank}" data-kind="${p.kind}" tabindex="0" role="button" aria-label="${esc(p.pg.name)}">
-      <g class="pk" transform="translate(${p.x} ${p.y})"><circle class="halo" r="20"/><circle class="dot" r="13" fill="${KINDS[p.kind][1]}"/>${ICON[p.kind]}<text x="19" y="5">${esc(short(p.pg.name))}</text></g></g>`;
+      <g class="pk" transform="translate(${p.x} ${p.y})">${painted(m) ? `<circle class="halo" r="20" cy="-24"/>${GOLD_PIN}<text x="15" y="-20">${esc(short(p.pg.name))}</text>` : `<circle class="halo" r="20"/><circle class="dot" r="13" fill="${KINDS[p.kind][1]}"/>${ICON[p.kind]}<text x="19" y="5">${esc(short(p.pg.name))}</text>`}</g></g>`;
   const region = r => `<g class="mk region" data-region="${r.map}" data-x="${r.x}" data-y="${r.y}" tabindex="0" role="button" aria-label="Open the map: ${esc(r.label)}"><g class="pk"><circle r="17" class="ring"/><path d="M-6 0h12M1-6l6 6-6 6" stroke="var(--paper)" stroke-width="2.4" fill="none" stroke-linecap="round"/><text x="23" y="5">${esc(r.label)} →</text></g></g>`;
   const ghost = (g, i) => `<g class="mk ghost" data-ghost="${i}" data-x="${g.x}" data-y="${g.y}" tabindex="0" role="button" aria-label="Another place it might be"><g class="pk"><circle r="14" class="ring"/><text class="q" y="6" text-anchor="middle">?</text><text x="20" y="5">${esc(short(D.pageById[g.id].name))}?</text></g></g>`;
   return `<header class="mf-top"><a class="mf-back" href="#map" aria-label="All maps">‹</a>
       <button type="button" class="mf-title" id="mfTitle" aria-haspopup="true"><span class="eyebrow">${esc(m.eyebrow)}</span><b>${esc(m.title)} ▾</b></button>
       <button type="button" class="mf-tourbtn" id="mfTour">▶ Tour</button></header>
     <div class="mf-chips" role="toolbar" aria-label="Show"><button type="button" class="chip" data-mf="all" aria-pressed="true">Everything</button>${kinds.length > 1 ? kinds.map(k => `<button type="button" class="chip" data-mf="${k}" aria-pressed="false"><i style="background:${KINDS[k][1]}"></i>${KINDS[k][0]}</button>`).join("") : ""}</div>
-    <div class="mapwrap" id="mapwrap">
-      <svg id="mapsvg" viewBox="0 0 ${m.w} ${m.h}" role="application" aria-label="${esc(m.title)}. Drag to move, pinch or double-tap to zoom.">${DEFS}${ART[m.id]()}<g id="pins">${(m.ghosts || []).map(ghost).join("")}${(m.regions || []).map(region).join("")}${pins.map(pin).join("")}</g></svg>
+    <div class="mf-seg" role="group" aria-label="Show as"><button type="button" class="on" id="segMap">Map</button><button type="button" id="segList">List</button></div>
+    <div class="mapwrap${painted(m) ? " painted" : ""}" id="mapwrap">
+      <svg id="mapsvg" viewBox="0 0 ${m.w} ${m.h}" role="application" aria-label="${esc(m.title)}. Drag to move, pinch or double-tap to zoom.">${DEFS}${land(m)}<g id="pins">${(m.ghosts || []).map(ghost).join("")}${(m.regions || []).map(region).join("")}${pins.map(pin).join("")}</g></svg>
       <div class="mapctl"><button type="button" data-mz="in" aria-label="Zoom in">+</button><button type="button" data-mz="out" aria-label="Zoom out">−</button><button type="button" data-mz="fit" aria-label="Show the whole map">⤢</button><button type="button" data-mz="list" aria-label="Find a place">☰</button></div>
       <div class="maphint" id="maphint">Drag to explore · pinch or double-tap to zoom · tap a pin</div>
     </div>
@@ -1292,7 +1358,14 @@ function followAt(ep, sec) {
   }
 }
 
+function wireSeg() {
+  const sm = $("#segMap"), sl = $("#segList"), ls = $("#mflist"); if (!sm || !ls) return;
+  const set = list => { sm.classList.toggle("on", !list); sl.classList.toggle("on", list); };
+  sl.onclick = () => { if (ls.hidden) document.querySelector('[data-mz="list"]').click(); set(true); };
+  sm.onclick = () => { if (!ls.hidden) document.querySelector('[data-mz="list"]').click(); set(false); };
+}
 function initMap(m) {
+  setTimeout(wireSeg, 0);
   const svg = $("#mapsvg"), wrap = $("#mapwrap"); if (!svg) return;
   const W = m.w, H = m.h, phone = innerWidth < 720;
   // thin outlines (coasts, contours) keep their width on screen; thick strokes are the land itself (rivers, roads) and scale with it
@@ -1319,7 +1392,7 @@ function initMap(m) {
     svg.classList.toggle("near", near); svg.classList.toggle("vnear", vnear);
     for (const e of [...svg.querySelectorAll(vnear ? ".none" : near ? ".ml:not(.town):not(.street):not(.small)" : ".ml:not(.street)"), wrap.querySelector(".mapctl")]) { const d = e.getBoundingClientRect(); taken.push([d.left, d.top, d.right, d.bottom]); }
     for (const g of vis) {   // most important first; a label that would touch a pin or an earlier label waits for more zoom
-      const t = g.querySelector("text:not(.q)"), sel = g.dataset.pin === S.sel, show = !(+g.dataset.rank >= 4) || sel;   // 4: named by the map's own lettering
+      const t = g.querySelector("text:not(.q)"), sel = g.dataset.pin === S.sel, show = !(+g.dataset.rank >= 4) || sel || painted(m);   // a painted map has no lettering of its own   // 4: named by the map's own lettering
       t.style.display = show ? "" : "none"; if (!show) continue;
       let box = null;
       for (const [x, y, an] of SPOTS) {   // right of the pin, then left, above, below
@@ -1473,6 +1546,7 @@ function selectPlace(id, fly, ghost) {
   const chip = c => `<a href="#" data-near="${c}">${esc(short(D.pageById[c].name))}</a>`, hd = t => `<h5>${t}</h5>`;
   const c = $("#mfcard");
   c.innerHTML = `<button type="button" class="mf-x" aria-label="Close">×</button>
+    ${!q && !ghost && (D.placeArt || []).includes(p.id) ? `<img class="mf-pic" src="places/${p.id}.webp" alt="" loading="lazy">` : ""}
     <div class="eyebrow" style="color:${kind[1]}">${ghost ? "Or is it here?" : kind[0]}${inside ? ` · inside ${esc(short(D.pageById[inside].name))}` : ""}</div><h2>${esc(p.name)}</h2>
     ${note ? `<p class="mf-note">${esc(note)}</p>` : ""}
     ${q ? `<p class="dimtxt">You haven't heard of this place yet. It first turns up in ${esc(shortEp(p.first))}; listen to that and it'll be filled in here.</p>` : `<p>${esc(p.summary)}</p>`}

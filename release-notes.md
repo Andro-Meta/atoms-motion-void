@@ -1,8 +1,8 @@
-**What's new in 2.7: four new things to find**
+**What's new in 3.0: the redesign**
 
-- **A door that stays shut.** Finish AMV 37 and a heavy door appears in the list where AMV 38 should be. Chapter 29 asks you to wait a week before Chapter 30. Scratch the days off; after seven, the door gives way.
-- **The lost and found.** After Whisper, Pray, Make Room, shows you left halfway and forgot about for two weeks turn up on a lost-property shelf. "That's where everything ends up."
-- **Christmas Eve.** On the night of 24 December, someone is on the air.
-- **The Admiral's Lounge.** Finish AMV 60 and an invitation arrives. Shoes and socks off.
-
-Found in the margins (on the wiki's front page) now has six things to find.
+- A new look across the whole app, taken from the show's cover art: charcoal and gold, burnt wood, typewriter headings.
+- **Listen:** gold title, framed Continue card with a gold play button, and a torn-paper bar along the bottom with new hand-inked icons.
+- **Wiki:** a new front page with Featured portraits; search that can show only characters, episodes, places or lines from the shows, and remembers your recent searches; Wander deals one big card with a picture.
+- **Maps:** all six maps are now hand-drawn ink on parchment, with gold pins. Tap a pin for its card (with a picture for 24 places), or switch to List.
+- **24 place pictures:** Glister Hall, Sherwin's cabin, the Lemon Cafe, Westbrook and more, at the top of their wiki pages.
+- **Tablets:** a side rail instead of the bottom bar, the episode list in a centred column, and the player beside the list.
