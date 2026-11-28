@@ -1650,6 +1650,11 @@ public final class MainActivity extends Activity {
 
     /** The show you're on (the last one played), for the wiki's "Recent" order: "amv:24" -> "24". */
     String atParam() { String l = prefs().getString("last", ""); return l.startsWith("amv:") ? l.substring(4) : ""; }
+    /** Seconds into that show, so the wiki meets its people and places as the story reaches them; live while it plays. */
+    int posParam() {
+        PlayerService s = PlayerService.current; String last = prefs().getString("last", "");
+        return (s != null && s.now() != null && s.now().id.equals(last) ? s.pos() : prefs().getInt("pos_" + last, 0)) / 1000;
+    }
 
     int curIndex() { android.webkit.WebBackForwardList h = wikiView.copyBackForwardList(); return h.getSize() == 0 ? 0 : h.getCurrentIndex(); }
 
@@ -1658,12 +1663,12 @@ public final class MainActivity extends Activity {
         StringBuilder heard = new StringBuilder();   // episodes you've finished: their spoilers show openly in the wiki ("amv:24" -> "24")
         for (Episode e : all) if (heard(e) && e.id.startsWith("amv:")) heard.append(heard.length() == 0 ? "" : ",").append(e.id.substring(4));
         if (wikiView.getUrl() == null) {
-            wikiView.loadUrl("file:///android_asset/wiki/index.html?heard=" + heard + "&at=" + atParam() + (hash == null || hash.isEmpty() ? "" : "#" + hash));
+            wikiView.loadUrl("file:///android_asset/wiki/index.html?heard=" + heard + "&at=" + atParam() + "&pos=" + posParam() + (hash == null || hash.isEmpty() ? "" : "#" + hash));
             pendingJs = "setSecrets(" + org.json.JSONObject.quote(secretsStr()) + ");route();" + (js == null ? "" : js);
             return 0;
         }
         boolean moves = hash != null && !hash.equals(wikiHash);
-        wikiView.evaluateJavascript("setSecrets(" + org.json.JSONObject.quote(secretsStr()) + ");setHeard(" + org.json.JSONObject.quote(heard.toString()) + ".split(',').filter(Boolean)," + org.json.JSONObject.quote(atParam()) + ");"
+        wikiView.evaluateJavascript("setSecrets(" + org.json.JSONObject.quote(secretsStr()) + ");setHeard(" + org.json.JSONObject.quote(heard.toString()) + ".split(',').filter(Boolean)," + org.json.JSONObject.quote(atParam()) + "," + posParam() + ");"
                 + (moves ? "location.hash = " + org.json.JSONObject.quote(hash) + ";" : "") + (js == null ? "" : js), null);
         return curIndex() + (moves ? 1 : 0);
     }

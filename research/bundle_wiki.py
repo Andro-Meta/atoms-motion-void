@@ -19,6 +19,28 @@ Sister Boy Girl Man Woman Children Sean""".split())
 COMMON |= {"Atoms", "Motion", "Void"}   # the show's title, said at the top of every episode ("You're listening to Atoms, Motion & the Void")
 COMMON |= {"Unputdownable"}   # Sean's 2024 serial shares its name with AMV 13: never link the word in a script
 
+def mentions(data, links):
+    """{"amv-14": {page id: seconds}}: when each in-story page is first named in a show's read-along script (the start
+    of the paragraph that names it), so the wiki meets it as the story reaches it, not when the show starts. Same name
+    rules as the app's "who's here now": whole words, lyrics skipped, Sherwin left out (the narrator: he is met from
+    the first second), and a name counts only for a page that lists that show."""
+    pat = re.compile(r"(?<![\w'])(" + "|".join(re.escape(n) for n, *_ in links if not (n.startswith("Sherwin") or n == "Sleeves")) + r")(?![\w])")
+    ids = {l[0]: l[1] for l in links}
+    eps_of = {p["id"]: set(p.get("episodes") or []) for p in data["pages"]}
+    out, d = {}, os.path.join(APP, "assets", "scripts")
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".txt"): continue
+        ep, seen = f[:-4].replace("_", "-"), {}
+        for line in open(os.path.join(d, f), encoding="utf-8"):
+            t, _, text = line.partition("\t")
+            if text.startswith("♪"): continue
+            for m in pat.finditer(text):
+                pid = ids[m.group(1)]
+                if ep in eps_of.get(pid, ()) and pid not in seen: seen[pid] = int(float(t))
+        if seen: out[ep] = seen
+    return out
+
+
 def wiki_links(data):
     """[name, page id] pairs for highlighting names in the app's scripts: the in-story pages (characters, places,
     things, groups, stories), by their name and other names. Longest first; generic words left out."""
@@ -106,6 +128,7 @@ def main():
     import shutil, explore_data   # explore features: script lines, sayings, map (research/wiki/explore.js)
     explore_data.main(); shutil.copy(os.path.join(HERE, "wiki", "explore.js"), os.path.join(OUT, "explore.js"))
     data = json.load(open(os.path.join(HERE, "wiki", "data.json"), encoding="utf-8"))
+    data["mentions"] = mentions(data, wiki_links(data))
     with open(os.path.join(OUT, "data.js"), "w", encoding="utf-8") as f:
         f.write("window.WIKI_DATA = "); json.dump(data, f, ensure_ascii=False); f.write(";\n")
     assert os.path.exists(os.path.join(OUT, "marked.min.js")), "assets/wiki/marked.min.js missing"

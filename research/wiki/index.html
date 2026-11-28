@@ -499,13 +499,14 @@ function resolve(target) {
    {amv_<special>} is shown openly once its episode is heard. */
 const HEARD = new Set((new URLSearchParams(location.search).get("heard") || "").split(",").filter(Boolean).map(x => "amv-" + x));
 const epOf = tag => tag ? "amv-" + tag.trim().replace(/^amv[\s_-]*0*/i, "").toLowerCase() : "";
-function setHeard(list, at) { HEARD.clear(); list.forEach(x => HEARD.add("amv-" + x)); if (at != null) AT = at; noted = false; route(); }
+function setHeard(list, at, pos) { HEARD.clear(); list.forEach(x => HEARD.add("amv-" + x)); if (at != null) AT = at; if (pos != null) POS = +pos || 0; noted = false; route(); }
 /* where you are in the listening: the app passes the last show you played (?at=24); with what you've heard it orders "Recent" */
 let AT = new URLSearchParams(location.search).get("at") || "";
+let POS = +(new URLSearchParams(location.search).get("pos") || 0);   // seconds into that show: pages it names count from where they are first said
 if (!new URLSearchParams(location.search).has("heard")) try {   // not inside a player: borrow the web player's memory (same site), if it has one
   const pl = k => JSON.parse(localStorage.getItem("amv." + k) || "null");
   (pl("heard") || []).forEach(id => HEARD.add(id.replace(/^amv:/, "amv-")));
-  AT = (pl("last") || "").replace(/^amv:/, "");
+  AT = (pl("last") || "").replace(/^amv:/, ""); POS = +(pl("pos:" + pl("last")) || 0);
 } catch (e) {}
 const LISTENING = () => HEARD.size > 0 || !!AT;   // do we know what you've listened to?
 const met = ep => HEARD.has(ep) || (AT && ep === "amv-" + AT);
@@ -519,8 +520,14 @@ function noteMet() {
   if (AT) MET_AT["amv-" + AT] = now;
   try { localStorage.setItem("amv-met", JSON.stringify(MET_AT)); } catch (e) {}
 }
-const metRank = ep => (MET_AT[ep] || 0) * 1000 + (D.byId[ep] && D.byId[ep].n != null ? epIndex(ep) : 0);
-const lastMet = p => { noteMet(); return Math.max(-1, ...(p.episodes || []).filter(met).map(metRank)); };   // how recently you met it; -1 never
+/* when a page was met in a show: a finished show counts whole; the show you're on only up to where you are, by when the
+   script first names the page (D.mentions, seconds). The narrator is there from the first second; a page the script never
+   names outright waits until the show is finished. */
+const saidAt = (p, ep) => p.id === "sherwin-sleeves" ? 0 : ((D.mentions || {})[ep] || {})[p.id];
+const metIn = (p, ep) => HEARD.has(ep) || (!!AT && ep === "amv-" + AT && saidAt(p, ep) != null && saidAt(p, ep) <= POS);
+// rank: when you heard the show (seconds) * 1e6 + its place in the run * 1e4 + where in it the page is named: newest first, exact in JS
+const metRank = (ep, p) => Math.floor((MET_AT[ep] || 0) / 1000) * 1e6 + (D.byId[ep] && D.byId[ep].n != null ? epIndex(ep) : 0) * 1e4 + (p && ep === "amv-" + AT ? saidAt(p, ep) || 0 : 0);
+const lastMet = p => { noteMet(); return Math.max(-1, ...(p.episodes || []).filter(ep => metIn(p, ep)).map(ep => metRank(ep, p))); };   // how recently you met it; -1 never
 const firstIdx = p => { const i = p.first ? epIndex(p.first) : -1; return i < 0 ? 1e9 : i; };
 /* hidden features: the app says which are found ("stalwart:3,member:217,numbers,post:1,post:2,door:1764000000,christmas:2026+2027,admiral:217") */
 let SECRETS = {};
@@ -649,7 +656,7 @@ function ordered(ps) {   // -> [pages to list, pages under "Still to come"]
 /* "Just discovered": the pages you met most recently (people, places, things), newest first */
 function discoveredHtml() {
   if (!LISTENING()) return "";
-  const when = p => p.first && met(p.first) ? metRank(p.first) : lastMet(p);
+  const when = p => p.first && metIn(p, p.first) ? metRank(p.first, p) : lastMet(p);
   const ps = D.pages.filter(p => ["character", "place", "thing", "organisation"].includes(p.type) && lastMet(p) >= 0)
     .sort((a, b) => when(b) - when(a) || firstIdx(b) - firstIdx(a)).slice(0, 6);
   if (!ps.length) return "";
@@ -687,7 +694,11 @@ const views = {
     const feat = ["story-first-account", "sherwin-sleeves", "the-lost-episodes", "the-stalwarts", "westbrook", "theme-fire"].map(id => D.pageById[id]).filter(Boolean);
     const withFace = p => p && (D.portraits || []).includes(p.id);
     const recent = D.pages.filter(p => p.type === "character" && withFace(p) && recency(p) >= 0).sort((a, b) => recency(b) - recency(a) || firstIdx(b) - firstIdx(a));   // the people you've met (or opened) most recently
-    const faces = [...recent, ...["sherwin-sleeves", "goodwin-sand", "captain-atomic"].map(id => D.pageById[id]).filter(withFace)].filter((p, i, all) => all.indexOf(p) === i).slice(0, 3);
+    // the narrator is in every show: Featured keeps him only for AMV 1, or until you've met anyone else
+    const past1 = [...HEARD, "amv-" + AT].some(e => e !== "amv-1" && e !== "amv-");
+    const met3 = recent.filter(p => p.id !== "sherwin-sleeves" || !past1).slice(0, 3);
+    const faces = LISTENING() ? (met3.length ? met3 : [D.pageById["sherwin-sleeves"]].filter(withFace))
+      : [...recent, ...["sherwin-sleeves", "goodwin-sand", "captain-atomic"].map(id => D.pageById[id]).filter(withFace)].filter((p, i, all) => all.indexOf(p) === i).slice(0, 3);
     const nChar = D.pages.filter(p => p.type === "character").length;
     return `<img class="banner apponly" src="ui/banner-notebooks.webp" alt="The Notebooks">
       <div class="eyebrow">From a cabin on Marked Mountain, Lemon, New Hampshire</div>
