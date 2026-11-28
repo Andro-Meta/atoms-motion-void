@@ -1,3 +1,3 @@
-**What's new in 3.7.3**
+**What's new in 3.7.4**
 
-- Polished maps: houses and buildings on Washington Street, the City and the Far North keep their full outlines, and the forbidden woods are planted tree by tree like the rest of the notebooks' drawings.
+- Map touch-ups: the school on Washington Street (and the City's hospital) drawn whole, and the secret pond's edges tidied.
