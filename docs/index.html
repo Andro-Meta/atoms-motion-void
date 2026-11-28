@@ -24,6 +24,7 @@ a { color:var(--pill); }
 .hero h1 { font:700 2.4rem/1.1 Georgia, serif; margin:0 0 8px; }
 .hero p { margin:0; color:var(--dim); }
 .card { background:var(--card); border-radius:18px; }
+#cont[hidden], #onair[hidden], #lost[hidden], #where[hidden] { display:none !important; }
 #cont { display:flex; gap:14px; align-items:center; padding:14px; margin:18px 0 10px; cursor:pointer; }
 #cont img, .row img, #pArt { background:var(--line); object-fit:cover; }
 #cont img { width:64px; height:64px; border-radius:10px; flex:none; }
@@ -121,6 +122,31 @@ input[type=range] { width:100%; accent-color:var(--acc); }
 #sheet label.opt { display:flex; gap:12px; align-items:center; padding:10px 6px; cursor:pointer; }
 .cream { background:#efe7d6; color:#2b2622; border-radius:6px; padding:18px 22px 20px; transform:rotate(-1.2deg); box-shadow:0 8px 24px #0008; margin:14px 6px 8px; font-family:ui-monospace, Consolas, monospace; }
 .cream .top { font-size:.7rem; letter-spacing:.3em; color:#6b6259; } .cream .big2 { font-size:1.9rem; font-weight:700; margin:8px 0 4px; } .cream .body { font-size:.95rem; line-height:1.3; white-space:pre-line; }
+/* the door after AMV 37 */
+.doorrow { display:flex; gap:12px; align-items:center; padding:9px 12px; cursor:pointer; border-radius:12px; }
+.doorrow .dr { width:58px; height:58px; border-radius:9px; background:#2a2420; flex:none; position:relative; overflow:hidden; }
+.doorrow .dr::before { content:""; position:absolute; left:11px; right:11px; top:8px; bottom:4px; border-radius:18px 18px 2px 2px; background:#5c3c27; box-shadow:inset 0 0 0 2px #3a2618; }
+.doorrow .dr::after { content:""; position:absolute; left:36px; top:32px; width:4px; height:7px; border-radius:2px; background:#f6d98a; box-shadow:0 0 6px 2px #f6c66a88; }
+.doorrow.open .dr::before { right:36px; background:#5c3c27; } .doorrow.open .dr { background:radial-gradient(ellipse at 55% 65%, #fff3c8, #f2c46a 45%, #2a2420 80%); } .doorrow.open .dr::after { display:none; }
+.doorrow.open .t { color:var(--pill); }
+/* Christmas Eve: on the air */
+#onair { margin:18px 0 10px; padding:16px 18px; border-radius:18px; background:linear-gradient(135deg, #3a120f, #1e0b09); border:1px solid #6a2620; cursor:pointer; }
+#onair .air { display:flex; align-items:center; gap:10px; color:#ff6b5e; font:700 .8rem ui-monospace, monospace; letter-spacing:.2em; }
+#onair .air i { width:12px; height:12px; border-radius:50%; background:#ff4a3d; box-shadow:0 0 12px 4px #ff4a3d99; animation:air 1.4s infinite; }
+@keyframes air { 50% { opacity:.3; box-shadow:none } }
+#onair .dial { position:relative; margin:12px 0 4px; height:26px; border-top:1px solid #6a2620; border-bottom:1px solid #6a2620; font:.72rem ui-monospace, monospace; color:#9e6a60; display:flex; justify-content:space-between; align-items:center; padding:0 4px; }
+#onair .dial b { position:absolute; left:46%; top:-6px; bottom:-6px; width:2px; background:#ff4a3d; animation:tune 3s ease-in-out infinite alternate; }
+@keyframes tune { from { left:44% } to { left:48% } }
+#onair h3 { font:700 1.35rem Georgia, serif; margin:12px 0 4px; } #onair p { color:#d9b8b0; margin:0 0 12px; }
+/* the lost and found */
+#lost { margin:10px 0; padding:14px 0 14px 16px; border-radius:18px; border:1.5px dashed #5a4a3e; background:#1e1a17; }
+#lost .q { font:italic .95rem Georgia, serif; color:var(--dim); margin:2px 16px 10px 0; }
+#lost .shelf { display:flex; gap:12px; overflow-x:auto; padding-right:16px; scrollbar-width:none; }
+#lost .tile { flex:none; width:110px; cursor:pointer; } #lost .tile .im { position:relative; }
+#lost .tile img { width:110px; height:110px; border-radius:10px; object-fit:cover; background:var(--line); display:block; }
+#lost .tag { position:absolute; left:6px; bottom:8px; background:#efe7d6; color:#2b2622; font:700 .62rem ui-monospace, monospace; padding:2px 6px; border-radius:3px; transform:rotate(-6deg); }
+#lost .tile .t { font-size:.82rem; font-weight:600; margin-top:6px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+#lost .gone { font-size:.72rem; color:var(--dim); background:none; border:0; padding:2px 0; text-decoration:underline; }
 .btn { border:1.5px solid var(--line); border-radius:20px; padding:8px 16px; font-weight:700; } .btn.p { background:var(--acc); border-color:var(--acc); color:#fff; }
 </style>
 </head>
@@ -129,7 +155,9 @@ input[type=range] { width:100%; accent-color:var(--acc); }
   <div class="view on" id="v-listen"><div class="wrap">
     <div class="hero"><h1>Atoms, Motion<br>&amp; the Void</h1><p id="counts">Sherwin Sleeves</p></div>
     <div id="where" class="card" hidden></div>
+    <div id="onair" hidden></div>
     <div id="cont" class="card" hidden></div>
+    <div id="lost" hidden></div>
     <div class="tabs"><button class="on" data-t="0">Episodes</button><button data-t="1">Specials</button></div>
     <div id="list"></div>
     <div class="foot">The show and its world belong to Sean Hurley.<br>
@@ -201,7 +229,7 @@ const next = () => {   // Continue: the last one if unfinished, else the first n
 };
 function render() {
   const n = next(), pos = store.get("pos:" + n.id, 0);
-  const c = $("#cont"); c.hidden = false;
+  const c = $("#cont"); c.hidden = christmasEve(); fillOnAir(); fillLost();
   c.innerHTML = `<img src="${esc(art(n))}" alt=""><div style="flex:1;min-width:0"><div class="k">${pos > 0 ? "CONTINUE LISTENING" : "UP NEXT"}</div><div class="t">${esc(label(n))}</div><div class="d">${pos > 0 ? clock((n.dur || 0) - pos) + " left" : clock(n.dur || 0)}</div></div><button class="big" aria-label="Play">&#9654;</button>`;
   c.onclick = () => play(n);
   let html = "";
@@ -209,7 +237,7 @@ function render() {
     const h = eps.filter(e => heard.has(e.id)).length, open = eps.some(e => e === n || (cur && e.id === cur.id));
     const nowId = cur ? cur.id : store.get("last"), here = eps.some(e => e.id === nowId);   // the story you are listening in wears the accent
     html += `<details class="sec card${here ? " here" : ""}"${open ? " open" : ""}><summary><div><b>${esc(name)}</b><span class="d">${here ? "&#9835; listening &middot; " : ""}${eps.length} ${eps.length === 1 ? "show" : "shows"} &middot; ${h === eps.length ? "all heard &#10003;" : h + " heard"}</span></div></summary>`;
-    for (const e of eps) html += markerFor(e) + `<div class="row${heard.has(e.id) ? " heard" : ""}${cur && cur.id === e.id ? " now" : ""}" data-id="${esc(e.id)}"><img loading="lazy" src="${esc(art(e))}" alt=""><div class="m"><div class="t">${esc(label(e))}</div><div class="d">${clock(e.dur || 0)}${inline(e) ? "" : ' <span class="ext">&middot; opens on atomsmotion.com</span>'}</div><div class="d">${esc(e.desc || "")}</div></div><button class="pl" aria-label="Play">&#9654;</button></div>`;
+    for (const e of eps) html += markerFor(e) + `<div class="row${heard.has(e.id) ? " heard" : ""}${cur && cur.id === e.id ? " now" : ""}" data-id="${esc(e.id)}"><img loading="lazy" src="${esc(art(e))}" alt=""><div class="m"><div class="t">${esc(label(e))}</div><div class="d">${clock(e.dur || 0)}${inline(e) ? "" : ' <span class="ext">&middot; opens on atomsmotion.com</span>'}</div><div class="d">${esc(e.desc || "")}</div></div><button class="pl" aria-label="Play">&#9654;</button></div>` + afterRow(e);
     html += `</details>`;
   }
   $("#list").innerHTML = html;

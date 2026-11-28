@@ -188,6 +188,9 @@ function secretsStr() {
   if (rank) o.push("stalwart:" + rank, "member:" + member());
   if (has("numbers")) o.push("numbers");
   for (let i = 1; i <= 7; i++) if (has("post" + i)) o.push("post:" + i);
+  const door = doorOpensAt(); if (door) o.push("door:" + Math.floor(door / 1000));
+  const xmas = store.get("christmas_years", ""); if (xmas) o.push("christmas:" + xmas);
+  if (has("admiral")) o.push("admiral:" + member());
   return o.join(",");
 }
 function pushSecrets() { const w = wikiWin(); try { if (w && w.setSecrets) { w.setSecrets(secretsStr()); if (w.route) w.route(); } } catch (e) {} }
@@ -197,7 +200,74 @@ function checkSecrets() {   // anything newly earned arrives, one reveal at a ti
   let earned = 0; ranks.forEach((r, i) => { if (heard.has(r) && !has("rank" + (i + 1))) earned = i + 1; });
   if (earned) { for (let r = 1; r <= earned; r++) store.set("secret_rank" + r, true); pushSecrets(); return revealStalwart(earned); }
   for (let i = 1; i <= 7; i++) if (heard.has("amv:thebellwetherdispatch" + i) && !has("post" + i)) { setSecret("post" + i); return revealPostcard(i); }
+  const door = doorOpensAt();
+  if (door && !store.get("door_told", false)) { store.set("door_told", true); return revealDoor(false); }
+  if (door && Date.now() >= door && !store.get("door_told_open", false)) { store.set("door_told_open", true); return revealDoor(true); }
+  if (heard.has("amv:60") && !has("admiral")) { setSecret("admiral"); return revealAdmiral(); }
 }
+
+/* Chapter 30: finishing AMV 37 starts a seven-day wait, as Chapter 29 asks; then the door gives way */
+function doorOpensAt() {
+  if (!heard.has("amv:37")) return 0;
+  let since = store.get("door_since", 0);
+  if (!since) { since = Date.now(); store.set("door_since", since); }
+  return since + 7 * 864e5;
+}
+const doorDaysLeft = () => Math.max(0, Math.ceil((doorOpensAt() - Date.now()) / 864e5));
+function afterRow(e) {   // AMV 38, as a door, right after AMV 37
+  if (e.id !== "amv:37" || !doorOpensAt()) return "";
+  const open = Date.now() >= doorOpensAt(), left = doorDaysLeft();
+  return `<div class="doorrow${open ? " open" : ""}" data-w="chapter30" role="button"><div class="dr"></div><div class="m"><div class="t">AMV 38: Chapter 30</div><div class="d">${open ? "The door gave way. Read Chapter 30 &rsaquo;" : "A bit too heavy to open, or even perhaps locked &middot; " + left + (left === 1 ? " day" : " days")}</div></div></div>`;
+}
+document.addEventListener("click", ev => { const d = ev.target.closest && ev.target.closest(".doorrow"); if (d) { ev.stopPropagation(); openWiki("chapter30"); } }, true);
+function revealDoor(open) {
+  sheet(`<h3>${open ? "The door gave way." : "A door, a bit too heavy to open."}</h3><div class="d">${open ? "A week has passed, and you still feel inclined. Chapter 30 is open." : "Chapter 29 asks you to put the book down, and come back for Chapter 30 only if, a week later, you still feel inclined. It's in the list, after AMV 37."}</div>
+    ${cream("THE WAY OF KEIR LOWRY", "Chapter 30", "A Pilgrimage to the Sangre di Cristo" + (open ? "" : "\n" + doorDaysLeft() + " days to go"))}
+    <div class="btns"><button class="btn" data-x="later">Later</button><button class="btn p" data-x="open">${open ? "Read Chapter 30" : "Look at the door"}</button></div>`, { open: () => openWiki("chapter30") });
+}
+
+/* The Admiral's Lounge: after AMV 60, Barnaby's invitation */
+function revealAdmiral() {
+  sheet(`<h3>An invitation</h3><div class="d">\u201cCome learn the secrets of the Admirals.\u201d Barnaby James, books.</div>
+    <div class="cream" style="background:#f6f1e4;transform:rotate(1.2deg)"><div class="top">ADMIRAL'S LOUNGE \u00b7 BOARDING PASS</div><div class="big2">No. ${member()}</div><div class="body">FLIGHT 19 \u00b7 REAR CABIN DOOR\nClass: Admiral\nShoes and socks off.</div></div>
+    <div class="btns"><button class="btn" data-x="later">Later</button><button class="btn p" data-x="open">Open the door</button></div>`, { open: () => openWiki("admirals") });
+}
+
+/* Christmas Eve: Steve King's last broadcast, on the night itself (24 Dec, 5 pm to 3 am) */
+function christmasEve(d = new Date()) {
+  if (store.get("dev_xmas", false)) return true;
+  return d.getMonth() === 11 && (d.getDate() === 24 && d.getHours() >= 17 || d.getDate() === 25 && d.getHours() < 3);
+}
+function heardOnAir() {
+  const d = new Date(); if (d.getDate() === 25) d.setDate(24);
+  const y = String(d.getFullYear()), ys = store.get("christmas_years", "");
+  if (!ys.split("+").includes(y)) { store.set("christmas_years", ys ? ys + "+" + y : y); pushSecrets(); }
+}
+function fillOnAir() {
+  const el = $("#onair"), on = christmasEve(); el.hidden = !on; if (!on) return;
+  el.innerHTML = `<div class="air"><i></i>ON AIR &middot; CHRISTMAS EVE</div><div class="dial"><span>540</span><span>600</span><span>700</span><span>900</span><span>1200</span><span>1600</span><b></b></div>
+    <h3>Steve \u201cThe Sledgehammer\u201d King</h3><p>His last broadcast, live tonight. Three calls are coming in.</p><button class="btn p">&#9654;&nbsp; Tune in</button>`;
+  el.onclick = () => { const w = EPS.find(e => e.id === "amv:whisperpraymakeroomlive"); if (w) { heardOnAir(); play(w); } };
+}
+
+/* The lost and found (after Whisper, Pray, Make Room): shows left halfway and untouched for 14 days */
+function fillLost() {
+  const el = $("#lost");
+  const lost = !heard.has("amv:whisperpraymakeroomlive") ? [] : EPS.filter(e => {
+    const seen = store.get("seen:" + e.id, 0);
+    return store.get("pos:" + e.id, 0) > 60 && !heard.has(e.id) && seen && Date.now() - seen > 14 * 864e5 && !store.get("lost_gone:" + e.id, false) && !(cur && cur.id === e.id);
+  });
+  el.hidden = !lost.length; if (!lost.length) return;
+  el.innerHTML = `<div class="k">THE LOST AND FOUND</div><div class="q">\u201cThat's where everything ends up.\u201d \u2014 Steve King</div><div class="shelf">${lost.map(e => {
+    const days = Math.floor((Date.now() - store.get("seen:" + e.id, 0)) / 864e5);
+    return `<div class="tile" data-id="${esc(e.id)}"><div class="im"><img src="${esc(art(e))}" alt=""><span class="tag">LOST ${clock(store.get("pos:" + e.id, 0))}</span></div><div class="t">${esc(label(e))}</div><div class="d" style="font-size:.75rem">${days < 21 ? days + " days ago" : Math.floor(days / 7) + " weeks ago"}</div><button class="gone" data-gone="${esc(e.id)}">Let it go</button></div>`; }).join("")}</div>`;
+  el.onclick = ev => {
+    const g = ev.target.closest("[data-gone]"); if (g) { store.set("lost_gone:" + g.dataset.gone, true); fillLost(); return; }
+    const t = ev.target.closest(".tile"); if (t) play(EPS.find(e => e.id === t.dataset.id));
+  };
+}
+// while it's Christmas Eve, tuning in any other way counts too
+setInterval(() => { if (christmasEve() && cur && cur.id === "amv:whisperpraymakeroomlive" && !au.paused) heardOnAir(); }, 30000);
 function revealStalwart(rank) {
   const name = ["", "Recruit", "Recorder", "Stalwart"], line = ["", "A man with a tape recorder has been asking about you.", "You record what others say, and say nothing yourself.", "The outfit fits. The file is open."];
   const first = !store.get("stalwart_told", false); store.set("stalwart_told", true);

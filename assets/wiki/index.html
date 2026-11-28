@@ -153,6 +153,55 @@ mark { background:var(--dial-soft); color:inherit; border-radius:3px; padding:0 
 a.play { display:inline-flex; align-items:center; gap:6px; font:.75rem/1.3 var(--mono); padding:6px 12px 6px 10px; min-height:40px; max-width:100%; border-radius:20px; border:1px solid var(--dial); color:var(--dial); text-decoration:none; margin:3px 4px 3px 0; vertical-align:middle; }
 a.play::before { content:"▶"; font-size:.65rem; }
 
+/* Chapter 30: the cell door, the tally on the wall, the book's last page */
+.cell { position:relative; max-width:420px; margin:18px auto 8px; }
+.cell .cell-wall { position:relative; perspective:900px; }
+.cell-wall { background:repeating-linear-gradient(0deg, #2a2420 0 38px, #241f1b 38px 40px), #2a2420; border-radius:10px; padding:26px 26px 0; box-shadow:inset 0 0 60px #000a; }
+.door { position:relative; height:300px; margin:0 auto; width:200px; border-radius:100px 100px 4px 4px; background:linear-gradient(90deg, #4a3020, #5c3c27 40%, #4a3020); box-shadow:inset 0 0 0 6px #3a2618, inset 0 0 40px #0008, 0 10px 30px #000a; transform-origin:left center; transition:transform 1.8s cubic-bezier(.3,.1,.2,1); }
+.door::before { content:""; position:absolute; inset:18px; border-radius:82px 82px 2px 2px; background:repeating-linear-gradient(90deg, transparent 0 30px, #0003 30px 32px); }
+.door .stud { position:absolute; width:9px; height:9px; border-radius:50%; background:radial-gradient(circle at 35% 35%, #9a8a70, #3b3227); }
+.door .lock { position:absolute; right:22px; top:150px; width:22px; height:34px; border-radius:4px; background:#2b2520; box-shadow:0 0 0 2px #6d5d48; }
+.door .lock::after { content:""; position:absolute; left:8px; top:9px; width:6px; height:12px; border-radius:3px 3px 1px 1px; background:#f6d98a; box-shadow:0 0 14px 4px #f6c66a88; }
+.cell.open .door { transform:rotateY(-104deg); }
+.cell-light { position:absolute; left:26px; right:26px; top:26px; height:300px; border-radius:100px 100px 4px 4px; background:radial-gradient(ellipse at 50% 70%, #fff3c8, #f2c46a 40%, #7a4a1c 100%); opacity:0; transition:opacity 1.2s .5s; }
+.cell.open .cell-light { opacity:1; }
+.tally { display:flex; gap:14px; justify-content:center; padding:14px 0 18px; font:1.4rem var(--type); color:#cdbfa6; }
+.tally i { width:3px; height:26px; background:#cdbfa6; display:inline-block; transform:rotate(4deg); opacity:.2; } .tally i.cut { opacity:.95; }
+.bookpage { max-width:560px; margin:22px auto; padding:34px 36px 40px; background:#f4ecdb; color:#2b2622; border-radius:3px; box-shadow:0 1px 0 #d8cbb0, 0 14px 40px #0006; font-family:var(--body); position:relative; }
+.bookpage .ch { font:.8rem var(--mono); letter-spacing:.3em; text-align:center; color:#7c6f5f; }
+.bookpage h2.ttl { font:1.7rem/1.2 var(--type); text-align:center; margin:8px 0 22px; border:0; color:#2b2622; }
+.bookpage .ep { font-style:italic; color:#5a4f44; margin:0 0 18px; } .bookpage .ep b { font-style:normal; font-weight:400; }
+.bookpage p.first::first-letter { float:left; font:3.2rem/0.8 var(--type); padding:6px 8px 0 0; color:#7a3d0a; }
+.bookpage .blank { height:150px; margin:18px 0 6px; background:repeating-linear-gradient(0deg, transparent 0 27px, #c9b99a55 27px 28px); position:relative; }
+.bookpage .blank span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:italic 1rem var(--body); color:#8a7d6c; }
+.bookpage .candle { position:absolute; right:22px; top:20px; width:10px; height:28px; background:#efe3c4; border-radius:2px; box-shadow:0 0 0 1px #d6c6a2; }
+.bookpage .candle::before { content:""; position:absolute; left:2px; top:-14px; width:6px; height:12px; border-radius:50% 50% 40% 40%; background:radial-gradient(#fff6d0, #f2b443); box-shadow:0 0 18px 6px #f6c66a77; animation:flick 1.6s infinite alternate; }
+@keyframes flick { 0% { transform:scale(1) rotate(-2deg); opacity:.95 } 50% { transform:scale(.92, 1.06) rotate(2deg) } 100% { transform:scale(1.04, .96) rotate(-1deg); opacity:.8 } }
+/* the Admiral's Lounge: a boarding pass, and the rear cabin door of Flight 19 */
+.pass { max-width:460px; margin:18px auto; display:flex; background:#f6f1e4; color:#1f2a33; border-radius:14px; overflow:hidden; box-shadow:0 14px 40px #0006; font-family:var(--mono); }
+.pass .main { flex:1; padding:18px 20px; } .pass .stub { width:110px; border-left:2px dashed #c9bfa8; padding:18px 14px; background:#efe6d2; }
+.pass .air { font:700 .72rem var(--mono); letter-spacing:.28em; color:#1d4e6b; } .pass .big { font:1.6rem/1.1 var(--type); margin:8px 0 12px; color:#1f2a33; }
+.pass .row { display:flex; gap:18px; flex-wrap:wrap; } .pass .f { font-size:.62rem; letter-spacing:.14em; color:#7a7366; } .pass .v { font-size:.92rem; color:#1f2a33; margin-top:2px; }
+.pass .bars { height:34px; margin-top:14px; background:repeating-linear-gradient(90deg, #1f2a33 0 2px, transparent 2px 4px, #1f2a33 4px 5px, transparent 5px 9px, #1f2a33 9px 12px, transparent 12px 14px); opacity:.85; }
+.pass .rule { margin-top:12px; font-size:.68rem; color:#a3312a; letter-spacing:.08em; }
+.cabin { position:relative; max-width:460px; height:340px; margin:22px auto; border-radius:18px; overflow:hidden; background:#c9ccd0; box-shadow:inset 0 0 0 10px #aeb3b8, 0 14px 40px #0006; touch-action:none; user-select:none; -webkit-user-select:none; }
+.cabin .sky { position:absolute; inset:0; background:linear-gradient(#8ec5ea, #cfe8f7 55%, #3d7fb0 56%, #1f5f8f); }
+.cabin .isle { position:absolute; left:58%; top:58%; width:14px; height:6px; border-radius:50%; background:#5f9b4c; box-shadow:0 0 0 3px #f1e6c4; }
+.cabin .msg { position:absolute; left:0; right:0; top:22%; text-align:center; font:1.25rem/1.4 var(--type); color:#123; opacity:0; transition:opacity 1.2s 1.6s; padding:0 24px; }
+.cabin .flash { position:absolute; inset:0; background:radial-gradient(circle, #fff, #fff0 70%); opacity:0; pointer-events:none; }
+.cabin .hatch { position:absolute; inset:24px 70px; border-radius:40px; background:linear-gradient(90deg, #d9dce0, #eef0f2 50%, #d1d5da); box-shadow:inset 0 0 0 3px #9aa1a8, 0 6px 18px #0005; transition:transform 1.2s cubic-bezier(.5,0,.3,1), opacity .6s 1s; transform-origin:right center; }
+.cabin .hatch .win { position:absolute; left:50%; top:26%; width:54px; height:70px; margin-left:-27px; border-radius:27px; background:linear-gradient(#9fd0f0, #e6f4fb); box-shadow:inset 0 0 0 4px #b8bec4; }
+.cabin .hatch .handle { position:absolute; left:50%; top:62%; width:90px; height:14px; margin-left:-45px; border-radius:7px; background:#a3312a; }
+.cabin .hatch .sign { position:absolute; left:0; right:0; top:8%; text-align:center; font:700 .7rem var(--mono); letter-spacing:.24em; color:#4a525a; }
+.cabin .ring { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); font:.8rem var(--mono); color:#3b434b; background:#eef0f2cc; padding:6px 14px; border-radius:16px; }
+.cabin .ring b { display:block; height:3px; background:#a3312a; width:0; margin-top:4px; border-radius:2px; }
+.cabin.open .hatch { transform:perspective(900px) rotateY(80deg) translateX(40px); opacity:0; } .cabin.open .ring { display:none; }
+.cabin.open .flash { animation:burst 1.4s ease-out; } .cabin.open .msg { opacity:1; }
+@keyframes burst { 0% { opacity:0 } 15% { opacity:1 } 100% { opacity:0 } }
+/* Christmas Eve: the on-air light */
+.onair { display:inline-flex; align-items:center; gap:10px; padding:8px 16px; border-radius:6px; background:#2a0f0d; color:#ff6b5e; font:700 .85rem var(--mono); letter-spacing:.3em; box-shadow:0 0 0 2px #5a1d18; }
+.onair i { width:12px; height:12px; border-radius:50%; background:#ff4a3d; box-shadow:0 0 12px 4px #ff4a3d99; animation:air 1.4s infinite; }
+@keyframes air { 50% { opacity:.35; box-shadow:none } }
 .stalcard { max-width:380px; margin:14px 0 22px; padding:22px 24px; background:#efe7d6; color:#2b2622; border-radius:6px; box-shadow:0 8px 24px rgba(0,0,0,.35); font-family:var(--type); transform:rotate(-1.2deg); }
 .sc-top { letter-spacing:.3em; font-size:.8rem; opacity:.7 } .sc-no { font-size:2.2rem; margin:8px 0 2px } .sc-rank { display:inline-block; border:2px solid #8a2c22; color:#8a2c22; padding:2px 10px; transform:rotate(-4deg); margin:6px 0 10px; letter-spacing:.2em }
 .sc-line { font-size:.95rem; margin-top:6px }
@@ -395,7 +444,7 @@ function resolve(target) {
 const HEARD = new Set((new URLSearchParams(location.search).get("heard") || "").split(",").filter(Boolean).map(x => "amv-" + x));
 const epOf = tag => tag ? "amv-" + tag.trim().replace(/^amv[\s_-]*0*/i, "").toLowerCase() : "";
 function setHeard(list) { HEARD.clear(); list.forEach(x => HEARD.add("amv-" + x)); route(); }
-/* hidden features: the app says which are found ("stalwart:3,member:217,numbers,radio,post:1,post:2") */
+/* hidden features: the app says which are found ("stalwart:3,member:217,numbers,post:1,post:2,door:1764000000,christmas:2026+2027,admiral:217") */
 let SECRETS = {};
 function setSecrets(str) { SECRETS = {}; (str || "").split(",").filter(Boolean).forEach(x => { const [k, v] = x.split(":"); if (k === "post") (SECRETS.post = SECRETS.post || []).push(+v); else SECRETS[k] = v === undefined ? true : v; }); }
 const found = id => { try { AMVApp.found(id); } catch (e) {} };
@@ -537,6 +586,9 @@ const views = {
   stalwart: () => stalwartView(),
   numbers: () => numbersView(),
   postcards: () => postcardsView(),
+  chapter30: () => chapter30View(),
+  admirals: () => admiralsView(),
+  christmas: () => christmasView(),
   map: () => atlasView(),
   sherwinisms: () => sayingsView(),
   browse: () => browseView(),
@@ -1068,14 +1120,84 @@ function closeViewer() { const el = $("#mapfull"); if (el) { el.hidden = true; e
 
 /* ---- hidden features (found in the margins) ---- */
 function marginsHtml() {
-  const f = [];
+  const f = [], d = doorState();
   if (SECRETS.stalwart) f.push(["#stalwart", "The Stalwart file", "Member No. " + (SECRETS.member || "?") + " \u00b7 your dossier"]);
   if (SECRETS.numbers) f.push(["#numbers", "Atoms, Motion & the Void", "The map from the radio desk"]);
   if ((SECRETS.post || []).length) f.push(["#postcards", "The Bellwether postcards", SECRETS.post.length + " of 7 delivered"]);
+  if (d) f.push(["#chapter30", "Chapter 30", d.open ? "The door gave way" : "A door, a bit too heavy to open \u00b7 " + d.left + (d.left === 1 ? " day" : " days")]);
+  if (SECRETS.christmas) f.push(["#christmas", "On the air", "Heard live, Christmas Eve " + String(SECRETS.christmas).split("+").join(", ")]);
+  if (SECRETS.admiral) f.push(["#admirals", "The Admiral's Lounge", "Member No. " + (SECRETS.member || SECRETS.admiral) + " \u00b7 Flight 19"]);
   if (!f.length) return "";
-  const hints = ["Some numbers are broadcast late at night.", "Lemon's weather still comes by post.", "Somebody has been noticing you."];
-  return `<h2>Found in the margins <span class="dimtxt" style="font-size:.8rem">${f.length} of 3</span></h2><div class="grid">${f.map(([h, t, s]) => h ? `<a class="card" href="${h}"><b>${esc(t)}</b><span>${esc(s)}</span></a>` : `<div class="card"><b style="display:block">${esc(t)}</b><span style="display:block">${esc(s)}</span></div>`).join("")}</div>
-    ${f.length >= 2 && f.length < 3 ? `<p class="note">${esc(hints.find((h, i) => ![SECRETS.numbers, (SECRETS.post || []).length, SECRETS.stalwart][i]) || "")}</p>` : ""}`;
+  const hints = [[SECRETS.numbers, "Some numbers are broadcast late at night."], [(SECRETS.post || []).length, "Lemon's weather still comes by post."], [SECRETS.stalwart, "Somebody has been noticing you."],
+    [d, "A book asks you to put it down and wait."], [SECRETS.christmas, "One night a year, a last broadcast goes out."], [SECRETS.admiral, "Invitations go out to those falling to their own ends."]];
+  const hint = hints.find(([got]) => !got);
+  return `<h2>Found in the margins <span class="dimtxt" style="font-size:.8rem">${f.length} of 6</span></h2><div class="grid">${f.map(([h, t, sub]) => `<a class="card" href="${h}"><b>${esc(t)}</b><span>${esc(sub)}</span></a>`).join("")}</div>
+    ${hint ? `<p class="note">${esc(hint[1])}</p>` : ""}`;
+}
+
+/* Chapter 30: finishing AMV 37 starts a seven-day wait (the app sends door:<unix seconds it opens>) */
+function doorState() {
+  if (!SECRETS.door) return null;
+  const at = +SECRETS.door * 1000, left = Math.max(0, Math.ceil((at - Date.now()) / 864e5));
+  return { open: Date.now() >= at, left, cut: 7 - left };
+}
+function chapter30View() {
+  const d = doorState();
+  if (!d) return `<p class="note">A wall. Nothing here. Yet.</p>`;
+  const tally = `<div class="tally" aria-label="${d.cut} of 7 days">${Array.from({ length: 7 }, (_, i) => `<i class="${i < d.cut ? "cut" : ""}"></i>`).join("")}</div>`;
+  const studs = [[30, 40], [160, 40], [30, 130], [160, 130], [30, 220], [160, 220], [95, 30], [95, 250]].map(([x, y]) => `<span class="stud" style="left:${x}px;top:${y}px"></span>`).join("");
+  const door = open => `<div class="cell${open ? " opening" : ""}" id="cell"><div class="cell-wall"><div class="cell-light"></div><div class="door">${studs}<span class="lock"></span></div>${tally}</div></div>`;
+  if (!d.open) return `<div class="eyebrow">The Sangre di Cristo \u00b7 your cell</div><h1>Chapter 30</h1>
+    ${door(false)}
+    <p class="lede" style="text-align:center">A bit too heavy to open, or even perhaps locked.</p>
+    <p class="note" style="text-align:center">Chapter 29 says to put the book down, and come back for Chapter 30 only if, a week later, you still feel inclined. ${d.left} ${d.left === 1 ? "day" : "days"} to go. Scratch them off.</p>`;
+  setTimeout(() => { const c = $("#cell"); if (c) c.classList.add("open"); setTimeout(() => { const b = $("#ch30"); if (b) b.scrollIntoView({ behavior: "smooth", block: "start" }); }, 2400); }, 400);
+  return `<div class="eyebrow">The Way of Keir Lowry \u00b7 the last chapter</div><h1>The door gave way</h1>
+    ${door(true)}
+    <div class="bookpage" id="ch30"><span class="candle"></span>
+      <div class="ch">CHAPTER 30</div><h2 class="ttl">A Pilgrimage to the Sangre di Cristo</h2>
+      <p class="ep">\u201cAnd then, Mr. Sleeves, enjoy chapter 30. That should give you all the context your heart desires.\u201d <b>\u2014 Sheriff Tommy Till</b></p>
+      <p class="first">He found the matches, lit the candle, lay down on the straw mattress with a hard, sticky bun from his pocket, and began to read aloud into the small hollow of his cell.</p>
+      <div class="blank"><span>The rest of this chapter has never been heard.</span></div>
+      <p style="text-align:center;margin:14px 0 0">${playLink("amv-37", 2308, "Hear him read the heading \u00b7 AMV 37, 38:28")}</p>
+    </div>
+    <p>AMV 38 was to be this chapter, the last part of <a href="#story-orwell-storyteller">The Orwell Storyteller</a>. What the stories say about it, and what it might have held: <a href="#the-lost-episodes">The Lost Episodes</a>.</p>`;
+}
+
+/* The Admiral's Lounge: the invitation after AMV 60, and the rear cabin door of Flight 19 */
+function admiralsView() {
+  if (!SECRETS.admiral && !HEARD.has("amv-60")) return `<p class="note">Members only.</p>`;
+  const no = SECRETS.member || SECRETS.admiral || "?";
+  setTimeout(() => {
+    const c = $("#cabin"); if (!c) return;
+    let t0 = 0, raf = 0;
+    const bar = c.querySelector(".ring b"), stop = () => { cancelAnimationFrame(raf); t0 = 0; if (!c.classList.contains("open")) bar.style.width = "0"; };
+    const step = () => { const k = Math.min(1, (performance.now() - t0) / 1400); bar.style.width = (k * 100) + "%"; if (k >= 1) { c.classList.add("open"); found("admiral-door"); } else raf = requestAnimationFrame(step); };
+    c.addEventListener("pointerdown", () => { if (c.classList.contains("open")) return; t0 = performance.now(); raf = requestAnimationFrame(step); });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(e => c.addEventListener(e, stop));
+  }, 0);
+  return `<div class="eyebrow">By invitation \u00b7 Barnaby James, books</div><h1>The Admiral's Lounge</h1>
+    <p class="lede">\u201cCome learn the secrets of the Admirals.\u201d Your book is bought. Shoes and socks off.</p>
+    <div class="pass" aria-label="Boarding pass"><div class="main"><div class="air">ADMIRAL'S LOUNGE \u00b7 BOARDING PASS</div><div class="big">Member No. ${esc(no)}</div>
+      <div class="row"><div><div class="f">FLIGHT</div><div class="v">19</div></div><div><div class="f">GATE</div><div class="v">Back of the shop</div></div><div><div class="f">SEAT</div><div class="v">Rear cabin door</div></div><div><div class="f">CLASS</div><div class="v">Admiral</div></div></div>
+      <div class="bars"></div><div class="rule">MEMBERS MAY NOT SHARE THE SECRETS OF THE ADMIRALS</div></div>
+      <div class="stub"><div class="f">FROM</div><div class="v">122</div><div class="f" style="margin-top:10px">TO</div><div class="v">Absolute zero</div><div class="f" style="margin-top:10px">ALTITUDE</div><div class="v">35,000 ft</div></div></div>
+    <div class="cabin" id="cabin" role="button" aria-label="Hold to open the rear cabin door"><div class="sky"></div><span class="isle"></span><div class="flash"></div>
+      <div class="msg">You are now an Admiral.<br><small style="font-size:.85rem">The secrets of the Admirals may not be shared.</small></div>
+      <div class="hatch"><div class="sign">REAR CABIN DOOR \u00b7 FLIGHT 19</div><div class="win"></div><div class="handle"></div></div>
+      <div class="ring">Hold to open<b></b></div></div>
+    <p>The door is the real one, bought from the airline by <a href="#barnaby-james">Barnaby James</a> and hung at the back of his shop. See <a href="#flight-19">Flight 19</a>. ${playLink("amv-60", 972, "Hear the invitation \u00b7 AMV 60, 16:12")}</p>`;
+}
+
+/* Christmas Eve: tuning in to Steve King's last broadcast on the night itself (the app sends christmas:<years>) */
+function christmasView() {
+  if (!SECRETS.christmas) return `<p class="note">Dead air.</p>`;
+  const years = String(SECRETS.christmas).split("+");
+  return `<div class="eyebrow">The Sledgehammer's last broadcast</div><h1>On the air</h1>
+    <p><span class="onair"><i></i>ON AIR</span></p>
+    <p class="lede">You tuned in to <a href="#steve-king">Steve King</a> on Christmas Eve, the night he signs off for the last time. ${years.length > 1 ? "Every year since " + esc(years[0]) + "." : ""}</p>
+    <div class="grid">${years.map(y => `<div class="card"><b style="display:block">Christmas Eve ${esc(y)}</b><span style="display:block">Heard live</span></div>`).join("")}</div>
+    <p>${playLink("amv-whisperpraymakeroomlive", null, "Listen again")} \u00b7 <a href="#story-whisper-pray-make-room">Whisper, Pray, Make Room</a> \u00b7 <a href="#the-lost-and-found">The lost and found</a></p>`;
 }
 
 function stalwartView() {

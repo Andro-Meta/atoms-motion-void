@@ -100,6 +100,7 @@ public final class MainActivity extends Activity {
     android.widget.ScrollView readScroll; android.animation.ObjectAnimator readGlide; String raDocFor = ""; int[] raParaStart = new int[0];
     final Object raPast = new android.text.style.ForegroundColorSpan(0xFF7A6F66), raNow = new android.text.style.ForegroundColorSpan(0xFFF7F2EC),
             raBg = new android.text.style.BackgroundColorSpan(0x38C8553D), raNext = new android.text.style.ForegroundColorSpan(0xFFB3A89E);
+    LinearLayout onAirCard, lostCard; String lostKey = "";
     LinearLayout readCard; TextView readText, readAt, pPremise, pPremiseK; String readKey = "";
     Episode pEp; TextView pMusicK;
     LinearLayout whereCard; TextView whereText, whereAt, whereWho; String whereFor = "";   // the show the player is showing: its buttons act on this even if the playback service has been stopped
@@ -408,6 +409,7 @@ public final class MainActivity extends Activity {
             bindWinRow(win, i, row);
             win.rowViews.add(row);
             col.addView(row, new LinearLayout.LayoutParams(-1, -2));
+            if (win.eps.get(i).id.equals("amv:37") && doorOpensAt() > 0) col.addView(doorRow(), new LinearLayout.LayoutParams(-1, -2));
         }
         sv.addView(col);
         // measured now, so the window opens at its height with no jump: three rows, starting at the one before the focus
@@ -432,6 +434,47 @@ public final class MainActivity extends Activity {
     }
 
     /** "CHAPTER · Barrel-Bain" (or "A STORY IN 6 PARTS · The Stalwarts") and its note, where it begins in the list. */
+    /** AMV 38, as a door: locked for a week after AMV 37, then open onto Chapter 30. */
+    View doorRow() {
+        boolean open = System.currentTimeMillis() >= doorOpensAt();
+        int left = doorDaysLeft();
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setPadding(dp(16), dp(10), dp(14), dp(10));
+        View door = new View(this) {   // a little arched cell door, studs and a lit keyhole
+            final android.graphics.Paint pt = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+            @Override protected void onDraw(android.graphics.Canvas c) {
+                float w = getWidth(), h = getHeight(), dw = w * .62f, x0 = (w - dw) / 2;
+                pt.setColor(0xFF2A2420); c.drawRoundRect(0, 0, w, h, dp(10), dp(10), pt);
+                if (open) { pt.setShader(new android.graphics.RadialGradient(w / 2, h * .62f, h * .6f, 0xFFFFF3C8, 0xFF7A4A1C, android.graphics.Shader.TileMode.CLAMP));
+                    android.graphics.Path a = new android.graphics.Path(); a.addRoundRect(x0, h * .12f, x0 + dw, h * .94f, new float[]{dw / 2, dw / 2, dw / 2, dw / 2, 4, 4, 4, 4}, android.graphics.Path.Direction.CW); c.drawPath(a, pt); pt.setShader(null); }
+                pt.setColor(0xFF5C3C27);
+                android.graphics.Path d = new android.graphics.Path();
+                float dx = open ? dw * .18f : dw;   // open: the door swung back to a sliver at its hinge
+                d.addRoundRect(x0, h * .12f, x0 + dx, h * .94f, new float[]{dw / 2, dw / 2, open ? 4 : dw / 2, open ? 4 : dw / 2, 4, 4, 4, 4}, android.graphics.Path.Direction.CW);
+                c.drawPath(d, pt);
+                if (!open) {
+                    pt.setColor(0xFF8A7A62); for (int i = 0; i < 3; i++) { c.drawCircle(x0 + dw * .22f, h * (.35f + i * .2f), dp(1.6f), pt); c.drawCircle(x0 + dw * .78f, h * (.35f + i * .2f), dp(1.6f), pt); }
+                    pt.setColor(0xFFF6D98A); c.drawRoundRect(x0 + dw * .64f, h * .55f, x0 + dw * .72f, h * .66f, 3, 3, pt);
+                }
+            }
+        };
+        r.addView(door, new LinearLayout.LayoutParams(dp(64), dp(64)));
+        LinearLayout tx = column();
+        tx.setPadding(dp(14), 0, 0, 0);
+        TextView t = text(16, open ? PILL_FG : FG);
+        t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setText("AMV 38: Chapter 30");
+        TextView sub = text(13, DIM);
+        sub.setText(open ? "The door gave way. Read Chapter 30  \u203a" : "A bit too heavy to open, or even perhaps locked  \u00b7  " + left + (left == 1 ? " day" : " days"));
+        tx.addView(t); tx.addView(sub);
+        r.addView(tx, new LinearLayout.LayoutParams(0, -2, 1));
+        r.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x22FFFFFF), null, round(Color.WHITE, dp(12))));
+        r.setContentDescription(open ? "AMV 38, Chapter 30. The door is open. Opens Chapter 30." : "AMV 38, Chapter 30. A locked door, " + left + " days to go.");
+        r.setOnClickListener(v -> openWiki("chapter30"));
+        return r;
+    }
+
     View marker(Arc a) {
         LinearLayout m = column();
         m.setPadding(dp(18), dp(16), dp(18), dp(4));
@@ -559,6 +602,14 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, -2);
         cl.setMargins(dp(16), dp(10), dp(16), dp(6));
         header.addView(contCard, cl);
+        onAirCard = buildOnAir();
+        LinearLayout.LayoutParams ol = new LinearLayout.LayoutParams(-1, -2);
+        ol.setMargins(dp(16), dp(10), dp(16), dp(6));
+        header.addView(onAirCard, ol);
+        lostCard = column();
+        LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(-1, -2);
+        ll.setMargins(dp(16), dp(10), dp(16), dp(6));
+        header.addView(lostCard, ll);
 
         headerTabs = tabs();
         header.addView(headerTabs);
@@ -2030,6 +2081,9 @@ public final class MainActivity extends Activity {
         if (rank > 0) { o.add("stalwart:" + rank); o.add("member:" + member()); }
         if (has("numbers")) o.add("numbers");
         for (int i = 1; i <= 7; i++) if (has("post" + i)) o.add("post:" + i);
+        long door = doorOpensAt(); if (door > 0) o.add("door:" + door / 1000);
+        String xmas = prefs().getString("christmas_years", ""); if (!xmas.isEmpty()) o.add("christmas:" + xmas);
+        if (has("admiral")) o.add("admiral:" + member());
         return TextUtils.join(",", o);
     }
 
@@ -2058,6 +2112,58 @@ public final class MainActivity extends Activity {
             revealPostcard(i);
             return;
         }
+        long door = doorOpensAt();
+        if (door > 0 && !prefs().getBoolean("door_told", false)) { prefs().edit().putBoolean("door_told", true).apply(); revealDoor(false); return; }
+        if (door > 0 && System.currentTimeMillis() >= door && !prefs().getBoolean("door_told_open", false)) { prefs().edit().putBoolean("door_told_open", true).apply(); revealDoor(true); return; }
+        if (heardId("amv:60") && !has("admiral")) { prefs().edit().putBoolean("secret_admiral", true).apply(); revealAdmiral(); }
+    }
+
+    // ---- Chapter 30: finishing AMV 37 starts a seven-day wait, as Chapter 29 asks; then the door gives way ----
+    long doorOpensAt() {
+        if (!heardId("amv:37")) return 0;
+        long since = prefs().getLong("door_since", 0);
+        if (since == 0) { since = System.currentTimeMillis(); prefs().edit().putLong("door_since", since).apply(); }
+        return since + 7L * 86400000;
+    }
+    int doorDaysLeft() { return (int) Math.max(0, Math.ceil((doorOpensAt() - System.currentTimeMillis()) / 86400000.0)); }
+
+    void revealDoor(boolean open) {
+        Sheet sh = open ? new Sheet(this, "The door gave way.", "A week has passed, and you still feel inclined. Chapter 30 is open.")
+                : new Sheet(this, "A door, a bit too heavy to open.", "Chapter 29 asks you to put the book down, and come back for Chapter 30 only if, a week later, you still feel inclined. It's in the list, after AMV 37.");
+        LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, -2);
+        cl.setMargins(dp(8), dp(14), dp(8), dp(10));
+        sh.body.addView(creamCard("THE WAY OF KEIR LOWRY", "Chapter 30", open ? "A Pilgrimage to the Sangre di Cristo" : "A Pilgrimage to the Sangre di Cristo\n" + doorDaysLeft() + " days to go"), cl);
+        sh.button("Later", false, null);
+        sh.button(open ? "Read Chapter 30" : "Look at the door", true, () -> openWiki("chapter30"));
+        sh.show();
+    }
+
+    // ---- The Admiral's Lounge: after AMV 60, Barnaby's invitation ----
+    void revealAdmiral() {
+        Sheet sh = new Sheet(this, "An invitation", "\u201cCome learn the secrets of the Admirals.\u201d Barnaby James, books.");
+        LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(-1, -2);
+        cl.setMargins(dp(8), dp(14), dp(8), dp(10));
+        LinearLayout c = creamCard("ADMIRAL'S LOUNGE \u00b7 BOARDING PASS", "No. " + member(), "FLIGHT 19 \u00b7 REAR CABIN DOOR\nClass: Admiral\nShoes and socks off.");
+        c.setBackground(round(0xFFF6F1E4, dp(12)));
+        c.setRotation(1.2f);
+        sh.body.addView(c, cl);
+        sh.button("Later", false, null);
+        sh.button("Open the door", true, () -> openWiki("admirals"));
+        sh.show();
+    }
+
+    // ---- Christmas Eve: Steve King's last broadcast, on the night itself (24 Dec, 5 pm to 3 am) ----
+    boolean christmasEve() {
+        if (dev() && prefs().getBoolean("dev_xmas", false)) return true;
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        int m = c.get(java.util.Calendar.MONTH), d = c.get(java.util.Calendar.DAY_OF_MONTH), h = c.get(java.util.Calendar.HOUR_OF_DAY);
+        return m == java.util.Calendar.DECEMBER && (d == 24 && h >= 17 || d == 25 && h < 3);
+    }
+    void heardOnAir() {   // remember the year you tuned in on the night
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        if (c.get(java.util.Calendar.DAY_OF_MONTH) == 25) c.add(java.util.Calendar.DATE, -1);
+        String y = String.valueOf(c.get(java.util.Calendar.YEAR)), ys = prefs().getString("christmas_years", "");
+        if (!java.util.Arrays.asList(ys.split("\\+")).contains(y)) prefs().edit().putString("christmas_years", ys.isEmpty() ? y : ys + "+" + y).apply();
     }
 
     /** A cream index card in a sheet: the app's one way of saying you found something. */
@@ -2131,6 +2237,7 @@ public final class MainActivity extends Activity {
                 {"numbers", "The numbers station (map found)", "amv:42"}};
         List<String[]> all7 = new ArrayList<>(java.util.Arrays.asList(items));
         for (int i = 1; i <= 7; i++) all7.add(new String[]{"post" + i, "Bellwether postcard " + i, "amv:thebellwetherdispatch" + i});
+        all7.add(new String[]{"admiral", "The Admiral's Lounge", "amv:60"});
         for (String[] it : all7) {
             final String k = it[0], epId = it[2];
             boolean on = has(k);
@@ -2146,11 +2253,145 @@ public final class MainActivity extends Activity {
             });
             card[0] = (View) parts[0].getParent().getParent();
         }
+        // test switches for the time-based ones (they act at once; reopen the list to see them)
+        sh.card("Chapter 30: open the door now", "Marks AMV 37 heard and backdates the week.", false, v -> { Episode e = ep("amv:37"); if (e != null) markHeard(e, true);
+            prefs().edit().putLong("door_since", System.currentTimeMillis() - 8L * 86400000).apply(); rebuildRows(); toast("The door will give way"); });
+        sh.card("Chapter 30: start the week now", "Marks AMV 37 heard; the door locks for seven days.", false, v -> { Episode e = ep("amv:37"); if (e != null) markHeard(e, true);
+            prefs().edit().putLong("door_since", System.currentTimeMillis()).remove("door_told").remove("door_told_open").apply(); rebuildRows(); toast("Door locked for 7 days"); });
+        sh.card("Christmas Eve: pretend it's tonight", prefs().getBoolean("dev_xmas", false) ? "On. Tap to switch off." : "Off. Tap to switch on.", prefs().getBoolean("dev_xmas", false), v -> {
+            prefs().edit().putBoolean("dev_xmas", !prefs().getBoolean("dev_xmas", false)).apply(); refresh(); toast(prefs().getBoolean("dev_xmas", false) ? "On the air" : "Off the air"); });
+        sh.card("Lost and found: lose a show", "Marks Whisper, Pray, Make Room heard; the first show not heard is left at 12:14, 21 days ago.", false, v -> { Episode w = ep("amv:whisperpraymakeroomlive"); if (w != null) markHeard(w, true);
+            Episode x = null; for (Episode e : episodes) if (!heard(e)) { x = e; break; }
+            if (x == null) return;
+            prefs().edit().putInt("pos_" + x.id, 734000).putLong("seen_" + x.id, System.currentTimeMillis() - 21L * 86400000).remove("lost_gone_" + x.id).apply(); lostKey = ""; rebuildRows(); refresh(); toast(x.label() + " is lost"); });
         sh.aside("Reset all", () -> { android.content.SharedPreferences.Editor ed = prefs().edit();
-            for (String key : prefs().getAll().keySet()) if (key.startsWith("secret_") || key.equals("stalwart_told") || key.equals("radio_told") || key.equals("numbers_night")) ed.remove(key);
+            for (String key : prefs().getAll().keySet()) if (key.startsWith("secret_") || key.equals("stalwart_told") || key.equals("radio_told") || key.equals("numbers_night") || key.startsWith("door_") || key.equals("christmas_years") || key.startsWith("lost_gone_")) ed.remove(key);
             ed.apply(); toast("All secrets reset"); });
         sh.button("Done", true, null);
         sh.show();
+    }
+
+    LinearLayout buildOnAir() {
+        LinearLayout c = column();
+        c.setPadding(dp(18), dp(16), dp(18), dp(16));
+        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xFF3A120F, 0xFF1E0B09});
+        bg.setCornerRadius(dp(18)); bg.setStroke(dp(1), 0xFF6A2620);
+        c.setBackground(bg);
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        View dot = new View(this);
+        dot.setBackground(round(0xFFFF4A3D, dp(6)));
+        top.addView(dot, new LinearLayout.LayoutParams(dp(12), dp(12)));
+        android.animation.ObjectAnimator blink = android.animation.ObjectAnimator.ofFloat(dot, "alpha", 1f, .25f);
+        blink.setDuration(700); blink.setRepeatMode(android.animation.ValueAnimator.REVERSE); blink.setRepeatCount(android.animation.ValueAnimator.INFINITE); blink.start();
+        TextView k = text(12, 0xFFFF6B5E);
+        k.setText("  ON AIR  \u00b7  CHRISTMAS EVE");
+        k.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
+        k.setLetterSpacing(0.2f);
+        top.addView(k);
+        c.addView(top);
+        TextView dial = text(12, 0xFF9E6A60);   // the tuning dial, the needle on his frequency
+        dial.setTypeface(Typeface.MONOSPACE);
+        dial.setText("540  \u00b7  600  \u00b7  700  \u2503  900  \u00b7  1200  \u00b7  1600");
+        dial.setPadding(0, dp(10), 0, 0);
+        c.addView(dial);
+        TextView t = text(22, FG);
+        t.setTypeface(Typeface.create(Typeface.SERIF, Typeface.BOLD));
+        t.setText("Steve \u201cThe Sledgehammer\u201d King");
+        t.setPadding(0, dp(10), 0, 0);
+        c.addView(t);
+        TextView d = text(14, 0xFFD9B8B0);
+        d.setText("His last broadcast, live tonight. Three calls are coming in.");
+        d.setPadding(0, dp(4), 0, dp(12));
+        c.addView(d);
+        TextView go = text(15, Color.WHITE);
+        go.setTypeface(Typeface.DEFAULT_BOLD);
+        go.setText("\u25b6  Tune in");
+        go.setGravity(Gravity.CENTER);
+        go.setPadding(dp(18), dp(10), dp(18), dp(10));
+        go.setBackground(round(ACCENT, dp(22)));
+        LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(-2, -2);
+        c.addView(go, gl);
+        View.OnClickListener tune = v -> { Episode w = ep("amv:whisperpraymakeroomlive"); if (w == null) return; heardOnAir(); play(w, specials); };
+        go.setOnClickListener(tune); c.setOnClickListener(tune);
+        c.setContentDescription("On air, Christmas Eve: Steve King's last broadcast. Tune in.");
+        c.setVisibility(View.GONE);
+        return c;
+    }
+
+    /** The lost and found (after Whisper, Pray, Make Room): shows left halfway and untouched for 14 days. */
+    void fillLost() {
+        List<Episode> lost = new ArrayList<>();
+        PlayerService s = PlayerService.current;
+        Episode now = s == null ? null : s.now();
+        if (heardId("amv:whisperpraymakeroomlive")) for (Episode e : all) {
+            long seen = prefs().getLong("seen_" + e.id, 0);
+            if (savedPos(e) > 60000 && !heard(e) && seen > 0 && System.currentTimeMillis() - seen > 14L * 86400000
+                    && !prefs().getBoolean("lost_gone_" + e.id, false) && (now == null || !now.id.equals(e.id))) lost.add(e);
+        }
+        StringBuilder key = new StringBuilder(); for (Episode e : lost) key.append(e.id).append(',');
+        if (key.toString().equals(lostKey)) return;
+        lostKey = key.toString();
+        lostCard.removeAllViews();
+        lostCard.setVisibility(lost.isEmpty() ? View.GONE : View.VISIBLE);
+        if (lost.isEmpty()) return;
+        GradientDrawable bg = round(0xFF1E1A17, dp(18));
+        bg.setStroke(dp(1.5f), 0xFF5A4A3E, dp(6), dp(5));   // dashed, like a lost-property shelf label
+        lostCard.setBackground(bg);
+        lostCard.setPadding(dp(16), dp(14), dp(6), dp(14));
+        TextView k = text(11, ACCENT);
+        k.setText("THE LOST AND FOUND");
+        k.setTypeface(Typeface.DEFAULT_BOLD);
+        k.setLetterSpacing(0.14f);
+        lostCard.addView(k);
+        TextView q = text(14, DIM);
+        q.setText("\u201cThat's where everything ends up.\u201d  \u2014 Steve King");
+        q.setTypeface(Typeface.create(Typeface.SERIF, Typeface.ITALIC));
+        q.setPadding(0, dp(2), dp(10), dp(10));
+        lostCard.addView(q);
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout row = new LinearLayout(this);
+        for (Episode e : lost) {
+            LinearLayout tile = column();
+            tile.setPadding(0, 0, 0, 0);
+            FrameLayout artBox = new FrameLayout(this);
+            ImageView iv = art(dp(10));
+            images.show(iv, e.art, dp(110));
+            artBox.addView(iv, new FrameLayout.LayoutParams(dp(110), dp(110)));
+            TextView tag = text(10, 0xFF2B2622);   // a luggage tag
+            tag.setTypeface(Typeface.create(Typeface.MONOSPACE, Typeface.BOLD));
+            tag.setText("LOST " + Episode.clock(savedPos(e) / 1000));
+            tag.setPadding(dp(6), dp(2), dp(6), dp(2));
+            tag.setBackground(round(0xFFEFE7D6, dp(3)));
+            tag.setRotation(-6f);
+            FrameLayout.LayoutParams tl = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.START);
+            tl.setMargins(dp(6), 0, 0, dp(8));
+            artBox.addView(tag, tl);
+            tile.addView(artBox);
+            TextView tt = text(13, FG);
+            tt.setMaxLines(2); tt.setEllipsize(TextUtils.TruncateAt.END);
+            tt.setText(e.label());
+            tt.setPadding(0, dp(6), 0, 0);
+            tile.addView(tt, new LinearLayout.LayoutParams(dp(110), -2));
+            long days = (System.currentTimeMillis() - prefs().getLong("seen_" + e.id, 0)) / 86400000;
+            TextView ago = text(12, DIM);
+            ago.setText(days < 21 ? days + " days ago" : (days / 7) + " weeks ago");
+            tile.addView(ago);
+            tile.setOnClickListener(v -> play(e, e.special ? specials : episodes));
+            tile.setOnLongClickListener(v -> { ask("Let it go?", "\u201c" + e.label() + "\u201d comes off the shelf. Your place in it is kept.", "Let it go",
+                    () -> { prefs().edit().putBoolean("lost_gone_" + e.id, true).apply(); lostKey = ""; fillLost(); }); return true; });
+            tile.setContentDescription(e.label() + ", lost at " + Episode.clock(savedPos(e) / 1000) + ". Tap to pick it back up; hold to let it go.");
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(110), -2);
+            lp.rightMargin = dp(12);
+            row.addView(tile, lp);
+        }
+        hs.addView(row);
+        lostCard.addView(hs);
+        TextView hint = text(11, DIM);
+        hint.setText("Tap to pick one back up. Hold to let it go.");
+        hint.setPadding(0, dp(8), 0, 0);
+        lostCard.addView(hint);
     }
 
     LinearLayout buildWhere() {
@@ -2315,7 +2556,11 @@ public final class MainActivity extends Activity {
         PlayerService s = PlayerService.current;
         Episode e = s == null ? null : s.now();
         Episode n = next();
-        contCard.setVisibility(n == null ? View.GONE : View.VISIBLE);
+        boolean air = christmasEve();
+        contCard.setVisibility(n == null || air ? View.GONE : View.VISIBLE);
+        onAirCard.setVisibility(air ? View.VISIBLE : View.GONE);
+        if (air && e != null && e.id.equals("amv:whisperpraymakeroomlive") && s.playing()) heardOnAir();
+        fillLost();
         if (n != null) {
             int at = savedPos(n) / 1000;
             contLabel.setText(at > 0 ? "CONTINUE LISTENING" : heardAny() ? "UP NEXT" : "START HERE");
