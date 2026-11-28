@@ -1,3 +1,3 @@
-**What's new in 3.6**
+**What's new in 3.6.1**
 
-- Tap any portrait or picture in the wiki to see the whole painting, uncropped: pinch or double-tap to zoom, drag to look around, Back to close.
+- More hardening from GitHub's code scanning: faster, safer reading of new episode titles from the feed, and a Wander fix.
