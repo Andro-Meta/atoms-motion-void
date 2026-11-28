@@ -329,11 +329,17 @@ public final class MainActivity extends Activity {
         int heardN = 0, started = 0;
         for (Episode e : h.eps) if (heard(e)) heardN++; else if (savedPos(e) > 0) started++;
         ((TextView) tx.getChildAt(0)).setText(h.t);
+        // the story you're listening in wears the accent: the show playing (or paused) now, else the one Continue offers
+        PlayerService ps = PlayerService.current;
+        Episode nowE = ps != null && ps.now() != null ? ps.now() : next();
+        boolean here = false; for (Episode x : h.eps) if (nowE != null && x.id.equals(nowE.id)) here = true;
+        ((TextView) tx.getChildAt(0)).setTextColor(here ? PILL_FG : FG);
         int n = h.eps.size();
         String what = n == 1 ? (tab == 0 ? " episode" : " show") : (tab == 0 ? " episodes" : " shows");
         int got = 0, busy = 0;
         for (Episode e : h.eps) { int st = Downloads.state(this, e); if (st == Downloads.DONE) got++; else if (st != Downloads.NONE) busy++; }
-        ((TextView) tx.getChildAt(1)).setText(n + what + "  ·  " + (heardN == n ? "all heard ✓" : heardN + " heard") + (started > 0 ? "  ·  " + started + " started" : "")
+        ((TextView) tx.getChildAt(1)).setTextColor(here ? PILL_FG : DIM);
+        ((TextView) tx.getChildAt(1)).setText((here ? "♫ listening  ·  " : "") + n + what + "  ·  " + (heardN == n ? "all heard ✓" : heardN + " heard") + (started > 0 ? "  ·  " + started + " started" : "")
                 + (got == n ? "  ·  downloaded" : got > 0 ? "  ·  " + got + " downloaded" : "") + (busy > 0 ? "  ·  " + busy + " downloading" : ""));
         ((ProgressBar) tx.getChildAt(2)).setProgress(heardN * 1000 / Math.max(1, n));
         TextView dl = (TextView) c.getChildAt(1);

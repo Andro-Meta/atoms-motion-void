@@ -40,6 +40,8 @@ details.sec summary::-webkit-details-marker { display:none; }
 details.sec summary b { font:700 1.2rem Georgia, serif; display:block; }
 details.sec summary::after { content:"\203A"; font-size:1.6rem; color:var(--dim); margin-left:auto; transition:transform .2s; }
 details.sec[open] summary::after { transform:rotate(90deg); color:var(--pill); }
+details.sec.here summary b, details.sec.here summary::after { color:var(--pill); }
+details.sec.here summary .d { color:var(--pill); opacity:.85; }
 .row { display:flex; gap:12px; align-items:center; padding:9px 12px; }
 .row img { width:58px; height:58px; border-radius:9px; flex:none; }
 .row .m { flex:1; min-width:0; }
@@ -205,7 +207,8 @@ function render() {
   let html = "";
   for (const [name, eps] of groups(tab)) {
     const h = eps.filter(e => heard.has(e.id)).length, open = eps.some(e => e === n || (cur && e.id === cur.id));
-    html += `<details class="sec card"${open ? " open" : ""}><summary><div><b>${esc(name)}</b><span class="d">${eps.length} ${eps.length === 1 ? "show" : "shows"} &middot; ${h === eps.length ? "all heard &#10003;" : h + " heard"}</span></div></summary>`;
+    const nowId = cur ? cur.id : store.get("last"), here = eps.some(e => e.id === nowId);   // the story you are listening in wears the accent
+    html += `<details class="sec card${here ? " here" : ""}"${open ? " open" : ""}><summary><div><b>${esc(name)}</b><span class="d">${here ? "&#9835; listening &middot; " : ""}${eps.length} ${eps.length === 1 ? "show" : "shows"} &middot; ${h === eps.length ? "all heard &#10003;" : h + " heard"}</span></div></summary>`;
     for (const e of eps) html += markerFor(e) + `<div class="row${heard.has(e.id) ? " heard" : ""}${cur && cur.id === e.id ? " now" : ""}" data-id="${esc(e.id)}"><img loading="lazy" src="${esc(art(e))}" alt=""><div class="m"><div class="t">${esc(label(e))}</div><div class="d">${clock(e.dur || 0)}${inline(e) ? "" : ' <span class="ext">&middot; opens on atomsmotion.com</span>'}</div><div class="d">${esc(e.desc || "")}</div></div><button class="pl" aria-label="Play">&#9654;</button></div>`;
     html += `</details>`;
   }
