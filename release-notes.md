@@ -1,3 +1,6 @@
-**What's new in 3.3.2**
+**What's new in 3.4**
 
-- Wander keeps its own count of the cards it has dealt you. "You've explored" on the wiki's home page counts only the pages you open. Neither has anything to do with what you've listened to.
+- Things & societies on four shelves: Objects; Writings, plays & broadcasts; Roles, ranks & customs; and Societies, each with the By show / A–Z / Recent orders.
+- New on the Lemon map: Lemon Park inside the town's rotary, the Maccaw Meadows with their hay wheels and rock wall, and Sherwin's snack-park on the frozen pool in the woods, drawn in the map's own ink.
+- Sharper place pictures: all 109 now at the painters' full size, crisp on tablets.
+- A wiki fact-check against the shows (three quarters of the wiki so far): about 220 corrections on 129 pages (misquotes, wrong speakers, appearances that belonged to someone else), each checked against the transcript.
