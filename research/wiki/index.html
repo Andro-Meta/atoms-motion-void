@@ -215,8 +215,9 @@ h2.feat { border:0; margin-bottom:6px; }
 .feats { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; margin:0 0 20px; }
 .feats a { display:block; text-decoration:none; color:var(--ink); padding:10px 10px 12px; text-align:center; }
 .feats img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; display:block; background:var(--rule); }
-.feats b { display:block; font:600 .95rem var(--body); margin-top:8px; hyphens:auto; overflow-wrap:anywhere; }
-@media (max-width:420px) { .feats { gap:8px; } .feats a { padding:7px 7px 9px; } .feats b { font-size:.82rem; } }
+.feats a { container-type:inline-size; }
+.feats b { display:block; font:600 .95rem var(--body); font-size:min(.95rem, calc(100cqi / (var(--w, 8) * .66))); margin-top:8px; overflow-wrap:anywhere; }
+@media (max-width:420px) { .feats { gap:8px; } .feats a { padding:7px 7px 9px; } .feats b { font-size:min(.82rem, calc(100cqi / (var(--w, 8) * .66))); } }
 .homechips { display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 10px; }
 .homechips a, .fchips button { font:600 .88rem var(--body); padding:8px 16px; border-radius:20px; border:1.5px solid var(--dial); color:var(--ink); text-decoration:none; background:none; cursor:pointer; }
 .homechips a:first-child, .fchips button[aria-pressed="true"] { background:var(--dial); color:#1a1410; }
@@ -348,6 +349,7 @@ textPath[data-pin] { cursor:pointer; }
 .mf-seg button { flex:1; font:700 .95rem var(--body); padding:8px; border-radius:18px; border:0; background:none; color:var(--ink); cursor:pointer; }
 .mf-seg button.on { background:var(--dial); color:#1a1410; }
 .mf-seg.ord { margin:0 0 16px; max-width:420px; }
+.card.unmet b { color:var(--dim); font-style:italic; }
 h2.tocome { display:flex; align-items:center; gap:12px; font-size:1rem; color:var(--dim); margin:26px 0 12px; }
 h2.tocome::before, h2.tocome::after { content:""; flex:1; height:1px; background:var(--dial); opacity:.5; }
 .pin .halo { fill:var(--dial); opacity:0; transition:opacity .2s; }
@@ -488,6 +490,12 @@ const epOf = tag => tag ? "amv-" + tag.trim().replace(/^amv[\s_-]*0*/i, "").toLo
 function setHeard(list, at) { HEARD.clear(); list.forEach(x => HEARD.add("amv-" + x)); if (at != null) AT = at; noted = false; route(); }
 /* where you are in the listening: the app passes the last show you played (?at=24); with what you've heard it orders "Recent" */
 let AT = new URLSearchParams(location.search).get("at") || "";
+if (!new URLSearchParams(location.search).has("heard")) try {   // not inside a player: borrow the web player's memory (same site), if it has one
+  const pl = k => JSON.parse(localStorage.getItem("amv." + k) || "null");
+  (pl("heard") || []).forEach(id => HEARD.add(id.replace(/^amv:/, "amv-")));
+  AT = (pl("last") || "").replace(/^amv:/, "");
+} catch (e) {}
+const LISTENING = () => HEARD.size > 0 || !!AT;   // do we know what you've listened to?
 const met = ep => HEARD.has(ep) || (AT && ep === "amv-" + AT);
 /* when you heard each show: stamped the first time the wiki sees it heard; the show you're on is always newest. Shows
    heard before this existed get no time and fall back to show order (specials, whose place in the run is unknown, last). */
@@ -604,10 +612,13 @@ const ORDERS = { show: "By show", az: "A\u2013Z", recent: "Recent" };
 let ORDER = "show"; try { ORDER = localStorage.getItem("amv-order") || "show"; } catch (e) {}
 function setOrder(o) { ORDER = o; try { localStorage.setItem("amv-order", o); } catch (e) {} const y = scrollY; route(); scrollTo(0, y); }
 const az = (a, b) => a.name.replace(/^The /, "").localeCompare(b.name.replace(/^The /, ""));
-function ordered(ps) {   // -> [pages met (or all), pages still to come (recent only)]
-  if (ORDER === "az") return [[...ps].sort(az), []];
+/* a page you haven't met yet in your listening keeps its name and summary hidden until spoilers are on */
+const hidden = p => LISTENING() && p.first && D.byId[p.first] && lastMet(p) < 0 && !document.body.classList.contains("spoilers");
+function ordered(ps) {   // -> [pages to list, pages under "Still to come"]
   const byShow = [...ps].sort((a, b) => firstIdx(a) - firstIdx(b) || az(a, b));
+  if (ORDER === "az") return [ps.filter(p => !hidden(p)).sort(az), byShow.filter(hidden)];   // hidden names can't be alphabetised: they follow, in show order
   if (ORDER !== "recent") return [byShow, []];
+  if (!LISTENING()) return [byShow.filter(p => recency(p) >= 0).sort((a, b) => recency(b) - recency(a)), byShow.filter(p => recency(p) < 0)];   // explored, latest first
   const seen = byShow.filter(p => lastMet(p) >= 0).sort((a, b) => lastMet(b) - lastMet(a) || firstIdx(b) - firstIdx(a));
   const on = D.byId["amv-" + AT], pos = on && on.n != null ? epIndex(on.id) : Math.max(-1, ...D.list.filter(e => e.n != null && met(e.id)).map(e => epIndex(e.id))), N = D.list.length + 1;   // where you are in the numbered run
   const ahead = p => firstIdx(p) === 1e9 ? 1e9 : (firstIdx(p) - pos - 1 + N) % N;   // next up first, wrapping round to any earlier unheard ones
@@ -615,14 +626,14 @@ function ordered(ps) {   // -> [pages met (or all), pages still to come (recent 
 }
 function category(title, lede, types) {
   const ps = D.pages.filter(p => types.includes(p.type));
-  if (ORDER === "recent" && !APP) ORDER = "show";   // a plain browser doesn't know what you've heard
   const [a, b] = ordered(ps);
-  const card = p => `<a class="card" href="#${p.id}"><b>${esc(p.name)}</b><span>${esc(p.summary)}</span>${p.episodes?.length ? `<span class="dimtxt">${p.first && D.byId[p.first] ? esc(shortEp(p.first)) + " \u00b7 " : ""}${p.episodes.length} show${p.episodes.length > 1 ? "s" : ""}</span>` : ""}</a>`;
-  const seg = `<div class="mf-seg ord" role="group" aria-label="Order">${Object.entries(ORDERS).filter(([k]) => k !== "recent" || APP).map(([k, v]) => `<button type="button" data-ord="${k}" class="${k === ORDER ? "on" : ""}" aria-pressed="${k === ORDER}">${v}</button>`).join("")}</div>`;
-  const body = ORDER === "recent"
-    ? (a.length ? `<div class="grid">${a.map(card).join("")}</div>` : `<p class="note">Nothing met yet: start listening and they'll gather here.</p>`)
-      + (b.length ? `<h2 class="tocome">Still to come</h2><div class="grid">${b.map(card).join("")}</div>` : "")
-    : `<div class="grid">${a.map(card).join("")}</div>`;
+  const UNMET = { character: "Someone you haven\u2019t met", place: "Somewhere you haven\u2019t been" };
+  const card = p => hidden(p) ? `<a class="card unmet" href="#${p.id}"><b>${UNMET[p.type] || "Not met yet"}</b><span>First turns up in ${esc(shortEp(p.first))}. Listen to it and it\u2019ll be filled in, or turn on spoilers.</span></a>`
+    : `<a class="card" href="#${p.id}"><b>${esc(p.name)}</b><span>${esc(p.summary)}</span>${p.episodes?.length ? `<span class="dimtxt">${p.first && D.byId[p.first] ? esc(shortEp(p.first)) + " \u00b7 " : ""}${p.episodes.length} show${p.episodes.length > 1 ? "s" : ""}</span>` : ""}</a>`;
+  const seg = `<div class="mf-seg ord" role="group" aria-label="Order">${Object.entries(ORDERS).map(([k, v]) => `<button type="button" data-ord="${k}" class="${k === ORDER ? "on" : ""}" aria-pressed="${k === ORDER}">${v}</button>`).join("")}</div>`;
+  const explore = ORDER === "recent" && !LISTENING();
+  const body = (a.length ? `<div class="grid">${a.map(card).join("")}</div>` : ORDER === "recent" ? `<p class="note">${explore ? "Nothing opened yet: pages you read gather here, latest first." : "Nothing met yet: start listening and they\u2019ll gather here."}</p>` : "")
+    + (b.length ? `<h2 class="tocome">${explore ? "Not explored yet" : "Still to come"}</h2><div class="grid">${b.map(card).join("")}</div>` : "");
   return `<div class="eyebrow">${ps.length} pages</div><h1>${title}</h1><p class="lede">${lede}</p>${ps.length ? seg + body : `<p class="note">Nothing here yet.</p>`}`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-ord]"); if (b) setOrder(b.dataset.ord); });
@@ -632,7 +643,7 @@ const views = {
     const real = D.episodes.filter(e => !e.missing).length, done = D.episodes.filter(e => e.summary).length;
     const feat = ["story-first-account", "sherwin-sleeves", "the-lost-episodes", "the-stalwarts", "westbrook", "theme-fire"].map(id => D.pageById[id]).filter(Boolean);
     const withFace = p => p && (D.portraits || []).includes(p.id);
-    const recent = APP ? D.pages.filter(p => p.type === "character" && withFace(p) && lastMet(p) >= 0).sort((a, b) => lastMet(b) - lastMet(a) || firstIdx(b) - firstIdx(a)) : [];   // the people you've met most recently
+    const recent = D.pages.filter(p => p.type === "character" && withFace(p) && recency(p) >= 0).sort((a, b) => recency(b) - recency(a) || firstIdx(b) - firstIdx(a));   // the people you've met (or opened) most recently
     const faces = [...recent, ...["sherwin-sleeves", "goodwin-sand", "captain-atomic"].map(id => D.pageById[id]).filter(withFace)].filter((p, i, all) => all.indexOf(p) === i).slice(0, 3);
     const nChar = D.pages.filter(p => p.type === "character").length;
     return `<img class="banner apponly" src="ui/banner-notebooks.webp" alt="The Notebooks">
@@ -641,7 +652,7 @@ const views = {
       <p class="lede">A fan wiki for Sean Hurley's <i>Atoms, Motion &amp; the Void</i>. Every story, character, place and theme, linked the way a wiki should be, built from the shows themselves and from Sean's own notes. Spoilers are hidden until you tap them.</p>
       <div class="homechips"><a href="#characters">Characters</a><a href="#episodes">Episodes</a><a href="#places">Places</a><a href="#themes">Themes</a><a href="#sherwinisms">Sayings</a></div>
       <p class="statline">${nChar} characters \u00b7 ${real} shows \u00b7 ${D.pages.length} pages \u00b7 ${done} written up \u00b7 ${D.episodes.length - real} lost</p>
-      ${faces.length ? `<h2 class="feat">Featured</h2><img class="divider" src="ui/gold-divider.svg" alt=""><div class="feats">${faces.map(p => `<a class="framed" href="#${p.id}"><img src="portraits/${p.id}.webp" alt="" loading="lazy"><b>${esc(p.name)}</b></a>`).join("")}</div>` : ""}
+      ${faces.length ? `<h2 class="feat">Featured</h2><img class="divider" src="ui/gold-divider.svg" alt=""><div class="feats">${faces.map(p => `<a class="framed" href="#${p.id}"><img src="portraits/${p.id}.webp" alt="" loading="lazy"><b style="--w:${Math.max(...p.name.split(/\s+/).map(w => w.length))}">${esc(p.name)}</b></a>`).join("")}</div>` : ""}
       <a class="framed" href="#wander" style="display:block;text-decoration:none;color:var(--ink);margin:18px 0 0"><b style="font:1.15rem var(--type);font-weight:400;color:var(--link)">Wander: take me somewhere \u2192</b>
         <span class="explored" style="display:block;text-align:left;margin-top:4px">You've explored ${SEEN.size} of ${D.pages.length} pages</span><div class="bar" style="margin:6px 0 0;max-width:none"><span style="width:${(SEEN.size * 100 / D.pages.length).toFixed(1)}%"></span></div></a>
       ${feat.length ? `<h2>Start here</h2><div class="grid">${feat.map(p => `<a class="card" href="#${p.id}"><b>${esc(p.name)}</b><span>${esc(p.summary)}</span></a>`).join("")}</div>` : ""}
@@ -731,7 +742,7 @@ document.addEventListener("keydown", ev => { const s = ev.target.closest?.(".sp"
 const spoil = $("#spoil");
 try { spoil.checked = localStorage.getItem("amv-spoilers") === "1"; } catch (e) {}
 document.body.classList.toggle("spoilers", spoil.checked);
-spoil.addEventListener("change", () => { document.body.classList.toggle("spoilers", spoil.checked); if ($("#page .sofar")) { const y = scrollY; route(); scrollTo(0, y); } document.querySelectorAll("details.spoiler").forEach(d => d.open = spoil.checked); try { localStorage.setItem("amv-spoilers", spoil.checked ? "1" : "0"); } catch (e) {} });
+spoil.addEventListener("change", () => { document.body.classList.toggle("spoilers", spoil.checked); if ($("#page .sofar") || $("#page .mf-seg.ord") || $("#page .feats")) { const y = scrollY; route(); scrollTo(0, y); } document.querySelectorAll("details.spoiler").forEach(d => d.open = spoil.checked); try { localStorage.setItem("amv-spoilers", spoil.checked ? "1" : "0"); } catch (e) {} });
 new MutationObserver(() => { if (spoil.checked) document.querySelectorAll("details.spoiler").forEach(d => d.open = true); }).observe($("#page"), { childList: true });
 $("#find").addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.value.trim()) { location.hash = "search-" + ev.target.value.trim().replace(/\s+/g, "-"); ev.target.blur(); } });
 $("#find").addEventListener("input", ev => { $("#sr").innerHTML = D ? resultsHtml(ev.target.value, false) : ""; });
@@ -774,9 +785,13 @@ const typeColor = t => `var(--c-${t || "topic"})`;
 const unheard = first => APP && HEARD.size && first && D.byId[first] && !HEARD.has(first) && !document.body.classList.contains("spoilers");
 
 /* ---- pages you've opened, for Wander and the explored counter ---- */
-let SEEN = new Set();
-try { SEEN = new Set(JSON.parse(localStorage.getItem("amv-seen") || "[]")); } catch (e) {}
-function markSeen(id) { if (SEEN.has(id)) return; SEEN.add(id); try { localStorage.setItem("amv-seen", JSON.stringify([...SEEN])); } catch (e) {} }
+let SEEN = new Set(), SEEN_AT = {};
+try { SEEN = new Set(JSON.parse(localStorage.getItem("amv-seen") || "[]")); SEEN_AT = JSON.parse(localStorage.getItem("amv-seen-at") || "{}"); } catch (e) {}
+function markSeen(id) {
+  SEEN_AT[id] = Date.now(); try { localStorage.setItem("amv-seen-at", JSON.stringify(SEEN_AT)); } catch (e) {}   // when you last opened it (Recent, with no listening known)
+  if (SEEN.has(id)) return; SEEN.add(id); try { localStorage.setItem("amv-seen", JSON.stringify([...SEEN])); } catch (e) {}
+}
+const recency = p => LISTENING() ? lastMet(p) : SEEN_AT[p.id] || -1;   // -1: not met / not opened
 const MILESTONES = [10, 50, 100, 250];
 
 /* ---- instant search: pages by name, then summary, then text; script lines; typo-tolerant names ---- */
