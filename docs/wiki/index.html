@@ -357,6 +357,7 @@ textPath[data-pin] { cursor:pointer; }
 .eps .eth { width:58px; height:58px; border-radius:6px; object-fit:cover; display:block; background:var(--rule); }
 .sr a.hit.pic { grid-template-columns:4px 44px minmax(0,1fr); }
 .sr a.hit .sth { width:44px; height:44px; border-radius:6px; object-fit:cover; display:block; background:var(--rule); }
+.sr.disc { box-shadow:none; max-height:none; margin:0 0 18px; }
 .card.unmet b { color:var(--dim); font-style:italic; }
 h2.tocome { display:flex; align-items:center; gap:12px; font-size:1rem; color:var(--dim); margin:26px 0 12px; }
 h2.tocome::before, h2.tocome::after { content:""; flex:1; height:1px; background:var(--dial); opacity:.5; }
@@ -618,8 +619,9 @@ function episodePage(e) {
 /* a section's order: show order (AMV 1-62 and the specials, by first appearance), A-Z, or recent (what you've met
    in your listening, latest first, then a divider and the rest starting from what's coming next) */
 const ORDERS = { show: "By show", az: "A\u2013Z", recent: "Recent" };
-let ORDER = "show"; try { ORDER = localStorage.getItem("amv-order") || "show"; } catch (e) {}
-function setOrder(o) { ORDER = o; try { localStorage.setItem("amv-order", o); } catch (e) {} const y = scrollY; route(); scrollTo(0, y); }
+let PICKED = ""; try { PICKED = localStorage.getItem("amv-order") || ""; } catch (e) {}
+let ORDER = PICKED || "show";
+function setOrder(o) { ORDER = PICKED = o; try { localStorage.setItem("amv-order", o); } catch (e) {} const y = scrollY; route(); scrollTo(0, y); }
 const az = (a, b) => a.name.replace(/^The /, "").localeCompare(b.name.replace(/^The /, ""));
 const thumbOf = p => p.type === "character" && (D.portraits || []).includes(p.id) ? "portraits/" + p.id + ".webp"
   : p.type === "place" && (D.placeArt || []).includes(p.id) ? "places/" + p.id + ".webp" : "";
@@ -636,7 +638,19 @@ function ordered(ps) {   // -> [pages to list, pages under "Still to come"]
   const ahead = p => firstIdx(p) === 1e9 ? 1e9 : (firstIdx(p) - pos - 1 + N) % N;   // next up first, wrapping round to any earlier unheard ones
   return [seen, byShow.filter(p => lastMet(p) < 0).sort((a, b) => ahead(a) - ahead(b) || az(a, b))];
 }
+/* "Just discovered": the pages you met most recently (people, places, things), newest first */
+function discoveredHtml() {
+  if (!LISTENING()) return "";
+  const when = p => p.first && met(p.first) ? metRank(p.first) : lastMet(p);
+  const ps = D.pages.filter(p => ["character", "place", "thing", "organisation"].includes(p.type) && lastMet(p) >= 0)
+    .sort((a, b) => when(b) - when(a) || firstIdx(b) - firstIdx(a)).slice(0, 6);
+  if (!ps.length) return "";
+  const kind = { character: "Person", place: "Place", thing: "Thing", organisation: "Society" };
+  return `<h2>Just discovered</h2><p class="dimtxt" style="margin:-6px 0 8px">The newest names in your notebook, from what you've heard${AT && D.byId["amv-" + AT] ? `, up to ${esc(shortEp("amv-" + AT))}` : ""}.</p>
+    <div class="sr disc">${ps.map(p => `<a class="hit pic" href="#${p.id}"><i style="background:${typeColor(p.type)}"></i>${thumbOf(p) ? thumb(thumbOf(p), "sth") : `<span class="sth"></span>`}<span><b>${esc(p.name)}</b><span>${kind[p.type]} \u00b7 ${esc(p.summary)}</span></span></a>`).join("")}</div>`;
+}
 function category(title, lede, types) {
+  if (!PICKED) ORDER = LISTENING() ? "recent" : "show";   // the wiki follows your listening unless you've chosen otherwise
   const ps = D.pages.filter(p => types.includes(p.type));
   const [a, b] = ordered(ps);
   const UNMET = { character: "Someone you haven\u2019t met", place: "Somewhere you haven\u2019t been" };
@@ -666,6 +680,7 @@ const views = {
       <div class="homechips"><a href="#characters">Characters</a><a href="#episodes">Episodes</a><a href="#places">Places</a><a href="#things">Things</a><a href="#themes">Themes</a><a href="#sherwinisms">Sayings</a></div>
       <p class="statline">${nChar} characters \u00b7 ${real} shows \u00b7 ${D.pages.length} pages \u00b7 ${done} written up \u00b7 ${D.episodes.length - real} lost</p>
       ${faces.length ? `<h2 class="feat">Featured</h2><img class="divider" src="ui/gold-divider.svg" alt=""><div class="feats">${faces.map(p => `<a class="framed" href="#${p.id}"><img src="portraits/${p.id}.webp" alt="" loading="lazy"><b style="--w:${Math.max(...p.name.split(/\s+/).map(w => w.length))}">${esc(p.name)}</b></a>`).join("")}</div>` : ""}
+      ${discoveredHtml()}
       <a class="framed" href="#wander" style="display:block;text-decoration:none;color:var(--ink);margin:18px 0 0"><b style="font:1.15rem var(--type);font-weight:400;color:var(--link)">Wander: take me somewhere \u2192</b>
         <span class="explored" style="display:block;text-align:left;margin-top:4px">You've explored ${SEEN.size} of ${D.pages.length} pages</span><div class="bar" style="margin:6px 0 0;max-width:none"><span style="width:${(SEEN.size * 100 / D.pages.length).toFixed(1)}%"></span></div></a>
       ${feat.length ? `<h2>Start here</h2><div class="grid">${feat.map(p => `<a class="card" href="#${p.id}"><b>${esc(p.name)}</b><span>${esc(p.summary)}</span></a>`).join("")}</div>` : ""}
