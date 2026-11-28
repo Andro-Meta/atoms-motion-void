@@ -247,6 +247,14 @@ h2.feat { border:0; margin-bottom:6px; }
 .pcard.missing { border:2px dashed var(--rule); border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--dim); font:.85rem var(--mono); text-align:center; cursor:default; }
 .pigeon { display:grid; grid-template-columns:repeat(7, 1fr); gap:6px; max-width:520px; } .ph { aspect-ratio:1; display:flex; align-items:end; justify-content:center; background:var(--paper); border:1px solid var(--rule); border-radius:4px; font:.8rem var(--mono); padding-bottom:4px; text-decoration:none; color:var(--ink); }
 .phead { display:flex; align-items:center; gap:18px; margin-bottom:6px; } .phead > div { min-width:0; } .phead h1 { margin-bottom:0; }
+/* the picture viewer: tap a portrait or picture for the whole painting; pinch, double-tap or scroll to zoom, drag to look around */
+.portrait, .placeart, .wimg, .mf-pic { cursor:zoom-in; }
+#lightbox { position:fixed; inset:0; z-index:200; background:rgba(8,7,6,.96); display:none; touch-action:none; overflow:hidden; }
+#lightbox.open { display:block; }
+#lightbox img { position:absolute; left:50%; top:50%; max-width:96vw; max-height:86vh; transform-origin:0 0; user-select:none; -webkit-user-drag:none; will-change:transform; }
+#lightbox .lbx { position:absolute; top:max(12px, env(safe-area-inset-top)); right:12px; width:44px; height:44px; border-radius:22px; border:0; background:rgba(0,0,0,.55); color:#e9e3d8; font-size:24px; cursor:pointer; z-index:1; }
+#lightbox .lbcap { position:absolute; left:0; right:0; bottom:max(14px, env(safe-area-inset-bottom)); text-align:center; color:#cfc6b8; font:15px var(--body); padding:0 60px; pointer-events:none; }
+#lightbox .lbhint { display:block; font:11px var(--mono); color:#8a8173; margin-top:4px; letter-spacing:.06em; }
 .portrait { width:132px; height:132px; flex:none; border-radius:50%; object-fit:cover; box-shadow:0 0 0 3px var(--paper), 0 0 0 4px var(--rule), 0 8px 22px rgba(0,0,0,.35); }
 @media (max-width:480px) { .portrait { width:104px; height:104px; } .phead { gap:14px; } }
 #trail { fill:none; stroke:var(--red); stroke-width:3; stroke-dasharray:2 7; stroke-linecap:round; vector-effect:non-scaling-stroke; opacity:.85; pointer-events:none; }
@@ -1721,5 +1729,69 @@ function browseView() {
   D.pageById = Object.assign(Object.create(null), Object.fromEntries(D.pages.map(p => [p.id, p])));
   buildLookup(); buildGraph(); route();
 }).catch(err => { $("#page").innerHTML = `<h1>The notebooks didn't open</h1><p>The wiki's data didn't load. Reload the page to try again.</p>`; console.error(err); });
+/* ---- the picture viewer ---- */
+const LB = { s: 1, x: 0, y: 0, pts: new Map(), last: 0, start: null };
+function lbApply() { const im = $("#lightbox img"); if (im) im.style.transform = `translate(${LB.x}px, ${LB.y}px) scale(${LB.s})`; }
+function lbFit() {   // the whole picture, centred
+  const im = $("#lightbox img"); if (!im || !im.naturalWidth) return;
+  const k = Math.min(innerWidth * .96 / im.naturalWidth, innerHeight * .86 / im.naturalHeight, 1.5);
+  im.style.width = im.naturalWidth * k + "px"; im.style.maxWidth = "none"; im.style.maxHeight = "none";
+  LB.s = 1; LB.x = -im.naturalWidth * k / 2; LB.y = -im.naturalHeight * k / 2; lbApply();
+}
+function lbZoomAt(cx, cy, f) {   // zoom by f about a screen point
+  const im = $("#lightbox img"), r = $("#lightbox").getBoundingClientRect();
+  const s = Math.min(6, Math.max(1, LB.s * f)), k = s / LB.s, ox = cx - r.width / 2, oy = cy - r.height / 2;
+  LB.x = ox - (ox - LB.x) * k; LB.y = oy - (oy - LB.y) * k; LB.s = s;
+  if (s === 1) lbFit(); else lbApply();
+}
+function openPicture(src, caption) {
+  let box = $("#lightbox");
+  if (!box) {
+    box = document.createElement("div"); box.id = "lightbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Picture");
+    box.innerHTML = `<button type="button" class="lbx" aria-label="Close">×</button><img alt=""><div class="lbcap"></div>`;
+    document.body.appendChild(box);
+    box.querySelector(".lbx").onclick = () => history.back();
+    box.addEventListener("pointerdown", e => {
+      box.setPointerCapture(e.pointerId); LB.pts.set(e.pointerId, [e.clientX, e.clientY]);
+      LB.start = { x: e.clientX, y: e.clientY, t: Date.now(), moved: false };
+    });
+    box.addEventListener("pointermove", e => {
+      if (!LB.pts.has(e.pointerId)) return;
+      const prev = LB.pts.get(e.pointerId); LB.pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (LB.start && Math.hypot(e.clientX - LB.start.x, e.clientY - LB.start.y) > 8) LB.start.moved = true;
+      if (LB.pts.size === 2) {   // pinch
+        const [a, b] = [...LB.pts.values()], other = [...LB.pts.entries()].find(([id]) => id !== e.pointerId)[1];
+        const before = Math.hypot(prev[0] - other[0], prev[1] - other[1]), now = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (before > 0) lbZoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, now / before);
+      } else if (LB.s > 1) { LB.x += e.clientX - prev[0]; LB.y += e.clientY - prev[1]; lbApply(); }   // look around
+    });
+    const up = e => {
+      LB.pts.delete(e.pointerId);
+      if (LB.start && !LB.start.moved && LB.pts.size === 0) {
+        const now = Date.now();
+        if (now - LB.last < 320) { lbZoomAt(e.clientX, e.clientY, LB.s > 1 ? 1 / LB.s : 2.5); LB.last = 0; }   // double-tap
+        else { LB.last = now; if (e.target === box && LB.s === 1) setTimeout(() => { if (LB.last === now) history.back(); }, 330); }   // a tap beside the picture closes it
+      }
+      if (!LB.pts.size) LB.start = null;
+    };
+    box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+    box.addEventListener("wheel", e => { e.preventDefault(); lbZoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.2 : 1 / 1.2); }, { passive: false });
+  }
+  const im = box.querySelector("img");
+  im.onload = lbFit; im.src = src; im.alt = caption || "";
+  box.querySelector(".lbcap").innerHTML = `${esc(caption || "")}<span class="lbhint">PINCH OR DOUBLE-TAP TO ZOOM</span>`;
+  box.classList.add("open"); document.body.style.overflow = "hidden";
+  history.pushState({ lightbox: 1 }, "");   // Back closes it
+  if (im.complete && im.naturalWidth) lbFit();
+}
+function closePicture() { const box = $("#lightbox"); if (box && box.classList.contains("open")) { box.classList.remove("open"); document.body.style.overflow = ""; LB.pts.clear(); } }
+addEventListener("popstate", closePicture);
+addEventListener("resize", () => { if ($("#lightbox.open")) lbFit(); });
+document.addEventListener("click", e => {   // portraits open the whole painting (portraits-full/), pictures open as they are
+  const im = e.target.closest("img.portrait, img.placeart, img.wimg, img.mf-pic"); if (!im) return;
+  e.preventDefault(); e.stopPropagation();
+  const src = im.getAttribute("src").replace(/^portraits\//, "portraits-full/");
+  openPicture(src, im.getAttribute("alt") || (document.querySelector("#page h1, .mf-title b, .wandercard h2") || {}).textContent || "");
+}, true);
 addEventListener("hashchange", route);
 </script>

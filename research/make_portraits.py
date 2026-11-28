@@ -7,6 +7,8 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC, DST = os.path.join(HERE, "portraits"), os.path.join(HERE, "..", "assets", "wiki", "portraits")
 SIZE, Q = 360, 80
+FULL, FULL_Q = 1000, 72   # the whole painting, uncropped, for the wiki's picture viewer (portraits-full/, ~45 KB each)
+FULL_DIRS = [os.path.join(HERE, "..", "assets", "wiki", "portraits-full"), os.path.join(HERE, "wiki", "portraits-full")]
 
 def crop_box(w, h, focus):
     """[cx, cy, size] as fractions of the width -> a square (l, t, r, b) inside the image."""
@@ -24,6 +26,8 @@ def main():
         pid, ext = os.path.splitext(f)
         if ext.lower() not in (".webp", ".png", ".jpg", ".jpeg"): continue
         im = Image.open(os.path.join(SRC, f)).convert("RGB")
+        big = im.copy(); big.thumbnail((FULL, FULL), Image.LANCZOS)
+        for d in FULL_DIRS: os.makedirs(d, exist_ok=True); big.save(os.path.join(d, pid + ".webp"), "WEBP", quality=FULL_Q, method=6)
         im = im.crop(crop_box(im.width, im.height, focus.get(pid))).resize((SIZE, SIZE), Image.LANCZOS)
         out = os.path.join(DST, pid + ".webp")
         im.save(out, "WEBP", quality=Q, method=6)
@@ -33,10 +37,11 @@ def main():
         print("%s: %d KB" % (pid, os.path.getsize(out) // 1024))
     for alias, who in focus.get("_same", {}).items():   # a page for another name of someone pictured shows their portrait
         if who in done:
-            for d in (DST, os.path.join(HERE, "wiki", "portraits")): shutil.copyfile(os.path.join(d, who + ".webp"), os.path.join(d, alias + ".webp"))
+            for d in [DST, os.path.join(HERE, "wiki", "portraits")] + FULL_DIRS: shutil.copyfile(os.path.join(d, who + ".webp"), os.path.join(d, alias + ".webp"))
             done.append(alias)
-    for f in os.listdir(DST):   # a portrait whose source was removed goes too
-        if f[:-5] not in done: os.remove(os.path.join(DST, f))
+    for d in [DST] + FULL_DIRS:   # a portrait whose source was removed goes too
+        for f in os.listdir(d):
+            if f[:-5] not in done: os.remove(os.path.join(d, f))
     json.dump(sorted(done), open(os.path.join(HERE, "portraits.json"), "w"))
     return done
 
