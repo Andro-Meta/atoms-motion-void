@@ -410,7 +410,7 @@ Promise.all([fetch("episodes.json", { cache: "no-cache" }).then(r => r.json()), 
   EPS = d.episodes; SHOW_ART = d.art; ARCS = arcs; OFFSETS = off;
   const sp = EPS.filter(e => e.special), old = sp.filter(e => /oldnumber/.test(e.id)).length;
   $("#counts").textContent = `Sherwin Sleeves · ${EPS.length - sp.length} episodes · ${sp.length - old} specials · ${old} Old Numbers`;
-  render(); showWhere(); radioArm();
+  render(); showWhere();
   const last = EPS.find(e => e.id === store.get("last"));
   if (last && inline(last)) { cur = null; $("#mini").style.display = "flex"; const keep = last; $("#mini").onclick = ev => { if (ev.target.id === "mPlay") return; play(keep); }; $("#mPlay").onclick = () => play(keep);
     $("#mini .t").textContent = label(last); $("#mini .d").textContent = clock(store.get("pos:" + last.id, 0)) + " / " + clock(last.dur || 0); $("#mini img").src = art(last); }

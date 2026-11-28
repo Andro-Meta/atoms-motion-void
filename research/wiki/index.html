@@ -1070,12 +1070,11 @@ function marginsHtml() {
   const f = [];
   if (SECRETS.stalwart) f.push(["#stalwart", "The Stalwart file", "Member No. " + (SECRETS.member || "?") + " \u00b7 your dossier"]);
   if (SECRETS.numbers) f.push(["#numbers", "Atoms, Motion & the Void", "The map from the radio desk"]);
-  if (SECRETS.radio) f.push(["", "Captain Atomic's radio", "Face down, after dark, it's on the air"]);
   if ((SECRETS.post || []).length) f.push(["#postcards", "The Bellwether postcards", SECRETS.post.length + " of 7 delivered"]);
   if (!f.length) return "";
-  const hints = ["Some numbers are broadcast late at night.", "An old radio still plays, if you turn the world over.", "Lemon's weather still comes by post.", "Somebody has been noticing you."];
-  return `<h2>Found in the margins <span class="dimtxt" style="font-size:.8rem">${f.length} of 4</span></h2><div class="grid">${f.map(([h, t, s]) => h ? `<a class="card" href="${h}"><b>${esc(t)}</b><span>${esc(s)}</span></a>` : `<div class="card"><b style="display:block">${esc(t)}</b><span style="display:block">${esc(s)}</span></div>`).join("")}</div>
-    ${f.length >= 2 && f.length < 4 ? `<p class="note">${esc(hints.find((h, i) => ![SECRETS.numbers, SECRETS.radio, (SECRETS.post || []).length, SECRETS.stalwart][i]) || "")}</p>` : ""}`;
+  const hints = ["Some numbers are broadcast late at night.", "Lemon's weather still comes by post.", "Somebody has been noticing you."];
+  return `<h2>Found in the margins <span class="dimtxt" style="font-size:.8rem">${f.length} of 3</span></h2><div class="grid">${f.map(([h, t, s]) => h ? `<a class="card" href="${h}"><b>${esc(t)}</b><span>${esc(s)}</span></a>` : `<div class="card"><b style="display:block">${esc(t)}</b><span style="display:block">${esc(s)}</span></div>`).join("")}</div>
+    ${f.length >= 2 && f.length < 3 ? `<p class="note">${esc(hints.find((h, i) => ![SECRETS.numbers, (SECRETS.post || []).length, SECRETS.stalwart][i]) || "")}</p>` : ""}`;
 }
 
 function stalwartView() {

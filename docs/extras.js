@@ -187,7 +187,6 @@ function secretsStr() {
   const o = [], rank = heard.has("amv:12") ? 3 : heard.has("amv:6") ? 2 : heard.has("amv:4") ? 1 : 0;
   if (rank) o.push("stalwart:" + rank, "member:" + member());
   if (has("numbers")) o.push("numbers");
-  if (has("radio")) o.push("radio");
   for (let i = 1; i <= 7; i++) if (has("post" + i)) o.push("post:" + i);
   return o.join(",");
 }
@@ -223,46 +222,6 @@ function maybeNumbers() {
   at.textContent = "4 · 8 · 15 · 16 · 23 · 42"; requestAnimationFrame(() => at.style.opacity = .8);
   setTimeout(() => { at.style.opacity = 0; setTimeout(() => { at.style.fontFamily = ""; at.textContent = was; at.style.opacity = 1; numbersShowing = false; raKey = ""; }, 1500); }, 8000);
 }
-// Captain Atomic's radio: after AMV 44, at night, lay the phone face down with nothing playing; turn it over to switch off
-let downSince = 0, radioPlaying = false, radioOn = false;
-function radioArm() {
-  if (radioOn || !heard.has("amv:44") || store.get("radio_off", false) || !("DeviceOrientationEvent" in window)) return;
-  radioOn = true;   // (armed once: listening, or waiting for the tap that lets it listen)
-  const listen = () => addEventListener("deviceorientation", onTilt);
-  if (typeof DeviceOrientationEvent.requestPermission === "function")   // iPhone: asks once, on a tap
-    addEventListener("pointerdown", () => DeviceOrientationEvent.requestPermission().then(r => { if (r === "granted") listen(); else radioOn = false; }).catch(() => { radioOn = false; }), { once: true });
-  else listen();
-}
-function onTilt(ev) {
-  if (ev.beta == null) return;
-  const down = Math.abs(ev.beta) > 150, up = Math.abs(ev.beta) < 60, h = new Date().getHours();
-  if (down) {
-    if (!downSince) downSince = Date.now();
-    if (!radioPlaying && au.paused && (h >= 20 || h < 5) && Date.now() - downSince > 1500) tuneIn();
-  } else {
-    downSince = 0;
-    if (up && radioPlaying) {
-      radioPlaying = false; au.pause();
-      if (!store.get("radio_told", false)) { store.set("radio_told", true); tellRadio(); }
-    }
-  }
-}
-function tuneIn() {
-  const ca = EPS.find(e => e.id === "amv:captainatomic"); if (!ca) return;
-  radioPlaying = true; setSecret("radio");
-  try {   // two seconds of soft static, then the programme
-    const ac = new (window.AudioContext || window.webkitAudioContext)(), n = ac.sampleRate * 2, buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
-    let lp = 0; for (let i = 0; i < n; i++) { lp = lp * .85 + (Math.random() * 2 - 1) * .15 * .5; d[i] = lp * Math.min(1, Math.min(i, n - i) / (ac.sampleRate * .4)) * (0.6 + 0.4 * Math.sin(i / 900)); }
-    const src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination); src.start();
-  } catch (e) {}
-  setTimeout(() => { if (radioPlaying) play(ca, 0); }, 2100);
-}
-function tellRadio() {
-  sheet(`<h3>It began the moment he turned the radio on.</h3><div class="d">Captain Atomic's radio: after dark, lay the phone face down with nothing playing, and the programme comes on. Turn it back over to switch it off.</div>
-    <div class="btns"><button class="btn" data-x="off">Turn this off</button><button class="btn p" data-x="ok">Good night</button></div>`,
-    { off: () => { store.set("radio_off", true); removeEventListener("deviceorientation", onTilt); radioOn = false; } });
-}
-
 /* ---------- every tick of the player ---------- */
 let seenSaved = 0;
 function extrasTick(t) {
@@ -270,5 +229,4 @@ function extrasTick(t) {
   if (sText.length) whosHere(t * 1000 + lagMs);
   followTick(t); soundTick(t); maybeNumbers();
   if (!au.paused && Date.now() - seenSaved > 4000) { seenSaved = Date.now(); store.set("seen:" + cur.id, Date.now()); }
-  if (heard.has("amv:44")) radioArm();
 }

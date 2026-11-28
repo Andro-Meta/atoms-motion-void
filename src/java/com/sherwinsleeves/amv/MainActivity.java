@@ -187,8 +187,8 @@ public final class MainActivity extends Activity {
         }, 300);
     }
 
-    @Override protected void onResume() { super.onResume(); Updater.resume(this); resumed = true; PlayerService.onChange = this::refresh; Downloads.resume(this); rebuildRows(); ui.post(poll); radioOn(true); }
-    @Override protected void onPause() { super.onPause(); resumed = false; ui.removeCallbacks(poll); radioOn(false); }
+    @Override protected void onResume() { super.onResume(); Updater.resume(this); resumed = true; PlayerService.onChange = this::refresh; Downloads.resume(this); rebuildRows(); ui.post(poll); }
+    @Override protected void onPause() { super.onPause(); resumed = false; ui.removeCallbacks(poll); }
 
     /** While anything is downloading, redraw the progress once a second. */
     final Runnable poll = new Runnable() { public void run() {
@@ -2018,18 +2018,17 @@ public final class MainActivity extends Activity {
 
     boolean dev() { return prefs().getBoolean("dev", false); }
 
-    // ---- hidden features: found by listening (Stalwart, the numbers station, Captain Atomic's radio, the Bellwether postcards) ----
+    // ---- hidden features: found by listening (Stalwart, the numbers station, the Bellwether postcards) ----
     boolean has(String k) { return prefs().getBoolean("secret_" + k, false); }
     Episode ep(String id) { for (Episode e : all) if (e.id.equals(id)) return e; return null; }
     boolean heardId(String id) { Episode e = ep(id); return e != null && heard(e); }
 
-    /** What the wiki should know: "stalwart:3,member:217,numbers,radio,post:1,post:2". */
+    /** What the wiki should know: "stalwart:3,member:217,numbers,post:1,post:2". */
     String secretsStr() {
         List<String> o = new ArrayList<>();
         int rank = heardId("amv:12") ? 3 : heardId("amv:6") ? 2 : heardId("amv:4") ? 1 : 0;
         if (rank > 0) { o.add("stalwart:" + rank); o.add("member:" + member()); }
         if (has("numbers")) o.add("numbers");
-        if (has("radio")) o.add("radio");
         for (int i = 1; i <= 7; i++) if (has("post" + i)) o.add("post:" + i);
         return TextUtils.join(",", o);
     }
@@ -2125,75 +2124,11 @@ public final class MainActivity extends Activity {
         }).start(), 8000);
     }
 
-    // Captain Atomic's radio: after AMV 44, at night, lay the phone face down with nothing playing
-    android.hardware.SensorManager sensors; android.hardware.SensorEventListener radioListener;
-    long downSince; boolean radioPlaying;
-    void radioOn(boolean on) {
-        if (sensors == null) sensors = (android.hardware.SensorManager) getSystemService(SENSOR_SERVICE);
-        if (sensors == null) return;
-        if (!on) { if (radioListener != null && !radioPlaying) sensors.unregisterListener(radioListener); return; }   // while the radio plays it keeps listening, screen off or not, so turning the phone over still switches it off
-        if (has("radio") && !prefs().getBoolean("radio_told", false) && !radioPlaying) { prefs().edit().putBoolean("radio_told", true).apply(); ui.postDelayed(this::tellRadio, 800); }
-        if (!heardId("amv:44") || prefs().getBoolean("radio_off", false)) return;
-        android.hardware.Sensor g = sensors.getDefaultSensor(android.hardware.Sensor.TYPE_ACCELEROMETER);   // every phone has one; still and face down, z reads about -9.8
-        if (g == null) return;
-        if (radioListener == null) radioListener = new android.hardware.SensorEventListener() {
-            public void onAccuracyChanged(android.hardware.Sensor x, int a) {}
-            public void onSensorChanged(android.hardware.SensorEvent ev) {
-                float z = ev.values[2];
-                PlayerService s = PlayerService.current;
-                boolean playing = s != null && s.playing();
-                if (z < -8.5f) {
-                    if (downSince == 0) downSince = System.currentTimeMillis();
-                    int h = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
-                    boolean night = h >= 20 || h < 5 || dev();
-                    if (!radioPlaying && !playing && night && System.currentTimeMillis() - downSince > 1500) tuneIn();
-                } else {
-                    downSince = 0;
-                    if (z > 3f && radioPlaying) {   // turned back over: the dial goes off
-                        radioPlaying = false;
-                        if (playing) s.toggle();
-                        if (!resumed && sensors != null) sensors.unregisterListener(this);
-                        if (resumed && !prefs().getBoolean("radio_told", false)) { prefs().edit().putBoolean("radio_told", true).apply(); tellRadio(); }
-                    }
-                }
-            }
-        };
-        sensors.registerListener(radioListener, g, android.hardware.SensorManager.SENSOR_DELAY_NORMAL);
-    }
-
-    void tuneIn() {
-        Episode ca = ep("amv:captainatomic");
-        if (ca == null) return;
-        radioPlaying = true;
-        prefs().edit().putBoolean("secret_radio", true).apply();
-        new Thread(() -> {   // two seconds of soft static, then the programme
-            int rate = 22050, n = rate * 2;
-            short[] buf = new short[n];
-            java.util.Random r = new java.util.Random();
-            double lp = 0;
-            for (int i = 0; i < n; i++) { lp = lp * .85 + (r.nextGaussian() * 2400) * .15; double env = Math.min(1, Math.min(i, n - i) / (rate * .4)); buf[i] = (short) (lp * env * (0.6 + 0.4 * Math.sin(i / 900.0))); }
-            try {
-                android.media.AudioTrack t = new android.media.AudioTrack(new android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_MEDIA).setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC).build(),
-                        new android.media.AudioFormat.Builder().setSampleRate(rate).setEncoding(android.media.AudioFormat.ENCODING_PCM_16BIT).setChannelMask(android.media.AudioFormat.CHANNEL_OUT_MONO).build(),
-                        n * 2, android.media.AudioTrack.MODE_STATIC, 0);
-                t.write(buf, 0, n); t.play(); Thread.sleep(2100); t.release();
-            } catch (Exception ignored) {}
-            ui.post(() -> {
-                if (!radioPlaying) return;
-                List<Episode> q = new ArrayList<>();   // the programme, then on into the night with the next show you haven't heard
-                q.add(ca);
-                Episode nx = next();
-                if (nx != null && nx != ca) q.add(nx);
-                svc(sv -> sv.play(q, 0));
-            });
-        }).start();
-    }
-
     /** Developer mode: every secret, with a switch to unlock or reset it (for testing without listening the whole way). */
     void secretsSheet() {
         Sheet sh = new Sheet(this, "Secrets", "Developer mode. Unlocking marks the episodes that earn it as heard; resetting clears the secret (episodes stay as they are).");
         String[][] items = {{"rank1", "Stalwart: Recruit", "amv:4"}, {"rank2", "Stalwart: Recorder", "amv:6"}, {"rank3", "Stalwart: full member", "amv:12"},
-                {"numbers", "The numbers station (map found)", "amv:42"}, {"radio", "Captain Atomic's radio", "amv:44"}};
+                {"numbers", "The numbers station (map found)", "amv:42"}};
         List<String[]> all7 = new ArrayList<>(java.util.Arrays.asList(items));
         for (int i = 1; i <= 7; i++) all7.add(new String[]{"post" + i, "Bellwether postcard " + i, "amv:thebellwetherdispatch" + i});
         for (String[] it : all7) {
@@ -2204,9 +2139,8 @@ public final class MainActivity extends Activity {
                 boolean now = !has(k);
                 android.content.SharedPreferences.Editor ed = prefs().edit().putBoolean("secret_" + k, now);
                 if (k.startsWith("rank")) ed.putBoolean("secret_stalwart", now || has("rank1") || has("rank2") || has("rank3"));
-                if (!now && k.equals("radio")) ed.remove("radio_told");
                 ed.apply();
-                if (now) { Episode e = ep(epId); if (e != null) markHeard(e, true); if (k.equals("radio")) radioOn(true); }
+                if (now) { Episode e = ep(epId); if (e != null) markHeard(e, true); }
                 sh.mark(card[0], now);
                 rebuildRows();
             });
@@ -2216,13 +2150,6 @@ public final class MainActivity extends Activity {
             for (String key : prefs().getAll().keySet()) if (key.startsWith("secret_") || key.equals("stalwart_told") || key.equals("radio_told") || key.equals("numbers_night")) ed.remove(key);
             ed.apply(); toast("All secrets reset"); });
         sh.button("Done", true, null);
-        sh.show();
-    }
-
-    void tellRadio() {
-        Sheet sh = new Sheet(this, "It began the moment he turned the radio on.", "Captain Atomic's radio: after dark, lay the phone face down with nothing playing, and the programme comes on. Turn it back over to switch it off.");
-        sh.aside("Turn this off", () -> { prefs().edit().putBoolean("radio_off", true).apply(); radioOn(false); });
-        sh.button("Good night", true, null);
         sh.show();
     }
 
