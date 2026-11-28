@@ -562,7 +562,8 @@ public final class MainActivity extends Activity {
             @Override protected boolean setFrame(int l, int t, int r, int bo) {
                 android.graphics.drawable.Drawable d = getDrawable();
                 if (d != null && d.getIntrinsicWidth() > 0) {
-                    float sc = Math.max((r - l) / (float) d.getIntrinsicWidth(), (bo - t) / (float) d.getIntrinsicHeight());
+                    float vw = r - l, vh = bo - t;   // wide and short (a phone on its side): the whole cover at full height, centred, not just its banner
+                    float sc = vw / vh > 1.6f ? vh / d.getIntrinsicHeight() : Math.max(vw / d.getIntrinsicWidth(), vh / d.getIntrinsicHeight());
                     android.graphics.Matrix mx = new android.graphics.Matrix(); mx.setScale(sc, sc);
                     mx.postTranslate(((r - l) - d.getIntrinsicWidth() * sc) / 2f, 0);
                     setImageMatrix(mx);
@@ -596,7 +597,7 @@ public final class MainActivity extends Activity {
         FrameLayout.LayoutParams gl = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END);
         gl.setMargins(0, 0, dp(16), dp(64));   // beside the title, clear of the logo
         top.addView(gapsChip, gl);
-        header.addView(top, new LinearLayout.LayoutParams(-1, Math.min(w, (int) (getResources().getDisplayMetrics().heightPixels * 0.42))));
+        header.addView(top, new LinearLayout.LayoutParams(-1, Math.min(w, Math.max(dp(260), (int) (getResources().getDisplayMetrics().heightPixels * 0.42)))));
 
         // Continue card: the obvious next thing to listen to
         contCard = new LinearLayout(this);
@@ -1517,7 +1518,7 @@ public final class MainActivity extends Activity {
             boolean up = h - r.bottom > h * 0.15;
             if (up != imeUp) { imeUp = up; layoutBottom(); }
         });
-        root.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> { if (r - l != or - ol) ui.post(this::applyLayout); });   // turning, resizing
+        root.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> { if (r - l != or - ol || b - t != ob - ot) ui.post(this::applyLayout); });   // turning, resizing
         markBar();
         layoutBottom();
     }
@@ -1562,16 +1563,22 @@ public final class MainActivity extends Activity {
         if (w == 0 || bar == null) return;
         float dpW = w / getResources().getDisplayMetrics().density;
         boolean wide = dpW >= 840, open = player.getVisibility() == View.VISIBLE || script.getVisibility() == View.VISIBLE;
-        int key = w * 4 + (wide ? 2 : 0) + (open ? 1 : 0);
+        int key = (w * 4 + (wide ? 2 : 0) + (open ? 1 : 0)) * 31 + root.getHeight();
         if (key == layoutKey) return;
         layoutKey = key;
         if (wide != rail) { rail = wide; buildRail(); layoutKey = 0; layoutBottom(); return; }
         int railW = rail ? dp(92) : 0, content = w - railW;
+        if (rail) { int each = Math.min(dp(76), (root.getHeight() - dp(28)) / Math.max(1, barItems.size()));   // short screens: the five tabs share the height
+            for (LinearLayout it : barItems) { LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) it.getLayoutParams(); if (lp.height != each) { lp.height = each; it.setLayoutParams(lp); } } }
         boolean split = rail && open;   // the list stays beside the player
         int listW = split ? content - Math.min(content / 2, dp(560)) : content, playW = content - (split ? listW : 0);
         int col = Math.min(listW, dp(rail ? 720 : 680)), side = Math.max(0, (listW - col) / 2);
         margins(list, railW, content - listW); margins(stickyTabs, railW, content - listW);
         list.setPadding(side, list.getPaddingTop(), side, list.getPaddingBottom());
+        View top = (View) headArt.getParent();   // the cover header follows the window, as it turns
+        ViewGroup.LayoutParams tl = top.getLayoutParams();
+        int th = Math.min(col, Math.max(dp(260), (int) (root.getHeight() * 0.42)));
+        if (tl.height != th) { tl.height = th; top.setLayoutParams(tl); }
         stickyTabs.setPadding(side, stickyTabs.getPaddingTop(), side, stickyTabs.getPaddingBottom());
         margins(wiki, railW, 0);
         for (FrameLayout f : new FrameLayout[]{player, script}) {

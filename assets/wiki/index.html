@@ -1122,12 +1122,18 @@ const ART = {
 /* the atlas page: one card per map, each with a live little picture of it */
 function heardCount(m) { return m.places.filter(p => D.pageById[p.id] && !unheard(D.pageById[p.id].first)).length; }
 /* the painted maps (the redesign): parchment and ink under the live pins; the drawn maps stay for any without one */
-const painted = m => (D.mapArt || []).includes(m.id);
-// on a painted map the pins move to where the painting drew each place (research/map_pins.json); done once, before any map draws
-for (const m of (X.atlas || [])) if ((D.mapArt || []).includes(m.id)) for (const p of m.places) { const f = ((D.pinFix || {})[m.id] || {})[p.id]; if (f) { p.x = f[0]; p.y = f[1]; } }
+// on a painted map the pins move to where the painting drew each place (research/map_pins.json); once, when a map first draws
+// (D arrives after this script runs, so never at load)
+let pinsFixed = false;
+function fixPins() {
+  if (pinsFixed || !D) return; pinsFixed = true;
+  for (const m of (X.atlas || [])) if ((D.mapArt || []).includes(m.id)) for (const p of m.places) { const f = ((D.pinFix || {})[m.id] || {})[p.id]; if (f) { p.x = f[0]; p.y = f[1]; } }
+}
+const painted = m => { fixPins(); return (D.mapArt || []).includes(m.id); };
 const land = m => painted(m) ? `<image href="maps/map-${m.id}.webp" x="0" y="0" width="${m.w}" height="${m.h}" preserveAspectRatio="none"/>` : ART[m.id]();
 const GOLD_PIN = `<g transform="translate(-13.4 -38.6) scale(.42)"><path class="dot" d="M32 4C16 4 6 17 6 30c0 22 26 62 26 62s26-40 26-62C58 17 48 4 32 4Z" fill="#e8a33d"/></g><circle class="eye" cy="-26" r="4.8" fill="#1a1410"/>`;
 function preview(m) {
+  fixPins();
   return `<svg viewBox="0 0 ${m.w} ${m.h}" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${DEFS}${land(m)}${m.places.map(p => `<circle cx="${p.x}" cy="${p.y}" r="${m.w / 110}" fill="${KINDS[p.kind][1]}" stroke="var(--paper)" stroke-width="${m.w / 400}"/>`).join("")}</svg>`;
 }
 function atlasView() {
@@ -1141,6 +1147,7 @@ function atlasView() {
 
 /* the full-screen map */
 function viewerHtml(m) {
+  fixPins();
   const pins = m.places.map(p => ({ ...p, pg: D.pageById[p.id] })).filter(p => p.pg);
   const kinds = Object.keys(KINDS).filter(k => pins.some(p => p.kind === k));
   const pin = p => `<g class="pin${unheard(p.pg.first) ? " faint" : ""}" data-pin="${p.id}" data-x="${p.x}" data-y="${p.y}" data-rank="${p.rank}" data-kind="${p.kind}" tabindex="0" role="button" aria-label="${esc(p.pg.name)}">
@@ -1334,6 +1341,7 @@ function postcardsView() {
 let FOLLOW = null;   // {ep, now, mid} while following; null when not
 function startFollow(ep, sec) { FOLLOW = { ep, now: null, mid: null }; followAt(ep, sec); }
 function followAt(ep, sec) {
+  fixPins();
   if (!FOLLOW || FOLLOW.ep !== ep && FOLLOW.ep) { if (!FOLLOW) return; FOLLOW = { ep, now: null, mid: null }; }
   const seq = (X.follow || {})[ep] || [], said = seq.filter(([t]) => t <= sec + 2), cur = said.length ? said[said.length - 1][1] : null;
   const mid = cur ? homeMap(cur) : FOLLOW.mid || "lemon";
