@@ -19,6 +19,9 @@ def main():
         if e["id"] in alt: e["source"], e["audio"] = e["audio"], alt[e["id"]]
         e["art"] = art.get(e.get("art"), e.get("art"))   # the same for episode art on atomsmotion.com (research/web_art.json)
     json.dump(eps, open(os.path.join(DOCS, "episodes.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    wd = os.path.join(DOCS, "wiki", "data.js"); w = open(wd, encoding="utf-8").read()   # and in the wiki (its thumbnails)
+    for k, v in art.items(): w = w.replace(json.dumps(k)[1:-1], v)
+    open(wd, "w", encoding="utf-8", newline="\n").write(w)
     shutil.copyfile(os.path.join(APP, "icon-512.png"), os.path.join(DOCS, "icon.png"))
     s = open(os.path.join(APP, "assets", "wiki", "data.js"), encoding="utf-8").read()
     arcs = json.loads(s[s.index("{"):s.rindex("}") + 1])["arcs"]

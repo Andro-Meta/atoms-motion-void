@@ -349,6 +349,14 @@ textPath[data-pin] { cursor:pointer; }
 .mf-seg button { flex:1; font:700 .95rem var(--body); padding:8px; border-radius:18px; border:0; background:none; color:var(--ink); cursor:pointer; }
 .mf-seg button.on { background:var(--dial); color:#1a1410; }
 .mf-seg.ord { margin:0 0 16px; max-width:420px; }
+.grid a.card.pic { display:grid; grid-template-columns:64px minmax(0,1fr); gap:14px; align-items:start; }
+.card.pic > div > b, .card.pic > div > span { display:block; }
+.card .th { width:64px; height:64px; border-radius:8px; object-fit:cover; display:block; background:var(--rule); }
+.card .th.q { display:grid; place-items:center; font:1.6rem var(--type); color:var(--dim); }
+.eps .num { display:flex; flex-direction:column; align-items:center; gap:4px; }
+.eps .eth { width:58px; height:58px; border-radius:6px; object-fit:cover; display:block; background:var(--rule); }
+.sr a.hit.pic { grid-template-columns:4px 44px minmax(0,1fr); }
+.sr a.hit .sth { width:44px; height:44px; border-radius:6px; object-fit:cover; display:block; background:var(--rule); }
 .card.unmet b { color:var(--dim); font-style:italic; }
 h2.tocome { display:flex; align-items:center; gap:12px; font-size:1rem; color:var(--dim); margin:26px 0 12px; }
 h2.tocome::before, h2.tocome::after { content:""; flex:1; height:1px; background:var(--dial); opacity:.5; }
@@ -577,7 +585,7 @@ const catOf = t => ({ character: "characters", place: "places", thing: "things",
 function entityPage(p) {
   const back = [...(D.backlinks[p.id] || [])].filter(id => id !== p.id).map(id => D.pageById[id]).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
   const pic = (D.placeArt || []).includes(p.id) ? `<img class="placeart" src="places/${p.id}.webp" alt="${esc(p.name)}" loading="lazy">` : "";
-  const face = (D.portraits || []).includes(p.id) ? `<img class="portrait" src="portraits/${p.id}.webp" alt="Portrait of ${esc(p.name)}" width="132" height="132" loading="lazy" onerror="this.remove()">` : "";
+  const face = (D.portraits || []).includes(p.id) ? `<img class="portrait" src="portraits/${p.id}.webp" alt="Portrait of ${esc(p.name)}" width="132" height="132" loading="lazy" onerror="this.removeAttribute('src')">` : "";
   return `${pic}${face ? `<div class="phead">${face}<div>` : ""}<div class="eyebrow">${TYPES[p.type] || "Page"}</div><h1>${esc(p.name)}</h1>${face ? "</div></div>" : ""}
     ${p.summary ? `<p class="lede">${esc(p.summary)}</p>` : ""}
     ${p.type === "place" && homeMap(p.id) ? `<p><a class="btn ghost" href="#map/${homeMap(p.id)}/${p.id}">See it on the map</a></p>` : ""}
@@ -596,7 +604,7 @@ function episodePage(e) {
   for (const p of who) (groups[TYPES[p.type] || "Other"] ??= []).push(p);
   const arcs = e.arcs.map(a => { const s = D.pages.find(p => p.type === "story" && norm(p.name) === norm(a)); return `<a class="pill" href="${s ? "#" + s.id : "#stories"}">${esc(a)}</a>`; }).join("");
   const body = e.summary ? `<details class="spoiler"${document.body.classList.contains("spoilers") || HEARD.has(e.id) ? " open" : ""}><summary>Full write-up: what happens, who, where (spoilers)</summary>${md(e.summary)}</details>` : e.missing ? `<p>This show was never released. See <a href="#the-lost-episodes">The Lost Episodes</a>.</p>` : `<p class="note">${e.transcribed ? "Transcribed; the write-up is on its way." : "Not transcribed yet; the write-up will follow."}</p>`;
-  const art = /^https?:\/\//.test(e.art || "") ? `<img class="epart" src="${esc(e.art)}" alt="Cover art for ${esc(e.title)}" loading="lazy" onerror="this.remove()">` : "";
+  const art = /^https?:\/\//.test(e.art || "") ? `<img class="epart" src="${esc(e.art)}" alt="Cover art for ${esc(e.title)}" loading="lazy" onerror="this.removeAttribute('src')">` : "";
   return `<div class="ephead">${art}<div><div class="eyebrow">${esc(e.group)}${e.date ? " · " + esc(e.date) : ""}${e.dur ? " · " + clock(e.dur) : ""}</div>
     <h1>${e.n != null ? `AMV ${e.n}: ` : ""}${esc(e.title)}</h1>${arcs}${APP && !e.missing ? `<p class="listen">${playLink(e.id, null, "Listen")}</p>` : ""}</div></div>
     <div class="page"><div>
@@ -612,6 +620,9 @@ const ORDERS = { show: "By show", az: "A\u2013Z", recent: "Recent" };
 let ORDER = "show"; try { ORDER = localStorage.getItem("amv-order") || "show"; } catch (e) {}
 function setOrder(o) { ORDER = o; try { localStorage.setItem("amv-order", o); } catch (e) {} const y = scrollY; route(); scrollTo(0, y); }
 const az = (a, b) => a.name.replace(/^The /, "").localeCompare(b.name.replace(/^The /, ""));
+const thumbOf = p => p.type === "character" && (D.portraits || []).includes(p.id) ? "portraits/" + p.id + ".webp"
+  : p.type === "place" && (D.placeArt || []).includes(p.id) ? "places/" + p.id + ".webp" : "";
+const thumb = (src, cls) => src ? `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">` : "";
 /* a page you haven't met yet in your listening keeps its name and summary hidden until spoilers are on */
 const hidden = p => LISTENING() && p.first && D.byId[p.first] && lastMet(p) < 0 && !document.body.classList.contains("spoilers");
 function ordered(ps) {   // -> [pages to list, pages under "Still to come"]
@@ -628,8 +639,9 @@ function category(title, lede, types) {
   const ps = D.pages.filter(p => types.includes(p.type));
   const [a, b] = ordered(ps);
   const UNMET = { character: "Someone you haven\u2019t met", place: "Somewhere you haven\u2019t been" };
-  const card = p => hidden(p) ? `<a class="card unmet" href="#${p.id}"><b>${UNMET[p.type] || "Not met yet"}</b><span>First turns up in ${esc(shortEp(p.first))}. Listen to it and it\u2019ll be filled in, or turn on spoilers.</span></a>`
-    : `<a class="card" href="#${p.id}"><b>${esc(p.name)}</b><span>${esc(p.summary)}</span>${p.episodes?.length ? `<span class="dimtxt">${p.first && D.byId[p.first] ? esc(shortEp(p.first)) + " \u00b7 " : ""}${p.episodes.length} show${p.episodes.length > 1 ? "s" : ""}</span>` : ""}</a>`;
+  const pics = ps.some(thumbOf);   // a section with pictures gives every card a picture slot, so the text lines up
+  const card = p => hidden(p) ? `<a class="card unmet${pics ? " pic" : ""}" href="#${p.id}">${pics ? `<span class="th q">?</span>` : ""}<div><b>${UNMET[p.type] || "Not met yet"}</b><span>First turns up in ${esc(shortEp(p.first))}. Listen to it and it\u2019ll be filled in, or turn on spoilers.</span></div></a>`
+    : `<a class="card${pics ? " pic" : ""}" href="#${p.id}">${pics ? thumbOf(p) ? thumb(thumbOf(p), "th") : `<span class="th"></span>` : ""}<div><b>${esc(p.name)}</b><span>${esc(p.summary)}</span>${p.episodes?.length ? `<span class="dimtxt">${p.first && D.byId[p.first] ? esc(shortEp(p.first)) + " \u00b7 " : ""}${p.episodes.length} show${p.episodes.length > 1 ? "s" : ""}</span>` : ""}</div></a>`;
   const seg = `<div class="mf-seg ord" role="group" aria-label="Order">${Object.entries(ORDERS).map(([k, v]) => `<button type="button" data-ord="${k}" class="${k === ORDER ? "on" : ""}" aria-pressed="${k === ORDER}">${v}</button>`).join("")}</div>`;
   const explore = ORDER === "recent" && !LISTENING();
   const body = (a.length ? `<div class="grid">${a.map(card).join("")}</div>` : ORDER === "recent" ? `<p class="note">${explore ? "Nothing opened yet: pages you read gather here, latest first." : "Nothing met yet: start listening and they\u2019ll gather here."}</p>` : "")
@@ -650,7 +662,7 @@ const views = {
       <div class="eyebrow">From a cabin on Marked Mountain, Lemon, New Hampshire</div>
       <h1>The Sherwin Sleeves Notebooks</h1>
       <p class="lede">A fan wiki for Sean Hurley's <i>Atoms, Motion &amp; the Void</i>. Every story, character, place and theme, linked the way a wiki should be, built from the shows themselves and from Sean's own notes. Spoilers are hidden until you tap them.</p>
-      <div class="homechips"><a href="#characters">Characters</a><a href="#episodes">Episodes</a><a href="#places">Places</a><a href="#themes">Themes</a><a href="#sherwinisms">Sayings</a></div>
+      <div class="homechips"><a href="#characters">Characters</a><a href="#episodes">Episodes</a><a href="#places">Places</a><a href="#things">Things</a><a href="#themes">Themes</a><a href="#sherwinisms">Sayings</a></div>
       <p class="statline">${nChar} characters \u00b7 ${real} shows \u00b7 ${D.pages.length} pages \u00b7 ${done} written up \u00b7 ${D.episodes.length - real} lost</p>
       ${faces.length ? `<h2 class="feat">Featured</h2><img class="divider" src="ui/gold-divider.svg" alt=""><div class="feats">${faces.map(p => `<a class="framed" href="#${p.id}"><img src="portraits/${p.id}.webp" alt="" loading="lazy"><b style="--w:${Math.max(...p.name.split(/\s+/).map(w => w.length))}">${esc(p.name)}</b></a>`).join("")}</div>` : ""}
       <a class="framed" href="#wander" style="display:block;text-decoration:none;color:var(--ink);margin:18px 0 0"><b style="font:1.15rem var(--type);font-weight:400;color:var(--link)">Wander: take me somewhere \u2192</b>
@@ -661,6 +673,7 @@ const views = {
         <a class="card" href="#stories"><b>Stories</b><span>The long serial of the First Account, the two-parters, the specials.</span></a>
         <a class="card" href="#characters"><b>Characters</b><span>${nChar} people, from Branson to Mr. Grave.</span></a>
         <a class="card" href="#places"><b>Places</b><span>Lemon, Marked Mountain, Westbrook and beyond.</span></a>
+        <a class="card" href="#things"><b>Things &amp; societies</b><span>The Honolican, the Can, books, roles and secret societies.</span></a>
         <a class="card" href="#themes"><b>Themes</b><span>Fire, doubles, notebooks, surrender, flight.</span></a>
         <a class="card" href="#timeline"><b>Timeline</b><span>Sherwin's life, Lemon's history and the show's, in order.</span></a>
         <a class="card" href="#episodes"><b>Episode guide</b><span>Every show, with who's in it.</span></a>
@@ -702,7 +715,7 @@ function drawList() {
     if (q && !(e.title + " " + e.blurb + " " + e.summary + " " + epLabel(e)).toLowerCase().includes(q)) continue;
     if (e.group !== last) { if (last) html += "</ul>"; html += `<div class="ghead">${esc(e.group)}</div><ul class="eps">`; last = e.group; }
     const meta = [e.date, clock(e.dur), e.summary ? "written up" : e.missing ? "lost" : ""].filter(Boolean).join(" · ");
-    html += `<li class="${e.missing ? "miss" : ""}"><a href="#${e.id}"><span class="num">${e.n != null ? e.n : e.on ? "ON " + e.on : "★"}</span><span><span class="t">${esc(e.title)}</span><span class="b">${esc(e.blurb)}</span><span class="meta">${esc(meta)}</span></span></a></li>`;
+    html += `<li class="${e.missing ? "miss" : ""}"><a href="#${e.id}"><span class="num">${thumb(e.art, "eth")}<span>${e.n != null ? e.n : e.on ? "ON " + e.on : "★"}</span></span><span><span class="t">${esc(e.title)}</span><span class="b">${esc(e.blurb)}</span><span class="meta">${esc(meta)}</span></span></a></li>`;
   }
   $("#eplist").innerHTML = html ? html + "</ul>" : `<p class="note">Nothing matches “${esc(q)}”.</p>`;
 }
@@ -839,7 +852,7 @@ let FILTER = "all";
 const RECENT_KEY = "amv.recent";
 const recentList = () => { try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]"); } catch (e) { return []; } };
 function rememberSearch(q) { q = (q || "").trim(); if (q.length < 3) return; try { localStorage.setItem(RECENT_KEY, JSON.stringify([q, ...recentList().filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6))); } catch (e) {} }
-const filterChips = () => `<div class="fchips" role="group" aria-label="Show only">${[["all", "All"], ["character", "Characters"], ["episodes", "Episodes"], ["place", "Places"], ["lines", "Lines"]].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${FILTER === k}">${l}</button>`).join("")}</div>`;
+const filterChips = () => `<div class="fchips" role="group" aria-label="Show only">${[["all", "All"], ["character", "Characters"], ["episodes", "Episodes"], ["place", "Places"], ["thing", "Things"], ["lines", "Lines"]].map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${FILTER === k}">${l}</button>`).join("")}</div>`;
 const recentHtml = () => { const r = recentList(); return r.length ? `<h5>Recent searches</h5><div class="recent">${r.map(q => `<a href="#search-${encodeURIComponent(q.replace(/\s+/g, "-"))}">${esc(q)}</a>`).join("")}</div>` : ""; };
 function resultsHtml(q, full) {
   if (HEARD.has("amv-42") && (q || "").replace(/[^0-9]/g, "") === NUMBERS && /^[\s\d.,·\-]+$/.test(q || "")) return `<a class="hit" href="#numbers"><i></i><span><b>A station is broadcasting</b><span>Ten o'clock. A notebook open at the radio desk.</span></span></a>`;
@@ -847,13 +860,14 @@ function resultsHtml(q, full) {
   if (!r) return "";
   const groups = [["character", "People"], ["place", "Places"], ["thing", "Things"], ["organisation", "Societies"], ["story", "Stories"], ["theme", "Themes"], ["topic", "More"]];
   let h = "";
+  const slot = t => t === "character" || t === "place";   // groups with pictures: every row keeps the slot, so the text lines up
   groups.sort((a, b) => (r.best[b[0]] || 0) - (r.best[a[0]] || 0));   // the group holding the best match comes first
   for (const [t, label] of groups) {
     if (FILTER !== "all" && FILTER !== t) continue;
     const ps = r.pages.filter(p => p.type === t).slice(0, full ? 30 : 4);
-    if (ps.length) h += `<h5>${label}</h5>` + ps.map(p => `<a class="hit" href="#${p.id}"><i style="background:${typeColor(p.type)}"></i><span><b>${mark(p.name, r.words)}</b><span>${esc(p.summary)}</span></span></a>`).join("");
+    if (ps.length) h += `<h5>${label}</h5>` + ps.map(p => `<a class="hit${slot(t) ? " pic" : ""}" href="#${p.id}"><i style="background:${typeColor(p.type)}"></i>${slot(t) ? thumbOf(p) ? thumb(thumbOf(p), "sth") : `<span class="sth"></span>` : ""}<span><b>${mark(p.name, r.words)}</b><span>${esc(p.summary)}</span></span></a>`).join("");
   }
-  if (r.eps.length && (FILTER === "all" || FILTER === "episodes")) h += `<h5>Episodes</h5>` + r.eps.map(e => `<a class="hit" href="#${e.id}"><i></i><span><b>${mark(epLabel(e) + (e.n != null ? ": " + e.title : ""), r.words)}</b><span>${esc(e.blurb)}</span></span></a>`).join("");
+  if (r.eps.length && (FILTER === "all" || FILTER === "episodes")) h += `<h5>Episodes</h5>` + r.eps.map(e => `<a class="hit pic" href="#${e.id}"><i></i>${e.art ? thumb(e.art, "sth") : `<span class="sth"></span>`}<span><b>${mark(epLabel(e) + (e.n != null ? ": " + e.title : ""), r.words)}</b><span>${esc(e.blurb)}</span></span></a>`).join("");
   if (r.lines.length && (FILTER === "all" || FILTER === "lines")) h += `<h5>Heard in the shows${r.lines.length >= 60 ? " (first 60)" : ""}</h5>` + r.lines.slice(0, full ? 60 : 6).map(l =>
     `<a class="hit line" href="${APP ? `amv://play?ep=${l.ep.replace(/^amv-/, "amv:")}&t=${l.t}` : "#" + l.ep}"><i></i><span><b>${esc(shortEp(l.ep))} · ${mmss(l.t)}${APP ? " ▶" : ""}</b><span>${mark(l.text.length > 220 ? l.text.slice(0, 220) + "…" : l.text, r.words)}</span></span></a>`).join("");
   if (!h) return `<p class="note" style="padding:0 8px">Nothing called “${esc(q)}” yet.</p>`;
