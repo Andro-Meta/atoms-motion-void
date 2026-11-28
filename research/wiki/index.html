@@ -688,6 +688,7 @@ function category(title, lede, types, keep, pre) {
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-ord]"); if (b) setOrder(b.dataset.ord); });
 
+const isView = h => Object.prototype.hasOwnProperty.call(views, h);   // only the wiki's own views, never #constructor / #toString
 const views = {
   "": () => {
     const real = D.episodes.filter(e => !e.missing).length, done = D.episodes.filter(e => e.summary).length;
@@ -773,7 +774,7 @@ function route() {
   if (mp && atlasMap(mp[1])) { if (!$("#page .atlas")) $("#page").innerHTML = views.map(); openViewer(mp[1], mp[2]); markTabs("map"); closeSheet(); return; }
   closeViewer();
   if (h.startsWith("search-")) html = searchPage(h.slice(7).replace(/-/g, " "));
-  else if (views[h]) html = views[h]();
+  else if (isView(h)) html = views[h]();
   else if (D.pageById[h]) html = entityPage(D.pageById[h]);
   else if (D.byId[h]) html = episodePage(D.byId[h]);
   else if (D.byId[h.replace(/_/g, "-")]) { location.replace("#" + h.replace(/_/g, "-")); return; }
@@ -787,7 +788,7 @@ function route() {
     $("#chips").addEventListener("click", ev => { const b = ev.target.closest(".chip"); if (!b) return; document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b)); drawList(); });
   }
   if (D.pageById[h]) markSeen(h);
-  markTabs(["wander", "map", "browse"].includes(h) ? h : !h ? "" : D.pageById[h] || D.byId[h] || views[h] ? "browse" : "");
+  markTabs(["wander", "map", "browse"].includes(h) ? h : !h ? "" : D.pageById[h] || D.byId[h] || isView(h) ? "browse" : "");
   $("#sr").innerHTML = ""; closeSheet();
   window.scrollTo(0, 0);
   const t = $("#page h1"); document.title = (t && h ? t.textContent + " · " : "") + "The Sherwin Sleeves Notebooks";
@@ -842,8 +843,8 @@ const typeColor = t => `var(--c-${t || "topic"})`;
 const unheard = first => APP && HEARD.size && first && D.byId[first] && !HEARD.has(first) && !document.body.classList.contains("spoilers");
 
 /* ---- pages you've opened, for Wander and the explored counter ---- */
-let SEEN = new Set(), SEEN_AT = {};
-try { SEEN = new Set(JSON.parse(localStorage.getItem("amv-seen") || "[]")); SEEN_AT = JSON.parse(localStorage.getItem("amv-seen-at") || "{}"); } catch (e) {}
+let SEEN = new Set(), SEEN_AT = Object.create(null);
+try { SEEN = new Set(JSON.parse(localStorage.getItem("amv-seen") || "[]")); SEEN_AT = Object.assign(Object.create(null), JSON.parse(localStorage.getItem("amv-seen-at") || "{}")); } catch (e) {}
 function markSeen(id) {
   SEEN_AT[id] = Date.now(); try { localStorage.setItem("amv-seen-at", JSON.stringify(SEEN_AT)); } catch (e) {}   // when you last opened it (Recent, with no listening known)
   if (SEEN.has(id)) return; SEEN.add(id); try { localStorage.setItem("amv-seen", JSON.stringify([...SEEN])); } catch (e) {}
@@ -1676,7 +1677,7 @@ function selectPlace(id, fly, ghost) {
   const chip = c => `<a href="#" data-near="${c}">${esc(short(D.pageById[c].name))}</a>`, hd = t => `<h5>${t}</h5>`;
   const c = $("#mfcard");
   c.innerHTML = `<button type="button" class="mf-x" aria-label="Close">×</button>
-    ${!q && !ghost && (D.placeArt || []).includes(p.id) ? `<img class="mf-pic" src="places/${p.id}.webp" alt="" loading="lazy">` : ""}
+    ${!q && !ghost && (D.placeArt || []).includes(p.id) ? `<img class="mf-pic" src="places/${esc(p.id)}.webp" alt="" loading="lazy">` : ""}
     <div class="eyebrow" style="color:${kind[1]}">${ghost ? "Or is it here?" : kind[0]}${inside ? ` · inside ${esc(short(D.pageById[inside].name))}` : ""}</div><h2>${esc(p.name)}</h2>
     ${note ? `<p class="mf-note">${esc(note)}</p>` : ""}
     ${q ? `<p class="dimtxt">You haven't heard of this place yet. It first turns up in ${esc(shortEp(p.first))}; listen to that and it'll be filled in here.</p>` : `<p>${esc(p.summary)}</p>`}
@@ -1714,9 +1715,9 @@ function browseView() {
 (window.WIKI_DATA ? Promise.resolve(window.WIKI_DATA) : fetch("data.json").then(r => r.json())).then(d => {   // the app bundles data.js instead of fetching
   D = d;
   D.list = d.episodes;
-  D.byId = Object.fromEntries(d.episodes.map(e => [e.id, e]));
+  D.byId = Object.assign(Object.create(null), Object.fromEntries(d.episodes.map(e => [e.id, e])));   // no inherited names: the address can't reach #constructor
   D.pages = d.pages || [];
-  D.pageById = Object.fromEntries(D.pages.map(p => [p.id, p]));
+  D.pageById = Object.assign(Object.create(null), Object.fromEntries(D.pages.map(p => [p.id, p])));
   buildLookup(); buildGraph(); route();
 }).catch(err => { $("#page").innerHTML = `<h1>The notebooks didn't open</h1><p>The wiki's data didn't load. Reload the page to try again.</p>`; console.error(err); });
 addEventListener("hashchange", route);

@@ -15,7 +15,7 @@ def sean_texts(folder):
             out["radioghost.com/?p=%d" % p["id"]] = re.sub(r"\s+", " ", t)
     for f in glob.glob(os.path.join(folder, "am_*.htm")):
         raw = open(f, encoding="latin-1").read()
-        t = html.unescape(re.sub(r"<script.*?</script>|<style.*?</style>", " ", raw, flags=re.S | re.I))
+        t = html.unescape(re.sub(r"<script.*?</script\s*>|<style.*?</style\s*>", " ", raw, flags=re.S | re.I))
         out["atomsmotion.com/" + os.path.basename(f)[3:]] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))
     for e in json.load(open(os.path.join(HERE, "..", "assets", "episodes.json"), encoding="utf-8"))["episodes"]:
         out["feed: " + e["title"]] = e["title"] + ". " + e["desc"]

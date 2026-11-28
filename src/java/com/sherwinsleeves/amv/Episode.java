@@ -78,7 +78,14 @@ final class Episode {
 
     static final Pattern NUM = Pattern.compile("AMV\\s*#?\\s*(\\d+)", Pattern.CASE_INSENSITIVE);
 
-    static String key(String t) { return t.replaceAll("^.*?AMV\\s*#?\\s*\\d+\\s*[:\\-–]?\\s*", "").toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", ""); }
+    /** A feed title after its "AMV 14:" prefix (the whole title when it has none). Found with NUM once, then cut:
+     *  no backtracking pattern over text from the network (CodeQL java/polynomial-redos). */
+    static String afterNum(String t) {
+        Matcher m = NUM.matcher(t);
+        return m.find() ? t.substring(m.end()).replaceFirst("^\\s*[:\\-–]?\\s*", "") : t;
+    }
+
+    static String key(String t) { return afterNum(t).toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", ""); }
 
     /** New shows from the podcast feed (episodes not yet listed, specials not yet listed). true = the list changed. */
     static boolean update(Context c, List<Episode> eps) {
@@ -124,7 +131,7 @@ final class Episode {
         for (Episode e : eps) if (n > 0 ? !e.special && e.n == n : e.special && key(e.title).equals(k) || k.length() > 8 && key(e.title).contains(k)) return false;
         Episode e = new Episode();
         e.n = n; e.special = n == 0;
-        e.title = n > 0 ? title.replaceAll("^.*?AMV\\s*#?\\s*\\d+\\s*[:\\-–]?\\s*", "").replaceAll("^\"|\"$", "") : title;
+        e.title = n > 0 ? afterNum(title).replaceAll("^\"|\"$", "") : title;
         e.desc = android.text.Html.fromHtml(desc, 0).toString().trim();
         e.audio = audio; e.art = img.isEmpty() ? showArt : img; e.date = date; e.dur = seconds(dur);
         e.id = n > 0 ? "amv:" + n : "amv:" + k.substring(0, Math.min(40, k.length()));

@@ -1455,6 +1455,8 @@ public final class MainActivity extends Activity {
         android.webkit.WebSettings ws = wikiView.getSettings();
         ws.setJavaScriptEnabled(true);        // the wiki is our own page, built from our own data
         ws.setDomStorageEnabled(true);        // remembers "show spoilers"
+        ws.setAllowContentAccess(false);      // the wiki needs no content:// or file:// (its own file:///android_asset still loads)
+        ws.setAllowFileAccess(false);
         wikiView.setBackgroundColor(BG);
         wikiView.addJavascriptInterface(new Object() {   // the wiki says which section it's showing, so the bar can light it
             @android.webkit.JavascriptInterface public void tab(String t, String hash) { ui.post(() -> wikiSaid(t, hash)); }
