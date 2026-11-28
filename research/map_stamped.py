@@ -295,10 +295,16 @@ def boyhood():
     p.ellipse(X(pc[0]), X(pc[1]), X(pr[0]), X(pr[1]), 1.8, wob=.3); p.water(X(pc[0]), X(pc[1]), X(pr[0]), X(pr[1]), rows=2)
     paper = p.onto(paper)
     # the woods beyond the creek, on and on to the top of the map
-    rr = random.Random(21)   # the woods: Muse's own trees scattered densely beyond the creek, smaller toward the back (on and on)
-    for _ in range(330):
-        y = rr.uniform(14, creek_y - 6); x = rr.uniform(-10, W + 10)
-        put(paper, rr.choice(["pines", "pines-2"]), (x, y), (26 + y / creek_y * 46) * rr.uniform(.85, 1.1), flip=rr.random() < .5)
+    # the woods: Muse's own pines planted one by one in staggered rows, back to front (each hides the ones behind),
+    # smaller and closer together toward the back, so they go on and on
+    rr = random.Random(21); y = 30; row = 0
+    while y < creek_y - 4:
+        h = 20 + (y / creek_y) ** 1.3 * 46                       # tree height in units, by depth
+        x = -10 + (row % 2) * h * .32 + rr.uniform(0, h * .2)
+        while x < W + 10:
+            MS.plant(paper, (X(x + rr.uniform(-h * .08, h * .08)), X(y + rr.uniform(-2, 2))), X(h * rr.uniform(.88, 1.12)), rr.randrange(999))
+            x += h * rr.uniform(.85, 1.25)
+        y += h * .52; row += 1
     # the creek, behind the houses, the full width
     put(paper, "creek", (W / 2, creek_y + 22), W)
     # Washington Street's row of houses, No. 57 the blue one
@@ -309,13 +315,17 @@ def boyhood():
     put(paper, "blue-house", no57, 74)
     # south of the street: the school, its woods and the pond behind; Elm Street and the Antioch house
     put(paper, "manor", school, 104)
-    for x, y, w in ((70, 690, 120), (320, 698, 120), (60, 640, 64), (326, 640, 64), (196, 700, 70)): put(paper, "pines-2", (x, y), w)
+    rs = random.Random(3)   # the woods behind the school, round its pond
+    for y in (640, 664, 688, 712):
+        for x in range(10, 400, 40):
+            if abs(x - pond[0]) < 70 and y < 700: continue   # the pond's clearing
+            MS.plant(paper, (X(x + rs.uniform(-6, 6)), X(y + rs.uniform(-3, 3))), X(rs.uniform(34, 42)), rs.randrange(999))
     put(paper, "pond-birch", pond, 90)
     put(paper, "gothic", antioch, 62)
     for x in (430, 530): put(paper, r.choice(["house", "house-2"]), (x, 560), 46)   # the far side of Washington Street
     for x in (430, 530): put(paper, r.choice(["house", "house-2"]), (x, 660), 46)
     for x, y in ((800, 560), (890, 560), (970, 560), (820, 670), (920, 670)): put(paper, r.choice(["house", "house-2"]), (x, y), 44)
-    for x, y in ((580, 690),): put(paper, "tall-pines", (x, y), 26)
+
     for nm, (st, ft, w) in {"school": ("manor", school, 104), "antioch": ("gothic", antioch, 62), "no57": ("blue-house", no57, 74)}.items():
         h = MS.stamp(st).height * (w * K / MS.stamp(st).width) / K
         assert not box_hits_road((ft[0] - w / 2 + 3, ft[1] - h + 3, ft[0] + w / 2 - 3, ft[1] - 2), roads, 0), nm + " stands clear of the roads"

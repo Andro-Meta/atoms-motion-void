@@ -70,7 +70,10 @@ def paper_of(im):
 def cut(name, trim=True):
     """-> RGBA: the drawing's own colours, alpha = how much darker than its paper (paper -> transparent)"""
     m, x0, y0, x1, y1 = STAMPS[name]
-    im = Image.open(os.path.join(MAPS, "map-%s.png" % m)).convert("RGB").crop((x0, y0, x1, y1))
+    src = Image.open(os.path.join(MAPS, "map-%s.png" % m)).convert("RGB")
+    P = 0 if name in WHOLE else PAD   # cut with a margin, so a drawing touching its box keeps its outline
+    X0, Y0, X1, Y1 = max(0, x0 - P), max(0, y0 - P), min(src.width, x1 + P), min(src.height, y1 + P)
+    im = src.crop((X0, Y0, X1, Y1)); ox, oy = x0 - X0, y0 - Y0
     g = im.convert("L")
     a = ImageChops.subtract(paper_of(im), g).point(lambda v: 0 if v < 22 else min(255, (v - 22) * 5))   # faint paper differences stay clear
     r_, g_, b_ = im.split()
@@ -89,18 +92,38 @@ def cut(name, trim=True):
                             for yy in range(y0, y1 + 1): px[xx, yy] = 0
                     x = e
                 x += 1
-    for rect in ERASE.get(name, ()):   # stray bits of neighbouring drawings inside the box (in the cut's own pixels)
-        ImageDraw.Draw(a).rectangle(rect, fill=0)
-    edge = Image.new("L", im.size, 0); ImageDraw.Draw(edge).rectangle((6, 6, im.width - 7, im.height - 7), fill=255)
-    a = ImageChops.multiply(a, edge.filter(ImageFilter.GaussianBlur(4)))   # no hard box edge where a cut runs through a line
+    for rect in ERASE.get(name, ()):   # stray bits of neighbouring drawings inside the box (in the box's own pixels)
+        ImageDraw.Draw(a).rectangle((rect[0] + ox, rect[1] + oy, rect[2] + ox, rect[3] + oy), fill=0)
+    if P:   # keep only the ink shapes that reach into the box itself: neighbours in the margin go, our own outline stays whole
+        import numpy as np
+        from scipy import ndimage
+        A = np.asarray(a); lab, n = ndimage.label(A > 40)
+        core = lab[oy:oy + (y1 - y0), ox:ox + (x1 - x0)]
+        keep = np.isin(lab, np.unique(core[core > 0]))
+        keep = ndimage.binary_dilation(keep, iterations=3)   # with their soft anti-aliased rims
+        clip = np.zeros_like(keep); g_ = GROW.get(name, 8)   # ...but only a little past the box: lines joined to it (driveways, streets) stop
+        clip[max(0, oy - g_):oy + (y1 - y0) + g_, max(0, ox - g_):ox + (x1 - x0) + g_] = True
+        keep &= clip
+        a = Image.fromarray((A * keep).astype("uint8"))
     washm = sat.point(lambda v: 0 if v < 6 else min(255, (v - 6) * 24))   # coloured washes keep their colour; all else is ink
     out = Image.composite(im, Image.new("RGB", im.size, (46, 27, 18)), washm); out.putalpha(a)
     if trim:
         b = a.point(lambda v: 255 if v > 40 else 0).getbbox()
         if b: out = out.crop((max(0, b[0] - 4), max(0, b[1] - 4), min(im.width, b[2] + 4), min(im.height, b[3] + 4)))
+    fix = POST.get(name)
+    if fix and trim:   # strays read off the finished cut-out (its own pixels): rectangles and straight lines to lift out
+        al = out.split()[3]; d = ImageDraw.Draw(al)
+        for r in fix.get("rects", ()): d.rectangle(r, fill=0)
+        for (ax, ay, bx, by, w) in fix.get("lines", ()): d.line((ax, ay, bx, by), fill=0, width=w)
+        out.putalpha(al)
     return out
 
 
+PAD = 16
+POST = {"theatre": {"rects": [(186, 0, 280, 57), (178, 0, 186, 28), (266, 96, 280, 221), (0, 209, 280, 221)]},
+        "capitol": {"rects": [(0, 0, 30, 10)], "lines": [(29, 6, 51, 27, 6), (51, 27, 61, 41, 5), (62, 97, 67, 120, 5)]}}   # an old route line (measured)
+GROW = {"house": 3, "house-2": 3, "tower": 1, "theatre": 1, "fort": 1, "shack": 2, "manor": 2, "blue-house": 2}   # how far past its box a drawing may reach (default 8): these sit right on their driveways
+WHOLE = {"waves", "forest", "forest-l", "creek", "mountains"}   # textures and wide strips: cut exactly to the box
 HLINES = {}   # (rows to strip a dashed border from; the big Lemon range is no longer used)   # rows (within the cut) of a dashed border to strip
 
 ERASE = {"tower": [(0, 0, 13, 70), (112, 0, 124, 70), (86, 34, 124, 52)],   # corners of Muse's street-block outlines
@@ -133,3 +156,40 @@ if __name__ == "__main__":
     cols = 7; sheet = Image.new("RGB", (cols * 260, ((len(tiles) + cols - 1) // cols) * 230), "white")
     for i, t in enumerate(tiles): sheet.paste(t.convert("RGB"), ((i % cols) * 260, (i // cols) * 230))
     sheet.save(os.path.join(out, "_sheet.png")); print(len(tiles), "stamps")
+
+
+# ---- single trees, lifted out of Muse's Washington Street forest, for planting woods one tree at a time ----
+_trees = None
+def trees():
+    """-> [(RGBA ink, L silhouette)] for each whole, lone pine in the forest (touching pairs and fragments skipped)"""
+    global _trees
+    if _trees is not None: return _trees
+    import numpy as np
+    from scipy import ndimage
+    full = cut("forest", trim=False)
+    A = np.asarray(full.split()[3]); lab, n = ndimage.label(A > 40)
+    out = []
+    for i, sl in enumerate(ndimage.find_objects(lab), 1):
+        h, w = sl[0].stop - sl[0].start, sl[1].stop - sl[1].start
+        if not (34 <= h <= 90 and .35 < w / h < .85): continue   # one upright pine, not a pair or a twig
+        m = lab[sl] == i
+        y0, y1, x0, x1 = max(0, sl[0].start - 2), sl[0].stop + 2, max(0, sl[1].start - 2), sl[1].stop + 2
+        ink = full.crop((x0, y0, x1, y1)); a = np.asarray(ink.split()[3]).copy()
+        mm = np.zeros_like(a, bool); mm[sl[0].start - y0:sl[0].start - y0 + h, sl[1].start - x0:sl[1].start - x0 + w] = m
+        mm = ndimage.binary_dilation(mm, iterations=2); a[~mm] = 0
+        ink.putalpha(Image.fromarray(a))
+        sil = ndimage.binary_fill_holes(ndimage.binary_closing(mm, iterations=4))   # the tree's shape, to hide what's behind it
+        out.append((ink, Image.fromarray((sil * 255).astype("uint8"))))
+    _trees = out
+    return out
+
+
+def plant(canvas, foot, height, k=0):
+    """one pine standing at foot (px), height px tall: paper fill first (so it hides the trees behind), then its ink"""
+    ink, sil = trees()[k % len(trees())]
+    s = height / ink.height
+    ink = ink.resize((max(1, int(ink.width * s)), max(1, int(height))), Image.LANCZOS)
+    sil = sil.resize(ink.size, Image.LANCZOS)
+    x, y = int(foot[0] - ink.width / 2), int(foot[1] - ink.height)
+    paper = Image.new("RGBA", ink.size, (233, 220, 196, 255)); paper.putalpha(sil)
+    canvas.alpha_composite(paper, (x, y)); canvas.alpha_composite(ink, (x, y))
