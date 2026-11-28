@@ -109,7 +109,54 @@ class Pen:
         return im
 
 
+def clean(im, boxes, lines=(), ticks=()):
+    """Lift drawings out of the painting and mend what ran under them (all in map px):
+    boxes  - areas to clear; each is filled with the paper around it (a wide median: ink lines vanish, the paper's tone
+             stays) plus a clean patch of the paper's own grain, feathered in
+    lines  - (x0, y0, x1, y1, width): ink lines redrawn across the cleared areas (road edges, rails, banks), measured
+             from where the same line runs just outside the box
+    ticks  - (x0, y0, x1, y1, n, length): n short ties across a line (rails)"""
+    import numpy as np, cv2
+    rgb = np.asarray(im.convert("RGB")).copy()
+    paper = cv2.GaussianBlur(cv2.medianBlur(rgb, 91), (0, 0), 8)   # wide and soft: no dark ink-shadow left behind
+    mask = np.zeros(rgb.shape[:2], np.float32)
+    for x0, y0, x1, y1 in boxes:
+        mask[y0 - 6:y1 + 6, x0 - 6:x1 + 6] = 1
+    rng = np.random.default_rng(5)   # the paper's grain: fine noise, never borrowed (a borrowed patch can carry ink)
+    grain = cv2.GaussianBlur(rng.normal(0, 5, rgb.shape[:2]).astype(np.float32), (0, 0), 1.2)[..., None]
+    paper = np.clip(paper.astype(np.float32) + grain, 0, 255)
+    mask = cv2.GaussianBlur(mask, (0, 0), 2.5)[..., None]
+    out = (rgb * (1 - mask) + paper * mask).astype(np.uint8)
+    res = Image.fromarray(out).convert("RGBA")
+    p = Pen(*res.size, seed=77); r = 1 / SS
+    for x0, y0, x1, y1, w in lines: p.line([(x0, y0), (x1, y1)], w, .3)
+    for x0, y0, x1, y1, n, L in ticks:
+        dx, dy = x1 - x0, y1 - y0; d = math.hypot(dx, dy); nx, ny = -dy / d, dx / d
+        for k in range(n):
+            t = (k + .5) / n; cx, cy = x0 + dx * t, y0 + dy * t
+            p.line([(cx - nx * L, cy - ny * L), (cx + nx * L, cy + ny * L)], .9, .1)
+    return p.onto(res)
+
+
+ROAD = lambda xa, xb, ya, slope: [(xa, ya + o, xb, ya + o + slope * (xb - xa), 3) for o in (0, 11, 22)]
+LEMON_CLEAN = dict(
+    boxes=[(1606, 1078, 1672, 1160),   # a box across the road into the centre
+           (1702, 1162, 1781, 1211),   # another, where the same road meets the triangle
+           (2320, 1262, 2442, 1376),   # a car and its hanging fixture on the rail line east of town
+           (1979, 1426, 2030, 1468),   # a box on the start of the dashed path
+           (1720, 1426, 1786, 1493),   # a box straddling the river bank
+           (2088, 1460, 2186, 1522)],  # another
+    lines=ROAD(1596, 1680, 1085, .64) + ROAD(1690, 1792, 1145, .64) +
+          [(2316, 1285, 2456, 1289, 2), (2316, 1296, 2456, 1300, 2),   # the two rails
+           (1708, 1406, 1800, 1402, 3), (1708, 1443, 1800, 1439, 2), (1708, 1511, 1800, 1507, 3),   # rail, bank, river edge
+           (2080, 1430, 2200, 1462, 3), (2078, 1513, 2222, 1571, 3),
+           (1990, 1432, 2000, 1446, 4), (2008, 1454, 2018, 1468, 4)] +                               # the path's dashes
+          [(x, y, x + 22, y + 1, 2) for x, y in ((1726, 1462), (1752, 1478), (1734, 1494), (2096, 1484), (2128, 1500), (2156, 1488), (2112, 1520))],   # river hatching
+    ticks=[(2316, 1290, 2456, 1294, 9, 7)])   # ties every ~15 px, as hers
+
+
 def lemon(im):
+    im = clean(im, **LEMON_CLEAN)
     """The Linney: a hidden reedy bog-pond near Sherwin's home, west of the mountain stream (map units x3)."""
     p = Pen(*im.size, seed=38)
     cx, cy = 808, 922
