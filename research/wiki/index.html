@@ -1007,7 +1007,8 @@ function dealPage() {
   return p;
 }
 function wanderView() {
-  const p = dealPage(), n = D.pages.length, got = SEEN.size, q = unheard(p.first);
+  const p = dealPage(); markSeen(p.id);   // a card you've been dealt counts as wandered to, not only pages you open
+  const n = D.pages.length, got = SEEN.size, q = unheard(p.first);
   const art = !q && (D.placeArt || []).includes(p.id) ? `<img class="wimg" src="places/${p.id}.webp" alt="">`
     : !q && (D.portraits || []).includes(p.id) ? `<img class="wimg face" src="portraits/${p.id}.webp" alt="">` : "";
   const isms = (X.sayings || []).filter(x => x.meaning && !unheard(x.first)), ism = isms.length ? isms[Math.floor(Math.random() * isms.length)] : null;
