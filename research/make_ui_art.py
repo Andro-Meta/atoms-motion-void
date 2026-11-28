@@ -79,8 +79,8 @@ def main(src):
             if stem.startswith("nav-") or stem == "gold-corner":
                 open(os.path.join(APP, "src", "res", "drawable", name + ".xml"), "w", encoding="utf-8", newline="\n").write(to_vector(t, name))
     for f in sorted(os.listdir(os.path.join(src, "places"))):
-        im = Image.open(os.path.join(src, "places", f)).convert("RGB").resize((840, 560), Image.LANCZOS)   # about a phone card's width in device pixels (91 pictures: 7.8 MB; 960 px would be 9.9)
-        for d in (places, prev_pl): im.save(os.path.join(d, f.rsplit(".", 1)[0] + ".webp"), "WEBP", quality=72, method=6)
+        im = Image.open(os.path.join(src, "places", f)).convert("RGB").resize(PIC_SIZE, Image.LANCZOS)
+        for d in (places, prev_pl): im.save(os.path.join(d, f.rsplit(".", 1)[0] + ".webp"), "WEBP", quality=PIC_Q, method=6)
         total += os.path.getsize(os.path.join(places, f.rsplit(".", 1)[0] + ".webp"))
     fonts = os.path.join(APP, "assets", "fonts"); os.makedirs(fonts, exist_ok=True)
     for w2, ttf in (("SpecialElite-4", "SpecialElite.ttf"), ("Literata-3", "Literata.ttf"), ("Literata-2", "Literata-Italic.ttf"), ("IBMPlexMono-0", "IBMPlexMono.ttf"), ("IBMPlexMono-1", "IBMPlexMono-Medium.ttf")):
@@ -110,6 +110,10 @@ def maps(src):
     print("maps: %d KB" % (tot // 1024))
 
 
+# page pictures: the painters' full 1200 x 800, sharp on tablets and dense phones (840 px q72 was 9.7 MB for 109; this ~16)
+PIC_SIZE, PIC_Q = (1200, 800), 66
+
+
 def pictures(folder):
     """more page pictures (e.g. Muse's things/*.png, named by page id) -> assets/wiki/places/<id>.webp beside the place
     pictures: any page with a picture there shows it (page, Wander, thumbnails). usage: --pictures <folder>"""
@@ -118,8 +122,8 @@ def pictures(folder):
     n = tot = 0
     for f in sorted(os.listdir(folder)):
         if not f.lower().endswith(".png"): continue
-        im = Image.open(os.path.join(folder, f)).convert("RGB").resize((840, 560), Image.LANCZOS)   # same size and quality as the places
-        for d in (out, prev): im.save(os.path.join(d, f.rsplit(".", 1)[0] + ".webp"), "WEBP", quality=72, method=6)
+        im = Image.open(os.path.join(folder, f)).convert("RGB").resize(PIC_SIZE, Image.LANCZOS)   # same size and quality as the places
+        for d in (out, prev): im.save(os.path.join(d, f.rsplit(".", 1)[0] + ".webp"), "WEBP", quality=PIC_Q, method=6)
         n += 1; tot += os.path.getsize(os.path.join(out, f.rsplit(".", 1)[0] + ".webp"))
     print("pictures: %d, %d KB" % (n, tot // 1024))
 
