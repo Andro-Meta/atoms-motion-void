@@ -99,7 +99,11 @@ def cut(name, trim=True):
         from scipy import ndimage
         A = np.asarray(a); lab, n = ndimage.label(A > 40)
         core = lab[oy:oy + (y1 - y0), ox:ox + (x1 - x0)]
-        keep = np.isin(lab, np.unique(core[core > 0]))
+        ids = np.unique(core[core > 0])
+        inner = np.zeros_like(lab, bool); inner[oy:oy + (y1 - y0), ox:ox + (x1 - x0)] = True
+        sizes = ndimage.sum(np.ones_like(lab), lab, ids); outside = ndimage.sum(~inner, lab, ids)
+        ids = [i for i, sz, out_ in zip(ids, sizes, outside) if out_ == 0 or sz >= FRAG]   # a small shape cut by the box edge is a neighbour's fragment
+        keep = np.isin(lab, ids)
         keep = ndimage.binary_dilation(keep, iterations=3)   # with their soft anti-aliased rims
         clip = np.zeros_like(keep); g_ = GROW.get(name, 8)   # ...but only a little past the box: lines joined to it (driveways, streets) stop
         clip[max(0, oy - g_):oy + (y1 - y0) + g_, max(0, ox - g_):ox + (x1 - x0) + g_] = True
@@ -120,7 +124,10 @@ def cut(name, trim=True):
 
 
 PAD = 16
+FRAG = 260   # px: ink shapes smaller than this that cross a box edge are dropped
 POST = {"theatre": {"rects": [(186, 0, 280, 57), (178, 0, 186, 28), (266, 96, 280, 221), (0, 209, 280, 221)]},
+        "pond-birch": {"rects": [(55, 0, 105, 17), (295, 0, 334, 24), (0, 48, 26, 104)]},   # pine bits round the pond (measured)
+        "manor": {"rects": [(136, 64, 150, 150), (137, 0, 150, 57)]},   # the street-block line beside it
         "capitol": {"rects": [(0, 0, 30, 10)], "lines": [(29, 6, 51, 27, 6), (51, 27, 61, 41, 5), (62, 97, 67, 120, 5)]}}   # an old route line (measured)
 GROW = {"house": 3, "house-2": 3, "tower": 1, "theatre": 1, "fort": 1, "shack": 2, "manor": 2, "blue-house": 2}   # how far past its box a drawing may reach (default 8): these sit right on their driveways
 WHOLE = {"waves", "forest", "forest-l", "creek", "mountains"}   # textures and wide strips: cut exactly to the box
@@ -128,7 +135,7 @@ HLINES = {}   # (rows to strip a dashed border from; the big Lemon range is no l
 
 ERASE = {"tower": [(0, 0, 13, 70), (112, 0, 124, 70), (86, 34, 124, 52)],   # corners of Muse's street-block outlines
          "fort": [(0, 118, 44, 160), (16, 0, 40, 30)],
-         "manor": [(128, 0, 145, 150)]}                       # the street-block line beside the hospital       # a piece of the old route line
+         }                       # the street-block line beside the hospital       # a piece of the old route line
 _cache = {}
 def stamp(name):
     if name not in _cache: _cache[name] = cut(name, trim=name not in ("waves", "forest"))
