@@ -209,7 +209,6 @@ def city():
     L = {   # place: (stamp, foot, width)
         "claridge-house": ("tower", (430, 160), 56),
         "the-white-cliffs": ("tower", (620, 160), 46),
-        "the-palisades": ("cottage", (205, 160), 44),
         "the-pontiac-vindago-theatre": ("theatre", (543, 320), 116),
         "the-william-pines": ("big-house", (650, 548), 84),
         "183-hollowing": ("house", (790, 660), 40),

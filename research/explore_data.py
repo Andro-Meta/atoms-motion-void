@@ -123,13 +123,13 @@ WORLD = [   # (id, lon, lat, kind, rank, note)
     ("westbrook", -30, 88.5, "ice", 1, "Somewhere past the top of the world. In AMV 22 Mr. Grave says Antarctic instead; see the dotted pin."),
     ("barnabys-island", -150, -12, "nature", 3, "Somewhere in the Pacific; the show doesn't say where."),
 ]
-REGIONS = {"world": [("lemon", -71.6, 44.0, "Lemon, New Hampshire"), ("city", -75.2, 39.95, "The City (Philadelphia)"), ("north", -48, 70, "The Far North")]}
+REGIONS = {"world": [("lemon", -71.6, 44.0, "Lemon, New Hampshire"), ("city", -75.2, 39.95, "The City"), ("north", -48, 70, "The Far North")]}
 GHOSTS = {"world": [("westbrook", 20, -78, "Or here? In AMV 22 Mr. Grave says he's going to an outpost in the Antarctic. Everything else in the show points north; it may be a slip, or one of Grave's lies.")]}
 CITY = [   # 1000 x 700: Windsor Street across the middle, the river and boardwalk on the right
     ("windsor-street", 120, 330, "town", 1), ("claridge-house", 240, 312, "home", 2), ("the-white-cliffs", 700, 312, "home", 1),
     ("the-pontiac-vindago-theatre", 500, 290, "town", 1), ("gresham-park", 500, 450, "nature", 1), ("the-william-pines", 500, 590, "home", 1),
     ("183-hollowing", 330, 625, "home", 3), ("the-alley", 300, 455, "town", 2), ("bransons-office", 815, 215, "town", 2),
-    ("the-palisades", 760, 150, "home", 3), ("st-james-hospital", 150, 520, "town", 2), ("lake-regent", 115, 110, "water", 1),
+    ("st-james-hospital", 150, 520, "town", 2), ("lake-regent", 115, 110, "water", 1),   # (no Palisades: it is in Philadelphia, AMV 4, not this city)
 ]
 BOYHOOD = [   # 1000 x 700: Washington Street, the creek behind it, the woods beyond, the school to the west
     ("washington-street", 480, 330, "home", 1), ("the-antioch-house", 730, 300, "home", 1), ("the-forbidden-woods", 560, 590, "nature", 1),
@@ -149,7 +149,7 @@ ELSEWHERE = [   # 1000 x 760: the places inside the stories Sherwin tells and th
 ATLAS = [
     ("world", "The world", "Where the stories reach", "Lemon is a small town, but Sherwin's life and stories travel: a polar outpost, a castle, the Badlands, the theatres he played.", 1000, 500),
     ("lemon", "Lemon & Marked Mountain", "Home", "The town below Marked Mountain, as Sherwin describes it from his cabin.", 1000, 760),
-    ("city", "The City", "The First Account", "Philadelphia, where a young actor rents rooms, takes the Stalwarts' money and walks home through Gresham Park.", 1000, 700),
+    ("city", "The City", "The First Account", "The unnamed city where a young actor rents rooms, takes the Stalwarts' money and walks home through Gresham Park.", 1000, 700),
     ("north", "The Far North", "The Exponent of Westbrook", "Fort Alert, the sea ice and the station at the top of the world.", 1000, 760),
     ("boyhood", "Washington Street", "Sherwin's boyhood", "The street he grew up on, the gothic house down the road and the woods his mother said went on forever.", 1000, 700),
     ("elsewhere", "Elsewhere", "Inside the stories", "Places from the stories Sherwin reads, the dreams he has and the tales other people tell him.", 1000, 760),
