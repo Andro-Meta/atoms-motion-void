@@ -1,3 +1,3 @@
-**What's new in 3.7**
+**What's new in 3.7.1**
 
-- New maps of the City and the Far North, drawn in the same hand as Lemon's and laid out from the stories: Windsor Street, the theatre across from Gresham Park, Fourth Street and Hollowing Avenue; Fort Alert on Ellesmere's tip, the long run north over the ice to the wall of Westbrook, and Rudolf Island at the ice edge.
+- The City map no longer shows the Palisades, which is in Philadelphia, not Sherwin's city; and the city is no longer called Philadelphia, since the stories never name it.
