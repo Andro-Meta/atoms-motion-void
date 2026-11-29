@@ -42,7 +42,7 @@ thief, a commissioner, a ghost and a famous conductor, and he is written into a 
   [[the-ford-clumpster|Ford Clumpster]], and the hailstorm of his first week in Lemon, when he ran out with a
   bread-lined batter bowl on his head to rescue a furry creature ([[AMV 25]] 11:45, 16:49).
 - **[[AMV 26]] — The Mailbox in the Woods.** His mailbox stands a mile from the cabin, deep in the woods. Through it
-  he meets [[budgie-halliday|Budgie Halliday]], the nearly blind town clerk, and learns her brother Albert once owned
+  he meets [[budgie-halliday|Budgie Halliday]], the nearly blind town clerk, and learns her brother [[albert-budgies-brother|Albert]] once owned
   his cabin ([[AMV 26]] 16:53). He becomes the go-between for her and the postman-poet
   [[gerald-vinner|Gerald Vinner]], who "can't write to someone who knows who I am" ([[AMV 26]] 24:14).
 - **[[AMV 27]] — The Moonshiner of Minishing Lake.** An old map of Lemon and its seven lakes on his bathroom wall
@@ -137,7 +137,7 @@ Pieced together from the episodes. Twists are hidden.
 
 - **The cabin.** A cabin on Marked Mountain above the town, bought with its contents. The black 1961 Ford Galaxie
   Starliner came with it ([[AMV 28]] 30:19), as did the old map of seven lakes ([[AMV 27]]). Its previous owner was
-  Albert, the brother of the town clerk ([[AMV 26]] 16:53). In [[AMV 42]] he describes it as built from scavenged
+  [[albert-budgies-brother|Albert]], the brother of the town clerk ([[AMV 26]] 16:53). In [[AMV 42]] he describes it as built from scavenged
   pieces of other structures: ship planks, a barn door for a closet floor, and a nailed-up cabinet door over his desk
   (13:33–13:57).
 - **The land.** Meadows (one he calls the Petipan field, [[AMV 25]] 06:22), the Ford Clumpster, a stream that freezes for his
@@ -197,7 +197,7 @@ and Anna) · [[leonard-and-tuttle|Leonard and Tuttle]] · [[neve|Neve]] · [[mis
   manuscript in [[AMV 35]] are all left open. ||{AMV 49} Who shot Avis Hearne is left for [[AMV 49]].||
 - **Two Neves.** [[neve|Neve]] of [[AMV 29]] and [[neve-kimble|Neve Kimble]] of [[AMV 36]] are both women who
   carry Sherwin off. Same person or not, the show never says.
-- **Two Alberts.** Edna's husband in the First Account was Albert ([[AMV 19]]), and so is Budgie's brother, the
+- **Two Alberts.** Edna's husband in the First Account was [[albert|Albert]] ([[AMV 19]]), and so is [[albert-budgies-brother|Budgie's brother]], the
   cabin's previous owner ([[AMV 26]]). It is probably just a common name.
 - **The missing numbers.** [[AMV 38]] and [[AMV 39]]. See [[the-lost-episodes]].
 

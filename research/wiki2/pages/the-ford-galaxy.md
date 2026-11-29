@@ -24,5 +24,5 @@ The Ford Galaxie is the car [[Sherwin Sleeves]] drives in the Lemon episodes of 
 - **[[AMV 31]].** The car is the subject of a game: Sherwin has a bad habit of putting his wallet, coffee and a pharmacy bag on the roof of the car and driving off. Having subscribed to the [[the-lemon-times|Lemon Times]], he deliberately puts the newspaper on the roof and drives around the field so that it blows off, hoping to find it some day by happenstance or drill work ([[AMV 31]] 25:10-27:19). After two months he has found none.
 
 ## Open questions
-- **How it came with the cabin.** The show does not say whose it was; Albert, the brother of the town clerk [[budgie-halliday|Budgie Halliday]], used to live in the cabin ([[AMV 26]] 16:53), but no one says the car was his.
+- **How it came with the cabin.** The show does not say whose it was; [[albert-budgies-brother|Albert]], the brother of the town clerk [[budgie-halliday|Budgie Halliday]], used to live in the cabin ([[AMV 26]] 16:53), but no one says the car was his.
 - **What became of the car.** It is not named after [[AMV 31]].

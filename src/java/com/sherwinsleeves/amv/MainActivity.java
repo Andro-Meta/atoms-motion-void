@@ -1739,6 +1739,14 @@ public final class MainActivity extends Activity {
 
     java.util.regex.Pattern linkRe;
     java.util.Map<String, String> linkIds = new java.util.HashMap<>(), linkNames = new java.util.HashMap<>();
+    java.util.Map<String, org.json.JSONObject> linkAlt = new java.util.HashMap<>();   // a name two people share: {"amv:26": page id}
+
+    /** The page a name means in this show: "Albert" in AMV 26 is Budgie's brother, elsewhere Edna's husband. */
+    String linkId(String name, String epId) {
+        org.json.JSONObject alt = linkAlt.get(name);
+        String id = alt != null && epId != null ? alt.optString(epId, null) : null;
+        return id != null ? id : linkIds.get(name);
+    }
 
     /** Names from assets/wikilinks.json, longest first, as one pattern. */
     java.util.regex.Pattern linkPattern() {
@@ -1751,6 +1759,8 @@ public final class MainActivity extends Activity {
                 if (n.startsWith("Sherwin") || n.equals("Sleeves")) continue;   // the narrator is in every paragraph
                 linkIds.put(n, a.getJSONArray(i).getString(1));
                 linkNames.put(a.getJSONArray(i).getString(1), a.getJSONArray(i).optString(2, n));   // the page's own title
+                org.json.JSONObject alt = a.getJSONArray(i).optJSONObject(3);
+                if (alt != null) { linkAlt.put(n, alt); }
                 b.append(b.length() == 0 ? "" : "|").append(java.util.regex.Pattern.quote(n));
             }
         } catch (Exception ignored) {}
@@ -1783,7 +1793,7 @@ public final class MainActivity extends Activity {
         java.util.Set<String> done = new java.util.HashSet<>();
         String s = sb.toString();
         while (m.find()) {
-            String id = linkIds.get(m.group(1));
+            String id = linkId(m.group(1), scriptFor);
             if (id == null || done.contains(id) || !linkable(scriptFor, id) || partOfLongerName(s, m.start(1), m.end(1))) continue;
             done.add(id);
             sb.setSpan(new WikiLink(id), m.start(1), m.end(1), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -2249,7 +2259,7 @@ public final class MainActivity extends Activity {
             if (t.startsWith("♪")) continue;   // song lyrics
             java.util.regex.Matcher m = linkPattern().matcher(t);
             java.util.List<String[]> inPara = new ArrayList<>();
-            while (m.find()) { String id = linkIds.get(m.group(1)); if (id != null && linkable(e.id, id) && !partOfLongerName(t, m.start(1), m.end(1))) inPara.add(new String[]{id, m.group(1)}); }
+            while (m.find()) { String id = linkId(m.group(1), e.id); if (id != null && linkable(e.id, id) && !partOfLongerName(t, m.start(1), m.end(1))) inPara.add(new String[]{id, m.group(1)}); }
             for (int q = inPara.size() - 1; q >= 0; q--) if (!found.containsKey(inPara.get(q)[0])) found.put(inPara.get(q)[0], inPara.get(q)[1]);   // latest mention first
         }
         hereRow.removeAllViews();
@@ -2692,7 +2702,7 @@ public final class MainActivity extends Activity {
         // who was there: the wiki names in those two paragraphs
         java.util.LinkedHashSet<String> who = new java.util.LinkedHashSet<>();
         java.util.regex.Matcher m = linkPattern().matcher(before + " " + last);
-        while (m.find()) { String id = linkIds.get(m.group(1)); if (id != null && linkable(e.id, id)) { String n = linkNames.get(id); who.add(n != null ? n : m.group(1)); } }
+        while (m.find()) { String id = linkId(m.group(1), e.id); if (id != null && linkable(e.id, id)) { String n = linkNames.get(id); who.add(n != null ? n : m.group(1)); } }
         whereWho.setText(who.isEmpty() ? "" : "With " + TextUtils.join(" \u00b7 ", new ArrayList<>(who).subList(0, Math.min(4, who.size()))));
         whereWho.setVisibility(who.isEmpty() ? View.GONE : View.VISIBLE);
         whereCard.setVisibility(View.VISIBLE);

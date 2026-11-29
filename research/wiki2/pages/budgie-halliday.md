@@ -24,7 +24,7 @@ Elizabeth "Budgie" Halliday is the town clerk of [[lemon]] in [[AMV 26]], "The M
 
 ## Relationships
 - [[gerald-vinner]]: ||{AMV 26} the other half of the anonymous correspondence; she wants to be known, he can only write unseen.||
-- Her brother Albert (Al), previous owner of Sherwin's cabin, who died many years before Sherwin bought the cabin (16:59-17:02). She says that after he died she walked around his place and sat in the cabin as if waiting for him to come home (26:04-26:10).
+- Her brother [[albert-budgies-brother|Albert (Al)]], previous owner of Sherwin's cabin, who died many years before Sherwin bought the cabin (16:59-17:02). She says that after he died she walked around his place and sat in the cabin as if waiting for him to come home (26:04-26:10).
 - [[sherwin-sleeves]]: a new resident she tests, feeds, and then trusts.
 
 ## Quotes

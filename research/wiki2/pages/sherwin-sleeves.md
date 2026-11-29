@@ -204,7 +204,7 @@ mending its engines for years and writing these stories in notebooks. Grave stil
 ### Lemon (old age)
 He arrived in Lemon freshly retired from forty years on the stage. In his first week a hailstorm hit while his
 roof had a hole in it ([[AMV 25]] 11:28–11:45). The cabin is patched together from salvaged boards and an old ship's
-timber, and a barn door serves as the closet floor ([[AMV 42]] 13:43–13:57). It once belonged to Albert, the late
+timber, and a barn door serves as the closet floor ([[AMV 42]] 13:43–13:57). It once belonged to [[albert-budgies-brother|Albert]], the late
 brother of the town clerk [[Budgie Halliday]] ([[AMV 26]] 16:53). He is 79 ([[AMV 2]] 26:49; [[AMV 31]] 08:00) and, by his own account, half a hermit ([[AMV 31]] 08:00).
 
 Even so, the town keeps drawing him in:
@@ -363,7 +363,7 @@ The show supplies its own answer in two places. Errol's account of the notebooks
 - **The glass helmet.** He wears one into the Antioch fire ([[AMV 5]]), ||{AMV 24} and again outside Westbrook in space
   ([[AMV 24]] 28:12)||. In [[AMV 25]] he runs into a hailstorm wearing a mixing bowl lined with wet bread.
 - **The numbers.** The numbers he broadcasts in [[AMV 42]] (4, 8, 15, 16, 23, 42) match the sequence of numbers in the TV series *Lost*. The show does not comment on this.
-- **Albert.** Three different Alberts touch his life: the imagined first coming of an Albert or an Alice ([[AMV 5]] 05:02), Edna's husband the "silker" ([[AMV 20]]), and the man who owned his cabin before him ([[AMV 26]]).
+- **Albert.** Three different Alberts touch his life: the imagined first coming of an Albert or an Alice ([[AMV 5]] 05:02), [[albert|Edna's husband]] the "silker" ([[AMV 20]]), and [[albert-budgies-brother|the man who owned his cabin before him]] ([[AMV 26]]).
 
 ## Open questions
 - Did he really live off this planet, as he claims in [[AMV 2]]? ||{AMV 24} [[AMV 24]] puts him in space. AMV 41 has a childhood belief in a rightful birthplace elsewhere, and [[AMV 44]] has Captain Atomic.||

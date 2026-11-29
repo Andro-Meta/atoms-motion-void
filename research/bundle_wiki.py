@@ -26,6 +26,7 @@ def mentions(data, links):
     the first second), and a name counts only for a page that lists that show."""
     pat = re.compile(r"(?<![\w'])(" + "|".join(re.escape(n) for n, *_ in links if not (n.startswith("Sherwin") or n == "Sleeves")) + r")(?![\w])")
     ids = {l[0]: l[1] for l in links}
+    alt = {l[0]: l[3] for l in links if len(l) > 3}   # a shared name: which person this show means
     eps_of = {p["id"]: set(p.get("episodes") or []) for p in data["pages"]}
     out, d = {}, os.path.join(APP, "assets", "scripts")
     for f in sorted(os.listdir(d)):
@@ -35,7 +36,7 @@ def mentions(data, links):
             t, _, text = line.partition("\t")
             if text.startswith("♪"): continue
             for m in pat.finditer(text):
-                pid = ids[m.group(1)]
+                pid = alt.get(m.group(1), {}).get("amv:" + ep[4:], ids[m.group(1)])
                 if ep in eps_of.get(pid, ()) and pid not in seen: seen[pid] = int(float(t))
         if seen: out[ep] = seen
     return out
@@ -44,7 +45,7 @@ def mentions(data, links):
 def wiki_links(data):
     """[name, page id] pairs for highlighting names in the app's scripts: the in-story pages (characters, places,
     things, groups, stories), by their name and other names. Longest first; generic words left out."""
-    pairs = {}
+    pairs, claim = {}, {}
     for p in data["pages"]:
         if p.get("type") not in ("character", "place", "thing", "organisation", "story"): continue
         for n in [p.get("name", "")] + list(p.get("aka") or []):
@@ -52,9 +53,26 @@ def wiki_links(data):
             n = re.sub(r"^(the|The) ", "", n) if p.get("type") != "story" else n
             if len(n) < 4 or not n[0].isupper() or n in COMMON or "…" in n: continue
             if " " not in n and n.lower() in ("lemon", "sherwin"): pass   # the town and the man: worth linking
-            pairs.setdefault(n, p["id"])
+            pairs.setdefault(n, p["id"]); claim.setdefault(n, []).append(p)
     title = {p["id"]: p.get("name", "") for p in data["pages"]}   # third field: the page's own title, for chips in the player
-    return sorted(([n, i, title.get(i, n)] for n, i in pairs.items()), key=lambda x: -len(x[0]))
+    out = []
+    for n, i in pairs.items():
+        # fourth field, only for a name two people share ("Albert", "Gerald"): {"amv:26": page id} where a show means
+        # someone other than the default. Of the pages listing that show, the one in fewest shows (the more particular one) wins.
+        by_ep = {}
+        for p in claim[n]:
+            for ep in p.get("episodes") or []:
+                by_ep.setdefault(ep, []).append(p)
+        alt = {"amv:" + ep[4:]: min(ps, key=lambda q: len(q.get("episodes") or []))["id"] for ep, ps in by_ep.items()}
+        alt = {k: v for k, v in alt.items() if v != i}
+        out.append([n, i, title.get(i, n)] + ([alt] if alt else []))
+    return sorted(out, key=lambda x: -len(x[0]))
+
+def test_shared_name():
+    pages = [{"id": "a1", "type": "character", "name": "Albert (Edna's husband)", "aka": ["Albert"], "episodes": ["amv_19", "amv_20"]},
+             {"id": "a2", "type": "character", "name": "Albert (Budgie's brother)", "aka": ["Albert"], "episodes": ["amv_26"]}]
+    l = {x[0]: x for x in wiki_links({"pages": pages})}
+    assert l["Albert"][1] == "a1" and l["Albert"][3] == {"amv:26": "a2"}, l["Albert"]
 
 def player_guide(data):
     """For the player's lower half, per show: the stories it belongs to (with part number and a spoiler-free premise)
@@ -109,6 +127,7 @@ def player_guide(data):
     return out
 
 def main():
+    test_shared_name()
     os.makedirs(OUT, exist_ok=True)
     page = open(os.path.join(HERE, "wiki", "index.html"), encoding="utf-8").read()
     import shutil as _sh, subprocess, tempfile   # the page's script must parse (a stray comment once swallowed half a line)

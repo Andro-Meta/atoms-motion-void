@@ -1,8 +1,8 @@
 ---
 id: neve
 type: character
-name: Neve
-aka: ["Neve the photographer", "the shark-car driver", "Blondie"]
+name: Neve (the photographer)
+aka: ["Neve", "Neve the photographer", "the shark-car driver", "Blondie"]
 episodes: [amv_29]
 first: amv_29
 related: [neve-kimble, sherwin-sleeves, leonard-and-tuttle, the-lost-episodes]

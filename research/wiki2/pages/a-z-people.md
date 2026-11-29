@@ -12,7 +12,8 @@ Every named character and animal in the shows. 341 entries, built from a read-th
 
 - [[abigail-antioch|Abigail Antioch]] (also Abigail, Miss Antioch, Miss Samaritan). [[AMV 5]] 03:01, 03:31
 - [[the-antioch-twins|Adam Antioch]] (also Adam). [[AMV 5]] 06:51, 15:30
-- [[albert|Albert]] (also Al). [[AMV 19]] 15:14, 17:28; [[AMV 20]] 02:33, 03:22; [[AMV 26]] 16:53, 25:59
+- [[albert|Albert (Edna's husband)]]. [[AMV 19]] 15:14, 17:28; [[AMV 20]] 02:33, 03:22
+- [[albert-budgies-brother|Albert (Budgie's brother)]] (also Al). [[AMV 26]] 16:53, 25:59
 - [[alice|Alice]] (also Alice, the blind woman). [[amv_thestarlightexpress|The Starlight Express]] 58:12, 62:27
 - **Alice** (also my wife Alice). ||{AMV 62} The narrator's wife in The Aglet of Overton|| [[AMV 62]] 03:56, 10:53
 - [[alistair-smoke|Alistair Smoke]] (also Alastair, Alistair, Smoke). [[amv_onefellswoopchapters58|One Fell Swoop - Chapters 5 - 8.]] 09:13, 09:37

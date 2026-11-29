@@ -1,14 +1,14 @@
 ---
 id: albert
 type: character
-name: Albert
-aka: ["Al", "Edna's husband", "Albert (Edna's husband)"]
-episodes: [amv_19, amv_20, amv_26]
+name: Albert (Edna's husband)
+aka: ["Albert", "Edna's husband"]
+episodes: [amv_19, amv_20]
 first: amv_19
-related: [edna, lake-regent, bildeberg-silka, mr-grave, the-largest-key, the-william-pines, story-mr-grave, budgie-halliday]
+related: [edna, lake-regent, bildeberg-silka, mr-grave, the-largest-key, the-william-pines, story-mr-grave, albert-budgies-brother]
 summary: Edna's husband, long dead, whose storage unit by the lake holds their life's keepsakes.
 ---
-**Albert** is the late husband of [[Edna]], Sherwin's neighbour on the fifth floor of [[the-william-pines|the William Pines]]. He is never seen. He exists in Edna's thoughts, which Sherwin overhears as a "morphine ghost" in [[AMV 19]], and in [[AMV 20]]. (A different Albert, Budgie Halliday's brother, appears in [[AMV 26]]; see below.)
+**Albert** is the late husband of [[Edna]], Sherwin's neighbour on the fifth floor of [[the-william-pines|the William Pines]]. He is never seen. He exists in Edna's thoughts, which Sherwin overhears as a "morphine ghost" in [[AMV 19]], and in [[AMV 20]]. He is not [[albert-budgies-brother|Albert, Budgie's brother]], the previous owner of Sherwin's cabin in [[AMV 26]].
 
 ## What is known
 - **Long dead.** "It can't be Albert. He's still dead," Edna thinks when she hears someone in the hall. Their son David never visits, calls or sends cards ([[AMV 19]] 17:25-17:33, 18:32-18:43). She wonders why David moved so far away when Albert died long ago (15:05-15:14).
@@ -20,9 +20,6 @@ summary: Edna's husband, long dead, whose storage unit by the lake holds their l
 :::spoiler {AMV 20} Albert the silker
 At the storage unit [[mr-grave|Mr. Grave]] tells Edna: "Your husband used to be a silker... I knew him" ([[AMV 20]] 11:58-12:02). Edna had not heard the word in years. Albert used to whisper it to her under the covers late at night, about going off "to the meetings with the burg and the billon". Grave supplies the name, "The Bilderbergs", and says he and Albert would be brothers. He is a silker too and still goes to the meetings (12:08-12:51). See [[bildeberg-silka]] and [[the-bilderberg-children]].
 :::
-
-## The other Albert
-In [[AMV 26]] [[budgie-halliday|Budgie Halliday]] tells Sherwin, "My brother, Albert, used to live in your cabin." Sherwin had not known the previous owner's name, only that he died many years before Sherwin bought the cabin ([[AMV 26]] 16:53-17:02). Nothing in the show connects him with Edna's husband. The two belong to different accounts and settings.
 
 ## Open questions
 - Did Albert leave anything in the unit that Grave was after? Why is a barracks-like compound hidden in the forest right beside it ([[AMV 20]] 25:24-25:31)? The show does not say.
