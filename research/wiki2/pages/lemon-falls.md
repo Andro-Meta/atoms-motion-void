@@ -22,7 +22,7 @@ The sound of the falls sets the mood of the scene: cold, distant and isolated, a
 
 ## Connections
 - [[lemon-river|The Lemon River]] runs under the Lemon Bridge on the way into town ([[AMV 35]] 02:35-02:41). The show never says that the falls are on it.
-- In [[AMV 41]], while chasing a drifting bed down a river, Sherwin remembers a boyhood daydream of riding a bed over "the awful rough waters of the falls" ([[AMV 41]] 23:21-23:32; see [[the-wild-bed]]). That passage never names Lemon Falls, and it may not be the same place.
+- In [[AMV 41]], while waiting in a river for an imaginary drifting bed, the eight-year-old Sherwin daydreams of riding a bed over "the awful rough waters of the falls" ([[AMV 41]] 23:21-23:32; see [[the-wild-bed]]). That passage never names Lemon Falls, and it may not be the same place.
 
 ## Open questions
 - Which river the falls are on, and whether Sherwin ever sees them, are never stated. No other episode mentions Lemon Falls by name.

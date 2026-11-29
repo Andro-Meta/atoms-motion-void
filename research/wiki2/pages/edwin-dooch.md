@@ -23,5 +23,5 @@ says Edwin was a kid in his fourth grade class, very, very skilled at book repor
   ([[amv_captainatomic|Rocketing the Void]] 02:49), so Edwin was probably a classmate rather than a friend.
 
 ## More from the transcripts
-- Captain Atomic says the name twice in a row: first as thanks, "Thanks for the book report, Edwin Dooch" ([[amv_captainatomic|Rocketing the Void]] 10:24), then as a question, "Edwin Dooch?" (10:27). The joke is in the quick turn, not in anything Edwin does.
+- The name comes twice in a row: first as the Captain's thanks, "Thanks for the book report, Edwin Dooch" ([[amv_captainatomic|Rocketing the Void]] 10:24), then as N-11's puzzled question, "Edwin Dooch?" (10:27). The joke is in the quick turn, not in anything Edwin does.
 - The only other hit is the Captain's line that Edwin was "a kid in my fourth grade class" ([[AMV 45]] 26:15). Nothing more about him is given. He wants nothing, and nothing happens to him; he is a name the Captain reaches for.

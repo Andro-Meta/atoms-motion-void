@@ -11,7 +11,7 @@ summary: A ten-year-old boy of Lemon who warns Sherwin about the Cottis and whos
 Davy Moskowitz is a ten-year-old boy of [[lemon|Lemon]] in [[story-bellwether-dispatch|The Bellwether Dispatch]]. In [[amv_thebellwetherdispatch4|Bellwether Dispatch 4]] he approaches [[sherwin-sleeves|Sherwin]] on [[main-street|Main Street]], on a dare and "as a kind of emissary from the other children in town", to warn him about [[the-cottis|the Cottis]], the hole in the floor of the old mill ([[amv_thebellwetherdispatch4|Dispatch 4]] 01:34-02:00). His teddy bear, Friendly Geronimo Teddy, goes on to play a part of its own in the rest of the story.
 
 ## Appearance & manner
-- Sherwin always calls him "little Davy Moskowitz" ([[amv_thebellwetherdispatch4|Dispatch 4]] 01:40, 18:43). He opens by saying he is surprised Sherwin is still alive and hopes his "winning streak" continues (02:03-02:08).
+- Sherwin twice calls him "little Davy Moskowitz" ([[amv_thebellwetherdispatch4|Dispatch 4]] 01:40, 18:43). He opens by saying he is surprised Sherwin is still alive and hopes his "winning streak" continues (02:03-02:08).
 - He speaks with a child's earnest logic: the Cottis is something "old people don't believe in but is more real than anything they do" (01:53-02:00). He has been near it "more than eleven times" but says its exact whereabouts do not matter, because it moves about the mill (02:30-02:43).
 - He tells the story as lore shared among the children, ending one explanation with "is the story that we say" (08:00).
 

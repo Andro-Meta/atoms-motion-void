@@ -15,7 +15,7 @@ summary: The floating island of technological rubbish in the dream Sherwin and M
 - The island is not a real island but a floating pile of futuristic rubbish: computer parts, screens, motherboards, mechanical limbs, prosthetics and the casings of discarded robots. It has beaches of keyboard letters, coloured wires and plastic knobs mixed with screws and nuts (03:06–03:43).
 - **The David Titan.** A gigantic wave rises across the whole horizon. In the dream Sherwin has named it the David Titan, and he knows it will destroy the island (02:35–02:57). What look like falling fish on its face are great whales made minnow-sized by the scale of the approaching wall of water (03:43–04:17). It is preceded by the first clattering drops of rain (20:17). Each night he wakes as it falls (04:17–04:22).
 - **The sea wall.** From the island's summit, five miles off, an enormous sea wall stands with "the last city on earth" behind it, where "There was safety" (19:43–20:14).
-- Somewhere on the island, Sherwin senses, is something that could keep him safe (02:57–03:06). It is never found.
+- Somewhere on the island, Sherwin senses, is something that could keep him safe (02:57–03:06). The show never says what it is.
 
 ## What happens here
 - [[AMV 52]]: Sherwin searches the rubbish. In a later dream he climbs the trash summit, sits on a great ancient terminal, and writes in a just-found notebook that writing and reading are things done on the inside (18:29–19:30). The notebook vanishes, and he finds he has been writing on his palm with his finger (20:22–20:33).

@@ -13,7 +13,7 @@ summary: The high sea cliffs outside the city, above a beach of black stones cal
 ## Description
 - Officer Jenks is told the drop is two hundred feet ([[amv_unputdownablechapter2|Ch 2]] 23:50–23:55). It is windy at the top and the tide comes in fast below; "you can't get there from here unless you're already there" (25:36–25:50).
 - From the water, the white beach beside [[the-quarter-pass-key|the Quarter Pass Key]] turns into the black stone of the shingle, "like a starlit sky against the shore," rising into an ever sheerer cliff along the curve of the land ([[amv_unputdownablechapter4|Ch 4]] 21:58–22:26). Richard calls its highest point Black Cliff (22:27).
-- They are reached by a "scenic thoroughfare" ([[amv_unputdownablechapter5|Ch 5]] 00:30). On the far side of the road lies [[the-oaken-woods|the Oaken Woods]] (11:14–11:20).
+- They are reached by a "scenic thoroughfare" ([[amv_unputdownablechapter5|Ch 5]] 00:30). On the side opposite the cliff lies [[the-oaken-woods|the Oaken Woods]] (11:14–11:20).
 
 ## What happens here
 - ||{amv_unputdownablechapter2} Officer Jenks phones from the top: Richard's [[the-stadia-7000|Stadia 7000]] has gone off the cliffs onto the shingle, and the Coast Guard has found a body ([[amv_unputdownablechapter2|Ch 2]] 23:47–26:02).||

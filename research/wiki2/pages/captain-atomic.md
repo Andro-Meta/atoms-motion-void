@@ -3,7 +3,7 @@ id: captain-atomic
 type: character
 name: Captain Atomic
 aka: ["Captain Atomic and N-11", "Rocketing the Void", "Captain Atomic: Rocketing the Void", "the Captain"]
-episodes: [amv_44, amv_45, amv_captainatomic, amv_34]
+episodes: [amv_44, amv_45, amv_captainatomic]
 first: amv_44
 related: [n-11, old-ironsides, freemans-comet, edwin-dooch, the-radio-ghost, young-sherwin, sherwin-sleeves, washington-street, the-book-of-privy-counsel, spinny, story-stalwarts-series, theme-flight-and-the-moon, theme-home]
 summary: The lost spaceman of a late-night radio serial that Sherwin loved as a boy, wandering a far galaxy in his talking ship N-11 and trying to get home.
@@ -72,11 +72,11 @@ AMV 45's lullaby or closing narration. Nothing in the plot is new, but it gives 
 - "I thought you said it was flat and smooth" and N-11's "I would remember that were it so" (09:25, 09:31).
 - The boy's reason for the rock's name: Spinny, because it spins (13:09–13:17), just as the five-year-old Sherwin
   named his rock in [[AMV 44]] (16:44).
-- The opening lines of the Old Spice jingle before the NBC identification (11:13–11:35).
+- The opening lines of the Old Spice jingle before the NBC identification ([[amv_captainatomic|Rocketing the Void]] 11:13–11:35).
 
 Heard alone, without the cabin and the Book of Privy Counsel around it, it plays as the serial the boy would have heard
 on the cathedral radio: complete in itself, with a theme song, commercials and a promise of a new planet every week
-(01:31).
+([[amv_captainatomic|Rocketing the Void]] 01:31).
 
 ## In Sherwin's universe
 Captain Atomic is not a stray radio sample: every part of him is tied into [[sherwin-sleeves|Sherwin]]'s story.
@@ -86,15 +86,15 @@ Captain Atomic is not a stray radio sample: every part of him is tied into [[she
   in effect, one of those nights.
 - **The Captain's past is Sherwin's.** In his opening monologue the Captain was a boy on Washington Street with no
   friends and unreachable parents, who lived inside the ticking of a grandfather clock ([[amv_captainatomic|Rocketing the Void]]
-  02:45–02:53). Washington Street is Sherwin's own street ([[AMV 44]]), and the lonely childhood is his.
+  02:45–02:53). Washington Street is Sherwin's own street ([[AMV 44]]), and the lonely childhood seems to be his.
 - **The boy on the planet.** The boy on [[old-ironsides|Old Ironsides]] has lived alone all his life, does not
-  remember his parents and carries a blue rock called Spinny (13:09–13:28): the same rock, named the same way, as
+  remember his parents and carries a blue rock called Spinny ([[amv_captainatomic|Rocketing the Void]] 13:09–13:28): the same rock, named the same way, as
   [[young-sherwin|the five-year-old Sherwin]]'s ([[AMV 44]] 16:44). It seems the Captain finds his own younger self, which
   is what happened at [[westbrook|Westbrook]] in AMV 43–44.
 - **The old man as the Captain.** The old man writes this story, voices the Captain, and casts himself as the
   captain of a rocket that was his cabin ([[AMV 45]] 14:56).
-- **The radio ghost.** The voice of the serial is [[the-radio-ghost|the radio ghost]].
-- **Home.** The serial's refrain, can't get back home and trying to find a friend (01:43–01:56), is the whole Stalwarts
+- **The radio ghost.** The voice of the serial is [[the-radio-ghost|the radio ghost]]: the old man speaks to the boy "as the ghost of the world, the ghost of the radio" ([[AMV 45]] 14:39).
+- **Home.** The serial's refrain, can't get back home and trying to find a friend ([[amv_captainatomic|Rocketing the Void]] 01:43–01:56), is the whole Stalwarts
   series in two lines. See [[theme-home]].
 :::
 
@@ -136,6 +136,3 @@ became the captain of the rocket" ([[AMV 45]] 14:56), and resolves to start each
   it.
 - Is the planet-hopping a metaphor for Sherwin's later life? The old man says the stories would become more diffuse,
   enigmatic and metaphorical ([[AMV 45]] 14:39–14:48), which invites the reading.
-
-## Appearances
-- [[AMV 34]]: 10:08, 17:55, 18:19, 23:06, 30:53, 31:45, 44:53

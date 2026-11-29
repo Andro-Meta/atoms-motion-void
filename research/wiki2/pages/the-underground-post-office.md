@@ -17,7 +17,7 @@ The Underground Post Office is a hidden space beneath the abandoned crutch mill 
 - A hatch-like door leads to a round wooden room with a green glow, a writing desk, a second calligraph, a second panel of lights, small porthole windows showing only dirt, and hundreds of potted plants ([[amv_thebellwetherdispatch6|Dispatch 6]] 17:40-18:39). The plaque on its door reads "Moonfellow 3" (20:29).
 
 :::spoiler {amv_thebellwetherdispatch7} What it is
-The round room is the rocket [[moonfellow]] 3 itself, and the station is [[sarah-bellwether]]'s home and the end of the calligraph line she used to cast the forecasts; the messages came from the family in space ([[amv_thebellwetherdispatch7|Dispatch 7]] 06:12-06:40). When she leaves, [[sherwin-sleeves]] volunteers to stay on as keeper, to maintain on her behalf this "sort of postal office down here", delivering her messages and licking stamps (26:58-27:22). From it he is to run the "Minor Planet mailing list" (32:14-34:09).
+The round room is the rocket [[moonfellow]] 3 itself, and the station is the earthly end of a calligraph line: messages typed every Sunday at 6 a.m. aboard Moonfellow 1 were conveyed by [[sarah-bellwether]]'s mother to the calligraph here ([[amv_thebellwetherdispatch7|Dispatch 7]] 06:12-06:40). Sarah stayed behind because "someone always has to cast for the Moonfellows" (07:14-07:38). When she leaves, [[sherwin-sleeves]] volunteers to stay on as keeper, to maintain on her behalf this "sort of postal office down here", delivering her messages and licking stamps (26:58-27:22). From it he is to run the "Minor Planet mailing list" (32:14-34:09).
 :::
 
 ## Connections

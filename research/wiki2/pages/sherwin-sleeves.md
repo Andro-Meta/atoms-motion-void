@@ -3,7 +3,7 @@ id: sherwin-sleeves
 type: character
 name: Sherwin Sleeves
 aka: ["Sherwin", "Mr. Sleeves", "the old man", "the Old Gent", "Captain S.", "Captain Sherwin Sleeves", "the Exponent of Westbrook", "the Technologist", "Captain Atomic", "Herman Leaves", "Show in Sleeves", "Sherwin Sleaves", "Shewan"]
-episodes: [amv_1, amv_2, amv_3, amv_4, amv_5, amv_6, amv_7, amv_8, amv_9, amv_10, amv_11, amv_12, amv_13, amv_14, amv_15, amv_16, amv_17, amv_18, amv_19, amv_20, amv_21, amv_22, amv_23, amv_24, amv_25, amv_26, amv_27, amv_28, amv_29, amv_30, amv_31, amv_32, amv_33, amv_34, amv_35, amv_36, amv_37, amv_40, amv_41, amv_42, amv_43, amv_44, amv_45, amv_46, amv_47, amv_48, amv_49, amv_50, amv_51, amv_52, amv_53, amv_54, amv_55, amv_56, amv_57, amv_58, amv_59, amv_60, amv_61, amv_62, amv_thebellwetherdispatch1, amv_thebellwetherdispatch2, amv_thebellwetherdispatch3, amv_thebellwetherdispatch4, amv_thebellwetherdispatch5, amv_thebellwetherdispatch6, amv_thebellwetherdispatch7, amv_thefingerprintsofthefallendown1montminny, amv_whisperpraymakeroomlive, amv_onefellswoopchapters1through4, amv_thestarlightexpress]
+episodes: [amv_1, amv_2, amv_3, amv_4, amv_5, amv_6, amv_7, amv_8, amv_9, amv_10, amv_11, amv_12, amv_13, amv_14, amv_15, amv_16, amv_17, amv_18, amv_19, amv_20, amv_21, amv_22, amv_23, amv_24, amv_25, amv_26, amv_27, amv_28, amv_29, amv_30, amv_31, amv_32, amv_33, amv_34, amv_35, amv_36, amv_37, amv_40, amv_41, amv_42, amv_43, amv_44, amv_45, amv_46, amv_47, amv_48, amv_49, amv_50, amv_51, amv_52, amv_53, amv_54, amv_55, amv_56, amv_57, amv_58, amv_59, amv_60, amv_61, amv_62, amv_thebellwetherdispatch1, amv_thebellwetherdispatch2, amv_thebellwetherdispatch3, amv_thebellwetherdispatch4, amv_thebellwetherdispatch5, amv_thebellwetherdispatch6, amv_thebellwetherdispatch7, amv_thefingerprintsofthefallendown1montminny, amv_whisperpraymakeroomlive]
 first: amv_1
 related: [the-stalwarts, lemon, marked-mountain, westbrook, streamlines-of-the-futurist, the-technologist, branson, errol-mccluskey, artur-barrel-bain, tristam-barrel-bain, the-antioch-twins, mr-grave, sean-hurley, story-first-account, theme-fire, theme-identity]
 summary: The narrator of Atoms, Motion & the Void, an old former stage actor who tells his stories from a cabin on Marked Mountain above the town of Lemon.
@@ -59,7 +59,7 @@ admissions. Some of his recurring habits:
 - **Walking.** He walks into the woods to be erased, not to see trees ([[AMV 40]] 02:12). He walks unknown miles a day ([[amv_thebellwetherdispatch7|Bellwether Dispatch 7]] 25:26). He also obeys benches: it has always been his policy to follow their instructions ([[AMV 40]] 11:26).
 - **Pretending to die.** Now and then he acts out his own death on the spot, on the theory that nobody could really
   die after pretending to. He does it in public without knowing it ([[AMV 40]] 29:29–30:21).
-- **Talking to himself.** He denies it, and is then played a recording of himself doing it ([[AMV 40]] 20:48).
+- **Talking to himself.** He is played a recording of himself talking aloud without knowing it, and later catches himself arguing out loud that he does not talk to himself ([[AMV 40]] 20:48–20:58, 26:00).
 - **Sleepwalking.** He calls himself an inveterate sleepwalker ([[AMV 33]] 11:44). After about sixty quiet years the habit came back with a vengeance ([[AMV 33]] 23:43).
 - **Scents and fire.** He welcomes smells good and bad, and finds the smell of a cigar like an armchair on fire ([[AMV 40]] 04:14). Candlelight is his companion in the cabin ([[AMV 44]] 12:48).
 - **Distrust of ice,** the least reliable form of water ([[AMV 40]] 26:19), though he skates every Christmas Day
@@ -83,7 +83,7 @@ continuous story see [[story-first-account]].
 ### Childhood (1930s–1940s)
 He grew up at 57 Washington Street, in a blue house with a bird feeder. Watching birds was his hobby, and he kept rocks
 and acorns in a cup on the windowsill. His main treasure was a blue rock called Spinny ([[AMV 44]] 16:19–16:44).
-His [[sherwins-parents|parents]] kept a plastic-covered living room that nobody was allowed to use ([[AMV 44]] 31:32). His mother cut his hair until he was about fifteen ([[AMV 28]] 03:31).
+His [[sherwins-parents|parents]] kept a nearly off-limits living room, its furniture covered in protective plastic ([[AMV 44]] 31:32). His mother cut his hair until he was about fifteen ([[AMV 28]] 03:31).
 
 Several childhood stories come back again and again:
 - **Two moose.** He was charged by two moose (he insists the plural is "[[the-meese|meese]]") and escaped behind [[the-sandpit-tractor|a tractor]]
@@ -193,7 +193,7 @@ being indifferent, and in doing so learned that Grave meant to kill Errol McClus
 ### The Technologist
 :::spoiler {AMV 23} Westbrook and space (AMV 23–24)
 Grave took him north to Westbrook, nearly 30 years after his first visit ([[AMV 23]] 24:45). Sherwin threw Grave's
-body off the station's balcony, but Grave rose unhurt. Inside the station, Errol revealed that the Stalwarts had found
+body off the station's balcony, but Grave stood up again ([[AMV 23]] 31:04); the body healed, though the pain of the fall never left it ([[AMV 24]] 01:29–01:55). Inside the station, Errol revealed that the Stalwarts had found
 Westbrook in 1956 and learned what they knew from about a hundred notebooks, which Sherwin, in Errol's tenses, did, does and will write ([[AMV 24]] 08:37–09:00). The station needed a Hummingbird inside and a Technologist outside. Sherwin had Grave shot
 again, and at Errol's whispered "Time now, Sherwin" he poured himself into Grave's body and took control ([[AMV 24]] 26:43).
 Errol sealed herself in with the children. Sherwin rode the outside of the station into space in a glass helmet,
@@ -264,7 +264,7 @@ Sherwin heard on the radio was his own, grown old: see [[the-radio-ghost]], [[yo
 - **[[AMV 23]]–[[AMV 24]]**: Westbrook again: the Technologist and the Hummingbird.
 - **[[AMV 25]]–[[AMV 35]]**: The Second Account: Lemon stories, mostly stand-alone.
 - **[[AMV 36]]–[[AMV 37]]**: Retired, he follows *[[the-way-of-keir-lowry|The Way of Keir Lowry]]* onto [[neve-kimble|Neve Kimble]]'s train and into the Badlands ([[story-orwell-storyteller]]).
-- **AMV 38–39**: Missing. AMV 38 would have been The Orwell Storyteller, Part 3; neither it nor AMV 39 is ever told ([[the-lost-episodes]]).
+- **[[AMV 38]]–[[AMV 39]]**: Never produced. AMV 38 is The Orwell Storyteller, Part 3, and AMV 39 a stand-alone story; the episode guide says both were written in 2009 but never recorded ([[the-lost-episodes]]).
 - **[[AMV 40]]–[[AMV 45]]**: The Stalwarts series, ending with [[the-radio-ghost|The Radio Ghost]].
 - **[[amv_thebellwetherdispatch1|Bellwether Dispatch 1–7]]**: Plays Ronald Vinegar in a Lemon re-enactment that turns very strange.
 - **[[amv_thefingerprintsofthefallendown1montminny|Montminny]]** (the special "Fingerprints of the Fallen Down #1"): Offstage; he is the old man who has Sean tell a story in his place. It is a later story that only shares its name with the mystery in AMV 48–49.
@@ -323,7 +323,7 @@ Sherwin's life does not add up, and the show does not try to make it. The clashe
 
 1. **Year of birth.** The show gives three incompatible answers, and this page treats none as fact. (a) About 1937: he is 13 in 1950 ([[AMV 10]]), and 26 in 1963 ([[AMV 9]] 34:04). (b) About 1929: in [[AMV 34]] he works out that he would have been 29 in 1958 (37:58). (c) The mid-1920s: he is 79 in the "present" of [[AMV 2]] and [[AMV 31]], and the garbageman story seems to place that present in the early 2000s ([[AMV 4]] 11:06–11:44), whereas 1937 plus 79 would be 2016.
 2. **How long he was on the stage.** "Forty years" ([[AMV 25]] 11:31). "Over sixty years" ([[AMV 36]] 09:23).
-   "Sixty-three years" ([[AMV 36]] 39:16).
+   "Sixty-three years", in Neve Kimble's words ([[AMV 36]] 39:16).
 3. **Where he retired.** In [[AMV 25]] he retires straight to Lemon. In [[AMV 36]] he is a retired actor living at
    the Stanford Arms near a desert Amtrak station. At his retirement party he announces that he is "heading home",
    though, as he admits privately, he has "no idea" where that is (11:48). One reading: the Orwell Storyteller
@@ -371,9 +371,9 @@ The show supplies its own answer in two places. Errol's account of the notebooks
   appears in them?
 - Who is the Stalwarts' contact in Lemon? Is it the 80-year-old runner Owen Martindale, who seems to know about the
   benches ([[AMV 40]] 15:03)?
-- What was in AMV 38, ||{AMV 39} the missing end of the Orwell Storyteller||, and AMV 39? Neither is ever told; see [[the-lost-episodes]].
+- What happens in [[AMV 38]], ||{AMV 39} the end of the Orwell Storyteller||, and in [[AMV 39]]? Both were written but never produced; see [[the-lost-episodes]].
 - Was he the Captain S. in the 1958 photo? He thinks so, but he remembers only teaching the speech to a conductor
   ([[AMV 34]] 40:16–41:08).
 
 ## Appearances
-- [[amv_thebellwetherdispatch3|The Bellwether Dispatch 3]]: 27:37
+- [[amv_thebellwetherdispatch3|The Bellwether Dispatch 3]]: 01:04

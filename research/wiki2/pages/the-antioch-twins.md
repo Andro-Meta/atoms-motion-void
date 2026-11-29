@@ -3,7 +3,7 @@ id: the-antioch-twins
 type: character
 name: The Antioch twins
 aka: ["Adam and Eve", "Adam Antioch", "Eve Antioch", "the Antioch babies"]
-episodes: [amv_2, amv_5, amv_18, amv_44]
+episodes: [amv_5, amv_18, amv_44]
 first: amv_5
 related: [abigail-antioch, sherwin-sleeves, artur-barrel-bain, tristam-barrel-bain, story-first-account, theme-fire, theme-identity]
 summary: Twin babies, a boy and a girl, born in 1950 to Abigail Antioch, whose house burned down when Sherwin was a boy.
@@ -35,7 +35,7 @@ Abigail barricaded herself in, and vigils outside grew ugly.
 Some months after the birth the Antioch house burned ([[AMV 5]] 07:44-14:06). Sherwin, feverish in bed, watches his boyhood self
 wake, put on his glass [[space-ranger-helmet|Space Ranger helmet]], run into the burning house, and carry out one baby from each crib. The babies,
 long since dead, float free of his arms in the pool ([[AMV 5]] 17:36-18:51). That was also the official story, and what Sherwin had been told
-([[AMV 18]] 08:31). The fire is the one Sherwin confesses at 13 in [[AMV 2]] (26:06).
+([[AMV 18]] 08:31). The fire is almost certainly the one Sherwin confesses, without names, at 13 in [[AMV 2]] (26:06), though in AMV 5 he places the birth at about twelve.
 
 :::spoiler {AMV 18} What became of them (AMV 18)
 Some forty years later, [[tristam-barrel-bain|Tristam Barrel-Bain]] shows Sherwin a newspaper clipping with the headline
@@ -47,20 +47,19 @@ words she speaks on the show (09:18). Sherwin admits he will never have any form
 :::
 
 ## Appearances
-- [[AMV 2]]: Sherwin confesses a fire at 13, without names (26:06). It is almost certainly the same fire, though in AMV 5 he places the birth at about twelve.
 - [[AMV 5]]: the birth, the hysteria, and the fire.
-- [[AMV 18]]: the clipping. ||{AMV 44} The twins revealed as the Barrel-Bains.||
+- [[AMV 18]]: the clipping. ||{AMV 18} The twins revealed as the Barrel-Bains.||
 - [[AMV 44]]: back on Washington Street, the old man passes the Antioch mansion with its sentinel trees (26:07).
 
 ## Trivia
 - **The names.** Adam and Eve make the "first coming" joke literal: a first man and a first woman.
 - **The darker girl.** The detail about Eve's skin fits Errol McCluskey's "olive, oddly tanned skin"
-  ([[AMV 9]] 19:56). ||{AMV 44} It also fits Tristam's.|| This is probably a coincidence: the show draws no link.
+  ([[AMV 9]] 19:56). This is probably a coincidence: the show draws no link.
 - **"Albert."** The child Abigail's church hoped for, an Albert or an Alice, shares a name with two later Alberts: Edna's
   husband the "silker" ([[AMV 20]]), and the man who once owned Sherwin's cabin ([[AMV 26]]).
 
 ## Open questions
-- ||{AMV 44} How did the babies survive, and who raised them? How did Adam and Eve become Artur and Tristam?||
-- ||{AMV 44} Did the twins know all along who Sherwin was? Tristam's thanks suggests so.||
+- ||{AMV 18} How did the babies survive, and who raised them? How did Adam and Eve become Artur and Tristam?||
+- ||{AMV 18} Did the twins know all along who Sherwin was? Tristam's thanks suggests so.||
 - What happened to Abigail Antioch after the fire? Who was the twins' father?
 - What started the fire? Arson by the angry vigil-keepers is an obvious suspicion, but the show never says.

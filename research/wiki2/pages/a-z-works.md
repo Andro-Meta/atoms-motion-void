@@ -6,7 +6,7 @@ episodes: []
 related: [a-z]
 summary: Works mentioned inside the stories, and Sherwin's invented terms and phrases.
 ---
-Works mentioned inside the stories, and Sherwin's invented terms and phrases. 261 entries, built from a read-through of every transcript. Notes are hidden until tapped (they may give things away). Names with a link have their own page.
+Works mentioned inside the stories, and Sherwin's invented terms and phrases. 263 entries, built from a read-through of every transcript. Notes are hidden until tapped (they may give things away). Names with a link have their own page.
 
 ## #
 
@@ -18,11 +18,11 @@ Works mentioned inside the stories, and Sherwin's invented terms and phrases. 26
 ## A
 
 - **Abracadabra, alakazam** (also Abracadabra, alakazam, turn these raspberries into raspberry jam). ||{AMV 10} Magic phrase from Sherwin's thirteen-year-old notebook, which he says over Harvey's wand|| [[AMV 10]] 32:17
-- **Abraham Lincoln** (also John Drinkwater's Abraham Lincoln). ||{AMV 4} Play by John Drinkwater in which Sherwin played Lincoln at the Strand Theatre|| [[AMV 4]] 01:56, 02:10; [[AMV 48]] 21:50, 21:57
+- **Abraham Lincoln** (also John Drinkwater's Abraham Lincoln). ||{AMV 4} Play by John Drinkwater in which Sherwin played Lincoln at the Strand Theatre|| [[AMV 4]] 01:56, 02:10
 - [[the-admirals-lounge|the Admiral's Lounge]] (also Admiral's Lounge). [[AMV 60]] 01:37, 08:42
 - **The Adventures of Superman**. ||{AMV 2} TV show Sherwin loved in its 1953 second season because Clark Kent, like him, was an alien|| [[AMV 2]] 16:52, 17:36
 - [[story-aglet-of-overton|The Aglet of Overton]] (also aglet, the aglet of Overton, the aglet of my life). [[AMV 62]] 02:51, 32:14
-- [[alice|Alice's Adventures in Wonderland]] (also Alice, my wife Alice). [[AMV 40]] 27:50; [[AMV 62]] 03:56, 10:53; [[amv_thestarlightexpress|The Starlight Express]] 58:12, 62:27
+- **Alice's Adventures in Wonderland** (also Alice). ||{AMV 40} Alluded to: Sherwin hovers at the snow line "as Alice poised above the rabbit hole"|| [[AMV 40]] 27:50
 - **All things fall back into the star**. ||{AMV 58} Recurring refrain of the episode|| [[AMV 58]] 01:00, 10:52
 - **Allied Contraption** (also an allied contraption of truth and lies). ||{AMV 16} Sherwin's term for his self-image, a coldly self-loving portrait of truth and lies|| [[AMV 16]] 25:14
 - **an alongside-er** (also geniuses and duds). ||{amv_thefingerprintsofthefallendown1montminny} The narrator's description of himself: a quiet dud who stands alongside others and keeps their feelings|| [[amv_thefingerprintsofthefallendown1montminny|The Fingerprints of the Fallen Down #1:  Montminny]] 36:38, 43:33
@@ -60,6 +60,7 @@ Works mentioned inside the stories, and Sherwin's invented terms and phrases. 26
 - **Bodleian**. ||{AMV 6} The play Sherwin was doing at the time at the Homer Marks Theatre|| [[AMV 6]] 07:55
 - **the Bond film with Daniel Craig** (also James Bond). ||{amv_oldnumber9} Recently seen, very long film whose villain weeps blood; Sherwin finds Bond cold and sociopathic|| [[amv_oldnumber9|Old Number 9]] 04:25, 05:02
 - **the book of poems**. ||{AMV 58} Book Sherwin ordered; he imagines it misdelivered to Henry Ronald, who reads it|| [[AMV 58]] 15:24, 18:39
+- [[the-book-of-privy-counsel|The Book of Privy Counsel]] (also Book of Privy Counsel, the book). [[AMV 44]] 13:42, 14:23; [[AMV 45]] 10:57, 13:58
 - [[bodhi-seti-satva|The Book of the Bodhi Seti Satva]] (also the living book, the living volume). [[AMV 18]] 12:15, 13:09
 - [[theme-twins-and-doubles|the boy in the bed and the boy in the tree]] (also boy in the bed, boy in the tree). [[AMV 15]] 03:28, 03:35
 - **The Brady Bunch** (also Bobby Brady, Mr. Brady). ||{amv_oldnumber7} Compared to The Courtship of Eddie's Father|| [[amv_oldnumber7|Old Number 7]] 27:18, 29:06
@@ -68,7 +69,7 @@ Works mentioned inside the stories, and Sherwin's invented terms and phrases. 26
 
 ## C
 
-- [[sherwin-sleeves|Captain Atomic]] (also the captain of the rocket). [[AMV 44]] 28:54, 30:20; [[AMV 45]] 14:56, 22:06
+- [[captain-atomic|Captain Atomic]] (also the captain of the rocket). [[AMV 44]] 28:54, 30:20; [[AMV 45]] 14:56, 22:06
 - **Captain Miracle**. ||{AMV 59} The worst slur of Sherwin's youth, never heard any more|| [[AMV 59]] 08:24, 08:37
 - [[carls-route|Carl's route]] (also his list, the route). [[amv_thestarlightexpress|The Starlight Express]] 53:02, 62:27
 - [[casting|casting]] (also cast). [[amv_thebellwetherdispatch7|The Bellwether Dispatch 7]] 06:55, 07:14
@@ -81,7 +82,7 @@ Works mentioned inside the stories, and Sherwin's invented terms and phrases. 26
 - [[sherwin-of-lemons-cobble-cure|the cobble test]] (also diagnosing sprint, speedrunning). [[AMV 57]] 08:23, 09:28
 - **Columbo**. ||{amv_oldnumber10} Old show that still looks and sounds fine|| [[amv_oldnumber10|Old Number 10]] 30:53
 - [[the-corkboard-speech|the corkboard speech]] (also Montminny's corkboard, the cork approval board). [[amv_thefingerprintsofthefallendown1montminny|The Fingerprints of the Fallen Down #1:  Montminny]] 28:37, 28:48
-- **The Courtship of Eddie's Father**. ||{amv_oldnumber7} TV show Sherwin remembers from around 1973, with Bill Bixby and a Harry Nilsson theme|| [[amv_oldnumber7|Old Number 7]] 26:40, 27:16
+- **The Courtship of Eddie's Father**. ||{amv_oldnumber7} TV show Sherwin remembers from long ago, with Bill Bixby and a Harry Nilsson theme|| [[amv_oldnumber7|Old Number 7]] 26:40, 27:16
 - **the crying Indian advertisement**. ||{AMV 59} Most famous 60-second TV ad in history, aired on Earth Day 1971, which made humanity gentle and ashamed|| [[AMV 59]] 25:04, 26:00
 - **CSI**. ||{amv_oldnumber9} TV shows Sherwin wants faded celebrities recycled into|| [[amv_oldnumber9|Old Number 9]] 17:54
 
@@ -194,7 +195,7 @@ Works mentioned inside the stories, and Sherwin's invented terms and phrases. 26
 ## M
 
 - [[the-mangy-dog|the mangy dog]]. [[AMV 29]] 03:54, 04:28
-- [[chesskers|the masquerade]] (also switch out his life, the game). [[AMV 15]] 14:59, 15:06
+- **the masquerade** (also switch out his life, the game). ||{AMV 15} Artur's note's word for Sherwin living Artur's life in his place|| [[AMV 15]] 14:59, 15:06
 - **Mass Observation**. ||{AMV 12} Book by Charles Madge that Sherwin rescues from Branson's burning pile|| [[AMV 12]] 17:41, 21:25
 - **Mentis rei dector**. ||{AMV 26} Budgie's 'Latin' term meaning Sherwin's mailbox set-up is illegal|| [[AMV 26]] 19:09, 19:55
 - **The Merchant of Venice**. ||{AMV 22} Shakespeare play Sherwin was in at the Avalon; he recites Lancelot's 'truth will out' line at Mr. Grave|| [[AMV 22]] 13:23
@@ -222,7 +223,7 @@ Works mentioned inside the stories, and Sherwin's invented terms and phrases. 26
 - [[story-night-stories|Night Stories]]. [[AMV 50]] 00:00; [[AMV 51]] 00:11; [[AMV 52]] 00:11; [[AMV 53]] 00:00; [[AMV 54]] 00:11
 - **Ninna Nanna** (also the Russian lullaby). ||{AMV 16} Lullaby Sherwin first heard aged eight or nine, sung through the window by a Russian grandmother; the impostor sings it|| [[AMV 16]] 12:26, 12:46
 - [[theme-notebooks-and-writing|notes on terminology]] (also Sherwin's terminology, a note on terminology). [[AMV 51]] 00:51, 03:24; [[AMV 54]] 02:44, 02:48
-- [[the-numbers-station|the numbers]] (also 4, 8, 15, 16, 23, 42, Number Six, Old Number Seven, Old Numbers). [[AMV 42]] 16:54, 34:52; [[amv_oldnumber7|Old Number 7]] 05:25, 07:59
+- [[the-numbers-station|the numbers]] (also 4, 8, 15, 16, 23, 42). [[AMV 42]] 16:54, 34:52
 
 ## O
 
@@ -269,7 +270,7 @@ Works mentioned inside the stories, and Sherwin's invented terms and phrases. 26
 - **The Review of Impossibly Spotted Birds**. ||{amv_thebellwetherdispatch3} Ronald's postcard series of exotic birds impossible in Lemon; 35 subscribers; one survives, about a pelican|| [[amv_thebellwetherdispatch3|The Bellwether Dispatch 3]] 12:00, 12:19
 - **Riders on the Storm**. ||{amv_oldnumber10} Joke: Sherwin enjoyed Hatto's piano work on it|| [[amv_oldnumber10|Old Number 10]] 02:39
 - **Robinson Crusoe**. ||{AMV 37} Pictured emaciated on his beach|| [[AMV 37]] 03:51; [[AMV 42]] 02:05
-- [[theme-flight-and-the-moon|Rocketing the Void]]. [[AMV 45]] 17:01, 17:31
+- [[captain-atomic|Rocketing the Void]]. [[AMV 45]] 17:01, 17:31
 - **the Roman Coin Club**. ||{amv_whisperpraymakeroomlive} Sean's metaphor for a niche audience meeting a niche performer|| [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 99:22
 - **Romeo and Juliet** (also Juliet, Romeo). ||{AMV 13} Cited by Barrel-Bain as a pretty fiction supporting a false belief system|| [[AMV 13]] 15:06, 15:57
 - **The Rule Book of Calendars** (also Rule Book of Calendars). ||{AMV 12} Book by Harvey Porter rescued from Branson's fire|| [[AMV 12]] 17:53, 21:25
@@ -296,7 +297,7 @@ Works mentioned inside the stories, and Sherwin's invented terms and phrases. 26
 - **stampologist** (also Humpty Dumpty quick words). ||{AMV 59} Sherwin's boyhood made-up word for a stamp collector|| [[AMV 59]] 20:06, 20:27
 - **Star Wars** (also Jedi, lightsaber battles). ||{AMV 47} A caller describes the flashlights as lightsaber battles|| [[AMV 47]] 13:59, 14:22
 - **The Steve King Show** (also the Sledgehammer show). ||{amv_whisperpraymakeroomlive} King's call-in hate show, number one in its time slot; hotline 1-800-366-6732|| [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 03:46, 12:09
-- [[theme-notebooks-and-writing|Streamlines of the Futurist]] (also Book of Privy Counsel, The Book of Privy Counsel, The Way of Keir Lowry, the book). [[AMV 12]] 09:26, 11:09; [[AMV 13]] 25:29; [[AMV 15]] 16:45, 28:29; [[AMV 19]] 05:57, 09:28; [[AMV 36]] 07:10, 18:11; [[AMV 37]] 03:05, 04:55; [[AMV 44]] 13:42, 14:23; [[AMV 45]] 11:05
+- [[streamlines-of-the-futurist|Streamlines of the Futurist]] (also the book). [[AMV 12]] 09:26, 11:09; [[AMV 13]] 25:29; [[AMV 15]] 16:45, 28:29; [[AMV 19]] 05:57, 09:28
 - **the Stugart show**. ||{amv_oldnumber10} Show the interviewer half-listened to, like a morning zoo programme without the hokum; its host is 'very brave'|| [[amv_oldnumber10|Old Number 10]] 02:48, 03:36
 - [[seventy-seven-is-to-twenty-seven|the submarine code breaker]] (also Burt Lancaster picture). [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 49:27, 50:33
 - **Sunday Times**. ||{amv_oldnumber10} Newspaper that interviewed Barrington-Coupe|| [[amv_oldnumber10|Old Number 10]] 00:25
@@ -310,7 +311,7 @@ Works mentioned inside the stories, and Sherwin's invented terms and phrases. 26
 - **The Thing**. ||{amv_oldnumber8} Sherwin's name for whatever the general excitement about films is aligned with, from which he feels disconnected|| [[amv_oldnumber8|Old Number 8]] 06:31
 - [[thirteenification-of-corners|Thirteenification of Corners]] (also thirteenifying the corner, thirteening). [[AMV 10]] 01:50, 02:27
 - **This is just this**. ||{AMV 5} What the watcher tells the boy floating in the pool|| [[AMV 5]] 19:22
-- **Three Ways Out**. ||{amv_onefellswoopchapters1through4} Front door, back door, roof: the exits the crow watches; he imagines a companion book to Seventeen Ways In|| [[amv_onefellswoopchapters1through4|One Fell Swoop - Chapters 1 through 4]] 51:11, 57:08
+- **Three Ways Out**. ||{amv_onefellswoopchapters1through4} Front door, back door, roof: the exits the crow watches; he imagines a companion book to Seventeen Ways In|| [[amv_onefellswoopchapters1through4|One Fell Swoop - Chapters 1 through 4]] 37:11, 57:08
 - [[timber-and-four|Timber and Four]] (also Time to deliver the mail, calling out warnings). [[AMV 5]] 05:41, 07:44
 - **Tom Collins** (also the ghost of Tom Collins). ||{AMV 57} Sherwin's figure for the inkling of an oncoming cold|| [[AMV 57]] 07:47
 - [[treaty-of-the-fields|Treaty of the Fields]]. [[amv_onefellswoopchapters58|One Fell Swoop - Chapters 5 - 8.]] 86:21, 86:57
@@ -329,6 +330,7 @@ Works mentioned inside the stories, and Sherwin's invented terms and phrases. 26
 ## W
 
 - [[the-running-of-the-wall|war queen]]. [[AMV 54]] 38:37
+- [[the-way-of-keir-lowry|The Way of Keir Lowry]] (also the book). [[AMV 36]] 07:10, 18:11; [[AMV 37]] 03:05, 04:55
 - **We will be two owls maybe** (also Gerald's poem). ||{AMV 26} Gerald Vinner's poem of secret and beautiful things, which Sherwin reads to Budgie|| [[AMV 26]] 34:38
 - [[what-in-heaven|What in heaven]]. [[amv_thebellwetherdispatch5|The Bellwether Dispatch 5]] 02:50, 03:09
 - **What it is, and what it is not, being the same thing**. ||{amv_thebellwetherdispatch1} Line from the 1916 Dispatch used as the episode's heading|| [[amv_thebellwetherdispatch1|The Bellwether Dispatch 1]] 00:29, 12:08

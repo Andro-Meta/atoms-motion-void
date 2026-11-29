@@ -34,8 +34,8 @@ own page: [[theme-twins-and-doubles|Twins and Doubles]].
   he says, because you need not keep up your own identity while you do it (03:26). ||{AMV 6} He ends by joining their table as
   a fourth writer, speaking only "Uncle" and "Aunt" (31:13–31:52).||
 - **[[AMV 7]]–[[AMV 8]] – Winchester.** The dying stranger already calls the pond by Sherwin's private name, the
-  [[the-linney|Linney]] (06:42). ||{AMV 8} Writing Winchester's [[the-mourners-companion|mourner's companion]], Sherwin finds his
-  favourite colour and tastes match his own (25:17–27:24).|| In [[AMV 8]] Sherwin puts on [[winchester|Winchester]]'s
+  [[the-linney|Linney]] (06:42). ||{AMV 7} Writing Winchester's [[the-mourners-companion|mourner's companion]], Sherwin finds his
+  favourite colour and tastes match his own ([[AMV 7]] 25:17–27:24).|| In [[AMV 8]] Sherwin puts on [[winchester|Winchester]]'s
   hundred-pound hat and coat (17:34–20:26) and runs in them as if he were the other man.
 - **[[AMV 9]] – the test.** [[errol-mccluskey|Errol McCluskey]] fools him with a fake station and explains that each
   Exponent must fool the next, to make sure they are flesh and blood (24:20–24:23).
@@ -121,7 +121,7 @@ Back in [[lemon|Lemon]] the theme turns comic. Strangers keep deciding who Sherw
 - **[[AMV 52]]–[[AMV 53]]** — town gossip calls him Mr. Lady and [[mrs-lady|Mrs. Lady]] Mrs. Sleeves ([[AMV 52]]
   26:03), and he greets her that way (28:07). In their shared dream he finds he is no longer in his own body but in the
   sack cloth girl's ([[AMV 53]] 19:10).
-- **[[AMV 54]] – [[gruel-mcgee|Gruel McGee]].** [[goodwin-sand|Goodwin Sand]] has a name for every group in town: Sherwin calls him
+- **[[AMV 54]] – [[gruel-mcgee|Gruel McGee]].** Each group in town has its own name for [[goodwin-sand|Goodwin Sand]]: Sherwin calls him
   [[fortinbras|Fortinbras]], the children Dainty Marblehead, the romantic old ladies Pasha, the bird watchers Gerald Fielder
   (04:35–05:32). The fourteen-year-old [[jane-cross|Jane Cross]], who named Dainty Marblehead, has also named Sherwin: his name, she
   wrote, is Gruel McGee (14:37). By the end he is spoken of as Gruel McGee, formerly Sherwin Sleeves (32:25), and Sand

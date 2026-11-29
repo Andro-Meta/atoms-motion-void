@@ -12,12 +12,12 @@ summary: Richard Spring's young, copper-haired chauffeur and companion, who vani
 
 ## Appearance and manner
 - Copper hair, which she lets blow out of the car window as her "Rapunzel tactic" to distract men ([[amv_unputdownablechapter1|Ch 1]] 09:36–09:52); seen from the other side, her red hair "flooded prettily into the breeze" ([[amv_unputdownablechapter3|Ch 3]] 26:14).
-- She talks to Richard mostly by text, dislikes his mouthing, and pushes him to act: the only novel he will write, she says, is one he watches unfold by following someone interesting ([[amv_unputdownablechapter1|Ch 1]] 13:22–14:03).
+- She talks to Richard mostly by text, dislikes his mouthing, and pushes him to act: the only novel he will write, she says, is one he watches unfold by following someone interesting ([[amv_unputdownablechapter1|Ch 1]] 12:50, 13:22–14:03).
 - She puts a [[the-coffee-stone|stone]] from the driveway in his coffee and calls it his Zen practice ([[amv_unputdownablechapter2|Ch 2]] 00:30–00:45). She banned his heartbeat "Tappy" on their smart watches as "creepy codependent" (06:07–06:30). She runs in the mornings (05:39).
 - At his hospital bedside she would not tell him who she was to him or who he is ([[amv_unputdownablechapter4|Ch 4]] 00:51–02:18).
 
 ## In the story
-- **Chapter 1.** She backs Richard's car into the twin car behind to give him a clear view of the alley, then disappears when the twin car leaves. Richard replays the moment and sees her face at its back window mouthing "Follow K" ([[amv_unputdownablechapter1|Ch 1]] 08:42–08:54, 14:30–16:53).
+- **Chapter 1.** She backs Richard's car up toward the twin car behind to give him a clear view of the alley, then disappears when the twin car leaves. Richard replays the moment and sees her face at its back window mouthing "Follow K" ([[amv_unputdownablechapter1|Ch 1]] 08:42–08:54, 14:30–16:53).
 - **Chapter 2.** She reaches Richard only by one hard Tappy, which he reads as K ([[amv_unputdownablechapter2|Ch 2]] 06:30–07:45).
 
 :::spoiler {amv_unputdownablechapter3} Who she is, and the staged kidnapping

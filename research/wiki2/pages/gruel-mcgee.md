@@ -23,7 +23,7 @@ The man below the wall, [[fortinbras|Fortinbras]], greets him by it: "if it isn'
 
 ## Trivia
 - It belongs with the other names Lemon puts on Sherwin: "Mr. Lady" ([[AMV 52]] 26:03), one of the "potentially demented hermits" lumped together with [[the-goose-hollow-sisters|the Goose Hollow sisters]] ([[AMV 46]] 20:45-20:52), and "Sherwin Senior" in his own joke ([[AMV 50]] 09:28). For his many other names, see [[sherwin-sleeves]] and [[theme-identity]].
-- The soup jokes fit: [[the-goose-hollow-sisters|Bim]] mocks his "damned single can of broth" ([[AMV 46]] 13:35-13:48), and he makes onion soup in [[AMV 56]] (01:10). A shopkeeper in [[AMV 59]] shouts a similar jibe, "Fingers McGee", at a clumsy customer (09:14); the show does not link the two.
+- The soup jokes fit: [[the-goose-hollow-sisters|Bim]] mocks his "damned single can of broth" ([[AMV 46]] 13:35-13:48), and he makes onion soup in [[AMV 56]] (01:10). A shopkeeper in [[AMV 59]] whispers a similar jibe, "Fingers McGee", at an elderly lady who keeps handling the merchandise (09:14–09:22); the show does not link the two.
 
 ## More from the transcripts
 - The name is a joke Jane wrote down for him, and he takes it well: "And Gruel McGee did laugh, as hard as any girl watching a bald man in a diaper" ([[AMV 54]] 14:43). Jane's note reads: "Your name is Gruel McGee" (14:37).

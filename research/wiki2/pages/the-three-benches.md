@@ -52,7 +52,7 @@ advice, to keep looking when he gets there, fits the pattern: "It's not just wha
 
 ## Afterwards
 :::spoiler {AMV 41} AMV 41
-Obeying the note, Sherwin spends the next day sitting on the third bench, facing the Allen Woods across the river
+Obeying the note, Sherwin spends the day sitting on the third bench, facing the Allen Woods across the river
 ([[AMV 41]] 01:00–02:44). There, at twilight, he sees a coat-like owl across the water ([[AMV 41]] 05:40-05:56), and then the bed. He leaves the bench only when winning this wild bed
 feels required ([[AMV 41]] 08:09), and later wonders whether he should rather stay on the bench and let the odd thing pass
 ([[AMV 41]] 17:04-17:08). See [[the-wild-bed]].
@@ -65,6 +65,6 @@ Owen's signature ([[AMV 40]] 25:05–25:17). The note in the box points to the [
 says who built them.
 
 ## Trivia
-- A song is sung from one bench to the next ([[AMV 40]] 11:47).
+- As he sets off from the first bench to the second, a song about going from bench to bench plays ([[AMV 40]] 11:47).
 - Sherwin's first thought on passing the bench is that the best thing would be to set it on fire one day and see what followed ([[AMV 40]] 09:11). See
   [[theme-fire]].

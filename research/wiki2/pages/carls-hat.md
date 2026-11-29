@@ -16,7 +16,7 @@ The hat had been beaten flat, as though every car for years had driven over it w
 ## In the story
 - When [[the-woman-in-the-bubble-car|the woman in the bubble car]] pulls up, she inspects the ground by the pump and seems to know the hat has been removed (32:08-32:27). She leaves with two words for Mary Lou: "Nice hat" (33:39).
 - Walking back from Emmeline's funeral, Mary Lou wonders whether it is his hat, and whether he lost it or left it in the lot to be run over (83:07). When she offers it back in the drifting Valiant, Carl says, "My hair doesn't want a hat no more," and she puts it back on (87:41-87:57).
-- On the route she uses it to blindfold [[carls-mule|the mule]] across the highway. By now it is "her hat now but still his, and still too the run-over hat in the lot" (141:58-142:13), and she does the same on the last morning (159:22).
+- On the route she uses it to blindfold [[carls-mule|the mule]] across the highway. By now it is "her hat now but still his", and still the run-over hat in the lot (141:58-142:13), and she does the same on the last morning (159:22).
 
 :::spoiler {amv_thestarlightexpress} The last use of the hat
 When she lifts Carl's body into the wagon, she finds her own buried wallet in his left hand. She takes it and sets "the road hat" on his head "as a trade" (160:18-160:31). At the dry river she presses "their hat" down into his hair once more (162:16). See [[mary-lous-wallet]].

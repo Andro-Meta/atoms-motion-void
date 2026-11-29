@@ -69,7 +69,7 @@ Four Lemon stories, three of them set on or near a holiday:
 - **[[AMV 32]] — Sarro's Balloon.** On a sleepless night of fireworks Sherwin
   catches a storm-driven hot-air balloon ([[AMV 32]] 07:13) and drifts all night with its drunken pilot,
   [[andrew-lee|Andrew Lee]], who is searching for the notes his dead daughter [[sarro|Sarro]] sent up on balloons.
-  Sherwin has been hiding one ([[AMV 32]] 49:53).
+  Sherwin turns out to have one in his pocket ([[AMV 32]] 45:20, 49:53).
 - **[[AMV 33]] — The Accidental Apparition.** Sleepwalking before the
   [[demon-of-lemon|Demon of Lemon]] Festival, he leaves his black "parade outfit" on [[the-dunns|the Dunns']] porch,
   and they take it for the burial clothes of Seamus's dead father, come back to be forgiven ([[AMV 33]] 31:59, 53:17).
@@ -140,7 +140,7 @@ Pieced together from the episodes. Twists are hidden.
   Albert, the brother of the town clerk ([[AMV 26]] 16:53). In [[AMV 42]] he describes it as built from scavenged
   pieces of other structures: ship planks, a barn door for a closet floor, and a nailed-up cabinet door over his desk
   (13:33–13:57).
-- **The land.** Meadows (one he calls the Petter Pan field, [[AMV 25]]), the Ford Clumpster, a stream that freezes for his
+- **The land.** Meadows (one he calls the Petipan field, [[AMV 25]] 06:22), the Ford Clumpster, a stream that freezes for his
   Christmas skate, a cliff and a twenty-acre east field ([[AMV 32]]), the Maccaw Meadows below ([[AMV 33]]), and a
   mailbox a mile away in the woods ([[AMV 26]]). The railway tunnel runs under the mountain ([[AMV 34]]).
 - **Age and habits.** He is 79 and half a hermit ([[AMV 31]] 08:00; 79 again in [[AMV 48]]), arthritic ([[AMV 28]]), sleepless

@@ -33,4 +33,4 @@ When Sherwin is stuck on top of the wall, the black Studebaker rattles along the
 
 ## Open questions
 - Who are Jane's two friends? They are never named.
-- How does Fortinbras know the nickname Jane gave Sherwin? ||{AMV 54} He greets Sherwin as "Gruel McGee" at the end of the episode (41:26), though the note was private.||
+- How does Fortinbras know the nickname Jane gave Sherwin? ||{AMV 54} He greets Sherwin as "Gruel McGee" at the end of the episode ([[AMV 54]] 41:26), though the note was private.||

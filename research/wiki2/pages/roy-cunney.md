@@ -10,7 +10,7 @@ summary: The haunted, wheezing man who hauled Sherwin's trash up Marked Mountain
 ---
 **Roy Cunney** is the garbageman who, five or six years before the telling, hauled away [[Sherwin Sleeves]]'s trash on
 [[Marked Mountain]]. He is the subject of the second half of [[AMV 4]], "The Stalwarts and Profile of Garbageman".
-Sherwin called him "Garbage Man", to his face and to his wife on the phone ([[AMV 4]] 14:20). He learns the man's real
+Sherwin called him "Garbage Man", to his face and to his wife if he ever telephoned the house ([[AMV 4]] 14:20). He learns the man's real
 name only from the document he is handed.
 
 ## Appearance and manner
@@ -54,7 +54,7 @@ service (20:23–20:30).
 ## Relationships
 - **[[Sherwin Sleeves]]**: his customer. Sherwin admits that these were dark and arrogant years for him, and that he
   looked down on Roy as from on high (14:11–14:17).
-- **His wife**: unnamed. Sherwin rings her occasionally to ask for "Garbage Man".
+- **His wife**: unnamed. Sherwin called Roy "Garbage Man" even to her, if he ever telephoned the house ([[AMV 4]] 14:20).
 - **Dr. Willoughby**: the surgeon who operated on Roy's knee. The name comes back among Mr. Grave's guests in
   [[AMV 22]] (04:21), probably by coincidence.
 
@@ -63,11 +63,11 @@ service (20:23–20:30).
   from five or six years earlier ([[AMV 4]] 11:06, 11:44). That is hard to square with the other dates given for his
   life (see [[sherwin-sleeves]], Contradictions).
 - **The spelling.** "Cunney" is used here, as in the signature at 17:43.
-- **Thoughts as forces.** The scene is the first of Sherwin's fears that a thought or a voice can move the world. ||{AMV 23} It
+- **Thoughts as forces.** The scene is an early example of Sherwin's fears that a thought or a voice can move the world. ||{AMV 23} It
   may echo in [[AMV 23]], where Sherwin steers another man's body to throw it from a balcony (inference).||
-- **His wheeze.** Roy's ruined lungs mirror Sherwin's own.
+- **His wheeze.** Roy's ruined lungs mirror Sherwin's own, which he calls "rather decimated" ([[AMV 15]] 21:40).
 
 ## Open questions
-- Did Roy die in the fall? Sherwin assumes he lies dying on some lower tier of Marked Mountain (20:30), but never
+- Did Roy die in the fall? Sherwin assumes he lies dying on some lower tier of Marked Mountain ([[AMV 4]] 20:30), but never
   says what happened.
 - What was the something in Sherwin's eye that Roy saw asking?

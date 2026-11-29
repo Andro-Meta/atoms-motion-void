@@ -13,7 +13,7 @@ summary: Sherwin's private name for Goodwin Sand of Glister Hall, used throughou
 ## The name
 Sherwin gives the name its own note on the name, announced with his toaster bell. He admits he may half-remember it from something long ago, but more likely whips it up out of his diet of old novels, deep slumber and long walks to nowhere. Mrs. Lady's name for the man, Goodwin Sand, may well be his real one, "but to me he is Fortinbras" ([[AMV 54]] 04:35-05:08).
 
-From then on Sherwin uses "Fortinbras" for him throughout the episode: Fortinbras's castle wall, Fortinbras's forest, Fortinbras's Studebaker. ||{AMV 54} The name is also spoken aloud by the man himself in the episode's last line (41:26).||
+From then on Sherwin uses "Fortinbras" for him throughout the episode: Fortinbras's castle wall, Fortinbras's forest, Fortinbras's Studebaker. ||{AMV 54} In the episode's last line the man himself finally appears and speaks, calling Sherwin "Gruel McGee" (41:17–41:26).||
 
 ## The names around him
 Fortinbras is one of five names. The others are Dainty Marblehead (the children), Pasha (the romantic elderly ladies), Gerald Fielder (the bird watchers) and Goodwin Sand ([[AMV 54]] 05:10-05:39). Sherwin's reflection on naming applies to all of them: a name is both the box around a thing and not the box around it, and the thing keeps straining to escape it (13:38-14:02). Perched on the wall, Sherwin whispers "Butler", then "Fortinbras", then "Pasha" and "Dainty Marblehead" (36:19-36:39).

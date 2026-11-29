@@ -21,4 +21,4 @@ summary: The figure in the one vignette of the play Mistrigial that Sherwin desc
 - ||{AMV 13} The swap of watcher and watched, and a man who cannot get home, turn out to foreshadow Sherwin's own exchange of lives with Barrel-Bain in the rest of the arc.|| This is an interpretation drawn from [[story-barrel-bain]]. The play itself never makes the link. See also [[theme-home]], [[theme-twins-and-doubles]] and [[theme-watcher-and-watched]].
 
 ## More from the transcripts
-- The swap is described in one sentence from the narration: "the businessman, when offered, agrees to take Mistrigial's observer post while Mistrigial becomes the man who cannot get home" ([[AMV 13]] 03:35-03:42). The businessman's wish is the turning point: he "begs to be returned to his former life" (04:11).
+- The swap is described in one sentence from the narration: the businessman "agrees to take Mistrigial's observer post" while Mistrigial "becomes the man who cannot get home" ([[AMV 13]] 03:35-03:42). The businessman's wish is the turning point: he "begs to be returned to his former life" (04:11).

@@ -18,4 +18,4 @@ The **train aquarium** sits on the desk of the bank president [[harry-balfour|Ha
 ## Significance
 - It is the first sign that Balfour is a railroading enthusiast. Sherwin turns straight from it to Balfour's presidency of the [[the-lemon-railway-club|Lemon Railway Club]] and the conductor's cap on his door (04:02-04:23).
 - Sherwin lists it among the reasons bank patrons openly stare at Balfour, along with the vivid fluorescent light and his sugar-blue skin. Together they make him seem a man who never leaves his office, a "thoroughly dull museum exhibit" (09:27-09:45). See [[theme-watcher-and-watched]].
-- It seems to be a small picture of Balfour's own hopes: a train that goes round and round and never leaves (inference). His boyhood sketchbook of trains, later used in the speech, says the same more openly (48:55).
+- It seems to be a small picture of Balfour's own hopes: a train that goes round and round and never leaves (inference). His boyhood sketchbook of trains, later used in the speech, points the same way: "I suppose I always wanted to do what you did," he tells Sherwin (48:55).

@@ -19,7 +19,7 @@ summary: The cat-shaped wall clock with a swinging tail in Miriam Lettsky's flat
 - ||{amv_onefellswoopchapters58} When the crow wakes hours later in the wrecked room, the clock is "in full swing, plugged back in by you-know-who" (OFS 5–8 22:04-22:13).||
 
 ## Notes
-- The crow says that in the books he has read, watches and clocks are stolen or broken during murders to fix the time of death, and that he has never seen such a thing; a stopped clock would make him suspect a planted alibi ([[amv_onefellswoopchapters1through4|OFS 1–4]] 64:43-66:05). See [[miriams-silver-watch|Miriam's silver watch]].
+- The crow says that in the books he has read, watches and clocks are stolen or broken during murders to fix the time of death, and that he has never seen such a thing; a crushed or stopped watch would make him suspect the killer was faking an alibi ([[amv_onefellswoopchapters1through4|OFS 1–4]] 64:43-66:05). See [[miriams-silver-watch|Miriam's silver watch]].
 - Delirious from poison, he hears the ticking swell "upward into hammers" and then go silent ([[amv_onefellswoopchapters58|OFS 5–8]] 13:49).
 
 ## Open questions

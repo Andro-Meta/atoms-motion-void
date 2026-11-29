@@ -16,14 +16,14 @@ Neve explains them while waiting to see "if they bring a pot or not" (35:41):
 - **Blue**: water and crackers (35:49).
 - **Yellow**: come and take my order for dinner (35:56).
 - **Black**: she has forgotten (35:59). ||{AMV 36} She later remembers: it means "emergency, emergency, suitor on board" (40:44).||
-- There also seems to be a snack button, since [[jerry|Jerry]] asks whether she pressed it (38:16).
+- There also seems to be a snack button: when [[jerry|Jerry]] asks "Any snacks?", Neve asks whether she pressed it (38:12–38:16).
 
 ## History
 Neve tried a hospital-style phone system, which was tiresome, then a bell that rang far away, which was slow. The little boxes are "very easy to bang together", and since she only ever wants five or six things, she has five or six buttons (36:02–36:21).
 
 ## In the story
 :::spoiler {AMV 36} The black button
-Neve tells Sherwin that three men she nearly married boarded her train by accident (40:16), and dramatises pressing the black button. She actually presses it (40:57). The brakes squeal, Jerry and [[cheops|Cheops]] appear asking "Black button?", the train stops, and Sherwin is put off into the [[south-dakota-badlands|Badlands]] (41:11–42:44).
+Neve tells Sherwin that three men she nearly married boarded her train by accident (40:16), and dramatises pressing the black button. She actually presses it (40:57). The brakes squeal, Jerry and [[cheops|Cheops]] appear, Jerry asking "Black button?", the train stops, and Sherwin is put off into the [[south-dakota-badlands|Badlands]] (41:11–42:44).
 :::
 
 ## Trivia

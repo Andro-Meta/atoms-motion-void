@@ -15,7 +15,7 @@ Beaming, bowing and theatrical. He is a member of the local dramatic guild and c
 
 ## In the story
 - **Dispatch 1.** The first card is to be delivered to him before 7 a.m. for that evening's paper. His ancestor Deacon Day printed the first dispatch once and then vowed never again (10:18-11:27).
-- **Dispatch 2.** He waits outside Antigone Hall, will not take the card until a crowd gathers, and stages a public scene as Deacon Day, bellowing that he wanted a weather report, not a "Dear Judy from Timbuktu" (02:38-06:07). He explains that his grandmother called postcards by that name (06:07-06:21). He storms through his lines, calls the card a riddle that is also a crime and cries "Scandal!" (07:54-09:11), and shouts after Sherwin as he leaves (11:19-11:39). The Times prints the card with a boxed apology and a permanent ban on anything by or about Vinegar (13:02-13:54). He also writes the note atop the subscriber list nailed to the mill door (18:47-19:36).
+- **Dispatch 2.** He waits outside Antigone Hall, will not take the card until a crowd gathers, and stages a public scene as Deacon Day, bellowing that he wanted a weather report, not a "Dear Judy from Timbuktu" (02:38-06:07). He explains that his grandmother called postcards by that name (06:07-06:21). He storms through his lines, calls the card a riddle that is also a crime and cries "Scandal!" (07:54-09:11), and shouts after Sherwin as he leaves (11:19-11:39). The Times prints the card with a boxed apology and a permanent ban on anything by or about Vinegar (13:02-13:54). Sherwin assumes he also wrote the note atop the subscriber list nailed to the mill door (18:47-19:36).
 
 ## Relationships
 - [[deacon-day]]: his ancestor, whom he plays.

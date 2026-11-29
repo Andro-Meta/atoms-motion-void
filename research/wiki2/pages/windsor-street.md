@@ -8,7 +8,7 @@ first: amv_6
 related: [claridge-house, the-white-cliffs, the-alley, sherwin-sleeves, artur-barrel-bain, the-pennbennies]
 summary: A city street that recurs across the First Account as the address of both Sherwin's apartment building and a millionaire playwright's penthouse.
 ---
-Windsor Street is a city street in the unnamed town where [[Sherwin Sleeves]] lives and works in the First Account. It is not the setting of a single story; it keeps turning up as an address. In [[AMV 6]] it is my very own street, the home of [[the-white-cliffs|the White Cliffs]] apartments. From [[AMV 13]] on it is the street of [[claridge-house|Claridge House]] at number 70, the penthouse building of [[artur-barrel-bain|Artur Barrel-Bain]].
+Windsor Street is a city street in the unnamed town where [[Sherwin Sleeves]] lives and works in the First Account. It is not the setting of a single story; it keeps turning up as an address. In [[AMV 6]] it is Sherwin's "very own street", the home of [[the-white-cliffs|the White Cliffs]] apartments. From [[AMV 13]] on it is the street of [[claridge-house|Claridge House]] at number 70, the penthouse building of [[artur-barrel-bain|Artur Barrel-Bain]].
 
 ## Mentions
 - [[AMV 6]] (11:02-11:09): Sherwin trails the three [[the-pennbennies|Pennbennies]] as they turn down Windsor Street, which he calls "my very own street", and enter his building, the White Cliffs, where they live in the apartment directly across from his.
@@ -23,4 +23,4 @@ Windsor Street is a city street in the unnamed town where [[Sherwin Sleeves]] li
 - **Gresham Park.** The route in [[AMV 17]] and [[AMV 20]] runs by Gresham Park and the Pontiac Vindago Theatre, the setting of Sherwin's nightly vigil.
 
 ## Open questions
-- Is the White Cliffs of [[AMV 4]] (where Sherwin is staying when Branson first visits) on this street? [[AMV 4]] sets the Strand Theatre in Philadelphia and says only that the salesman's offer followed me back to the White Cliffs ([[AMV 4]] 02:04); [[AMV 6]] has him acting in Toledo. See [[the-white-cliffs]].
+- Is the White Cliffs of [[AMV 4]] (where Sherwin is staying when Branson first visits) on this street? [[AMV 4]] sets the Strand Theatre in Philadelphia and says only that the man had followed him back to the White Cliffs ([[AMV 4]] 02:04); [[AMV 6]] has him acting in Toledo. See [[the-white-cliffs]].

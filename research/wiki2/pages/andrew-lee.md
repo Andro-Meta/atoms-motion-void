@@ -15,7 +15,7 @@ Sherwin guesses a "tall, trim, middle-aged man with long brownish hair, clean sh
 
 ## In the story
 - He wakes when Sherwin lifts him and the balloon rises; "Where are we?" he says, and Sherwin introduces himself (17:45-18:04). He gives his name at 20:59.
-- He tells of his daughter [[Sarro]], her love of balloons and birds, and Charlie, the imaginary pen pal she wrote to (22:09-28:12). ||{AMV 32} Sarro was nine and had died of blood cancer (22:16-23:21).||
+- He tells of his daughter [[Sarro]], her love of balloons and birds, and Charlie, the imagined boy who would find her balloon notes and write back, whose letters Andrew made up for her (22:09-28:12). ||{AMV 32} Sarro was nine and had died of blood cancer (22:16-23:21).||
 - After a drunk night they sleep through the storm; he makes coffee, and Sherwin cannot see how (34:07-34:24). He thinks they have gone in a circle (34:34).
 - He explains his quest: ||{AMV 32} after Sarro died|| he searched neighbourhoods for one of her balloons, then realised that you can only "wander and hope" (36:06-36:51).
 - After the crash landing he drinks from a brook and thrusts his head under the water, "a kind of shocked baptism" (44:27).

@@ -27,7 +27,7 @@ One summer afternoon, after skipping stones, the boy approached as Mr. Chatton r
 better track of nonsense than of what was real ([[AMV 41]] 21:53), looked for an actual bed
 floating away, then ran to the bridge and leapt in to intercept it, hoping the reward might be a fishing lesson
 ([[AMV 41]] 21:27–22:22). No bed came. While waiting, the rescue turned into a dream of riding the bed home to his "rightful
-birthplace in a dazzling kingdom ([[AMV 41]] 22:43–23:07).
+birthplace in a dazzling kingdom" ([[AMV 41]] 22:43–23:07).
 
 The old man says that had he not long ago misunderstood Mr. Chatton, he would not be so possessed now ([[AMV 41]] 24:23).
 :::

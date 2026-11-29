@@ -6,7 +6,7 @@ aka: ["the man who fell to earth", "world famous author Barnaby James"]
 episodes: [amv_60]
 first: amv_60
 related: [the-admirals-lounge, lemon, sherwin-sleeves, story-later-episodes, theme-flight-and-the-moon]
-summary: A Lemon shopkeeper, world famous for falling 35,000 feet from an airliner in 1979, and the author of a single book about it.
+summary: A Lemon shopkeeper, world famous for falling 35,000 feet from an airliner in 1979, and the author of a single published book about it.
 ---
 **Barnaby James** is "the man who fell to earth". In 1979 he went out of the rear cabin door of [[flight-19|Flight 19]] and fell 35,000 feet into the Pacific. He lives in [[lemon|Lemon]] and runs a shop on [[main-street|Main Street]] that sells nothing but his own book. He is the subject of [[AMV 60]], "The Secret of the Admirals". Sherwin sums him up as famous for the falling and almost unknown for the writing ([[AMV 60]] 02:43–02:52).
 

@@ -3,7 +3,7 @@ id: alice
 type: character
 name: Alice
 aka: ["Alice, the blind woman"]
-episodes: [amv_thestarlightexpress, amv_62]
+episodes: [amv_thestarlightexpress]
 first: amv_thestarlightexpress
 related: [old-frederick, carl-the-burial-man, mary-lou, story-starlight-express, emmeline]
 summary: A blind woman who lives in a ruined house with a tree through the kitchen and runs the dying neighbourhood's roll call.

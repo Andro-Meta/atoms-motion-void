@@ -25,6 +25,6 @@ At the storage unit [[mr-grave|Mr. Grave]] tells Edna: "Your husband used to be 
 In [[AMV 26]] [[budgie-halliday|Budgie Halliday]] tells Sherwin, "My brother, Albert, used to live in your cabin." Sherwin had not known the previous owner's name, only that he died many years before Sherwin bought the cabin ([[AMV 26]] 16:53-17:02). Nothing in the show connects him with Edna's husband. The two belong to different accounts and settings.
 
 ## Open questions
-- Did Albert leave anything in the unit that Grave was after? Why is a Bilderberg compound hidden in the woods right beside it ([[AMV 20]] 25:24-25:31)? The show does not say.
-- Edna wonders whether Albert put the long-lost key on her sill ([[AMV 19]] 30:40-30:48). ||{AMV 26} It was in fact carried there by a bird from Artur Barrel-Bain's key ring||; see [[the-largest-key]].
+- Did Albert leave anything in the unit that Grave was after? Why is a barracks-like compound hidden in the forest right beside it ([[AMV 20]] 25:24-25:31)? The show does not say.
+- Edna wonders whether Albert put the long-lost key on her sill ([[AMV 19]] 30:40-30:48). ||{AMV 19} It was in fact carried there by a bird from Artur Barrel-Bain's key ring||; see [[the-largest-key]].
 

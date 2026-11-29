@@ -21,8 +21,8 @@ given the great honour of being assigned to you, sir" (28:49–28:58). When Sher
 him he must leave his body behind (29:09–29:30). Sherwin asks the obvious question, "Are you a stalwart, Mr.
 Bowman?" Bowman does not answer it (29:45).
 
-:::spoiler {AMV 21} What happens next
-Sherwin falls out of his body as two armed men come up the stairs, and shots ring out in the room where his body sits (30:44-31:07). Inside Bowman, Sherwin runs down the stairs, through the back alleys and out into the snow toward Edna. "We
+:::spoiler {AMV 20} What happens next
+Sherwin falls out of his body as two armed men come up the stairs, and shots ring out in the room where his body sits ([[AMV 20]] 30:44-31:07). Inside Bowman, Sherwin runs down the stairs, through the back alleys and out into the snow toward Edna. "We
 are very fast," Bowman whispers (31:39). Sherwin is startled by the old manager's speed and strength.
 :::
 

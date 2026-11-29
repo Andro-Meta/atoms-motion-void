@@ -13,7 +13,7 @@ Nathan's oak is the tree where [[nathan-bighead|Nathan Bighead]] has lived for a
 ## Description
 - A tall oak in the Elder Woods Preserve ([[AMV 3]] 17:40), by a talkative brook. Sherwin sits at its base for water and a daydream before a voice calls down to him (19:57-20:20).
 - **The floors.** A string of pegs on the far side leads safely up to "the second floor", as Nathan calls it; between the second and eighth floors there are plenty of branches, so easy that even his old grandmother could manage it, despite being dead and having had no working leg (23:23-23:52). Above the second floor a staircase of sorts spirals upward among the branches (23:58-24:13).
-- Sherwin stops at about "the sixth floor", where the branches are too far apart; Nathan is twenty feet above him (24:35-24:50). From around there, a fall is 80 feet (30:38).
+- Sherwin stops at about "the sixth floor", where the branches are too far apart; Nathan is twenty feet above him (24:35-24:50). Nathan's fall from his higher branch is 80 feet (30:38).
 - Nathan chose an oak because he wanted tall; he usually goes for pine (24:13-24:35). It is the first of the forest's trees he has spent time in, having climbed most of them (27:30-27:37).
 - Forty yards off, across the brook, stands [[karen|Karen's]] poplar (28:37-28:46).
 

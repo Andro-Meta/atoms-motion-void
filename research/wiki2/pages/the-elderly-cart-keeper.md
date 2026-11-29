@@ -23,4 +23,4 @@ Sherwin's lesson is that their shared urge for order, "for re-establishing the s
 One of the show's first small comic studies of order and accident. Compare [[theme-cause-and-effect]].
 
 ## More from the transcripts
-- His only indexed line is Sherwin's own description of the cart corral: he returns carts "to the place where the shopping cart collector person will bring them" ([[AMV 1]] 10:40). The cart-keeper himself speaks only in Sherwin's account of his behaviour.
+- His only indexed line is Sherwin's own description of the cart corral: he returns carts "to the place where the shopping cart collector person will bring them" ([[AMV 1]] 10:40). The cart-keeper himself never speaks; he appears only in Sherwin's account of his behaviour.

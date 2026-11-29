@@ -18,7 +18,7 @@ Sarro is the child at the centre of [[AMV 32]], "Sarro's Balloon". She never app
 - Sherwin remembers only "the pretty round handwriting done in purple ink" of the note he found (46:26).
 
 :::spoiler {AMV 32} What happened to her
-Andrew says flatly "She's dead, if you couldn't guess" (22:48). Afterwards he wanders in search of one of her lost balloons, since he knew everything about her except "that last part" (36:06-37:30). Sherwin had, weeks earlier, found a torn yellow balloon with a blue vinyl string in his field near [[Marked Mountain]], with a note in purple ink that he did not read (45:20-46:26). At the end he gives it to Andrew (49:53-50:30). The note's words are never given, and Sherwin reflects that it was "a private thing, not meant for me" (51:41).
+Andrew says flatly "She's dead, if you couldn't guess" (22:48); it was blood cancer (23:06). Afterwards he wanders in search of one of her lost balloons, since he knew everything about her except "that last part" (36:06-37:30). Sherwin had, weeks earlier, found a torn yellow balloon with a blue vinyl string in his field near [[Marked Mountain]], with a note in purple ink that he did not read (45:20-46:26). At the end he gives it to Andrew (49:53-50:30). The note's words are never given, and Sherwin reflects that it was "a private thing, not meant for me" (51:41).
 :::
 
 ## Themes
@@ -26,4 +26,3 @@ Sarro's balloons are messages to a stranger that mostly go unanswered; the story
 
 ## Open questions
 - The form of her name shifts within the episode (Sarro, Sari, Sarah Bell, Sori-Saw). A link to [[sarah-bellwether]] seems to be coincidence and is not suggested by the text.
-- How she died is never stated.

@@ -28,7 +28,7 @@ Sherwin recalls offering to come along with a train conductor who wanted to borr
 :::
 
 :::spoiler {AMV 34} The fifty-year reenactment
-Balfour invites Sherwin to ride the four miles of branch line the club helped build and stop in the tunnel, as in 1958, for a supper "in the darkness, beneath Marked Mountain, at the end of the line" ([[AMV 34]] 24:40–25:03). On the night the restored [[the-lemon-railway-club|Flying Yankee]] climbs through the hills, crosses the south side of the [[maccaw-meadows|Maccaw Meadows]] on a raised bank, and enters the tunnel in falling snow ([[AMV 34]] 47:07–48:29). Inside, Balfour calls "Lights", the sconces go out, and the diners stand by candlelight while Sherwin gives the speech ([[AMV 34]] 50:06–54:48). When he closes Balfour's boyhood sketchbook, a man at every table snuffs out his candle, as fifty years before, and they stand together in the dark, "together and still alive" ([[AMV 34]] 54:48).
+Balfour invites Sherwin to ride the four miles of branch line the club helped build and stop in the tunnel, as in 1958, for a supper "in the darkness, beneath Marked Mountain, at the end of the line" ([[AMV 34]] 24:40–25:03). On the night the restored [[the-flying-yankee|Flying Yankee]] climbs through the hills, crosses the south side of the [[maccaw-meadows|Maccaw Meadows]] on a raised bank, and enters the tunnel in falling snow ([[AMV 34]] 47:07–48:29). Inside, Balfour calls "Lights", the sconces go out, and the diners stand by candlelight while Sherwin gives the speech ([[AMV 34]] 50:06–54:48). When he closes Balfour's boyhood sketchbook, a man at every table snuffs out his candle, as fifty years before, and they stand together in the dark, "together and still alive" ([[AMV 34]] 54:48).
 :::
 
 ## Connections

@@ -6,14 +6,16 @@ episodes: []
 related: [a-z]
 summary: Every named character and animal in the shows.
 ---
-Every named character and animal in the shows. 324 entries, built from a read-through of every transcript. Notes are hidden until tapped (they may give things away). Names with a link have their own page.
+Every named character and animal in the shows. 341 entries, built from a read-through of every transcript. Notes are hidden until tapped (they may give things away). Names with a link have their own page.
 
 ## A
 
 - [[abigail-antioch|Abigail Antioch]] (also Abigail, Miss Antioch, Miss Samaritan). [[AMV 5]] 03:01, 03:31
 - [[the-antioch-twins|Adam Antioch]] (also Adam). [[AMV 5]] 06:51, 15:30
 - [[albert|Albert]] (also Al). [[AMV 19]] 15:14, 17:28; [[AMV 20]] 02:33, 03:22; [[AMV 26]] 16:53, 25:59
-- [[alistair-smoke|Alistair Smoke]] (also Alastair, Alistair, Plymouth Valiant, Smoke). [[amv_onefellswoopchapters58|One Fell Swoop - Chapters 5 - 8.]] 09:13, 09:37; [[amv_thestarlightexpress|The Starlight Express]] 14:52, 18:16
+- [[alice|Alice]] (also Alice, the blind woman). [[amv_thestarlightexpress|The Starlight Express]] 58:12, 62:27
+- **Alice** (also my wife Alice). ||{AMV 62} The narrator's wife in The Aglet of Overton|| [[AMV 62]] 03:56, 10:53
+- [[alistair-smoke|Alistair Smoke]] (also Alastair, Alistair, Smoke). [[amv_onefellswoopchapters58|One Fell Swoop - Chapters 5 - 8.]] 09:13, 09:37
 - [[the-allnuts|the Allnuts]] (also Mr. Allnut). [[AMV 47]] 21:39, 21:53
 - [[amelia-bloombird|Amelia Bloombird]] (also Agatha Birdbath, Amelia). [[AMV 48]] 10:09, 14:05
 - [[amory-snow|Amory Snow]] (also Mr. Amory Snow, the treasure of Amory Snow). [[amv_thebellwetherdispatch1|The Bellwether Dispatch 1]] 13:20, 15:48; [[amv_thebellwetherdispatch2|The Bellwether Dispatch 2]] 18:21, 22:20; [[amv_thebellwetherdispatch3|The Bellwether Dispatch 3]] 18:29, 30:52; [[amv_thebellwetherdispatch4|The Bellwether Dispatch 4]] 22:09, 22:43; [[amv_thebellwetherdispatch5|The Bellwether Dispatch 5]] 23:15; [[amv_thebellwetherdispatch6|The Bellwether Dispatch 6]] 21:07, 21:46; [[amv_thebellwetherdispatch7|The Bellwether Dispatch 7]] 32:49
@@ -37,6 +39,7 @@ Every named character and animal in the shows. 324 entries, built from a read-th
 - [[barnaby-james|Barnaby James]] (also Barnaby, the man who fell to earth). [[AMV 60]] 00:41, 01:18
 - **Barnaby's brother and sister**. ||{AMV 60} Filed the legal claim against the airline on his behalf|| [[AMV 60]] 08:07
 - **Barnard Hughes**. ||{AMV 31} Forecaster 'of Seven O'Clock News' who predicted an afternoon drizzle|| [[AMV 31]] 05:30
+- [[baron-markovits|Baron Markovits]] (also Baron). [[AMV 3]] 06:23, 07:56
 - [[the-bear|the bear]]. [[AMV 27]] 31:23, 31:29
 - [[the-bilderberg-children|the Bilderberg children]] (also a Bilderberg, the children, the young people). [[AMV 23]] 05:51, 15:25; [[AMV 24]] 04:53, 10:34
 - **Bill in Delaware** (also Bill). ||{amv_whisperpraymakeroomlive} Caller King tries to switch to, interrupted by the mysterious voice|| [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 20:50
@@ -53,19 +56,25 @@ Every named character and animal in the shows. 324 entries, built from a read-th
 - [[branson|Branson]] (also Mr. Branson). [[AMV 12]] 01:26, 01:51; [[AMV 4]] 02:44, 03:31; [[AMV 6]] 03:49
 - **the Buckleys**. ||{AMV 22} Guests Mr. Grave expects at the castle|| [[AMV 22]] 04:21
 - [[budgie-halliday|Budgie Halliday]] (also Budgie, Elizabeth Budgie Halliday, Town Clerk). [[AMV 26]] 05:12, 06:32
+- [[the-pennbennies|Burt Pennbenny]] (also Burt, Uncle). [[AMV 6]] 06:12, 06:43
 - [[the-businessman-who-cannot-get-home|the businessman who cannot get home]]. [[AMV 13]] 02:29, 03:35
 - [[butler|Butler Sand]] (also Butler, the missing brother). [[AMV 52]] 27:08; [[AMV 54]] 02:30, 18:43
 
 ## C
 
+- [[the-pennbennies|Caldonia Pennbenny]] (also Aunt, Caldonia). [[AMV 6]] 07:08, 26:30
 - **the caller**. ||{AMV 37} Man on the payphone who asks 'Is this the policeman?'|| [[AMV 37]] 16:50
 - [[the-caller-who-is-king|the caller who is King]] (also Steve in New York). [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 20:24, 20:41
 - **Captain Hook**. ||{AMV 45} His dreaded clock was familiar to a boy raised inside the ticking of a grandfather clock|| [[AMV 45]] 18:51
+- **Carl** (One Fell Swoop). ||{amv_onefellswoopchapters1through4} The man the crow takes things from, to make him pay for a murder he got away with|| [[amv_onefellswoopchapters1through4|One Fell Swoop - Chapters 1 through 4]] 15:07, 16:45
+- [[carl-the-burial-man|Carl]] (also Danner). [[amv_thestarlightexpress|The Starlight Express]] 21:51, 22:09
 - [[carls-mule|Carl's mule]] (also the mule). [[amv_thestarlightexpress|The Starlight Express]] 105:00, 106:18
 - [[mr-cassidy|Cassidy]] (also Mr. Cassidy, the Stalwart, Cassidy). [[AMV 16]] 06:59, 21:40; [[AMV 17]] 02:43, 02:56; [[AMV 18]] 18:05
+- [[catherine-bell|Catherine Bell]] (also Cat, Catherine). [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 00:38, 38:22
 - **the cave monster**. ||{AMV 52} Mentioned; the chases prove the girl is not 'some legendary concoction of the cave monster'|| [[AMV 52]] 07:47
 - [[charles-ledyard|Charles Ledyard]] (also Ledyard). [[AMV 60]] 08:57, 09:17
-- [[gerald-vinner|Charlie]] (also the officer, the policeman, the postman). [[AMV 32]] 26:56, 27:02; [[amv_thestarlightexpress|The Starlight Express]] 28:59, 37:10
+- **Charlie**. ||{AMV 32} The boy Sarro and her father imagined writing back to her balloon notes|| [[AMV 32]] 26:56, 27:02
+- [[charlie-the-postman|Charlie the Postman]] (also the officer, the policeman, the postman). [[amv_thestarlightexpress|The Starlight Express]] 28:59, 37:10
 - [[cheops|Cheops]]. [[AMV 36]] 28:55, 41:28
 - [[commissioner-mcnair|Commissioner McNair]] (also McNair, the Commissioner). [[AMV 29]] 15:44, 21:20
 - [[the-dishonest-conductors|Corridell]]. [[AMV 34]] 38:15, 40:16
@@ -76,7 +85,9 @@ Every named character and animal in the shows. 324 entries, built from a read-th
 
 ## D
 
-- **David** (also David in Buffalo). ||{AMV 19} Edna's son, far away, who never visits, calls or sends cards|| [[AMV 19]] 17:30, 18:36; [[amv_oldnumber8|Old Number 8]] 11:48, 13:08; [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 05:13, 05:22
+- **David** (Edna's son). ||{AMV 19} Edna's son, far away, who never visits, calls or sends cards|| [[AMV 19]] 17:30, 18:36
+- **David** (Old Number 8). ||{amv_oldnumber8} The man a song is written for, after his girlfriend left him|| [[amv_oldnumber8|Old Number 8]] 11:48, 13:08
+- **David in Buffalo** (also David). ||{amv_whisperpraymakeroomlive} First caller of the night on King's show|| [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 05:13, 05:22
 - **David Hanth**. ||{AMV 1} Meek third-grader who did not get One Card Montague|| [[AMV 1]] 08:46, 09:01
 - **David's girlfriend**. ||{amv_oldnumber8} Left David, came back, and apparently left again|| [[amv_oldnumber8|Old Number 8]] 12:03
 - [[davy-moskowitz|Davy Moskowitz]] (also Davy, the emissary). [[amv_thebellwetherdispatch4|The Bellwether Dispatch 4]] 01:40, 02:30
@@ -96,7 +107,7 @@ Every named character and animal in the shows. 324 entries, built from a read-th
 - [[donald|Donald]] (also the Moon Man). [[amv_onefellswoopchapters58|One Fell Swoop - Chapters 5 - 8.]] 77:20, 77:48
 - [[doppler|Doppler]]. [[AMV 12]] 06:24, 09:02
 - **Dora Bees**. ||{AMV 49} Blue-haired, black-eyed manager of the artisans' cooperative|| [[AMV 49]] 22:00
-- [[carl-overton|Dr. Carl Overton]] (also Carl, Danner, Dr. Overton, Dr. Overton's town). [[AMV 62]] 28:13, 29:23; [[amv_onefellswoopchapters1through4|One Fell Swoop - Chapters 1 through 4]] 15:07, 16:45; [[amv_thestarlightexpress|The Starlight Express]] 21:51, 22:09
+- [[carl-overton|Dr. Carl Overton]] (also Carl, Dr. Overton). [[AMV 62]] 06:29, 07:33
 - **Dr. Willoughby**. ||{AMV 4} Did three surgeries on Roy Cunney's knee|| [[AMV 4]] 15:59
 - [[dudgeon-lurie|Dudgeon Lurie]] (also Douglas Lowrie, Dudgeon). [[AMV 55]] 00:38, 07:20
 - **the duty nurse**. ||{AMV 7} Nurse who shows Sherwin the patient chart and tells him Winchester lived|| [[AMV 7]] 13:25, 32:53
@@ -112,13 +123,13 @@ Every named character and animal in the shows. 324 entries, built from a read-th
 - [[the-elderly-single-ladies|the elderly single ladies]]. [[AMV 54]] 05:10, 06:10
 - [[the-goose-hollow-sisters|Emma]]. [[AMV 46]] 12:11, 12:36
 - [[emmeline|Emmeline]]. [[amv_thestarlightexpress|The Starlight Express]] 75:27, 80:50
-- [[the-exponent-of-westbrook|Errol McCluskey]] (also Errol, Exponent of Westbrook, McCluskey, the Exponent). [[AMV 9]] 14:04, 14:18; [[AMV 21]] 24:06; [[AMV 22]] 34:29; [[AMV 23]] 03:44, 05:51; [[AMV 24]] 09:41, 10:17; [[AMV 42]] 36:54
+- [[errol-mccluskey|Errol McCluskey]] (also Errol, Exponent of Westbrook, McCluskey, the Exponent). [[AMV 9]] 14:04, 14:18; [[AMV 21]] 24:06; [[AMV 22]] 34:29; [[AMV 23]] 03:44, 05:51; [[AMV 24]] 09:41, 10:17; [[AMV 42]] 36:54
 - [[the-antioch-twins|Eve Antioch]] (also Eve). [[AMV 5]] 06:51, 15:30
 
 ## F
 
 - [[the-fancy-chicken-hobbyists|the fancy chicken hobbyists]]. [[AMV 52]] 14:01, 14:59
-- [[the-old-man-in-the-cellar|the farmer]] (also Old Farmer). [[AMV 25]] 07:03, 08:54; [[AMV 62]] 50:24, 50:38
+- **the farmer**. ||{AMV 25} The farmer Sherwin imagines once owned the old truck in his meadow|| [[AMV 25]] 07:03, 08:54
 - **the figure coming down the hill**. ||{AMV 30} Someone in a green and pink jacket with white skates who comes down Sherwin's path at the end|| [[AMV 30]] 41:44, 41:55
 - [[the-figure-in-the-valiant|the figure in the Valiant]]. [[amv_thestarlightexpress|The Starlight Express]] 37:57, 40:32
 - **Fingers McGee** (also the elderly lady). ||{AMV 59} The shopkeeper's name for an old woman who kept handling the merchandise|| [[AMV 59]] 09:22
@@ -129,7 +140,7 @@ Every named character and animal in the shows. 324 entries, built from a read-th
 - [[the-four-horsemen|the four horsemen]] (also four men on horses, the night horsemen). [[AMV 8]] 09:08, 17:19
 - **the fourteen-year-old courier**. ||{amv_thebellwetherdispatch1} Clumsy girl courier who has no difficulty stumbling; a reenactment assistant|| [[amv_thebellwetherdispatch1|The Bellwether Dispatch 1]] 05:32
 - [[old-frederick|Fred in Minnesota]] (also Fred). [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 10:53, 11:34
-- [[the-pennbennies|Freddie Pennbenny]] (also Aunt, Caldonia, Caldonia Pennbenny, Freddie). [[AMV 6]] 07:08, 20:54
+- [[the-pennbennies|Freddie Pennbenny]] (also Aunt, Freddie). [[AMV 6]] 06:48, 27:39
 - [[davy-moskowitz|Friendly Geronimo Teddy]] (also Geronimo Teddy, friendly, friendly Geronimo Teddy). [[amv_thebellwetherdispatch4|The Bellwether Dispatch 4]] 08:34, 09:11; [[amv_thebellwetherdispatch5|The Bellwether Dispatch 5]] 15:03, 15:18; [[amv_thebellwetherdispatch6|The Bellwether Dispatch 6]] 03:43; [[amv_thebellwetherdispatch7|The Bellwether Dispatch 7]] 20:03
 - [[the-furry-bag-creature|the furry bag creature]]. [[AMV 25]] 15:32, 16:09
 
@@ -138,9 +149,11 @@ Every named character and animal in the shows. 324 entries, built from a read-th
 - [[harriet-beasley|Gabrielle Weasley]]. [[AMV 35]] 00:09, 08:30
 - **Gail**. ||{amv_thestarlightexpress} Carl's wife, who said he lived 'flat on the page' and led a checklist life|| [[amv_thestarlightexpress|The Starlight Express]] 94:20, 94:42
 - [[gary-in-brooklyn|Gary in Brooklyn]] (also Gary, Gary from Brooklyn). [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 26:55, 30:22
-- [[gerald-vinner|Gerald Frame]] (also Gerald, Gerald Cutler, Gerald Vinner). [[AMV 11]] 29:05, 29:22; [[AMV 26]] 03:54, 19:34; [[AMV 61]] 11:15, 11:31
+- [[gerald-cutler|Gerald Cutler]] (also Gerald). [[AMV 61]] 11:15, 11:31
+- **Gerald Frame** (also Gerald). ||{AMV 11} The actor playing Lumpy, who rushes Sherwin from his bed to the theatre|| [[AMV 11]] 29:05, 29:22
+- [[gerald-vinner|Gerald Vinner]]. [[AMV 26]] 03:54, 19:34
 - [[the-girl-in-the-clumpster|the girl in the Clumpster]]. [[AMV 25]] 26:39, 27:42
-- [[catherine-bell|the girl in the sackcloth]] (also Cat, Catherine, Catherine Bell, a girl in a sackcloth). [[AMV 51]] 02:27, 07:41; [[AMV 52]] 02:27, 04:36; [[AMV 53]] 01:53, 02:45; [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 00:38, 38:22
+- [[the-girl-in-the-sackcloth|the girl in the sackcloth]] (also a girl in a sackcloth). [[AMV 51]] 02:27, 07:41; [[AMV 52]] 02:27, 04:36; [[AMV 53]] 01:53, 02:45
 - [[the-girl-in-the-clumpster|the girl's father]]. [[AMV 25]] 26:58, 28:01
 - **Gloucester** (also Gloucester's castle). ||{AMV 3} Lear scene set before Gloucester's castle where Sherwin broke from the script|| [[AMV 3]] 10:48
 - [[goodwin-sand|Goodwin Sand]] (also Dainty Marblehead, Fortinbras, Gerald Fielder, Mr. Goodwin Sand). [[AMV 52]] 27:00; [[AMV 53]] 23:52, 24:26; [[AMV 54]] 05:21
@@ -161,11 +174,12 @@ Every named character and animal in the shows. 324 entries, built from a read-th
 - [[harriet-beasley|Harriet Beasley]] (also Harriet). [[AMV 35]] 04:05, 07:11
 - [[milton-and-harietta|Harrietta]]. [[amv_thestarlightexpress|The Starlight Express]] 132:12, 153:44
 - [[harry-balfour|Harry Balfour]] (also Harry, Mr. Harry Balfour). [[AMV 34]] 02:18, 04:02
-- [[steve-king|the Harry Kings]] (also Dr. Steve, Mr. King, Mrs. King, Stephen). [[amv_oldnumber7|Old Number 7]] 16:27, 16:34; [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 19:26, 65:20
+- **the Harry Kings** (also Mrs. King). ||{amv_oldnumber7} The family Mr. Belvedere works for in Sitting Pretty|| [[amv_oldnumber7|Old Number 7]] 16:27, 16:34
 - [[harvey-porter|Harvey Porter]] (also Harvey). [[AMV 10]] 13:43, 15:31; [[AMV 12]] 17:53
 - [[harveys-grandmother|Harvey's grandmother]] (also Grandmother). [[AMV 10]] 21:05, 27:59
 - **Hedwig**. ||{AMV 10} Harvey's stuffed owl, named after Harry Potter's; hangs from the bulb chain in his closet|| [[AMV 10]] 22:21, 28:23
-- [[helen-eleanor|Helen Eleanor]] (also Helen, Helen Corning, Miss Eleanor, the woman in wooden glasses). [[AMV 48]] 26:34, 27:00; [[AMV 49]] 52:41, 52:50; [[AMV 7]] 00:08, 00:13
+- **Helen Corning** (also Helen). ||{AMV 7} Nancy Drew's friend, who phones her in the Nancy Drew excerpt|| [[AMV 7]] 00:08, 00:13
+- [[helen-eleanor|Helen Eleanor]] (also Helen, Miss Eleanor, the woman in wooden glasses). [[AMV 48]] 26:34, 27:00; [[AMV 49]] 52:41, 52:50
 - [[henry-ronald-jones|Henry Ronald Jones]] (also Henry, Henry Ronald, the old fire-spitter). [[AMV 58]] 02:19, 14:30
 - **Hercule Poirot** (also Hercule). ||{amv_onefellswoopchapters58} Storybook detective Alistair invokes|| [[amv_onefellswoopchapters58|One Fell Swoop - Chapters 5 - 8.]] 10:52, 10:59
 - [[sherwin-sleeves|Herman Leaves]]. [[AMV 35]] 07:48, 08:09
@@ -199,7 +213,7 @@ Every named character and animal in the shows. 324 entries, built from a read-th
 - [[karen|Karen]]. [[AMV 3]] 28:46, 29:17
 - [[kat|Kat]]. [[AMV 36]] 04:21, 05:50
 - [[kedzo|Kedzo]]. [[AMV 57]] 00:48, 05:32
-- [[the-way-of-keir-lowry|Keir Lowry]] (also Mr. Lowry). [[AMV 36]] 04:02, 06:07; [[AMV 37]] 04:39, 05:20
+- [[keir-lowry|Keir Lowry]] (also Mr. Lowry). [[AMV 36]] 04:02, 06:07; [[AMV 37]] 04:39, 05:20
 - **Kent**. ||{AMV 3} Lear character in the stocks in the scene Sherwin derailed|| [[AMV 3]] 10:48
 - **Kevin Stevens** (also Kevin). ||{AMV 7} Child whose favourite food was cheese noodles; read a mourner's companion|| [[AMV 7]] 22:57, 23:10
 - [[the-buttercup-killer|the killer]] (also black boots). [[amv_onefellswoopchapters58|One Fell Swoop - Chapters 5 - 8.]] 03:12, 17:09
@@ -258,13 +272,13 @@ Every named character and animal in the shows. 324 entries, built from a read-th
 - [[the-moonshiner|the Moonshiner of Minishing Lake]] (also the lady moonshiner, the woman). [[AMV 27]] 09:26, 12:26
 - **the Morgans**. ||{AMV 22} Guests Mr. Grave expects at the castle|| [[AMV 22]] 04:21
 - **the mouse**. ||{amv_oldnumber7} Sherwin's only company in the studio|| [[amv_oldnumber7|Old Number 7]] 02:58
-- **Mr. Appleton** (also Clarence, Mother, Mrs. Appleton, Sarah's mother). ||{amv_oldnumber7} Sitting Pretty's gossiping neighbour who lives with and tries to please his mother|| [[amv_oldnumber7|Old Number 7]] 21:24, 22:11; [[amv_thebellwetherdispatch6|The Bellwether Dispatch 6]] 19:01
+- **Mr. Appleton** (also Clarence, Mother, Mrs. Appleton). ||{amv_oldnumber7} Sitting Pretty's gossiping neighbour who lives with and tries to please his mother|| [[amv_oldnumber7|Old Number 7]] 21:24, 22:11
 - **Mr. Belvedere** (also Belvedere, Lynn Belvedere). ||{amv_oldnumber7} Sitting Pretty's cruel, brilliant live-in 'genius', expected to be a woman; Sherwin calls him an abomination|| [[amv_oldnumber7|Old Number 7]] 14:23, 16:13
 - **Mr. Bones**. ||{amv_oldnumber10} Announced with 'bad news about your flesh' and about a box of bones|| [[amv_oldnumber10|Old Number 10]] 01:22, 01:28
 - [[mr-bowman|Mr. Bowman]] (also Bowman). [[AMV 20]] 28:19, 28:47; [[AMV 21]] 02:21, 03:07
 - [[mr-bricketts|Mr. Bricketts]] (also Bricketts). [[AMV 30]] 09:59, 11:58
 - **Mr. Corwick**. ||{AMV 37} The expected arrival the sheriff first takes Sherwin for, 'a few days early'|| [[AMV 37]] 23:05
-- [[bildeberg-silka|Mr. Grave]] (also Baron, Baron Markovits, Bildeberg Silka, Grave). [[AMV 20]] 07:50, 08:09; [[AMV 21]] 18:28, 22:50; [[AMV 22]] 02:52, 04:02; [[AMV 23]] 03:02, 06:37; [[AMV 24]] 01:29, 05:40; [[AMV 3]] 06:23, 07:56
+- [[mr-grave|Mr. Grave]] (also Baron, Bildeberg Silka, Grave). [[AMV 20]] 07:50, 08:09; [[AMV 21]] 18:28, 22:50; [[AMV 22]] 02:52, 04:02; [[AMV 23]] 03:02, 06:37; [[AMV 24]] 01:29, 05:40
 - **Mr. Hopkins**. ||{AMV 10} In Harvey's story, the man he called to take his grandmother away, who never came back and was later dead too|| [[AMV 10]] 21:25, 21:29
 - **Mr. Hyde**. ||{AMV 33} Sherwin calls his sleepwalking self an untidy rather than wicked Mr. Hyde|| [[AMV 33]] 24:08
 - [[mr-lee|Mr. Lee]] (also Edison). [[amv_thestarlightexpress|The Starlight Express]] 109:20, 110:16
@@ -283,7 +297,8 @@ Every named character and animal in the shows. 324 entries, built from a read-th
 - **the nascent cryptographer**. ||{amv_thebellwetherdispatch1} 1916 newspaper reader who decided the first Dispatch was a code to Amory Snow's treasure|| [[amv_thebellwetherdispatch1|The Bellwether Dispatch 1]] 12:43, 12:59
 - [[nathan-bighead|Nathan Bighead]] (also Mr. Bighead, Nathan). [[AMV 3]] 24:35, 24:42
 - **Nathan's grandmother**. ||{AMV 3} Dead and one-legged in her last years; Nathan jokes even she could climb the middle of his oak|| [[AMV 3]] 23:41
-- [[neve|Neve]] (also Blondie, Neve Kimble, the blonde photographer). [[AMV 29]] 15:08, 16:15; [[AMV 36]] 28:25, 30:56; [[AMV 37]] 02:22, 27:26
+- [[neve|Neve]] (also Blondie, the blonde photographer). [[AMV 29]] 15:08, 16:15
+- [[neve-kimble|Neve Kimble]] (also Neve). [[AMV 36]] 28:25, 30:56; [[AMV 37]] 02:22, 27:26
 - [[noone8million7|noone8million7]] (also dear listener, whoeveritis). [[AMV 56]] 03:16, 03:47
 - [[redmond-moxley|Norman Foster]]. [[AMV 49]] 06:35, 06:46
 
@@ -346,15 +361,17 @@ Every named character and animal in the shows. 324 entries, built from a read-th
 - **Scrooge**. ||{AMV 58} Sherwin likens himself to a Scrooge whose ghost would show he was hardly born|| [[AMV 58]] 33:22
 - [[the-dunns|Seamus Dunn]] (also Seamus). [[AMV 33]] 04:14, 13:32
 - [[sean-hurley|Sean]] (also my valet and secretary, ombudsman and amanuensis, the narrator). [[AMV 62]] 00:14, 01:35; [[amv_thefingerprintsofthefallendown1montminny|The Fingerprints of the Fallen Down #1:  Montminny]] 04:58, 08:45; [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 97:33
-- [[sheriff-ray|Sheriff Till]] (also Ray, Sheriff, Sheriff Ray, Tommy Till). [[AMV 37]] 17:53, 18:21; [[AMV 47]] 01:02, 03:29; [[AMV 48]] 40:54, 46:10
+- [[sheriff-ray|Sheriff Ray]] (also Ray, Sheriff). [[AMV 47]] 01:02, 03:29; [[AMV 48]] 40:54, 46:10
+- [[tommy-till|Sheriff Till]] (also Sheriff, Tommy Till). [[AMV 37]] 17:53, 18:21
 - **Sherlock Holmes** (also Sherlock). ||{amv_onefellswoopchapters58} Storybook detective Alistair wrongly thinks would taste the poison|| [[amv_onefellswoopchapters58|One Fell Swoop - Chapters 5 - 8.]] 10:25, 10:52
-- [[captain-s|Sherwin Sleeves]] (also Burt, Burt Pennbenny, Captain, Captain S.). [[AMV 9]] 18:00, 20:51; [[AMV 10]] 01:29, 07:32; [[AMV 11]] 02:05, 02:13; [[AMV 12]] 04:09, 05:31; [[AMV 13]] 14:55, 16:27; [[AMV 14]] 02:05, 03:42; [[AMV 15]] 06:31, 07:09; [[AMV 16]] 04:20, 08:04; [[AMV 17]] 02:05, 03:25; [[AMV 18]] 03:49, 19:38; [[AMV 19]] 01:21, 10:36; [[AMV 20]] 08:54, 21:19; [[AMV 21]] 02:21, 15:49; [[AMV 22]] 01:59, 12:00; [[AMV 23]] 03:21, 08:39; [[AMV 24]] 07:52, 19:47; [[AMV 1]]; [[AMV 2]] 05:21; [[AMV 25]] 03:12, 11:28; [[AMV 26]] 02:10, 04:02; [[AMV 27]] 01:41, 09:50; [[AMV 28]] 01:45, 05:02; [[AMV 29]] 16:01, 27:13; [[AMV 3]] 02:25, 04:43; [[AMV 30]] 01:14, 08:41; [[AMV 31]] 08:00, 17:20; [[AMV 32]] 01:59, 16:23; [[AMV 33]] 02:17, 11:35; [[AMV 34]] 05:28, 17:55; [[AMV 35]] 02:25, 09:55; [[AMV 36]] 29:21, 37:50; [[AMV 37]] 02:00, 23:27; [[AMV 4]] 00:00, 01:39; [[AMV 40]] 00:59, 32:56; [[AMV 41]] 00:30, 19:28; [[AMV 42]] 01:40, 09:47; [[AMV 43]] 01:00, 25:53; [[AMV 44]] 01:46, 03:07; [[AMV 45]] 00:57, 10:42; [[AMV 46]] 08:15, 13:35; [[AMV 47]]; [[AMV 48]] 08:53, 25:43; [[AMV 49]] 03:24, 06:20; [[AMV 5]] 05:41, 11:10; [[AMV 50]] 01:49, 09:37; [[AMV 51]] 02:20, 10:02; [[AMV 52]] 10:51, 13:04; [[AMV 53]] 01:34, 02:24; [[AMV 54]] 00:36, 00:50; [[AMV 55]] 02:07, 11:02; [[AMV 56]] 03:05, 04:31; [[AMV 57]] 03:13, 05:58; [[AMV 58]] 01:28, 13:43; [[AMV 59]] 01:26, 04:53; [[AMV 6]] 06:12, 06:43; [[AMV 60]] 00:41, 17:04; [[AMV 61]] 00:31, 05:39; [[AMV 62]] 00:14, 01:35; [[AMV 7]] 01:21, 08:37; [[AMV 8]] 04:05, 08:01; [[amv_oldnumber10|Old Number 10]] 07:48, 08:14; [[amv_oldnumber12|Old Number 12: Beautiful Stars, Madmen]] 00:00, 05:24; [[amv_oldnumber7|Old Number 7]] 02:28, 37:04; [[amv_oldnumber8|Old Number 8]] 00:07, 08:41; [[amv_oldnumber9|Old Number 9]] 00:00, 02:47; [[amv_onefellswoopchapters58|One Fell Swoop - Chapters 5 - 8.]] 93:15, 94:39; [[amv_thebellwetherdispatch1|The Bellwether Dispatch 1]] 00:51, 07:42; [[amv_thebellwetherdispatch2|The Bellwether Dispatch 2]] 01:31, 04:42; [[amv_thebellwetherdispatch3|The Bellwether Dispatch 3]] 01:04, 01:30; [[amv_thebellwetherdispatch4|The Bellwether Dispatch 4]] 01:02, 18:43; [[amv_thebellwetherdispatch5|The Bellwether Dispatch 5]] 01:23, 07:25; [[amv_thebellwetherdispatch6|The Bellwether Dispatch 6]] 01:43, 03:07; [[amv_thebellwetherdispatch7|The Bellwether Dispatch 7]] 01:22, 05:37; [[amv_thefingerprintsofthefallendown1montminny|The Fingerprints of the Fallen Down #1:  Montminny]] 04:58, 08:17
+- [[sherwin-sleeves|Sherwin Sleeves]] (also Captain, Captain S.). [[AMV 9]] 18:00, 20:51; [[AMV 10]] 01:29, 07:32; [[AMV 11]] 02:05, 02:13; [[AMV 12]] 04:09, 05:31; [[AMV 13]] 14:55, 16:27; [[AMV 14]] 02:05, 03:42; [[AMV 15]] 06:31, 07:09; [[AMV 16]] 04:20, 08:04; [[AMV 17]] 02:05, 03:25; [[AMV 18]] 03:49, 19:38; [[AMV 19]] 01:21, 10:36; [[AMV 20]] 08:54, 21:19; [[AMV 21]] 02:21, 15:49; [[AMV 22]] 01:59, 12:00; [[AMV 23]] 03:21, 08:39; [[AMV 24]] 07:52, 19:47; [[AMV 1]]; [[AMV 2]] 05:21; [[AMV 25]] 03:12, 11:28; [[AMV 26]] 02:10, 04:02; [[AMV 27]] 01:41, 09:50; [[AMV 28]] 01:45, 05:02; [[AMV 29]] 16:01, 27:13; [[AMV 3]] 02:25, 04:43; [[AMV 30]] 01:14, 08:41; [[AMV 31]] 08:00, 17:20; [[AMV 32]] 01:59, 16:23; [[AMV 33]] 02:17, 11:35; [[AMV 34]] 05:28, 17:55; [[AMV 35]] 02:25, 09:55; [[AMV 36]] 29:21, 37:50; [[AMV 37]] 02:00, 23:27; [[AMV 4]] 00:00, 01:39; [[AMV 40]] 00:59, 32:56; [[AMV 41]] 00:30, 19:28; [[AMV 42]] 01:40, 09:47; [[AMV 43]] 01:00, 25:53; [[AMV 44]] 01:46, 03:07; [[AMV 45]] 00:57, 10:42; [[AMV 46]] 08:15, 13:35; [[AMV 47]]; [[AMV 48]] 08:53, 25:43; [[AMV 49]] 03:24, 06:20; [[AMV 5]] 05:41, 11:10; [[AMV 50]] 01:49, 09:37; [[AMV 51]] 02:20, 10:02; [[AMV 52]] 10:51, 13:04; [[AMV 53]] 01:34, 02:24; [[AMV 54]] 00:36, 00:50; [[AMV 55]] 02:07, 11:02; [[AMV 56]] 03:05, 04:31; [[AMV 57]] 03:13, 05:58; [[AMV 58]] 01:28, 13:43; [[AMV 59]] 01:26, 04:53; [[AMV 6]] 29:28; [[AMV 60]] 00:41, 17:04; [[AMV 61]] 00:31, 05:39; [[AMV 62]] 00:14, 01:35; [[AMV 7]] 01:21, 08:37; [[AMV 8]] 04:05, 08:01; [[amv_oldnumber10|Old Number 10]] 07:48, 08:14; [[amv_oldnumber12|Old Number 12: Beautiful Stars, Madmen]] 00:00, 05:24; [[amv_oldnumber7|Old Number 7]] 02:28, 37:04; [[amv_oldnumber8|Old Number 8]] 00:07, 08:41; [[amv_oldnumber9|Old Number 9]] 00:00, 02:47; [[amv_onefellswoopchapters58|One Fell Swoop - Chapters 5 - 8.]] 93:15, 94:39; [[amv_thebellwetherdispatch1|The Bellwether Dispatch 1]] 00:51, 07:42; [[amv_thebellwetherdispatch2|The Bellwether Dispatch 2]] 01:31, 04:42; [[amv_thebellwetherdispatch3|The Bellwether Dispatch 3]] 01:04, 01:30; [[amv_thebellwetherdispatch4|The Bellwether Dispatch 4]] 01:02, 18:43; [[amv_thebellwetherdispatch5|The Bellwether Dispatch 5]] 01:23, 07:25; [[amv_thebellwetherdispatch6|The Bellwether Dispatch 6]] 01:43, 03:07; [[amv_thebellwetherdispatch7|The Bellwether Dispatch 7]] 01:22, 05:37; [[amv_thefingerprintsofthefallendown1montminny|The Fingerprints of the Fallen Down #1:  Montminny]] 04:58, 08:17
 - [[sherwins-parents|Sherwin's father]]. [[AMV 16]] 13:28
 - [[sherwins-parents|Sherwin's parents]] (also my mother, my parents, the narrator's parents). [[AMV 42]] 23:58, 24:45; [[AMV 44]] 29:50, 31:32; [[AMV 45]] 02:00, 18:37; [[AMV 5]] 11:46, 12:26
 - **Sherwin's partner**. ||{amv_oldnumber7} Got back late from a meeting, so the show started late; Sherwin rings him but proceeds alone|| [[amv_oldnumber7|Old Number 7]] 03:04, 04:00
 - [[the-general-store-shopkeeper|the shopkeeper]] (also the manager). [[AMV 59]] 07:58, 08:10
 - [[young-sherwin|the small boy at Westbrook]]. [[AMV 43]] 37:41, 38:13
 - **Snape**. ||{AMV 10} Harvey says it would be better to have Snape check his potion|| [[AMV 10]] 27:39
+- [[steve-king|Steve King]] (also Dr. Steve, Mr. King, Stephen). [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] 03:46, 04:42
 - **the snow cruiser driver** (also the driver). ||{AMV 23} Stops at 'the margin', nine miles out, and kits Mr. Grave in a battery-heated snowsuit|| [[AMV 23]] 22:15, 22:36
 - **Superman** (also Clark Kent). ||{AMV 2} Sherwin identifies with Clark Kent's isolation as a stranger from another planet|| [[AMV 2]] 17:09, 17:23
 - **Swiftie**. ||{amv_thestarlightexpress} From Walter's dog-race saying 'There goes Swiftie', an invitation to hope|| [[amv_thestarlightexpress|The Starlight Express]] 17:57, 18:12
@@ -385,7 +402,7 @@ Every named character and animal in the shows. 324 entries, built from a read-th
 - [[the-white-crow|the white crow]]. [[amv_onefellswoopchapters58|One Fell Swoop - Chapters 5 - 8.]] 30:22, 30:37
 - [[agnes-keller|Widow Agnes Keller]] (also Agnes Keller, the Widow Keller). [[amv_thebellwetherdispatch3|The Bellwether Dispatch 3]] 09:55, 10:11
 - **the Willoughbys**. ||{AMV 22} Guests Mr. Grave expects at the castle|| [[AMV 22]] 04:21
-- [[demon-of-lemon|Winchester]] (also Demon of Lemon, Demon of Lemon of Repulsive Addition, Mr. Winchester, the Demon of Lemon). [[AMV 7]] 07:31, 13:31; [[AMV 8]] 11:55, 13:00
+- [[winchester|Winchester]] (also Demon of Lemon, Demon of Lemon of Repulsive Addition, Mr. Winchester, the Demon of Lemon). [[AMV 7]] 07:31, 13:31; [[AMV 8]] 11:55, 13:00
 - [[tristam-barrel-bain|the woman at Barrel-Bain's door]] (also the groupie girl). [[AMV 14]] 15:45, 18:18
 - **the woman at the pick-up**. ||{AMV 1} Tells the cart-keeper 'I would have taken that'|| [[AMV 1]] 14:21, 14:27
 - **the woman in a housecoat**. ||{AMV 2} Bowler who rolled a ball and left a whole candy bar hanging from her mouth like a cigar|| [[AMV 2]] 12:43

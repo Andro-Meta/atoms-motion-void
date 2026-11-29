@@ -6,7 +6,7 @@ aka: ["Oaken Woods", "the oaken forest", "the wall of trees"]
 episodes: [amv_unputdownablechapter5]
 first: amv_unputdownablechapter5
 related: [story-unputdownable, jenkins, allison, bill-pines, the-colauge, the-pinnacle-cliffs]
-summary: The large forest across the road from the Pinnacle Cliffs, which smells strangely of Christmas.
+summary: The large forest on the side opposite the Pinnacle Cliffs, which smells strangely of Christmas.
 ---
 **The Oaken Woods** is "the large forest on the side opposite the cliff" in *[[story-unputdownable|Unputdownable]]* ([[amv_unputdownablechapter5|Ch 5]] 11:14–11:20). It appears only in the final posted chapter.
 

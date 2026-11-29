@@ -3,7 +3,7 @@ id: leonard-and-tuttle
 type: character
 name: Leonard and Tuttle
 aka: ["Tall Leonard", "Short Tuttle", "Leonard", "Tuttle", "the barbershop pair"]
-episodes: [amv_28, amv_29, amv_1]
+episodes: [amv_28, amv_29]
 first: amv_28
 related: [neve, the-lemon-barbershop, the-ford-galaxy, sherwin-sleeves, lemon, bradleton-fair]
 summary: A tall man and a short man who co-own a stock car, bicker like an old comedy duo in Lemon's barbershop, and accuse Sherwin of stealing it.
@@ -16,7 +16,7 @@ Leonard and Tuttle are two middle-aged friends and co-owners of a racing stock c
 - Leonard speaks with "a slight drawl" ([[AMV 28]] 20:00), explodes easily, and leaps to conclusions; Tuttle grinds his teeth, hyperventilates dramatically and protests his innocence.
 
 ## In the story
-**[[AMV 28]].** Sherwin is pretending to read a children's magazine while he eavesdrops on the two men. They are quarrelling over a stolen racing car: Leonard insists Tuttle took it, Tuttle asks why he would steal his own car (21:15). Both have waited two years for the stock-car race at the [[bradleton-fair|Bradleton Fair]] and hope to win and step up to the Cup Series (20:47, 21:27). Leonard accuses Tuttle of acquiring a new partner; Tuttle answers that Leonard is his best friend (22:40) and storms out. When Sherwin, flustered, asks the barber for "the cut of a race car robber", Leonard sits up and jabs him: "So it was you!" (25:06-25:15). Leonard bolts out of the chair, slips on his own cut hair, and runs for the police; his brother is the chief (32:07), the local Lemon police chief ([[AMV 29]] 05:27).
+**[[AMV 28]].** Sherwin is pretending to read a children's magazine while he eavesdrops on the two men. They are quarrelling over a stolen racing car: Leonard insists Tuttle took it, Tuttle asks why he would steal his own car (21:15). Tuttle has waited two years for the stock-car race at the [[bradleton-fair|Bradleton Fair]] and hope to win and step up to the Cup Series (20:47, 21:27). Leonard accuses Tuttle of acquiring a new partner; Tuttle answers that Leonard is his best friend (22:40) and storms out. When Sherwin, flustered, asks the barber for "the cut of a race car robber", Leonard sits up and jabs him: "So it was you!" (25:06-25:15). Leonard bolts out of the chair, slips on his own cut hair, and runs for the police; his brother is the chief (32:07), the local Lemon police chief ([[AMV 29]] 05:27).
 
 **[[AMV 29]].** Leonard, the police chief and Tuttle follow Sherwin to the Bradleton track and chase him across the fairgrounds, Sherwin having taken his black 1961 [[the-ford-galaxy|Ford Galaxie]] Starliner there to find the real thief ([[AMV 29]] 05:27, 24:47, 26:10).
 
@@ -25,7 +25,7 @@ The car was never stolen. [[Neve]], the driver they hired, took it to her shop t
 :::
 
 ## Relationships
-- Each other: a quarrelling double act who say they are best friends. Leonard says Tuttle hates his guts (22:20); Tuttle's reply is that Leonard is his best friend.
+- Each other: a quarrelling double act who say they are best friends. Leonard says Tuttle hates his guts ([[AMV 28]] 22:20); Tuttle's reply is that Leonard is his best friend.
 - Leonard's brother: the unnamed Lemon police chief.
 - [[Neve]]: their hired driver, who calls Leonard out at the end.
 - [[Sherwin Sleeves]]: the accidental "robber".
@@ -36,6 +36,3 @@ The car was never stolen. [[Neve]], the driver they hired, took it to her shop t
 
 ## Open questions
 - The show never says what Leonard and Tuttle do for a living or what happens to them after the race.
-
-## Appearances
-- [[AMV 1]]: 15:36

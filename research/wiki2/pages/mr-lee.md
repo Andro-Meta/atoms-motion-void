@@ -12,7 +12,7 @@ Mr. Lee is one of the people on [[carl-the-burial-man|Carl]]'s route in [[story-
 
 ## Description
 - He sits in an old high-backed library chair in a field of goat grass, in formal attire, feet planted, head bowed like a performer past the need for congratulation ([[amv_thestarlightexpress|Starlight Express]] 109:20-109:42). Chair and man seem to be one thing (109:51-110:06).
-- His tuxedo is water-coloured and ragged, the jacket pocked with tears like gills, the shirt tobacco brown, the bow tie twisted, his tan hands actually gloves (111:22-111:51). His face is swollen with cuts, with blood in his eyes and between his teeth (112:40-112:55). A goat grazes nearby and sometimes eats his suit.
+- His tuxedo is water-coloured and ragged, the jacket pocked with tears like gills, the shirt tobacco brown, the bow tie twisted, his tan hands actually gloves (111:22-111:51). His face is swollen with cuts, with blood in his eyes and between his teeth (112:40-112:55). A goat lives in the grass nearby, and the suit looks as though the goat sometimes eats of it (110:16, 111:22).
 - Carl brings a glass gallon of water and a round loaf, with the weariness of one feeding a dangerous animal (110:43-110:56).
 
 ## In the story

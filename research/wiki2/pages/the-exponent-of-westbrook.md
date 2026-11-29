@@ -22,13 +22,13 @@ Sherwin turns the phrase over on his journey north and finds "something vaguely 
 
 ## Holders
 1. **[[errol-mccluskey|Errol McCluskey]]**, who says she has been there six years, though in her greeting she first claims nine ([[AMV 9]] 20:51, 33:37).
-2. **[[Sherwin Sleeves]]**, who relieves her after enlisting in September 1963 and training at [[fort-alert|Fort Alert]] ([[AMV 9]] 02:07).
+2. **[[Sherwin Sleeves]]**, who relieves her after the army turns him down in September 1963, the National Corps takes him, and he trains at [[fort-alert|Fort Alert]] ([[AMV 9]] 01:59-03:25, 04:04).
 3. Probably others before Errol: since she once "arrived as you did", it seems she too had a predecessor ([[AMV 9]] 32:54).
 
 ## Later uses
 - **[[AMV 21]].** Held captive by [[mr-grave|Grave]], Sherwin hears that the Bildeberg Silka is the keeper of one such as himself, and then that the Bildeberg Silka is "the keeper of the exponent of Westbrook" ([[AMV 21]] 22:50, 24:06). Since Sherwin succeeded Errol, the phrase seems to name Sherwin himself, kept in Grave's mind.
 - **[[AMV 22]].** When Grave names Errol McCluskey, Sherwin remembers her as the previous exponent of Westbrook, a lone sentry manning an abandoned post ([[AMV 22]] 34:22-34:29).
-- **[[AMV 42]].** Having read the numbers over the air and seen the Westbrook lamp on a far ridge, Sherwin steps onto the lake ice and heads for it. The last words of narration before the closing song are spoken, not sung: "Apparently, the Exponent, once more" ([[AMV 42]] 36:54). It is the only time the word appears in [[AMV 40]]-[[AMV 45]], and it echoes the last line of [[AMV 40]], "The Stalwart, apparently, once more" ([[AMV 40]] 33:00): in each case an old role is taken up again.
+- **[[AMV 42]].** Having read the numbers over the air and seen the Westbrook lamp on a far ridge, Sherwin steps onto the lake ice and heads for it. The last words of narration before the closing song are spoken, not sung: "Apparently, the Exponent, once more" ([[AMV 42]] 36:54). It is the only time the word appears in [[AMV 40]]-[[AMV 45]], and it echoes the last line of [[AMV 40]], "A Stalwart, apparently, once more" ([[AMV 40]] 33:00): in each case an old role is taken up again.
 
 :::spoiler {AMV 24} What happens to the post
 When the station is launched in [[AMV 24]], the title is not used. [[errol-mccluskey|Errol]] instead describes two operator roles from a thin book, *The Technologist and the Hummingbird*, found only recently, and says one of them will be inside with the children and the other, [[the-technologist|the Technologist]], on the outside ([[AMV 24]] 09:15-09:41, 11:47-11:54). She locks herself in; Sherwin ends on the outside ([[AMV 24]] 27:59, 28:06). It is a fair reading that this supersedes the Exponent's post, but the show never says so.
@@ -51,4 +51,4 @@ The title returns once in the narration of the [[story-stalwarts-series|Stalwart
 - **Whether the Exponent's job (guarding the locks) is the same as the Technologist's** or an earlier form.
 - **Who appointed the Exponents.** [[the-national-corps|The National Corps]] posts Sherwin there; Errol had her own arrival.
 - **Military or Corps?** In [[AMV 9]] the army turns Sherwin down and the National Corps takes him ([[AMV 9]] 02:53-03:25); in [[AMV 42]] he calls it his "military service" ([[AMV 42]] 22:50). He also says he can barely remember Westbrook ([[AMV 42]] 23:05), yet the coda of [[AMV 24]] has him living beside it for years.
-- **"You did. You do? You will."** In [[AMV 24]] Errol answers Grave's guess that she wrote the library's notebooks with a hedge ("to the best of our knowledge"), then "You did. You do? ... You will" ([[AMV 24]] 08:51-09:00). The "you" is not named; it may be Sherwin, who is later shown filling the notebooks. See [[the-notebooks]].
+- **"You did. You do? You will."** In [[AMV 24]] Errol answers Grave's question of who wrote the library's notebooks with a hedge ("to the best of our knowledge"), then "You did. You do? ... You will" ([[AMV 24]] 08:51-09:00). The "you" is spoken to Grave; it may also point to Sherwin, who is later shown filling the notebooks. See [[the-notebooks]].

@@ -18,7 +18,7 @@ After Dr. Steve's call, King says that the end of his show is "the end of me, an
 - So he put on his jacket and ran over the field, across the river and into the mountains, "looking for my sister in the lost and found" (74:15–74:37).
 
 ## The song
-A song follows, picking up the images of the story: lying out in the fields and clouds with a lost sister, searching for the lost and found (74:45–77:18).
+A song follows (74:45–77:40).
 
 ## As a farewell
 :::spoiler {amv_whisperpraymakeroomlive} King's sign-off

@@ -33,7 +33,7 @@ The wreck lies on the beach "like a tortured dark boulder," known only by its gl
 :::
 
 :::spoiler {amv_unputdownablechapter5} Over the cliff
-Jenkins reclines Pines's seat with a quiet word; he and Allison push the car off the cliff in a slow roll while Pines's eyes are shut ([[amv_unputdownablechapter5|Ch 5]] 00:41, 15:53–15:58). Pines feels no fear: "The car, he knew, would keep him safe." And it it "managed its own destruction to the best possible outcome" around him (09:14–09:19, 10:45–10:51). Allison suspected he might survive: "In his stadia" (14:35–14:46).
+Jenkins reclines Pines's seat with a quiet word; he and Allison push the car off the cliff in a slow roll while Pines's eyes are shut ([[amv_unputdownablechapter5|Ch 5]] 00:41, 15:53–15:58). Pines feels no fear: "The car, he knew, would keep him safe." And it "managed its own destruction to the best possible outcome" around him (09:14–09:19, 10:45–10:51). Allison suspected he might survive: "In his stadia" (14:35–14:46).
 :::
 
 ## Open questions

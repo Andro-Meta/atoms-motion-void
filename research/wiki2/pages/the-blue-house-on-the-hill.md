@@ -22,7 +22,7 @@ summary: The Flashlight Jaspers' powerless house above Lemon, which they open as
 - Rumours of television glow and flushing toilets have not been confirmed by local undercover visitors (18:31–19:02).
 
 ## What happens here
-- After the [[the-allnuts|Allnuts]] report no flashlights for two hours, Sherwin and the sheriff drive up in a storm (21:39–25:38). The sheriff has forgotten his flashlight and goes down to the Allnuts for one, leaving Sherwin inside (25:42–28:48).
+- After the [[the-allnuts|Allnuts]] report no flashlights for two hours, Sherwin and the sheriff drive up as a storm threatens; it breaks while Sherwin is alone inside (21:39–25:38, 29:08–29:12). The sheriff has forgotten his flashlight and goes down to the Allnuts for one, leaving Sherwin inside (25:42–28:48).
 
 :::spoiler {AMV 47} The fourth room (AMV 47)
 Trapped by the jammed doors, Sherwin works through the rooms to the fourth, which has no windows and is black as oil. Striking a match, he finds all five Jaspers frozen there with unlit flashlights, a small white toilet in the corner and a huge flat-screen television on the wall (31:32–33:28).

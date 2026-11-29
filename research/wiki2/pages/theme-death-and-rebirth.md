@@ -9,16 +9,17 @@ related: [sherwin-sleeves, winchester, the-mourners-companion, bodhi-seti-satva,
 summary: In this series people seem to die and turn up alive, watch their own deaths from outside, and treat dying as a way home. Death is rarely the end of anyone.
 ---
 For a show narrated by a 79-year-old who feels the cold finger of death approaching ([[AMV 31]] 09:02),
-*Atoms, Motion & the Void* is strangely bad at letting people stay dead. Men fall eighty feet and call up from the
-ground. A dying man in a hospital teaches Sherwin to stop fearing death. The phrase that names the series is the last
+*Atoms, Motion & the Void* is strangely bad at letting people stay dead. A man falls out of a plane, lives, and calls it Genesis, not
+suicide. A dying man in a hospital teaches Sherwin to stop fearing death. The phrase that names the series is the last
 line of a meditation on dying. Across seventy-odd shows the fear of death turns, slowly and on purpose, into curiosity,
 then into a kind of practice, and in the late stories into a journey home.
 
 ## How it shows up
 
 ### The First Account and before (AMV 1–24)
-- **[[AMV 3]]** — [[nathan-bighead|Nathan Bighead]] plummets eighty feet from his oak (30:30). Sherwin, hands bloody
-  from the climb, feels guilty over the death (32:22), and then Nathan calls up for his bucket. The first false death.
+- **[[AMV 3]]** — [[nathan-bighead|Nathan Bighead]] plummets eighty feet from his oak (30:38). ||{AMV 3} Ted, not knowing, calls up for the bucket and
+  Sherwin answers in Nathan's place (31:17–31:24); hands bloody from the rope, he feels guilty over the death (32:22),
+  and singing Ted's song is the only way he finds of burying Nathan (33:27).|| The first death of many.
 - **[[AMV 4]]** — [[roy-cunney|Roy Cunney]]'s garbage truck goes over the mountainside as Sherwin shouts at him, and
   Sherwin insists he cannot have killed the garbage man (19:23). A death he feels he caused.
 - **[[AMV 5]]** — at the [[the-antioch-house|Antioch fire]] the boy in the helmet carries out two babies already
@@ -60,7 +61,7 @@ then into a kind of practice, and in the late stories into a journey home.
   :::spoiler How Grave dies twice
   Thrown off the Westbrook balcony, Grave pushes himself back up to standing (AMV 23 31:04); his body has healed through
   possessing Sherwin (AMV 24 01:44). In AMV 24 Sherwin has the drivers shoot him, and Grave lies dying on the ice for the
-  second time that day (20:53–21:33). Errol revives him (24:52), and at her whisper of "Time now, Sherwin" Sherwin pours
+  second time that day (20:53–21:33). He wakes in the white pool of anaesthetic to Errol's voice (24:31–24:52), and at her whisper of "Time now, Sherwin" Sherwin pours
   into the body (26:43–27:07). The coda leaves Grave alive in a deep well inside him, perhaps able to return
   (32:49–33:08).
   :::
@@ -96,7 +97,9 @@ then into a kind of practice, and in the late stories into a journey home.
 - **[[AMV 48]]** — a [[the-whippoorwill-clock|Whippoorwill Clock]] seems to point at 79, and Sherwin, who is 79, fears it
   is the date of his death (08:44, 09:45). ||{AMV 48} The day ends beside [[avis-hearne|Avis Hearne]], shot dead beneath a tree
   on [[paradox-mountain|Paradox Mountain]] (47:34–49:14).||
-- **[[AMV 49]]** — at the money fire he thinks this shall be his grave and that he could die right then (46:16, 47:29).
+- **[[AMV 49]]** — at the money fire, [[redmond-moxley|Moxley]] tells how as a boy he sank into the sea
+  thinking "This shall be my grave", felt he could die right then, and chose instead to become like the man he had had
+  killed (46:16, 47:29–47:58).
   ||{AMV 49} The vision ends with Avis's cold hand in his (52:25).||
 
 ### Night Stories (AMV 50–54)
@@ -141,7 +144,7 @@ then into a kind of practice, and in the late stories into a journey home.
   a plate (07:22); one song is sung from the mortuary (66:42).
 
 ## How it changes over the series
-1. **False deaths (AMV 3–5).** Falls and fires that seem fatal and are not; the guilt is real anyway.
+1. **Deaths up close (AMV 3–5).** A fall, a crash and a fire; Sherwin's guilt is real even where the blame is not.
 2. **Death dissolved by story (AMV 7–8).** The mourner's companion takes the fear away.
 3. **Watching yourself die (AMV 18–21).** The Bodhi Seti Satva makes death something to observe; afterwards the body is
    a vehicle he can leave.

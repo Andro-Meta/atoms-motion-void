@@ -15,7 +15,7 @@ The National Corps is the unit that takes [[Sherwin Sleeves]] when the regular a
 - **The offer.** The recruiter tells him of a special non-fighting operations group that would take him if he passed its psychological and intelligence examinations ([[AMV 9]] 03:05-03:11). Sherwin is led to understand that this support group, with its impractically bland name, might get him to Vietnam ([[AMV 9]] 03:16-03:25).
 - **The tests.** A fifteen-minute puzzle that requires ordering a group of symbols, and a ten-minute Rorschach test given by a man who seems half asleep ([[AMV 9]] 03:35-03:46). He does not know whether he did well, but is accepted ([[AMV 9]] 03:56).
 - **Training and posting.** Three months at Fort Alert on Ellesmere Island, a dozen recruits trimmed to six, and a lone assignment of cataloguing equipment, before orders arrive for the north ([[AMV 9]] 04:04-08:45). He has a commanding officer ([[AMV 9]] 12:54) and knows his tenure has no upward limit, though he will be relieved one day ([[AMV 9]] 13:28-13:37).
-- **Other recruits.** Others in the group are being prepared for crypto-communications work and, Sherwin believes, for a possible posting in Eastern Europe that might lead on to Vietnam ([[AMV 9]] 05:02-05:19).
+- **Other recruits.** Of the six who stay at Fort Alert, four continue on the crypto-communication track ([[AMV 9]] 06:04). Sherwin's own first training, in Soviet signal tracking, might, he is led to believe, lead to a posting in Eastern Europe and then Vietnam ([[AMV 9]] 05:02-05:19).
 
 ## Is the National Corps the Stalwarts?
 The show never says it is. The evidence comes from later episodes, so it is hidden:
