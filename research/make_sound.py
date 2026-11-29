@@ -25,6 +25,13 @@ def short_term(mp3):
     st = [vals.get(i, -70.0) for i in range(max(vals) + 1 if vals else 0)]
     json.dump(st, open(cache, "w")); return np.array(st)
 
+def cached_audio(folder, name):
+    """The mp3's name when only its cached loudness is still here (the episode files aren't kept)"""
+    m = re.match(r"AMV0?(\d+)$", name)
+    for c in ([f"amv{int(m.group(1)):02d}.mp3"] if m else []) + [name + ".mp3"]:
+        if os.path.exists(os.path.join(HERE, "sound_levels", c + ".json")): return os.path.join(folder, c)
+    raise FileNotFoundError(name + ": no mp3 and no cached loudness")
+
 def energy_mean(db):
     db = np.asarray(db); db = db[db > -60]
     return float(10 * np.log10(np.mean(10 ** (db / 10)))) if len(db) else -70.0
@@ -44,16 +51,21 @@ def capped_skip(r, b, a_, L):
 def episode(name, folder, who):
     L = lines(os.path.join(HERE, "fixed", name + ".txt")); B = blocks(L)
     R = json.load(open(os.path.join(HERE, "music2", name + ".json"), encoding="utf-8"))
-    st = short_term(audio_for(folder, name)); n = len(st)
+    st = short_term(audio_for(folder, name) or cached_audio(folder, name)); n = len(st)
     music = np.zeros(n, bool); out = []
     for i, ((b, a_, lyr), r) in enumerate(zip(B, R)):
         a = next((x for x in (r["music_start"], r["narration_end"], r["script_times"][0]) if x is not None), 0)
         z = next((x for x in (r["music_end"], r["narration_resume"], r["script_times"][1]) if x is not None), a + 8)
+        if lyr and a_ is not None:   # a song the script marks (its lines start with a note) that the detector caught only part of:
+            t0, t1 = L[lyr[0]][0], L[a_][0]   # trust the script, from its first sung line to the next spoken one (AMV 19 at 25:52 was missed)
+            if max(0, min(z, t1) - max(a, t0)) < 0.5 * (t1 - t0):
+                a, z = min(a, t0), t1
+                r = dict(r, skip=[min(r["skip"][0], t0 - 0.5) if r.get("skip") else t0 - 0.5, t1 - 1], script=True)   # any music before it still skipped
         a, z = int(a), int(np.ceil(z))
         if z <= a: continue
         music[max(0, a - 2):min(n, z + 2)] = True
         out.append({"a": a, "z": z, "skip": capped_skip(r, b, a_, L), "sung": r["sung"],
-                    "sherwin": bool(who.get((name, i), False)), "peak": float(st[a:z].max()) if z > a and a < n else -70.0})
+                    "sherwin": bool(who.get((name, i), False)), "script": r.get("script", False), "peak": float(st[a:z].max()) if z > a and a < n else -70.0})
     voice = energy_mean(st[~music])            # Sherwin's voice: everything that isn't music
     for o in out: o["down"] = round(max(0.0, o["peak"] - voice), 1)
     return {"voice": round(voice, 1), "gain": round(float(np.clip(TARGET - voice, -MAX_GAIN, MAX_GAIN)), 1), "music": out}
@@ -69,7 +81,7 @@ def main(folder):
         e = episode(name, folder, who); full[name] = e
         for o in e["music"]:
             ed = edges.get(app_id(name), {})
-            if o["skip"] and str(o["skip"][0]) in ed: o["skip"] = ed[str(o["skip"][0])]
+            if o["skip"] and str(o["skip"][0]) in ed: o["skip"] = [ed[str(o["skip"][0])][0], o["skip"][1]] if o["script"] else ed[str(o["skip"][0])]   # a script-led song keeps its end
         # compact for the app: [start, end, skipFrom, skipTo, sung, sherwin, turnDownDb]  (skip -1,-1 = none)
         res[app_id(name)] = {"g": e["gain"], "m": [[o["a"], o["z"], *(o["skip"] or [-1, -1]), int(o["sung"]), int(o["sherwin"]), o["down"]] for o in e["music"]]}
         print(name, "voice", e["voice"], "gain", e["gain"], "stretches", len(e["music"]), flush=True)
