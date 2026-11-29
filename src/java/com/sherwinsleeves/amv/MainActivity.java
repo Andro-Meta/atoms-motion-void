@@ -1486,6 +1486,7 @@ public final class MainActivity extends Activity {
                 String u = r.getUrl().toString();
                 if (u.startsWith("file:///android_asset/")) return false;
                 if (u.startsWith("amv://play")) { playFromWiki(r.getUrl()); return true; }
+                if (u.startsWith("amv://script")) { Episode e = ep(r.getUrl().getQueryParameter("ep")); if (e != null) readScript(e); return true; }
                 if (u.startsWith("amv://close")) { showSection(LISTEN); return true; }
                 try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); } catch (Exception ignored) {}   // Sean's sites etc. open in the browser
                 return true;
@@ -1981,15 +1982,15 @@ public final class MainActivity extends Activity {
         LinearLayout ctl = new LinearLayout(this);   // the player, at the top of the script: back 15, play/pause, forward 30, the time
         ctl.setGravity(Gravity.CENTER_VERTICAL);
         ctl.setPadding(dp(16), dp(2), dp(16), dp(8));
-        ctl.addView(fit(button("↺15", 14, v -> svc(s -> s.seekBy(-15))), 10, 14), new LinearLayout.LayoutParams(dp(46), dp(46)));
+        ctl.addView(sBack = fit(button("↺15", 14, v -> svc(s -> s.seekBy(-15))), 10, 14), new LinearLayout.LayoutParams(dp(46), dp(46)));
         sPlay = text(18, ON_GOLD);
         sPlay.setGravity(Gravity.CENTER);
         sPlay.setBackground(round(ACCENT, dp(23)));
-        sPlay.setOnClickListener(v -> playPause());
+        sPlay.setOnClickListener(v -> { if (reading != null) listenFrom(reading, -1); else playPause(); });
         LinearLayout.LayoutParams spl = new LinearLayout.LayoutParams(dp(46), dp(46));
         spl.setMargins(dp(4), 0, dp(4), 0);
         ctl.addView(sPlay, spl);
-        ctl.addView(fit(button("30↻", 14, v -> svc(s -> s.seekBy(30))), 10, 14), new LinearLayout.LayoutParams(dp(46), dp(46)));
+        ctl.addView(sFwd = fit(button("30↻", 14, v -> svc(s -> s.seekBy(30))), 10, 14), new LinearLayout.LayoutParams(dp(46), dp(46)));
         sTime = text(13, DIM);
         sTime.setTypeface(MONO_R);
         sTime.setGravity(Gravity.END);
@@ -2042,7 +2043,7 @@ public final class MainActivity extends Activity {
         };
         sList.setAdapter(sAdapter);
         c.addView(sList, new LinearLayout.LayoutParams(-1, 0, 1));
-        sList.setOnItemClickListener((p, v, i, id) -> { if (i < sAt.size()) { int ms = sAt.get(i) * 1000; svc(s -> { s.seekTo(ms); if (!s.playing()) s.toggle(); }); } });
+        sList.setOnItemClickListener((p, v, i, id) -> { if (i < sAt.size() && reading != null) { listenFrom(reading, sAt.get(i)); return; } if (i < sAt.size()) { int ms = sAt.get(i) * 1000; svc(s -> { s.seekTo(ms); if (!s.playing()) s.toggle(); }); } });
         sList.setOnTouchListener((v, ev) -> { sTouched = System.currentTimeMillis(); return false; });
         script.setVisibility(View.GONE);
         script.setElevation(dp(16));
@@ -2116,6 +2117,7 @@ public final class MainActivity extends Activity {
     }
 
     void openScript() {
+        reading = null; readingUi();
         Episode now = shownEp();
         if (now == null) return;
         if (!loadScript(now)) { toast("There's no script for this show yet."); return; }
@@ -2136,7 +2138,39 @@ public final class MainActivity extends Activity {
         refresh();
     }
 
-    void closeScript() { script.setVisibility(View.GONE); applyLayout(); }
+    void closeScript() { reading = null; readingUi(); script.setVisibility(View.GONE); applyLayout(); }
+
+    // ---- Read the script: any show's script, without playing it ----
+    Episode reading;   // the show the script page is showing when it isn't the one in the player (null: following the player)
+    View sBack, sFwd;   // the script page's -15 / +30: hidden while reading, as they'd move the show in the player
+    void readingUi() { int v = reading == null ? View.VISIBLE : View.GONE; if (sBack != null) { sBack.setVisibility(v); sFwd.setVisibility(v); } }
+
+    boolean hasScript(Episode e) { try { getAssets().open(scriptName(e)).close(); return true; } catch (Exception x) { return false; } }
+
+    void readScript(Episode e) {
+        Episode now = shownEp();
+        if (now != null && now.id.equals(e.id)) { openScript(); return; }   // the show in the player: the usual read-along
+        if (!loadScript(e)) { toast("There's no script for this show yet."); return; }
+        reading = e;
+        sTitle.setText(e.label());
+        sFoot.setText("Transcribed from the audio, so a few words may be off. Tap a paragraph to listen from there.");
+        script.setVisibility(View.VISIBLE);
+        applyLayout();
+        sTouched = 0; sNow = -1;
+        sAdapter.notifyDataSetChanged();
+        sList.setSelection(0);
+        sPlay.setText("▶"); sPlay.setContentDescription("Listen from the start");
+        sTime.setText("Reading");
+        readingUi();
+    }
+
+    /** Leave reading for listening: play the show from a paragraph (sec), or from where it was (-1). */
+    void listenFrom(Episode e, int sec) {
+        reading = null; readingUi();
+        final List<Episode> q = new ArrayList<>(e.special ? specials : episodes);
+        if (!q.contains(e)) q.add(e);
+        if (sec >= 0) svc(s -> s.playAt(q, q.indexOf(e), sec)); else svc(s -> s.play(q, q.indexOf(e)));
+    }
 
     /** Highlight the paragraph being read, and keep it in view unless the reader is scrolling around. */
     void followScript(int posMs) {
@@ -2710,7 +2744,7 @@ public final class MainActivity extends Activity {
             miniProg.setProgress(d > 0 ? (int) (p * 1000L / d) : 0);
             pPlay.setText(on ? "❚❚" : "▶");
             pPlay.setContentDescription(on ? "Pause" : "Play");
-            if (sPlay != null) { sPlay.setText(on ? "❚❚" : "▶"); sPlay.setContentDescription(on ? "Pause" : "Play"); sTime.setText(Episode.clock(p / 1000) + (d > 0 ? " / " + Episode.clock(d / 1000) : "")); }
+            if (sPlay != null && reading == null) { sPlay.setText(on ? "❚❚" : "▶"); sPlay.setContentDescription(on ? "Pause" : "Play"); sTime.setText(Episode.clock(p / 1000) + (d > 0 ? " / " + Episode.clock(d / 1000) : "")); }
             pTitle.setText(e.title);
             pSub.setText((e.special ? "Special" : "Episode " + e.n) + "  ·  " + teller(e));
             pDesc.setText(e.desc.replaceAll("(?i)\\s*(with )?music by:?[\\s\\S]*$", ""));   // the songs get their own list below
@@ -2753,10 +2787,10 @@ public final class MainActivity extends Activity {
             pSpeed.setText((s.speed == (int) s.speed ? String.valueOf((int) s.speed) : String.valueOf(s.speed)) + "×");
             pSpeed.setContentDescription("Speed " + pSpeed.getText() + ". Tap to change.");
             dlButton(pDl, e, Downloads.state(this, e), false);
-            readCard.setVisibility(loadScript(e) ? View.VISIBLE : View.GONE);
+            readCard.setVisibility((reading != null ? hasScript(e) : loadScript(e)) ? View.VISIBLE : View.GONE);   // (loading the player's script would replace the one being read)
             whosHere(e, p);
             readAlong(e, p);
-            if (script.getVisibility() == View.VISIBLE) {
+            if (script.getVisibility() == View.VISIBLE && reading == null) {
                 if (!e.id.equals(scriptFor) || sText.isEmpty()) closeScript();   // moved on to a show without one
                 else { sTitle.setText(e.label()); followScript(p); }
             }
@@ -2844,6 +2878,8 @@ public final class MainActivity extends Activity {
         action(dlg, c, "\u25b6", at > 0 && !heard ? "Resume" : "Play", at > 0 && !heard ? "From " + Episode.clock(at) : null, true, () -> play(e, from));
         if (at > 0 && !heard)
             action(dlg, c, "\u21ba", "Back to the start", "Clears your place at " + Episode.clock(at), true, () -> { clearProgress(e); toast("\u201c" + e.label() + "\u201d is back at the start"); rebuildRows(); });
+        if (hasScript(e))   // read it without the audio
+            action(dlg, c, "\u2261", "Read the script", heard ? null : "Spoilers: you haven't heard it yet", true, () -> readScript(e));
         int st = Downloads.state(this, e);
         if (st == Downloads.NONE)
             action(dlg, c, "\u2193", "Download episode", "Keep it on this phone to listen offline", true, () -> { askNotify(); Downloads.start(this, e); rebuildRows(); });

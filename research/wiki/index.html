@@ -266,6 +266,9 @@ h2.feat { border:0; margin-bottom:6px; }
 .mf-follow span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .mf-follow i { width:9px; height:9px; border-radius:50%; background:var(--red); flex:none; animation:nowpulse 1.8s infinite; }
 .mf-follow em { font-style:normal; color:var(--dim); flex:none; }
+.script { max-width:68ch; margin:18px 0; } .sc-row { margin:0 0 16px; } .sc-t { display:block; font:600 .72rem var(--mono); color:var(--dim); margin-bottom:2px; } .sc-t a.play { font:inherit; padding:0; border:0; background:none; color:var(--dial); }
+.sc-row p { margin:0; font-size:1.05rem; line-height:1.65; } .sc-row p.sc-song { font-style:italic; color:var(--dim); }
+.listen .btn { margin-left:8px; }
 .listen { margin:10px 0 0; } .listen a.play { font:600 .85rem var(--mono); padding:10px 18px 10px 14px; background:var(--dial); color:var(--bg); border-color:var(--dial); }
 /* story so far */
 .sofar > div { min-width:0; }
@@ -674,6 +677,13 @@ function entityPage(p) {
     </div>${infobox(p)}</div>`;
 }
 
+/* a show's script, to read without the audio (#script/amv-19; in the app, Read the script opens its own script page) */
+function scriptView(e) {
+  const rows = X.scripts[e.id] || [];
+  return `<div class="eyebrow">Script · ${esc(e.group)}</div><h1>${e.n != null ? `AMV ${e.n}: ` : ""}${esc(e.title)}</h1>
+    <p class="note">Transcribed from the audio, so a few words may be off. Songs are in italics.${APP ? "" : " Each time is where it is in the show."} <a href="#${e.id}">About this episode</a></p>
+    <div class="script">${rows.map(([t, text]) => `<div class="sc-row"><span class="sc-t">${APP ? playLink(e.id, t, mmss(t)) : mmss(t)}</span><p${/^♪/.test(text) ? ' class="sc-song"' : ""}>${esc(text)}</p></div>`).join("")}</div>`;
+}
 function episodePage(e) {
   const i = D.list.indexOf(e), prev = D.list[i - 1], next = D.list[i + 1];
   const who = (D.inEpisode[e.id] || []).slice().sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name));
@@ -683,7 +693,7 @@ function episodePage(e) {
   const body = e.summary ? `<details class="spoiler"${document.body.classList.contains("spoilers") || HEARD.has(e.id) ? " open" : ""}><summary>Full write-up: what happens, who, where (spoilers)</summary>${md(e.summary)}</details>` : e.missing ? `<p>This show was never released. See <a href="#the-lost-episodes">The Lost Episodes</a>.</p>` : `<p class="note">${e.transcribed ? "Transcribed; the write-up is on its way." : "Not transcribed yet; the write-up will follow."}</p>`;
   const art = /^https?:\/\//.test(e.art || "") ? `<img class="epart" src="${esc(e.art)}" alt="Cover art for ${esc(e.title)}" loading="lazy" onerror="this.removeAttribute('src')">` : "";
   return `<div class="ephead">${art}<div><div class="eyebrow">${esc(e.group)}${e.date ? " · " + esc(e.date) : ""}${e.dur ? " · " + clock(e.dur) : ""}</div>
-    <h1>${e.n != null ? `AMV ${e.n}: ` : ""}${esc(e.title)}</h1>${arcs}${APP && !e.missing ? `<p class="listen">${playLink(e.id, null, "Listen")}</p>` : ""}</div></div>
+    <h1>${e.n != null ? `AMV ${e.n}: ` : ""}${esc(e.title)}</h1>${arcs}${(APP && !e.missing) || (X.scripts || {})[e.id] ? `<p class="listen">${APP && !e.missing ? playLink(e.id, null, "Listen") : ""}${(X.scripts || {})[e.id] ? ` <a class="btn ghost" href="${APP ? "amv://script?ep=" + encodeURIComponent(e.id.replace(/^amv-/, "amv:")) : "#script/" + e.id}">Read the script${APP && !HEARD.has(e.id) && !document.body.classList.contains("spoilers") ? " (spoilers)" : ""}</a>` : ""}</p>` : ""}</div></div>
     <div class="page"><div>
       ${e.premise ? `<p class="lede">${esc(e.premise)}</p>` : ""}<div class="blurb">${esc(e.blurb.replace(/\s*(with )?music by:?[\s\S]*$/i, ""))}</div>${body}
       ${e.music.length ? `<h2>Music</h2><ul class="songs">${e.music.map(c => `<li><b>${esc(c.artist)}</b>${c.song ? ` – <i>${esc(c.song)}</i>` : ""}</li>`).join("")}</ul>` : ""}
@@ -837,6 +847,7 @@ function route() {
   closeViewer();
   if (h !== "map") GL.from = null;
   if (h.startsWith("search-")) html = searchPage(h.slice(7).replace(/-/g, " "));
+  else if (h.startsWith("script/") && D.byId[h.slice(7)] && (X.scripts || {})[h.slice(7)]) html = scriptView(D.byId[h.slice(7)]);
   else if (isView(h)) html = VIEWS.get(h)();
   else if (D.pageById[h]) html = entityPage(D.pageById[h]);
   else if (D.byId[h]) html = episodePage(D.byId[h]);
