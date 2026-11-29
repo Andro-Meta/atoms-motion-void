@@ -20,6 +20,7 @@
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
+        <provider android:name=".Continue" android:authorities="com.sherwinsleeves.amv.continue" android:exported="true" />
         <service android:name=".PlayerService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
         <service android:name=".FeedCheck" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <service android:name=".Downloads" android:exported="false" android:foregroundServiceType="dataSync" />

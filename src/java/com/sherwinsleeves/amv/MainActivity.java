@@ -91,6 +91,7 @@ public final class MainActivity extends Activity {
     FrameLayout root, player;
     ListView list;
     boolean TV;   // on a television, driven by a remote
+    boolean keptOn;
     BaseAdapter adapter;
     LinearLayout header, headerTabs, stickyTabs, mini, contCard;
     ImageView miniArt, bigArt, bgArt, headArt, contArt;
@@ -210,10 +211,25 @@ public final class MainActivity extends Activity {
         openFrom(getIntent());
     }
 
+    /** TV remote: fast-forward / rewind skip 30 s / back 15 (as the earbuds), channel up / down change the show. */
+    @Override public boolean dispatchKeyEvent(android.view.KeyEvent k) {
+        if (TV && PlayerService.current != null) {
+            int c = k.getKeyCode(), by = c == android.view.KeyEvent.KEYCODE_MEDIA_FAST_FORWARD ? 30 : c == android.view.KeyEvent.KEYCODE_MEDIA_REWIND ? -15 : 0,
+                ch = c == android.view.KeyEvent.KEYCODE_CHANNEL_UP ? 1 : c == android.view.KeyEvent.KEYCODE_CHANNEL_DOWN ? -1 : 0;
+            if (by != 0 || ch != 0) {
+                if (k.getAction() == android.view.KeyEvent.ACTION_DOWN && k.getRepeatCount() == 0) svc(s -> { if (by != 0) s.seekBy(by); else s.skip(ch); });
+                return true;
+            }
+        }
+        return super.dispatchKeyEvent(k);
+    }
+
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); if (Updater.onStatus(this, i)) return; openFrom(i); }
 
     /** From a "new episode" notification: show that show in its tab. */
     void openFrom(Intent i) {
+        String pl = i == null ? null : i.getStringExtra("play");   // Skyline Home's row: play this show (from where it was left)
+        if (pl != null) { i.removeExtra("play"); ui.postDelayed(() -> { for (Episode e : all) if (e.id.equals(pl)) play(e, e.special ? specials : episodes); }, 300); return; }
         String id = i == null ? null : i.getStringExtra("episode");
         if (id == null) return;
         i.removeExtra("episode");
@@ -2772,6 +2788,7 @@ public final class MainActivity extends Activity {
             pEp = e;
             boolean on = s.playing();
             int d = s.dur(), p = s.pos();
+            if (TV && on != keptOn) { keptOn = on; if (on) getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getWindow().clearFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); }   // TV: no screensaver over the live page while a show plays
             miniTitle.setText(e.label());
             miniSub.setText(on ? "Playing" + (Downloads.local(this, e) != null ? "  ·  offline copy" : "") : d > 0 ? Episode.clock(p / 1000) + " / " + Episode.clock(d / 1000) : "Paused");
             miniPlay.setText(on ? "❚❚" : "▶");
@@ -2866,6 +2883,7 @@ public final class MainActivity extends Activity {
         askNotify();
         final List<Episode> q = new ArrayList<>(from.contains(e) ? from : e.special ? specials : episodes);
         svc(s -> s.play(q, q.indexOf(e)));
+        if (TV) { ui.postDelayed(() -> openWiki("live"), 300); return; }   // TV: the live page (the line, who's named, where), made for the sofa
         if (openFull) openPlayer();
         else { refresh(); hintOnce(); }
     }
