@@ -307,9 +307,13 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
                 .addAction(action(android.R.drawable.ic_media_next, "Next", NEXT, 5))
                 .setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(1, 2, 3))
                 .build();
-        if (android.os.Build.VERSION.SDK_INT >= 29) startForeground(1, n, android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
-        else startForeground(1, n);
-        if (!playing()) stopForeground(STOP_FOREGROUND_DETACH);   // paused: the notification stays, but can be swiped away
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 29) startForeground(1, n, android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+            else startForeground(1, n);
+        } catch (RuntimeException x) { android.util.Log.w("amvplay", "not allowed in the foreground: " + x); }   // never crash the app over it (it did, 3 times, at the start of the next show)
+        // paused: the notification stays, but can be swiped away. Still loading a show that's about to play counts as
+        // playing: leaving the foreground then (the next show, screen off) meant Android refused it back when it was ready
+        if (!playing() && !(wantPlay && !prepared && !ended)) stopForeground(STOP_FOREGROUND_DETACH);
     }
 
     Notification.Action action(int icon, String label, String a, int code) {
