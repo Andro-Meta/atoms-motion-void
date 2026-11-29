@@ -1131,6 +1131,18 @@ public final class MainActivity extends Activity {
         ctl.addView(fit(button("⏭", 26, v -> svc(s -> s.skip(1))), 12, 26), new LinearLayout.LayoutParams(0, dp(64), 1));
         c.addView(ctl);
         pCtl = ctl;
+        TextView along = text(15, ACCENT);   // play along: the wiki's live page (the line being read, who's just been named, the map)
+        along.setTypeface(Typeface.DEFAULT_BOLD);
+        along.setGravity(Gravity.CENTER);
+        along.setText("◉  Play along  ·  the story as you hear it");
+        GradientDrawable ab = round(0, dp(14));
+        ab.setStroke(dp(2), ACCENT);
+        along.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x22FFFFFF), ab, null));
+        along.setPadding(dp(14), dp(12), dp(14), dp(12));
+        along.setOnClickListener(v -> openWiki("live"));
+        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(-1, -2);
+        alp.bottomMargin = dp(14);
+        c.addView(along, alp);
 
         // READ ALONG: the paragraph being read, the sentence in it lit up; tap for the whole script
         readCard = column();
@@ -1514,6 +1526,7 @@ public final class MainActivity extends Activity {
         wikiView.addJavascriptInterface(new Object() {   // the wiki says which section it's showing, so the bar can light it
             @android.webkit.JavascriptInterface public void tab(String t, String hash) { ui.post(() -> wikiSaid(t, hash)); }
             @android.webkit.JavascriptInterface public void unfollow() { ui.post(() -> following = false); }
+            @android.webkit.JavascriptInterface public void ctl(String c, int t) { ui.post(() -> liveCtl(c, t)); }   // the live page's play/pause, skips and seeks
             @android.webkit.JavascriptInterface public void found(String id) { if (id.matches("[a-z]+")) prefs().edit().putBoolean("secret_" + id, true).apply(); }
         }, "AMVApp");
         wikiView.setWebViewClient(new android.webkit.WebViewClient() {
@@ -1574,7 +1587,7 @@ public final class MainActivity extends Activity {
             boolean up = h - r.bottom > h * 0.15;
             if (up != imeUp) { imeUp = up; layoutBottom(); }
         });
-        root.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> { if (r - l != or - ol || b - t != ob - ot) ui.post(this::applyLayout); });   // turning, resizing
+        root.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> { if (r - l != or - ol || b - t != ob - ot) ui.post(() -> { applyLayout(); turned(r - l > b - t); }); });   // turning, resizing
         markBar();
         layoutBottom();
     }
@@ -1600,7 +1613,7 @@ public final class MainActivity extends Activity {
         if (bar == null) return;
         bar.setVisibility(imeUp ? View.GONE : View.VISIBLE);
         View m = miniCard();
-        boolean mini = miniShown && !imeUp;
+        boolean mini = miniShown && !imeUp && !(wiki.getVisibility() == View.VISIBLE && "live".equals(wikiHash));
         m.setVisibility(mini ? View.VISIBLE : View.GONE);
         int barH = imeUp || rail ? 0 : dp(66);   // a side rail (wide screens) takes no height
         FrameLayout.LayoutParams ml = (FrameLayout.LayoutParams) m.getLayoutParams();
@@ -1614,6 +1627,15 @@ public final class MainActivity extends Activity {
 
     // ---- wide screens (tablets, phones in landscape): a centred column; over 840 dp a side rail, and the list and player side by side ----
     boolean rail; int layoutKey;
+    /** Play along by turning the phone: sideways while the player is open and playing opens the live page; upright again goes back. */
+    void turned(boolean landscape) {
+        if (TV || landscape == wasLandscape) { wasLandscape = landscape; return; }
+        wasLandscape = landscape;
+        PlayerService s = PlayerService.current;
+        if (landscape && player.getVisibility() == View.VISIBLE && s != null && s.playing()) { autoLive = true; openWiki("live"); }
+        else if (!landscape && autoLive && "live".equals(wikiHash) && wiki.getVisibility() == View.VISIBLE) { autoLive = false; onBackPressed(); }
+    }
+
     void applyLayout() {
         int w = root.getWidth();
         if (w == 0 || bar == null) return;
@@ -1697,8 +1719,20 @@ public final class MainActivity extends Activity {
     }
 
     /** The wiki reports where it is (tellApp() in index.html): the bar follows links between sections. */
+    /** The live page's buttons: toggle, back (15 s), fwd (30 s), seek (to t seconds). Nothing playing: the last show starts. */
+    void liveCtl(String c, int t) {
+        PlayerService s = PlayerService.current;
+        if (s == null || s.now() == null || "toggle".equals(c)) playPause();
+        else if ("back".equals(c)) s.seekBy(-15);
+        else if ("fwd".equals(c)) s.seekBy(30);
+        else if ("seek".equals(c) && t >= 0) s.seekTo(t * 1000);
+        posSent = 0;   // tell the page where it really is on the next tick
+    }
+
     void wikiSaid(String t, String hash) {
+        boolean wasLive = "live".equals(wikiHash);
         wikiTab = t; wikiHash = hash;
+        if (wasLive != "live".equals(hash)) { if (!"live".equals(hash)) autoLive = false; layoutBottom(); }   // the live page has its own controls: no mini player over it
         if (!"search".equals(t)) lastHash.put(t, hash);
         if (section == LISTEN) return;
         for (int i = 1; i < BAR_TAB.length; i++) if (BAR_TAB[i].equals(t) && section != i) { section = i; markBar(); }
@@ -2720,7 +2754,7 @@ public final class MainActivity extends Activity {
         svc(sv -> sv.playAt(q, q.indexOf(e), at));
     }
 
-    boolean following; long followSent, posSent;
+    boolean following, posOn, autoLive, wasLandscape; long followSent, posSent;
     /** Open the map following the show on screen: it shows each place as it's named, and the trail so far. */
     void openFollow() {
         Episode e = shownEp();
@@ -2816,9 +2850,10 @@ public final class MainActivity extends Activity {
             }
             // where the show is, every few seconds while it plays and the wiki is open: pages unlock as the script names
             // them even while you read (it was only sent when the app moved the wiki, so links followed inside it went stale)
-            if (on && wiki.getVisibility() == View.VISIBLE && wikiView.getUrl() != null && System.currentTimeMillis() - posSent > 4000) {
-                posSent = System.currentTimeMillis();
-                wikiView.evaluateJavascript("typeof setPos=='function'&&setPos(" + org.json.JSONObject.quote(atParam()) + "," + posParam() + ")", null);
+            boolean live = "live".equals(wikiHash);
+            if ((on || live || on != posOn) && wiki.getVisibility() == View.VISIBLE && wikiView.getUrl() != null && (on != posOn || System.currentTimeMillis() - posSent > (live ? 900 : 4000))) {
+                posSent = System.currentTimeMillis(); posOn = on;
+                wikiView.evaluateJavascript("typeof setPos=='function'&&setPos(" + org.json.JSONObject.quote(atParam()) + "," + posParam() + "," + on + "," + (d / 1000) + ")", null);
             }
             if (on) { if (whereCard.getVisibility() == View.VISIBLE) whereCard.setVisibility(View.GONE); }
             else if (!e.id.equals(whereFor)) { whereFor = e.id; showWhere(e); }

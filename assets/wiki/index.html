@@ -432,7 +432,8 @@ h2.tocome::before, h2.tocome::after { content:""; flex:1; height:1px; background
 .gstage .mf-card { z-index:5; max-height:55%; }
 .glist { display:none; }
 /* live (#live): the now-playing page, made for a TV across the room */
-.tv .live { padding-bottom:84px; }   /* the app's playing bar sits over the bottom */
+.tv .live { padding-bottom:28px; }   /* (the playing bar steps aside for the live page) */
+   /* the app's playing bar sits over the bottom */
 .live { position:fixed; inset:0; z-index:40; display:grid; grid-template-columns:1fr minmax(260px, 36%); grid-template-rows:minmax(0, 1fr); gap:24px; padding:24px 28px; background:var(--bg); color:var(--ink); overflow:hidden; }
 .lv-main { display:flex; flex-direction:column; min-width:0; min-height:0; }
 .lv-head { display:flex; gap:16px; align-items:center; }
@@ -465,6 +466,56 @@ h2.tocome::before, h2.tocome::after { content:""; flex:1; height:1px; background
 .lv-intro img { width:min(34vh, 30%); border-radius:14px; box-shadow:0 10px 30px #000a; }
 .lv-intro h1 { font:400 2.2rem/1.15 var(--type); border:0; margin:6px 0 12px; padding:0; }
 .lv-intro p { max-width:52ch; font:1.05rem/1.5 var(--body); }
+/* play along on a tablet, a computer or a phone on its side: the page's own controls, tappable lines, a page beside */
+.lv-prev2 { font:1rem/1.5 var(--body); color:var(--dim); opacity:.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+html:not(.tv) .lv-script p[data-t]:not([data-t=""]) { cursor:pointer; border-radius:8px; }
+html:not(.tv) .live { -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }   /* taps seek; they shouldn't select */
+.lv-page { -webkit-user-select:text; user-select:text; }
+html:not(.tv) .lv-script p[data-t]:not([data-t=""]):hover { background:var(--paper); }
+.lv-ctl { flex:none; display:flex; align-items:center; gap:10px; margin-top:12px; padding:8px 10px; border-radius:14px; background:var(--paper); }
+.lv-ctl button { flex:none; min-width:44px; height:44px; border:0; border-radius:22px; background:transparent; color:var(--ink); font:600 .95rem var(--body); cursor:pointer; }
+.lv-ctl .lv-pp { background:var(--dial); color:#1b120c; font-size:1.1rem; }
+.lv-ctl button:focus-visible, .lv-bar:focus-visible { outline:2px solid var(--dial); outline-offset:2px; }
+.lv-t, .lv-d { flex:none; font:.78rem var(--mono); color:var(--dim); min-width:3.2em; text-align:center; }
+.lv-bar { flex:1; min-width:60px; accent-color:var(--dial); }
+.lv-x { margin-left:2px; }
+.lv-intro { cursor:pointer; }
+.live.paging { grid-template-columns:1fr min(560px, 46%); }
+.live.paging .lv-side { visibility:hidden; }
+.lv-page { position:absolute; top:24px; right:28px; bottom:24px; width:min(560px, 46%); z-index:3; overflow:auto; padding:18px 22px; border-radius:16px; background:var(--bg); border:1px solid var(--rule); box-shadow:0 12px 40px #0006; }
+.lv-page[hidden] { display:none; }
+.lv-px { position:sticky; top:0; float:right; width:40px; height:40px; border:0; border-radius:20px; background:var(--paper); color:var(--ink); font-size:1rem; cursor:pointer; z-index:1; }
+@media (max-height:520px) {   /* a phone on its side: no header, two lines of script, a smaller side column */
+  .live { padding:10px 14px; gap:14px; grid-template-columns:1fr minmax(200px, 34%); }
+  .lv-head, .lv-prev2, .lv-side h5 { display:none; }
+  .lv-script { gap:8px; }
+  .lv-prev, .lv-next { font-size:.85rem; -webkit-line-clamp:1; }
+  .lv-ctl { margin-top:6px; padding:2px 6px; gap:4px; }
+  .lv-ctl button { min-width:40px; height:40px; }
+  .lv-map { aspect-ratio:auto; height:42%; }
+  .lv-card { padding:6px; gap:8px; }
+  .lv-card img, .lv-ini { width:40px; height:40px; }
+  .lv-card p { display:none; }
+  .lv-intro { padding:14px 20px; gap:18px; }
+  .lv-intro h1 { font-size:1.5rem; margin:4px 0 8px; }
+  .lv-intro p { font-size:.9rem; }
+  .lv-page { top:10px; right:14px; bottom:10px; }
+}
+@media (max-width:700px) and (min-height:521px) {   /* a phone held upright: the script on top, map and names below */
+  .live { grid-template-columns:1fr; grid-template-rows:minmax(0, 1fr) minmax(0, 36%); padding:16px; gap:12px; }
+  .lv-side { height:auto; }
+  .lv-side h5 { display:none; }
+  .lv-map { aspect-ratio:auto; height:46%; }
+  .lv-art { width:52px; height:52px; }
+  .lv-head h1 { font-size:1.2rem; }
+  .lv-card { padding:6px; }
+  .lv-card p { display:none; }
+  .lv-ctl { gap:4px; padding:4px 6px; }
+  .lv-t, .lv-d { min-width:2.6em; }
+  .lv-intro { flex-direction:column; text-align:center; padding:24px; gap:16px; }
+  .lv-intro img { width:min(44vw, 30vh); }
+  .lv-intro h1 { font-size:1.6rem; }
+}
 @keyframes fade { from { opacity:0; } }
 
 .tv .gstage { height:calc(100vh - 24px); max-height:none; margin:0 0 16px; }
@@ -605,9 +656,11 @@ function resolve(target) {
    {amv_<special>} is shown openly once its episode is heard. */
 const HEARD = new Set((new URLSearchParams(location.search).get("heard") || "").split(",").filter(Boolean).map(x => "amv-" + x));
 const epOf = tag => tag ? "amv-" + tag.trim().replace(/^amv[\s_-]*0*/i, "").toLowerCase() : "";
-function setPos(at, pos) {   // the app, every few seconds while a show plays: where it is. A page you're reading redraws only when its name has just been said
+function setPos(at, pos, playing, dur) {   // the player, every few seconds while a show plays (every second while #live is open): where it is,
+  // whether it's playing and how long it is. A page you're reading redraws only when its name has just been said
   const p = D && D.pageById[decodeURIComponent(location.hash.slice(1))], was = [AT, POS];
   AT = at || AT; POS = +pos || 0; noted = false; LIVE.at = performance.now();
+  LIVE.playing = playing === undefined ? true : !!playing; if (+dur > 0) LIVE.dur = +dur;
   const s = p && AT === was[0] ? saidAt(p, "amv-" + AT) : null;
   if (s != null && s > was[1] && s <= POS) { const y = scrollY; route(); scrollTo(0, y); }
 }
@@ -2075,16 +2128,60 @@ addEventListener("resize", () => { if (GL.el && document.contains(GL.el) && GL.c
 /* ---- live (#live): the TV's now-playing page. The line being read, big; a card for each person, place and thing as
    it is first named (D.mentions); a little map easing to wherever the story is (X.follow); and, for its first half
    minute, a title card for the show. Fed by setPos every few seconds; between those it assumes the show plays on. */
-const LIVE = { ep: null, at: 0, timer: 0, line: -2, shown: new Set(), place: undefined, intro: null };
-const livePos = () => POS + Math.min(4.5, (performance.now() - LIVE.at) / 1000);   // the app reports every 4 s while playing; no report, no drift
+const LIVE = { ep: null, at: 0, timer: 0, line: -2, shown: new Set(), place: undefined, intro: null, playing: true, dur: 0, skipIntro: null };
+const livePos = () => POS + (LIVE.playing ? Math.min(4.5, (performance.now() - LIVE.at) / 1000) : 0);   // reports come every 1-4 s while playing; no report, no drift
+/* the page's own controls (not on a TV: the remote has them). The player does the work (AMVApp.ctl, in the app and the web
+   player alike); the page moves at once and the next report sets it straight. */
+function hostCtl(c, t) {
+  try { if (window.AMVApp && AMVApp.ctl) AMVApp.ctl(c, t == null ? -1 : Math.max(0, Math.floor(t))); } catch (e) {}
+  const now = livePos();
+  POS = c === "seek" ? t : c === "back" ? Math.max(0, now - 15) : c === "fwd" ? now + 30 : now;
+  if (c === "toggle") LIVE.playing = !LIVE.playing;
+  if (c === "seek" || c === "back") LIVE.shown = new Set(), $("#live .lv-cards") && ($("#live .lv-cards").innerHTML = "");   // going back: the cards start over from there
+  LIVE.at = performance.now(); LIVE.line = -2; liveTick();
+}
+const liveWide = () => !TV && innerWidth >= 1000;   // room to open a card's page beside the live view
 function liveView() {
   return `<div class="live" id="live"><div class="lv-main">
       <header class="lv-head"><img class="lv-art" alt="" onerror="this.style.visibility='hidden'"><div><div class="eyebrow lv-sub"></div><h1 class="lv-title"></h1></div></header>
-      <div class="lv-script" aria-live="polite"><p class="lv-prev"></p><p class="lv-now"></p><p class="lv-next"></p></div></div>
+      <div class="lv-script" aria-live="polite"><p class="lv-prev2" data-t></p><p class="lv-prev" data-t></p><p class="lv-now" data-t></p><p class="lv-next" data-t></p></div>
+      ${TV ? "" : `<div class="lv-ctl"><button type="button" data-c="back" aria-label="Back 15 seconds">↺15</button><button type="button" data-c="toggle" class="lv-pp" aria-label="Pause">❚❚</button><button type="button" data-c="fwd" aria-label="Forward 30 seconds">30↻</button>
+        <span class="lv-t">0:00</span><input type="range" class="lv-bar" min="0" max="1000" value="0" aria-label="Position in the show"><span class="lv-d"></span>
+        <button type="button" class="lv-x" data-c="close" aria-label="Close play along">✕</button></div>`}</div>
     <div class="lv-side"><div class="lv-map" hidden><div class="lv-sheet"></div><i class="lv-pin"></i><span class="lv-place"></span></div>
       <h5>Just named</h5><div class="lv-cards"></div></div>
+    <div class="lv-page" hidden><button type="button" class="lv-px" aria-label="Close">✕</button><div class="lv-pbody"></div></div>
     <div class="lv-intro" hidden></div></div>`;
 }
+/* the live page's taps and keys (not on a TV) */
+document.addEventListener("click", ev => {
+  const live = ev.target.closest && ev.target.closest("#live"); if (!live || TV) return;
+  const c = ev.target.closest("[data-c]");
+  if (c) { ev.preventDefault(); if (c.dataset.c === "close") { history.length > 1 ? history.back() : (location.hash = ""); } else hostCtl(c.dataset.c); return; }
+  const line = ev.target.closest(".lv-script p");   // tap a line to hear it again (or skip ahead to the next)
+  if (line && line.dataset.t !== "") { hostCtl("seek", +line.dataset.t); return; }
+  if (ev.target.closest(".lv-intro")) { LIVE.skipIntro = LIVE.ep; liveTick(); return; }   // tap the title card away
+  if (ev.target.closest(".lv-px")) { live.querySelector(".lv-page").hidden = true; live.classList.remove("paging"); LIVE.line = -2; liveTick(); return; }
+  const a = ev.target.closest(".lv-card, .lv-pbody a[href^='#']"), id = a && decodeURIComponent(a.getAttribute("href").slice(1));
+  if (a && liveWide() && D.pageById[id]) {   // a wide screen: the card's page opens beside the live view, and the show keeps its place
+    ev.preventDefault();
+    const pg = live.querySelector(".lv-page"); pg.querySelector(".lv-pbody").innerHTML = entityPage(D.pageById[id]); pg.hidden = false; pg.scrollTop = 0;
+    live.classList.add("paging"); LIVE.line = -2; liveTick();   // the script moves over to make room, and re-fits
+  }
+});
+addEventListener("resize", () => { LIVE.line = -2; });   // turned or resized: the script re-fits on the next tick
+document.addEventListener("input", ev => { if (ev.target.classList && ev.target.classList.contains("lv-bar")) LIVE.drag = performance.now(); });
+document.addEventListener("change", ev => {
+  if (!ev.target.classList || !ev.target.classList.contains("lv-bar")) return;
+  const d = LIVE.dur || (D.byId["amv-" + AT] || {}).dur || 0; LIVE.drag = 0;
+  if (d) hostCtl("seek", ev.target.value / 1000 * d);
+});
+addEventListener("keydown", ev => {
+  if (TV || !$("#live") || ev.target.closest?.("input:not(.lv-bar), textarea") || (ev.key === " " && ev.target.closest?.("button"))) return;   // Space on a button is that button's click
+  const k = { " ": "toggle", k: "toggle", ArrowLeft: "back", j: "back", ArrowRight: "fwd", l: "fwd" }[ev.key];
+  if (k) { ev.preventDefault(); hostCtl(k); }
+  else if (ev.key === "Escape") { const pg = $("#live .lv-page"); if (pg && !pg.hidden) { pg.hidden = true; $("#live").classList.remove("paging"); LIVE.line = -2; liveTick(); } }
+});
 function liveStart() { LIVE.ep = null; LIVE.at = performance.now(); clearInterval(LIVE.timer); LIVE.timer = setInterval(liveTick, 400); liveTick(); }
 function liveTick() {
   const el = $("#live"); if (!el) { clearInterval(LIVE.timer); return; }
@@ -2099,7 +2196,7 @@ function liveTick() {
   }
   const t = livePos();
   // the title card, while the show opens
-  const intro = el.querySelector(".lv-intro"), showIntro = t < 30;
+  const intro = el.querySelector(".lv-intro"), showIntro = t < 30 && LIVE.skipIntro !== e.id;
   if (showIntro && LIVE.intro !== e.id) {
     LIVE.intro = e.id; const i = D.list.indexOf(e), prev = D.list[i - 1];
     intro.innerHTML = `${/^https?:\/\//.test(e.art || "") ? `<img src="${esc(e.art)}" alt="">` : ""}<div><div class="eyebrow">Now listening · ${esc(epLabel(e))}</div><h1>${esc(e.title)}</h1>
@@ -2109,12 +2206,23 @@ function liveTick() {
   // the line being read
   const rows = (X.scripts || {})[e.id] || [];
   let k = -1; for (let j = 0; j < rows.length && rows[j][0] <= t; j++) k = j;
+  if (el.querySelector(".lv-script").clientHeight !== LIVE.fitH) LIVE.line = -2;   // laid out, turned or resized since the last fit: fit again
   if (k !== LIVE.line) {
     LIVE.line = k;
-    const put = (cls, r) => { const p = el.querySelector(cls); p.textContent = r ? r[1] : ""; p.classList.toggle("song", !!r && /^♪/.test(r[1])); };
-    put(".lv-prev", rows[k - 1]); put(".lv-now", rows[k] || (rows.length ? null : [0, "No script for this show yet."])); put(".lv-next", rows[k + 1]);
+    const put = (cls, r) => { const p = el.querySelector(cls); p.textContent = r ? r[1] : ""; p.dataset.t = r ? r[0] : ""; p.classList.toggle("song", !!r && /^♪/.test(r[1])); };
+    put(".lv-prev2", rows[k - 2]); put(".lv-prev", rows[k - 1]); put(".lv-now", rows[k] || (rows.length ? null : [0, "No script for this show yet."])); put(".lv-next", rows[k + 1]);
     const box = el.querySelector(".lv-script"), now = el.querySelector(".lv-now");   // a long paragraph shrinks until the three lines fit
-    for (let f = 1.7; f >= 1; f -= .1) { now.style.fontSize = f.toFixed(1) + "rem"; if (box.scrollHeight <= box.clientHeight) break; }
+    const short = innerHeight <= 520, lo = short ? .8 : 1; LIVE.fitH = box.clientHeight;   // a phone on its side gets smaller type
+    const fits = () => [...box.children].reduce((a, c) => a + c.offsetHeight, 0) + (box.childElementCount - 1) * parseFloat(getComputedStyle(box).rowGap || 0) <= box.clientHeight;   // (a centred column hides overflow at its top from scrollHeight)
+    for (let f = short ? 1.3 : 1.7; f >= lo; f -= .1) { now.style.fontSize = f.toFixed(1) + "rem"; if (fits()) break; }
+    for (const c of [".lv-prev2", ".lv-next", ".lv-prev"]) { if (fits()) break; el.querySelector(c).textContent = ""; }   // still too long: the line being read comes first
+  }
+  const ctl = el.querySelector(".lv-ctl");
+  if (ctl) {
+    const d = LIVE.dur || e.dur || 0, pp = ctl.querySelector(".lv-pp");
+    pp.textContent = LIVE.playing ? "❚❚" : "▶"; pp.setAttribute("aria-label", LIVE.playing ? "Pause" : "Play");
+    ctl.querySelector(".lv-t").textContent = mmss(Math.min(t, d || t)); ctl.querySelector(".lv-d").textContent = d ? mmss(d) : "";
+    if (!LIVE.drag || performance.now() - LIVE.drag > 4000) ctl.querySelector(".lv-bar").value = d ? Math.round(Math.min(1, t / d) * 1000) : 0;
   }
   // who and what has just been named: newest on top, five at most
   const said = Object.entries((D.mentions || {})[e.id] || {}).filter(([id, s]) => s <= t && D.pageById[id]).sort((a, b) => a[1] - b[1]);
@@ -2129,11 +2237,13 @@ function liveTick() {
   while (box.childElementCount > 5) box.lastElementChild.remove();
   // where the story is
   const seq = (X.follow || {})[e.id] || [], here = seq.filter(([s]) => s <= t + 2), pid = here.length ? here[here.length - 1][1] : null;
-  if (pid !== LIVE.place) {
-    LIVE.place = pid; const mp = el.querySelector(".lv-map");
+  const mp = el.querySelector(".lv-map"), mk = pid + "|" + mp.clientWidth + "x" + mp.clientHeight;   // re-measured when the box changes size (it isn't laid out yet on the first tick)
+  if (mk !== LIVE.place) {
+    LIVE.place = mk;
     const mid = pid && homeMap(pid), m = mid && atlasMap(mid), pt = m && (m.places.find(q => q.id === pid) || m.places.find(q => q.id === X.inside[pid]));
     mp.hidden = !pt;
-    if (pt) {
+    if (pt && !mp.clientWidth) LIVE.place = undefined;   // just shown: measure on the next tick
+    else if (pt) {
       const W = mp.clientWidth || 320, H = mp.clientHeight || 200, Z = 1.8 * W / m.w, sh = mp.querySelector(".lv-sheet");   // the sheet, magnified, slid so the place sits in the middle
       sh.style.backgroundImage = `url(maps/map-${mid}.webp)`; sh.style.width = m.w * Z + "px"; sh.style.height = m.h * Z + "px";
       sh.style.transform = `translate(${W / 2 - pt.x * Z}px, ${H / 2 - pt.y * Z}px)`;

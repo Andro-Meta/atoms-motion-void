@@ -42,6 +42,9 @@ a { color:var(--pill); }
 .t { font-weight:700; }
 .d { color:var(--dim); font-size:.9rem; }
 .nextrow { display:flex; align-items:center; gap:10px; margin-top:14px; } .nextrow .d { flex:1; min-width:0; }
+body.living #mini { display:none !important; }   /* play along has its own controls */
+.along { display:flex; align-items:baseline; gap:10px; width:100%; margin:14px 0 4px; padding:12px 16px; border-radius:14px; border:1.5px solid var(--acc); background:none; color:var(--acc); font:700 .95rem system-ui, sans-serif; cursor:pointer; text-align:left; }
+.along span { font-weight:400; color:var(--dim); font-size:.85rem; }
 .autonext { flex:none; font:700 .8rem system-ui, sans-serif; padding:6px 12px; border-radius:16px; border:1.5px solid var(--acc); color:var(--acc); background:none; cursor:pointer; }
 .autonext.off { border-color:var(--line, #2a2e35); color:var(--dim); }
 .big { width:52px; height:52px; border-radius:50%; background:var(--acc); color:var(--ongold); font-size:1.3rem; flex:none; }
@@ -209,6 +212,7 @@ input[type=range] { width:100%; accent-color:var(--acc); }
   <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position">
   <div class="times"><span id="tNow">0:00</span><span id="tLeft">-0:00</span></div>
   <div class="ctl"><button id="back" aria-label="Back 15 seconds">&#8634; 15</button><button class="big" id="pPlay" aria-label="Play">&#9654;</button><button id="fwd" aria-label="Forward 30 seconds">30 &#8635;</button></div>
+  <button type="button" id="pAlong" class="along">&#9673; Play along <span>the story, its people and places, as you hear it</span></button>
   <div id="ra" class="card" hidden><div class="h"><span class="k">READ ALONG</span><span class="d" id="raAt"></span><a href="#" id="raMap">&#9678; Map</a> <a href="#" id="raWiki">Wiki</a> <a href="#" id="raOpen">Open &#8599;</a></div><div id="raWin"><div id="raCol"></div></div></div>
   <div id="hereBox" hidden><div class="kick">WHO&#39;S HERE NOW</div><div class="chips here" id="here"></div></div>
   <div class="nextrow"><div class="d" id="upNext"></div><button type="button" id="autoNext" class="autonext"></button></div>
@@ -343,7 +347,7 @@ if ("mediaSession" in navigator) {
   navigator.mediaSession.setActionHandler("seekbackward", () => $("#back").onclick());
   navigator.mediaSession.setActionHandler("seekforward", () => $("#fwd").onclick());
 }
-au.onplay = au.onpause = () => { const s = au.paused ? "&#9654;" : "&#10074;&#10074;"; $("#pPlay").innerHTML = s; $("#mPlay").innerHTML = s; $("#scPlay").innerHTML = s; };
+au.onplay = au.onpause = () => { setTimeout(() => feedWiki(true), 0); const s = au.paused ? "&#9654;" : "&#10074;&#10074;"; $("#pPlay").innerHTML = s; $("#mPlay").innerHTML = s; $("#scPlay").innerHTML = s; };
 $("#scPlay").onclick = toggle; $("#scBack").onclick = () => $("#back").click(); $("#scFwd").onclick = () => $("#fwd").click();   // the player at the top of the script
 function markAuto() { const on = store.get("autoNext", true), b = $("#autoNext"); if (!b) return; b.textContent = "Autoplay: " + (on ? "On" : "Off"); b.classList.toggle("off", !on); b.setAttribute("aria-pressed", on); }
 $("#autoNext").onclick = () => { store.set("autoNext", !store.get("autoNext", true)); markAuto(); };
@@ -356,13 +360,29 @@ function tick() {
   $("#tNow").textContent = clock(t); $("#tLeft").textContent = "-" + clock(d - t);
   if (d && document.activeElement !== $("#seek")) $("#seek").value = t / d * 1000;
   $("#mini .t").textContent = label(cur); $("#mini .d").textContent = clock(t) + " / " + clock(d); $("#scTime").textContent = clock(t) + " / " + clock(d);
-  $("#mini img").src = art(cur);
+  $("#mini img").src = art(cur); feedWiki();
   if (Date.now() - lastSave > 4000) { lastSave = Date.now(); store.set("pos:" + cur.id, t); if (d && t > d * 0.95 && !heard.has(cur.id)) heardMaybe(cur); }
   readAlong(t * 1000);
   followScript(false);
   extrasTick(t);
 }
 au.ontimeupdate = tick;
+/* play along (the wiki's #live page): where the show is, every second while the wiki is open; and the page's own buttons */
+let posSent = 0;
+function feedWiki(force) {
+  if (!cur || ST.v !== "wiki" || ST.player || ST.script || !wiki.src || (!force && Date.now() - posSent < 1000)) return;
+  posSent = Date.now();
+  try { wiki.contentWindow.setPos(cur.id.replace(/^amv:/, ""), au.currentTime, !au.paused, au.duration || cur.dur || 0); } catch (e) {}
+}
+function hostCtl(c, t) {
+  if (!cur) { const l = EPS.find(x => x.id === store.get("last")); if (l) play(l, c === "seek" ? t : null); return; }
+  if (c === "toggle") au.paused ? au.play().catch(() => {}) : au.pause();
+  else if (c === "back") au.currentTime = Math.max(0, au.currentTime - 15);
+  else if (c === "fwd") au.currentTime = Math.min((au.duration || 1e9) - 1, au.currentTime + 30);
+  else if (c === "seek" && t >= 0) au.currentTime = t;
+  setTimeout(() => feedWiki(true), 300);
+}
+$("#pAlong").onclick = () => { go({ player: false, script: false }); show("wiki", "live"); setTimeout(() => feedWiki(true), 600); };
 
 /* ---------- read along: the script under a fixed window, as in the app ---------- */
 let sAt = [], sText = [], lineT = [], lineW = [], anchors = {}, lagMs = -300, raKey = "";
@@ -449,6 +469,7 @@ const wiki = $("#wiki");
 const heardParam = () => [...heard].map(id => id.replace(/^amv:/, "")).join(",");
 function pushHeard() { try { wiki.contentWindow.setHeard([...heard].map(id => id.replace(/^amv:/, "")), (store.get("last") || "").replace(/^amv:/, ""), Math.floor(cur && cur.id === store.get("last") ? au.currentTime : store.get("pos:" + store.get("last"), 0))); } catch (e) {} }
 function show(v, hash) {
+  if (v !== "wiki") document.body.classList.remove("living");   // the mini player comes back off the live page
   if (ST.v !== v || ST.player || ST.script) go({ v, h: hash || "", player: false, script: false }); else apply(Object.assign({}, ST, { h: hash || "" }));
   if (v !== "wiki") return;
   const search = hash === "search";
@@ -460,7 +481,7 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.da
 addEventListener("keydown", ev => { if (ev.key === "Escape" && (ST.player || ST.script)) back(); });
 wiki.onload = () => {
   const w = wiki.contentWindow;
-  w.AMVApp = { tab: (t, h) => document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === "wiki" && ((b.dataset.h || "") === (t === "wiki" || t === "search" ? "" : t)))), found: id => { if (id === "numbers" && heard.has("amv:42")) setSecret("numbers"); }, unfollow: () => { following = false; } };
+  w.AMVApp = { tab: (t, h) => (document.body.classList.toggle("living", h === "live"), 0) || document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === "wiki" && ((b.dataset.h || "") === (t === "wiki" || t === "search" ? "" : t)))), found: id => { if (id === "numbers" && heard.has("amv:42")) setSecret("numbers"); }, unfollow: () => { following = false; }, ctl: hostCtl };
   pushSecrets();
   w.document.addEventListener("click", ev => {   // the wiki's play links (amv://play?ep=amv:12&t=754) play here
     const a = ev.target.closest && ev.target.closest('a[href^="amv://"]'); if (!a) return;
