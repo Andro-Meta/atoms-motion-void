@@ -44,8 +44,8 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
         session.setCallback(new android.media.session.MediaSession.Callback() {
             @Override public void onPlay() { if (!playing()) toggle(); }
             @Override public void onPause() { if (playing()) toggle(); }
-            @Override public void onSkipToNext() { skip(1); }
-            @Override public void onSkipToPrevious() { skip(-1); }
+            @Override public void onSkipToNext() { log("button: next"); skip(1); }   // headphones, car, lock screen
+            @Override public void onSkipToPrevious() { log("button: previous"); skip(-1); }
             @Override public void onFastForward() { seekBy(30); }
             @Override public void onRewind() { seekBy(-15); }
             @Override public void onCustomAction(String a, android.os.Bundle b) { if (BACK.equals(a)) seekBy(-15); else if (FWD.equals(a)) seekBy(30); }
@@ -103,6 +103,7 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
     void start() {
         Episode e = now();
         if (e == null) return;
+        log("start " + e.id + (Downloads.local(this, e) != null ? " (downloaded)" : " (streamed)"));
         if (mp != null) { mp.release(); mp = null; }
         if (boost != null) { try { boost.release(); } catch (Exception ignored) {} boost = null; }
         prepared = false; ended = false; wantPlay = true; fading = 0; lastSec = -1; userSeek = -1;
@@ -130,12 +131,14 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
 
     @Override public void onCompletion(MediaPlayer m) {
         Episode e = now();
+        log("end of " + (e == null ? "?" : e.id) + " at " + (prepared ? m.getCurrentPosition() / 1000 : -1) + " s; autoplay " + autoNext() + ", next " + (at + 1 < queue.size() ? queue.get(at + 1).id : "none"));
         if (e != null) prefs.edit().putBoolean("done_" + e.id, true).remove("pos_" + e.id).apply();
         if (autoNext() && at + 1 < queue.size()) { at++; start(); }   // on to the next show unless Autoplay is off (player switch)
         else { prepared = false; ended = true; changed(); stopForeground(STOP_FOREGROUND_DETACH); }   // stopped at the end: Play starts this show again
     }
 
     @Override public boolean onError(MediaPlayer m, int what, int extra) {
+        log("error " + what + "/" + extra + " in " + (now() == null ? "?" : now().id));
         prepared = false; wantPlay = false;
         ui.post(() -> android.widget.Toast.makeText(this, now() == null || Downloads.local(this, now()) == null ? "Couldn't play this show - check the internet connection, or download it for offline listening." : "Couldn't play the downloaded copy.", android.widget.Toast.LENGTH_LONG).show());
         changed();
@@ -276,6 +279,9 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
     }
     int ticks;
 
+    /** The play history in logcat (tag amvplay): what started, ended, failed or was skipped, and by which button. */
+    static void log(String s) { android.util.Log.i("amvplay", s); }
+
     void changed() { if (onChange != null) ui.post(onChange); }
 
     void foreground() {
@@ -310,7 +316,7 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
         try {
             if (android.os.Build.VERSION.SDK_INT >= 29) startForeground(1, n, android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
             else startForeground(1, n);
-        } catch (RuntimeException x) { android.util.Log.w("amvplay", "not allowed in the foreground: " + x); }   // never crash the app over it (it did, 3 times, at the start of the next show)
+        } catch (RuntimeException x) { log("not allowed in the foreground: " + x); }   // never crash the app over it (it did, 3 times, at the start of the next show)
         // paused: the notification stays, but can be swiped away. Still loading a show that's about to play counts as
         // playing: leaving the foreground then (the next show, screen off) meant Android refused it back when it was ready
         if (!playing() && !(wantPlay && !prepared && !ended)) stopForeground(STOP_FOREGROUND_DETACH);
