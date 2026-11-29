@@ -1,8 +1,8 @@
 """Songs the music list misses: a script ♪ block whose detected stretch doesn't cover most of the song."""
 import json, os, sys
-sys.path.insert(0, r"D:\Tools\BraviaDebloat\amv-app\research")
+H = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, H)
 from music_timings import lines, blocks
-H = r"D:\Tools\BraviaDebloat\amv-app\research"
 sound = json.load(open(os.path.join(H, "..", "assets", "sound.json"), encoding="utf-8"))
 from make_sound import app_id
 bad = []; total = 0
