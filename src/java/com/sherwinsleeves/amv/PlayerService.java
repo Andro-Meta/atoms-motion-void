@@ -301,7 +301,7 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
 
     // What a car stereo, the lock screen and a watch show (over Bluetooth AVRCP: title, artist, album, genre, track number;
     // newer cars also take the picture). The episode's art loads once in the background, then the metadata is sent again with it.
-    Images images; android.graphics.Bitmap art; String artFor = "";
+    Images images; android.graphics.Bitmap art; String artFor = ""; int shows;
     void metadata(Episode e) {
         android.media.MediaMetadata.Builder m = new android.media.MediaMetadata.Builder()
                 .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, e.title)   // the number goes in the track number
@@ -311,7 +311,10 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
                 .putString(android.media.MediaMetadata.METADATA_KEY_ALBUM_ARTIST, "Sean Hurley")
                 .putString(android.media.MediaMetadata.METADATA_KEY_GENRE, "Radio Show")
                 .putLong(android.media.MediaMetadata.METADATA_KEY_DURATION, dur());
-        if (e.n > 0) m.putLong(android.media.MediaMetadata.METADATA_KEY_TRACK_NUMBER, e.n);
+        if (e.n > 0) {
+            if (shows == 0) for (Episode x : Episode.load(this)) shows = Math.max(shows, x.n);   // the newest show's number: "21/131"
+            m.putLong(android.media.MediaMetadata.METADATA_KEY_TRACK_NUMBER, e.n).putLong(android.media.MediaMetadata.METADATA_KEY_NUM_TRACKS, shows);
+        }
         if (e.art != null && e.art.equals(artFor) && art != null) m.putBitmap(android.media.MediaMetadata.METADATA_KEY_ALBUM_ART, art).putBitmap(android.media.MediaMetadata.METADATA_KEY_DISPLAY_ICON, art);
         session.setMetadata(m.build());
         if (e.art != null && !e.art.isEmpty() && !e.art.equals(artFor)) {
