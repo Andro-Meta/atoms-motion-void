@@ -20,22 +20,29 @@ PAPER = (233, 220, 196)
 STYLE = os.environ.get("MAPSTYLE", "paint")   # how landmarks are laid on: "paint" (toned watercolour) or "ink" (lines only)
 
 
-def parchment(w, h, seed=7):
-    """aged paper: warm base, soft blotches, fibres and a darker rim"""
+def parchment(w, h, seed=7, tile=False):
+    """aged paper: warm base, soft blotches, fibres and a darker rim; tile=True: no rim, and the blotches wrap round
+    every edge, so copies of the paper laid side by side or stacked show no seam (the atlas's wrapping world)"""
     r = random.Random(seed)
     base = Image.new("RGB", (w, h), PAPER)
-    blot = Image.new("L", (w // 8, h // 8), 128)
+    bw, bh = w // 8, h // 8
+    blot = Image.new("L", (bw * 3, bh * 3) if tile else (bw, bh), 128)
     d = ImageDraw.Draw(blot)
     for _ in range(900):
         x, y, s = r.uniform(0, w / 8), r.uniform(0, h / 8), r.uniform(4, 40)
-        d.ellipse((x - s, y - s, x + s, y + s), fill=int(r.uniform(108, 150)))
-    blot = blot.filter(ImageFilter.GaussianBlur(18)).resize((w, h), Image.BICUBIC)
+        f = int(r.uniform(108, 150))
+        for ox, oy in ([(i * bw, j * bh) for i in range(3) for j in range(3)] if tile else [(0, 0)]):
+            d.ellipse((x + ox - s, y + oy - s, x + ox + s, y + oy + s), fill=f)
+    blot = blot.filter(ImageFilter.GaussianBlur(18))
+    if tile: blot = blot.crop((bw, bh, bw * 2, bh * 2))
+    blot = blot.resize((w, h), Image.BICUBIC)
     dark = Image.new("RGB", (w, h), (196, 176, 140))
     out = Image.composite(dark, base, blot.point(lambda v: max(0, v - 118) * 3))
     rim = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(rim).rectangle((0, 0, w, h), outline=255, width=int(min(w, h) * .06))
-    rim = rim.filter(ImageFilter.GaussianBlur(min(w, h) * .05)).point(lambda v: int(v * .55))
-    out = Image.composite(Image.new("RGB", (w, h), (170, 140, 100)), out, rim)
+    if not tile:
+        ImageDraw.Draw(rim).rectangle((0, 0, w, h), outline=255, width=int(min(w, h) * .06))
+        rim = rim.filter(ImageFilter.GaussianBlur(min(w, h) * .05)).point(lambda v: int(v * .55))
+        out = Image.composite(Image.new("RGB", (w, h), (170, 140, 100)), out, rim)
     specks = ImageDraw.Draw(out)
     for _ in range(int(w * h / 9000)):
         x, y = r.uniform(0, w), r.uniform(0, h); c = int(r.uniform(150, 190))

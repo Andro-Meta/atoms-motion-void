@@ -126,6 +126,7 @@ WORLD = [   # (id, lon, lat, kind, rank, note)
     ("barnabys-island", -150, -12, "nature", 3, "Somewhere in the Pacific; the show doesn't say where."),
 ]
 REGIONS = {"world": [("lemon", -71.6, 44.0, "Lemon, New Hampshire"), ("city", -75.2, 39.95, "The City"), ("north", -45, 88, "The Far North")]}
+GLOBE_LAT = {"westbrook": 88.3}   # on the atlas's globe 'past the top of the world' is the pole (research/map_world.py GLOBE_WB)
 GHOSTS = {"world": [("westbrook", 20, -78, "Or here? In AMV 22 Mr. Grave says he's going to an outpost in the Antarctic. Everything else in the show points north; it may be a slip, or one of Grave's lies.")]}
 CITY = [   # 1000 x 700: Windsor Street across the middle, the river and boardwalk on the right
     ("windsor-street", 120, 330, "town", 1), ("claridge-house", 240, 312, "home", 2), ("the-white-cliffs", 700, 312, "home", 1),
@@ -193,9 +194,10 @@ def main():
         for p in ps:
             assert p["id"] in pages, p["id"]
             if mid == "world" and p["id"] in notes: p["note"] = notes[p["id"]]
+            if mid == "world": p["lon"], p["lat"] = next((lo, GLOBE_LAT.get(p["id"], la)) for i, lo, la, *_ in WORLD if i == p["id"])
         m = {"id": mid, "title": title, "eyebrow": eyebrow, "blurb": blurb, "w": w, "h": h, "places": ps}
         m["regions"] = [{"map": r, "x": lonlat(lo, la)[0], "y": lonlat(lo, la)[1], "label": l} for r, lo, la, l in REGIONS.get(mid, [])]
-        m["ghosts"] = [{"id": g, "x": lonlat(lo, la)[0], "y": lonlat(lo, la)[1], "note": n} for g, lo, la, n in GHOSTS.get(mid, [])]
+        m["ghosts"] = [{"id": g, "x": lonlat(lo, la)[0], "y": lonlat(lo, la)[1], "lon": lo, "lat": la, "note": n} for g, lo, la, n in GHOSTS.get(mid, [])]
         out["atlas"].append(m)
     for c, par in INSIDE.items(): assert c in pages and par in pages, (c, par)
     out["inside"] = INSIDE

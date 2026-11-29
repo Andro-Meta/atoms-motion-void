@@ -103,11 +103,30 @@ def maps(src):
     for d in (out, prev): os.makedirs(d, exist_ok=True)
     tot = 0
     for f in sorted(os.listdir(os.path.join(src, "maps"))):
-        if not f.endswith(".png"): continue
+        if not f.endswith(".png") or f == "map-world-globe.png": continue
         im = Image.open(os.path.join(src, "maps", f)).convert("RGB")
         for d in (out, prev): im.save(os.path.join(d, f[:-4] + ".webp"), "WEBP", quality=76, method=6)
         tot += os.path.getsize(os.path.join(out, f[:-4] + ".webp"))
     print("maps: %d KB" % (tot // 1024))
+    globe(src)
+
+
+def globe(src):
+    """the atlas's globe (research/map_world.py globe): its picture -> assets/wiki/globe.js, as a data: URL inside a script,
+    since the globe reads the picture's pixels back off a canvas and a picture from file:// (the app, the website's zip)
+    taints the canvas; and the landmark drawings that stand on it -> assets/wiki/globe/<name>.webp, sizes in globe.js"""
+    import base64, io, json
+    from PIL import Image
+    tex, sd = os.path.join(src, "maps", "map-world-globe.png"), os.path.join(src, "globe-sprites")
+    if not os.path.exists(tex): return
+    buf = io.BytesIO(); Image.open(tex).convert("RGB").save(buf, "WEBP", quality=80, method=6)
+    meta = json.load(open(os.path.join(sd, "sprites.json"), encoding="utf-8"))
+    js = "window.GLOBE = " + json.dumps({"tex": "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode(), "sprites": meta}, separators=(",", ":")) + ";\n"
+    for d in (os.path.join(APP, "assets", "wiki"), os.path.join(HERE, "wiki")):
+        open(os.path.join(d, "globe.js"), "w", encoding="utf-8", newline="\n").write(js)
+        os.makedirs(os.path.join(d, "globe"), exist_ok=True)
+        for n in meta: Image.open(os.path.join(sd, n + ".png")).save(os.path.join(d, "globe", n + ".webp"), "WEBP", quality=88, method=6)
+    print("globe: %d KB picture, %d landmarks" % (len(js) // 1024, len(meta)))
 
 
 # page pictures: the painters' full 1200 x 800, sharp on tablets and dense phones (840 px q72 was 9.7 MB for 109; this ~16)

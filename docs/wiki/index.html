@@ -351,7 +351,7 @@ textPath[data-pin] { cursor:pointer; }
 .mapwrap.painted .pin text { fill:#2b1d12; stroke:#efe4cc; font-weight:700; }
 .mapwrap.painted .pin.faint text { fill:#6b5a48; }
 .mapwrap.painted .pin.faint .dot { opacity:.6; }
-.mf-pic { display:block; width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin:2px 0 10px; }
+.mf-pic { display:block; width:100%; aspect-ratio:3/2; max-height:180px; object-fit:cover;   /* sized before it loads, so a card doesn't grow after the map has turned the place clear of it */ border-radius:10px; margin:2px 0 10px; }
 @media (min-width:720px) { .mf-pic { max-height:240px; } }
 .mf-seg { display:flex; gap:4px; margin:6px 12px 8px; padding:4px; border-radius:22px; background:var(--paper); border:1px solid #e8a33d55; }
 .mf-seg button { flex:1; font:700 .95rem var(--body); padding:8px; border-radius:18px; border:0; background:none; color:var(--ink); cursor:pointer; }
@@ -388,8 +388,54 @@ h2.tocome::before, h2.tocome::after { content:""; flex:1; height:1px; background
 .mf-card .chipl { margin-bottom:8px; } .mf-card .btnrow { margin:10px 0 4px; }
 .mf-x { position:absolute; right:10px; top:10px; width:40px; height:40px; border-radius:20px; border:0; background:var(--dial-soft); color:var(--ink); font:1.4rem/1 var(--body); cursor:pointer; }
 .mf-note { border-left:3px solid var(--dial); padding:4px 10px; background:var(--dial-soft); border-radius:0 8px 8px 0; font-size:.92rem; }
-.mf-tournav { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; padding-top:10px; border-top:1px solid var(--rule); font:.78rem var(--mono); color:var(--dim); }
-.mf-tournav button { width:48px; height:44px; border-radius:22px; border:1px solid var(--dial); background:var(--dial); color:var(--bg); font:1.5rem/1 var(--body); cursor:pointer; }
+/* the tour's Back / Next: big, gold, always at the foot of the card, so a thumb can tap through quickly */
+.mf-tournav { position:sticky; bottom:calc(-14px - env(safe-area-inset-bottom,0px)); display:flex; align-items:center; justify-content:space-between; gap:10px; margin:12px -16px calc(-14px - env(safe-area-inset-bottom,0px)); padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--rule); background:var(--bg); font:600 .72rem var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--dial); }
+.mf-tournav button { width:60px; height:50px; flex:none; border-radius:25px; border:0; background:var(--dial); color:var(--bg); font:700 1.7rem/1 var(--body); cursor:pointer; touch-action:manipulation; }
+/* the atlas's globe */
+:root { --c-lemon:#e8a33d; --c-city:#d9675f; --c-north:#7cc0e6; }
+.gstage { position:relative; height:min(64vh, 600px, 112vw); min-height:340px; margin:14px 0 18px; border-radius:18px; overflow:hidden; overflow:clip; border:1px solid var(--rule); background:radial-gradient(ellipse at 50% 42%, #262b33 0%, #15181d 55%, #0e1013 100%); user-select:none; -webkit-user-select:none; cursor:grab; }
+.gstage.drag { cursor:grabbing; }
+.gstage canvas { position:absolute; inset:0; width:100%; height:100%; }
+/* touch-action only on what you drag: on the whole box, Android's WebView stopped the page scrolling even for a drag that began above it */
+.gstage canvas, .gstage .gover > *, .gstage .gctl, .gstage .gtour { touch-action:none; }
+.gstage .gshadow { position:absolute; border-radius:50%; box-shadow:0 14px 40px #000c; pointer-events:none; }
+.gstage .gsprites, .gstage .gover { position:absolute; inset:0; pointer-events:none; }
+.gstage .gsprites img { position:absolute; max-width:none; display:block; filter:drop-shadow(0 1px 1px #0005); }
+.gstage .gover > * { pointer-events:auto; }
+.gstage .gnote { position:absolute; inset:auto 16px 16px; color:#e9e3d8; }
+.gstage .gnote a { color:var(--dial); }
+.gpin { position:absolute; transform:translate(-50%,-100%); background:none; border:0; padding:0; cursor:pointer; }
+.gpin svg { width:20px; height:28px; display:block; filter:drop-shadow(0 2px 2px #0006); transition:transform .15s ease; }
+.gpin .lbl, .gstar .nm, .gghost .lbl { position:absolute; font:600 .78rem var(--body); color:#2e1a10; white-space:nowrap; text-shadow:0 0 3px #efe4cc, 0 0 3px #efe4cc, 0 0 6px #efe4cc; pointer-events:none; }
+.gpin .lbl { left:15px; top:3px; } .gpin.dim .lbl { display:none; }
+.gpin.sel { z-index:2; } .gpin.sel svg { transform:scale(1.45); transform-origin:50% 100%; } .gpin.sel .lbl { display:block; font-size:.86rem; }
+.gpin.faint { opacity:.55; } .gpin.faded { opacity:.4; }
+.gghost { position:absolute; transform:translate(-50%,-50%); width:30px; height:30px; border-radius:50%; border:2.5px dashed #2e1a10; background:#efe4ccd9; color:#2e1a10; font:700 16px/24px var(--body); text-align:center; padding:0; cursor:pointer; }
+.gghost .lbl { left:34px; top:3px; font-style:italic; } .gghost.sel { box-shadow:0 0 0 4px var(--dial); }
+.gstar { position:absolute; transform:translate(-19px,-19px); width:38px; height:38px; background:none; border:0; padding:0; cursor:pointer; }
+.gstar svg { width:38px; height:38px; display:block; filter:drop-shadow(0 2px 3px #0008); transition:transform .15s ease; }
+.gstar:hover svg, .gstar:focus-visible svg { transform:scale(1.18); }
+.gstar .halo { position:absolute; left:50%; top:19px; width:54px; height:54px; margin:-27px 0 0 -27px; border-radius:50%; background:radial-gradient(circle, var(--c) 0%, transparent 65%); opacity:.45; animation:gpulse 2.6s ease-in-out infinite; pointer-events:none; }
+.gstar .nm { top:10px; font-size:.82rem; } .gstar.r .nm { left:38px; } .gstar.l .nm { right:38px; }
+@keyframes gpulse { 50% { transform:scale(1.35); opacity:.15; } }
+@media (prefers-reduced-motion: reduce) { .gstar .halo { animation:none; } }
+.gchips { position:absolute; left:10px; right:10px; bottom:10px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap; pointer-events:none; }
+.gchip { pointer-events:auto; display:flex; align-items:center; gap:7px; padding:6px 12px 6px 8px; border-radius:20px; background:#1a1d22ee; border:1.5px solid var(--c); color:#e9e3d8; cursor:pointer; font:600 .86rem var(--body); box-shadow:0 4px 12px #0007; text-decoration:none; }
+.gchip svg { width:18px; height:18px; flex:none; }
+.gchip.nofix { border-style:dashed; border-color:#9a9184; } .gchip.nofix b { width:18px; text-align:center; font:700 .9rem var(--body); color:#9a9184; } .gchip span { font:500 .64rem var(--mono); color:#9a9184; }
+.gctl { position:absolute; right:10px; top:10px; display:flex; flex-direction:column; gap:6px; z-index:2; }
+.gctl button, .gtour { min-width:42px; height:42px; border-radius:21px; border:1.5px solid #2a2e35; background:#1a1d22ee; color:#e9e3d8; font:1.25rem/1 var(--body); cursor:pointer; }
+.gtour { position:absolute; left:10px; top:10px; z-index:2; padding:0 16px; border-color:var(--dial); color:var(--dial); font:600 .92rem var(--body); }
+.gstage .mf-card { z-index:5; max-height:55%; }   /* never the whole globe: the place stays in sight above it */
+.gstage .mf-pic { max-height:110px; }
+@media (max-width: 719px) { .gstage { height:min(62vh, 540px, 135vw); } }   /* room above and below it, to scroll the page by */
+@media (max-width: 719px) { .gchips { gap:5px; bottom:8px; } .gchip { padding:4px 9px 4px 6px; gap:5px; font-size:.76rem; } .gchip svg { width:14px; height:14px; } .gchip span { font-size:.58rem; } .gchip.nofix b { width:12px; font-size:.78rem; } }
+/* the little world in a map's corner: where this map is, and the way back up */
+.mf-loc { position:absolute; left:10px; top:10px; z-index:2; width:116px; border-radius:10px; overflow:hidden; border:1.5px solid var(--dial); background:#efe4cc; box-shadow:0 6px 16px #0007; text-decoration:none; }
+.mf-loc img { display:block; width:100%; }
+.mf-loc i { position:absolute; width:16px; height:16px; margin:-8px 0 0 -8px; } .mf-loc i svg { width:16px; height:16px; display:block; }
+.mf-loc span { position:absolute; left:0; right:0; bottom:0; background:#14110fdd; color:#e9e3d8; font:600 .6rem var(--mono); letter-spacing:.08em; text-transform:uppercase; padding:3px 6px; }
+@media (max-width: 600px) { .mf-loc { width:92px; } }
 .mf-panel { position:absolute; z-index:4; left:8px; right:8px; top:calc(70px + env(safe-area-inset-top,0px)); max-height:calc(100% - 90px); overflow:auto; background:var(--bg); border:1px solid var(--rule); border-radius:16px; box-shadow:var(--shadow); padding:12px; }
 .mf-panel h3 { display:flex; align-items:center; gap:6px; font:500 .7rem var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin:14px 0 6px; } .mf-panel h3 i { width:9px; height:9px; border-radius:50%; } .kdot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
 .mf-maps { display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px; }
@@ -781,8 +827,10 @@ function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   let html;
   const mp = h.match(/^map\/([a-z]+)(?:\/(.+))?$/);
+  if (mp && mp[1] === "world" && !GL.broken) { closeViewer(); $("#page").innerHTML = views.map(); initGlobe(mp[2]); markTabs("map"); closeSheet(); window.scrollTo(0, 0); return; }
   if (mp && atlasMap(mp[1])) { if (!$("#page .atlas")) $("#page").innerHTML = views.map(); openViewer(mp[1], mp[2]); markTabs("map"); closeSheet(); return; }
   closeViewer();
+  if (h !== "map") GL.from = null;
   if (h.startsWith("search-")) html = searchPage(h.slice(7).replace(/-/g, " "));
   else if (isView(h)) html = VIEWS.get(h)();
   else if (D.pageById[h]) html = entityPage(D.pageById[h]);
@@ -790,6 +838,7 @@ function route() {
   else if (D.byId[h.replace(/_/g, "-")]) { location.replace("#" + h.replace(/_/g, "-")); return; }
   else html = views[""]();
   $("#page").innerHTML = html;
+  if (h === "map") initGlobe();
   const navKey = D.pageById[h] ? catOf(D.pageById[h].type) : D.byId[h] ? "episodes" : h;
   document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + (h === "the-lost-episodes" ? h : navKey) || (!h && a.getAttribute("href") === "#")));
   if (h === "episodes") {
@@ -833,6 +882,7 @@ document.addEventListener("click", ev => {
   if (ev.target.closest("#shuf")) { const g = $("#says"); [...g.children].sort(() => Math.random() - .5).forEach(c => g.appendChild(c)); return; }
 });
 document.addEventListener("keydown", ev => {
+  if (MAP && MAP.tour && (ev.key === "ArrowRight" || ev.key === "ArrowLeft") && !ev.target.closest?.("input")) { ev.preventDefault(); $(`#mfcard [data-step="${ev.key === "ArrowRight" ? 1 : -1}"]`)?.click(); return; }
   if (ev.key !== "Escape" || !MAP) return;
   const open = [...document.querySelectorAll("#mapfull .mf-panel")].find(p => !p.hidden);
   if (open) open.hidden = true; else if (!$("#mfcard").hidden) closeCard(); else location.hash = "map";
@@ -1271,8 +1321,9 @@ function atlasView() {
   const card = (m, big) => `<a class="atlascard${big ? " big" : ""}" href="#map/${m.id}"><div class="pv">${preview(m)}</div><div class="tx"><div class="eyebrow">${esc(m.eyebrow)}</div><b>${esc(m.title)}</b><span>${esc(m.blurb)}</span>
       <span class="ct">${m.places.length} places${APP && HEARD.size ? ` · you've heard of ${heardCount(m)}` : ""} →</span></div></a>`;
   return `<div class="eyebrow">Drawn from the stories · not to scale</div><h1>The atlas</h1>
-    <p class="lede">Every place in the notebooks, on six maps. Open one to wander it, or take the tour.</p>
-    <div class="atlas">${card(X.atlas[1], true)}${card(X.atlas[0], true)}${X.atlas.slice(2).map(m => card(m)).join("")}</div>
+    <p class="lede">Turn the globe any way you like. Tap a star to open its map, or take the tour.</p>
+    ${globeHtml()}
+    <div class="atlas">${X.atlas.filter(m => m.id !== "world").map((m, i) => card(m, !i)).join("")}</div>
     <p class="note">Positions follow what the stories say. Distances are guesses, and where the show disagrees with itself, the map says so.</p>`;
 }
 
@@ -1294,10 +1345,11 @@ function viewerHtml(m) {
       <svg id="mapsvg" viewBox="0 0 ${m.w} ${m.h}" role="application" aria-label="${esc(m.title)}. Drag to move, pinch or double-tap to zoom.">${DEFS}${land(m)}<g id="pins">${(m.ghosts || []).map(ghost).join("")}${(m.regions || []).map(region).join("")}${pins.map(pin).join("")}</g></svg>
       <div class="mapctl"><button type="button" data-mz="in" aria-label="Zoom in">+</button><button type="button" data-mz="out" aria-label="Zoom out">−</button><button type="button" data-mz="fit" aria-label="Show the whole map">⤢</button><button type="button" data-mz="list" aria-label="Find a place">☰</button></div>
       <div class="maphint" id="maphint">Drag to explore · pinch or double-tap to zoom · tap a pin</div>
+      ${m.id !== "world" ? locatorHtml(m) : ""}
     </div>
     <aside class="mf-card" id="mfcard" hidden aria-live="polite"></aside>
     <div class="mf-panel" id="mflist" hidden><input class="search" id="mfq" type="search" placeholder="Find a place on this map…" aria-label="Find a place on this map" autocomplete="off"><div id="mflistbody"></div></div>
-    <div class="mf-panel" id="mfswitch" hidden><div class="eyebrow" style="margin:4px 0 10px">Open another map</div><div class="mf-maps">${X.atlas.map(o => `<a href="#map/${o.id}" class="${o.id === m.id ? "on" : ""}"><span class="pv">${preview(o)}</span><b>${esc(o.title)}</b></a>`).join("")}</div></div>`;
+    <div class="mf-panel" id="mfswitch" hidden><div class="eyebrow" style="margin:4px 0 10px">Open another map</div><div class="mf-maps">${X.atlas.map(o => `<a href="#map${o.id === "world" ? "" : "/" + o.id}" class="${o.id === m.id ? "on" : ""}"><span class="pv">${preview(o)}</span><b>${esc(o.title)}</b></a>`).join("")}</div></div>`;
 }
 function listBody(m, q) {
   const n = norm(q || ""), all = m.places.map(p => ({ ...p, pg: D.pageById[p.id] })).filter(p => p.pg);
@@ -1321,7 +1373,7 @@ function openViewer(mid, place) {
   el.setAttribute("aria-label", m.title);
   if (place) requestAnimationFrame(() => selectPlace(place, true));
 }
-function closeViewer() { const el = $("#mapfull"); if (el) { el.hidden = true; el.innerHTML = ""; } document.body.classList.remove("mapopen"); MAP = null; FOLLOW = null; }
+function closeViewer() { const el = $("#mapfull"); if (el) { el.hidden = true; el.innerHTML = ""; } document.body.classList.remove("mapopen"); if (MAP) GL.from = MAP.m.id; MAP = null; FOLLOW = null; }
 
 
 /* ---- hidden features (found in the margins) ---- */
@@ -1583,7 +1635,7 @@ function initMap(m) {
   const spread = p => p.length > 1 ? Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) : 0;
   const anchor = p => { const c = centre(p); G.c0 = c; G.a = toMap(c[0], c[1]); G.d0 = spread(p); G.w0 = S.vb.w; G.n = p.length; };
   wrap.addEventListener("touchstart", e => {
-    if (e.target.closest(".mapctl")) return;   // the zoom buttons are ordinary buttons
+    if (e.target.closest(".mapctl, .mf-loc")) return;   // the zoom buttons and the little world are ordinary buttons
     e.preventDefault(); S.anim++;   // stops a fling or a flight in progress
     const p = pts(e);
     if (!G) G = { t0: performance.now(), start: p[0], moved: false, max: 0, trail: [], target: e.touches.length === 1 ? hitAt(p[0][0], p[0][1]) : null };
@@ -1653,6 +1705,10 @@ function initMap(m) {
   full.querySelector(".mf-chips").addEventListener("click", e => { const b = e.target.closest("[data-mf]"); if (!b) return;
     full.querySelectorAll("[data-mf]").forEach(c => c.setAttribute("aria-pressed", c === b)); S.filter = b.dataset.mf; layout(); });
   $("#mfTour").addEventListener("click", () => { const order = tourOrder(m); if (!order.length) return; S.tour = { order, i: 0 }; selectPlace(order[0], true); });
+  let swipe = null;   // on tour, a sideways swipe on the card steps: left for the next place, right for the one before
+  $("#mfcard").addEventListener("pointerdown", e => { swipe = [e.clientX, e.clientY]; });
+  $("#mfcard").addEventListener("pointerup", e => { const s0 = swipe; swipe = null; if (!s0 || !S.tour) return; const dx = e.clientX - s0[0];
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(e.clientY - s0[1])) $(`#mfcard [data-step="${dx < 0 ? 1 : -1}"]`)?.click(); });
   $("#mfcard").addEventListener("click", e => {
     const a = e.target.closest("[data-near]"); if (a) { e.preventDefault(); selectPlace(a.dataset.near, true); return; }
     const t = e.target.closest("[data-step]"); if (t && S.tour) { S.tour.i = (S.tour.i + +t.dataset.step + S.tour.order.length) % S.tour.order.length; selectPlace(S.tour.order[S.tour.i], true); return; }
@@ -1708,6 +1764,220 @@ function selectPlace(id, fly, ghost) {
     S.fly(S.clamp({ w, x: at.x - w * fx, y: at.y - w * S.aspect() * fy }), 420);
   });
 }
+
+/* ---- the globe: the atlas's world, turned by hand (#map; #map/world/<place> opens it on a place) ----
+   Drawn pixel by pixel on a canvas from the world picture (research/map_world.py globe), so it turns any way, over the
+   poles and round again. The landmark drawings stand upright on it (images), and the maps you can open are stars in
+   their own colours. The flat world sheet stays for following a show (followAt) and if the globe can't be drawn. */
+const GSTARS = {
+  lemon: { ll: [-71.6, 44.0], c: "--c-lemon", side: "r", name: "Lemon" },
+  city: { ll: [-75.2, 39.95], c: "--c-city", side: "l", name: "The City" },
+  north: { ll: [-42, 74], c: "--c-north", side: "r", name: "Far North" },   // on Greenland, just below Westbrook's wall, so it hides nothing
+};
+const GSPRITE_K = { westbrook: .6 };   // the wall, drawn wide for the flat sheet, a little smaller standing on the globe
+const GL = { tex: null, TW: 0, TH: 0, cam: null, from: null, el: null, sel: null, tour: null, tok: 0, hi: true, hiT: 0, img: null, out: null, broken: false, loading: null };
+const D2R = Math.PI / 180, R2D = 180 / Math.PI, wrap180 = a => ((a % 360) + 540) % 360 - 180;
+const starSvg = c => `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5l5.2 11.4 12.4 1.2-9.3 8.3 2.7 12.2L20 29.3 8.9 35.6l2.7-12.2-9.3-8.3 12.4-1.2z" style="fill:var(${c})" stroke="#2e1a10" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const GPIN = `<svg viewBox="0 0 64 92" aria-hidden="true"><path d="M32 4C16 4 6 17 6 30c0 22 26 58 26 58s26-36 26-58C58 17 48 4 32 4Z" fill="#e8a33d" stroke="#7a4d0d" stroke-width="5"/><circle cx="32" cy="30" r="10" fill="#1a1410"/></svg>`;
+function globeHtml() {
+  return `<div class="gstage" id="gstage" role="application" aria-label="The world. Drag to turn it, pinch or scroll to zoom.">
+    <div class="gshadow"></div><canvas></canvas><div class="gsprites"></div><div class="gover"></div>
+    <button type="button" class="gtour" id="gtour">▶ Tour</button>
+    <div class="gctl"><button type="button" data-gz="1.6" aria-label="Zoom in">+</button><button type="button" data-gz="0.625" aria-label="Zoom out">−</button></div>
+    <div class="gchips">${Object.entries(GSTARS).map(([k, s]) => `<a class="gchip" href="#map/${k}" data-dive="${k}" style="--c:var(${s.c})">${starSvg(s.c)}${s.name} <span>${atlasMap(k).places.length}</span></a>`).join("")}
+      ${["boyhood", "elsewhere"].map(k => `<a class="gchip nofix" href="#map/${k}" data-dive="${k}" title="No fixed place on the globe"><b aria-hidden="true">?</b>${esc(atlasMap(k).title)} <span>${atlasMap(k).places.length}</span></a>`).join("")}</div>
+    <aside class="mf-card" id="gcard" hidden aria-live="polite"></aside></div>`;
+}
+function locatorHtml(m) {   // a map's corner: the little flat world with this map's star; back up to the globe
+  const s = GSTARS[m.id], at = s && [(s.ll[0] + 180) / 360 * 100, (100 - s.ll[1]) / 180 * 100];
+  return `<a class="mf-loc" href="#map" aria-label="Back to the world"><img src="maps/map-world.webp" alt="">${s ? `<i style="left:${at[0].toFixed(1)}%;top:${at[1].toFixed(1)}%">${starSvg(s.c)}</i>` : ""}<span>${s ? "↑ The world" : "No fixed place · ↑"}</span></a>`;
+}
+function globeTex() {   // the picture comes inside a script: one read back off a canvas mustn't come from file:// (the app, the zip)
+  return GL.loading = GL.loading || new Promise((ok, no) => {
+    const done = () => { const im = new Image(); im.onerror = no; im.onload = () => {
+        try { const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext("2d"); x.drawImage(im, 0, 0);
+          GL.tex = new Uint32Array(x.getImageData(0, 0, c.width, c.height).data.buffer); GL.TW = c.width; GL.TH = c.height; ok(); } catch (e) { no(e); } };
+      im.src = window.GLOBE.tex; };
+    if (window.GLOBE) return done();
+    const sc = document.createElement("script"); sc.src = "globe.js"; sc.onload = done; sc.onerror = no; document.head.appendChild(sc);
+  });
+}
+const gW = () => GL.el.clientWidth, gH = () => GL.el.clientHeight;
+const gFit = () => Math.min(gW(), gH()) * .43, gMax = () => Math.min(gFit() * 5, 1000);
+const gR = () => GL.cam.k * gFit();   // the zoom is kept as a multiple of the fitted size, so turning the phone keeps it
+function gProj(lon, lat) {   // where a place is on screen; z > 0 on the near side
+  const l = (lon - GL.cam.lon) * D2R, f = lat * D2R, cf = Math.cos(f), p0 = GL.cam.lat * D2R, R = gR();
+  const vx = cf * Math.sin(l), vy = Math.sin(f), vz = cf * Math.cos(l);
+  return { x: gW() / 2 + vx * R, y: gH() / 2 - (vy * Math.cos(p0) - vz * Math.sin(p0)) * R, z: vy * Math.sin(p0) + vz * Math.cos(p0) };
+}
+function gLow() { GL.hi = false; clearTimeout(GL.hiT); GL.hiT = setTimeout(() => { GL.hi = true; gDraw(); }, 140); }
+function gDraw() {
+  if (!GL.tex || !GL.el || !document.contains(GL.el)) return;
+  const cvs = GL.el.querySelector("canvas"), ctx = cvs.getContext("2d"), w = gW(), h = gH(), dpr = devicePixelRatio || 1, Rc = gR();
+  // pixels per frame are capped: a light pass while moving, a sharp, smoothed one when it stops
+  const disk = Math.min(w * h, Math.PI * Rc * Rc), s = Math.min(GL.hi ? Math.min(2, dpr) : Math.min(1, dpr), Math.sqrt((GL.hi ? 1.8e6 : 4.2e5) / Math.max(1, disk)));
+  const cw = Math.max(1, Math.round(w * s)), ch = Math.max(1, Math.round(h * s));
+  if (cvs.width !== cw || cvs.height !== ch || !GL.img || GL.img.width !== cw) { cvs.width = cw; cvs.height = ch; GL.img = ctx.createImageData(cw, ch); GL.out = new Uint32Array(GL.img.data.buffer); }
+  const out = GL.out, tex = GL.tex, TW = GL.TW, TH = GL.TH, hi = GL.hi; out.fill(0);
+  const R = Rc * s, cx = cw / 2, cy = ch / 2, p0 = GL.cam.lat * D2R, sp = Math.sin(p0), cp = Math.cos(p0), l0 = GL.cam.lon * D2R, IP = 1 / Math.PI, I2P = .5 / Math.PI;
+  for (let y = Math.max(0, Math.floor(cy - R)), y1 = Math.min(ch, Math.ceil(cy + R)); y < y1; y++) {
+    const py = (cy - y - .5) / R, py2 = py * py; if (py2 >= 1) continue;
+    const half = Math.sqrt(1 - py2) * R, x0 = Math.max(0, Math.floor(cx - half));
+    for (let x = x0, x1 = Math.min(cw, Math.ceil(cx + half)), i = y * cw + x0; x < x1; x++, i++) {
+      const px = (x + .5 - cx) / R, r2 = px * px + py2; if (r2 >= 1) continue;
+      const pz = Math.sqrt(1 - r2), Y = py * cp + pz * sp, Z = -py * sp + pz * cp;
+      let u = (l0 + Math.atan2(px, Z)) * I2P + .5; u = (u - Math.floor(u)) * TW;
+      const v = Math.min(TH - 1.001, Math.max(0, (.5 - Math.asin(Math.max(-1, Math.min(1, Y))) * IP) * TH)), k = .74 + .26 * pz;   // shaded toward the rim, so it reads round
+      let r, g, b;
+      if (hi) {   // bilinear, smooth when the picture is magnified
+        const u0 = Math.floor(u) % TW, v0 = Math.min(TH - 2, Math.floor(v)), fu = u - Math.floor(u), fv = v - v0, u1 = (u0 + 1) % TW;
+        const a = tex[v0 * TW + u0], bb = tex[v0 * TW + u1], c = tex[(v0 + 1) * TW + u0], d = tex[(v0 + 1) * TW + u1];
+        const w00 = (1 - fu) * (1 - fv), w10 = fu * (1 - fv), w01 = (1 - fu) * fv, w11 = fu * fv;
+        r = (a & 255) * w00 + (bb & 255) * w10 + (c & 255) * w01 + (d & 255) * w11;
+        g = (a >> 8 & 255) * w00 + (bb >> 8 & 255) * w10 + (c >> 8 & 255) * w01 + (d >> 8 & 255) * w11;
+        b = (a >> 16 & 255) * w00 + (bb >> 16 & 255) * w10 + (c >> 16 & 255) * w01 + (d >> 16 & 255) * w11;
+      } else { const c = tex[(v | 0) * TW + (u | 0) % TW]; r = c & 255; g = c >> 8 & 255; b = c >> 16 & 255; }
+      out[i] = 0xff000000 | ((b * k) << 16) | ((g * k) << 8) | (r * k);
+    }
+  }
+  ctx.putImageData(GL.img, 0, 0);
+  ctx.beginPath(); ctx.arc(cx, cy, R - .6 * s, 0, Math.PI * 2); ctx.lineWidth = 1.6 * s; ctx.strokeStyle = "rgba(46,26,16,.75)"; ctx.stroke();
+  const sh = GL.el.querySelector(".gshadow"); sh.style.left = w / 2 - Rc + "px"; sh.style.top = h / 2 - Rc + "px"; sh.style.width = sh.style.height = 2 * Rc + "px";
+  gMarks();
+}
+function gMarks() {   // the landmarks, pins, the ghost and the stars, where the globe has turned them
+  const el = GL.el, m = atlasMap("world"), R = gR(), zoomed = GL.cam.k > 1.9;
+  const box = el.querySelector(".gsprites"), sp = (window.GLOBE || {}).sprites || {};
+  if (!box.childElementCount) for (const n in sp) { const im = new Image(); im.src = "globe/" + n + ".webp"; im.alt = ""; im.dataset.n = n; box.appendChild(im); }
+  for (const im of box.children) {
+    const s = sp[im.dataset.n], q = gProj(s.lon, s.lat);
+    if (q.z <= .02) { im.style.display = "none"; continue; }
+    const w = s.w * 2 * Math.PI * R / 1000 * (GSPRITE_K[im.dataset.n] || 1), hh = w * s.h / s.w;
+    im.style.display = ""; im.style.width = w + "px"; im.style.left = q.x - w / 2 + "px"; im.style.top = q.y - hh + "px"; im.style.opacity = Math.min(1, q.z * 5);
+  }
+  const over = el.querySelector(".gover"); over.innerHTML = "";
+  for (const p of m.places) {
+    const pg = D.pageById[p.id], q = gProj(p.lon, p.lat); if (!pg || q.z <= .04) continue;
+    const b = document.createElement("button"); b.type = "button"; b.dataset.gpin = p.id;
+    b.className = "gpin" + (zoomed || GL.sel === p.id ? "" : " dim") + (GL.sel === p.id ? " sel" : "") + (unheard(pg.first) ? " faint" : "") + (GL.tour && GL.sel !== p.id ? " faded" : "");
+    b.style.left = q.x + "px"; b.style.top = q.y + "px"; b.innerHTML = GPIN + `<span class="lbl">${esc(short(pg.name))}</span>`; b.setAttribute("aria-label", pg.name);
+    over.appendChild(b);
+  }
+  (m.ghosts || []).forEach((g, i) => {
+    const q = gProj(g.lon, g.lat); if (q.z <= .04 || !D.pageById[g.id]) return;
+    const b = document.createElement("button"); b.type = "button"; b.dataset.gghost = i; b.className = "gghost" + (GL.sel === "ghost" ? " sel" : "");
+    b.style.left = q.x + "px"; b.style.top = q.y + "px"; b.innerHTML = `?<span class="lbl">${esc(short(D.pageById[g.id].name))}?</span>`; b.setAttribute("aria-label", "Another place it might be: " + D.pageById[g.id].name);
+    over.appendChild(b);
+  });
+  if (!GL.tour) for (const [k, s] of Object.entries(GSTARS)) {
+    const q = gProj(...s.ll); if (q.z <= .04) continue;
+    const b = document.createElement("button"); b.type = "button"; b.dataset.dive = k; b.className = "gstar " + s.side; b.style.left = q.x + "px"; b.style.top = q.y + "px";
+    b.style.setProperty("--c", `var(${s.c})`); b.innerHTML = `<i class="halo"></i>${starSvg(s.c)}<span class="nm">${s.name}</span>`; b.setAttribute("aria-label", "Open the map: " + atlasMap(k).title);
+    over.appendChild(b);
+  }
+  el.querySelector(".gchips").hidden = !!GL.tour || !el.querySelector("#gcard").hidden;
+}
+function gAnimate(to, ms, done) {
+  const tok = ++GL.tok, f = { ...GL.cam }, t0 = performance.now(), dl = wrap180(to.lon - f.lon), dp = wrap180(to.lat - f.lat);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) ms = 1;
+  const step = now => {
+    if (tok !== GL.tok || !GL.el || !document.contains(GL.el)) return;   // a newer move took over, or the page changed
+    const t = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - t, 3);
+    GL.cam = { lon: wrap180(f.lon + dl * e), lat: wrap180(f.lat + dp * e), k: Math.exp(Math.log(f.k) + (Math.log(to.k) - Math.log(f.k)) * e) };
+    gLow(); gDraw();
+    if (t < 1) requestAnimationFrame(step); else done && done();
+  };
+  requestAnimationFrame(step);
+}
+function gFly(lon, lat, close) {   // turn the place to the middle of what the card leaves showing; quick, and cut short by the next tap
+  const st = GL.el.getBoundingClientRect(), cd = GL.el.querySelector("#gcard"), cr = cd.hidden ? null : cd.getBoundingClientRect();
+  const side = cr && cr.left > st.left + st.width * .4;
+  const tx = side ? (st.left + cr.left) / 2 : st.left + st.width / 2, ty = cr && !side ? (st.top + Math.max(st.top + 80, cr.top)) / 2 : st.top + st.height / 2;
+  const k = Math.max(GL.cam.k, close ? 2.2 : 1.2), R = k * gFit(), dx = tx - (st.left + st.width / 2), dy = ty - (st.top + st.height / 2);
+  const cl = v => Math.max(-.85, Math.min(.85, v));
+  gAnimate({ lon: lon - Math.asin(cl(dx / (R * Math.max(.3, Math.cos(lat * D2R))))) * R2D, lat: Math.max(-89, Math.min(89, lat + Math.asin(cl(dy / R)) * R2D)), k }, 380);
+}
+function gCard(id, ghost) {
+  const c = GL.el.querySelector("#gcard"), p = D.pageById[id], m = atlasMap("world"), entry = m.places.find(x => x.id === id), q = !ghost && unheard(p.first);
+  const kind = KINDS[(entry || {}).kind] || ["Place", "var(--c-place)"], others = mapsOf(id).filter(x => x !== "world"), t = GL.tour, i = t ? t.order.indexOf(id) : -1;
+  c.innerHTML = `<button type="button" class="mf-x" aria-label="${t ? "End the tour" : "Close"}">×</button>
+    ${!q && !ghost && (D.placeArt || []).includes(p.id) ? `<img class="mf-pic" src="places/${esc(p.id)}.webp" alt="" loading="lazy">` : ""}
+    <div class="eyebrow" style="color:${ghost ? "var(--dial)" : kind[1]}">${ghost ? "Or is it here?" : kind[0]}</div><h2>${esc(p.name)}${ghost ? "?" : ""}</h2>
+    ${(ghost || entry || {}).note ? `<p class="mf-note">${esc((ghost || entry).note)}</p>` : ""}
+    ${ghost ? "" : q ? `<p class="dimtxt">You haven't heard of this place yet. It first turns up in ${esc(shortEp(p.first))}; listen to that and it'll be filled in here.</p>` : `<p>${esc(p.summary)}</p>`}
+    ${!ghost && (p.episodes || []).length ? `<div class="chipl">${p.episodes.slice(0, 4).map(e => `<a href="#${e}">${esc(shortEp(e))}</a>`).join("")}${p.episodes.length > 4 ? `<a href="#${p.id}">+${p.episodes.length - 4} more</a>` : ""}</div>` : ""}
+    <div class="btnrow" style="justify-content:flex-start"><a class="btn" href="#${p.id}">Open page</a>${others.map(o => `<a class="btn ghost" href="#map/${esc(o)}/${esc(p.id)}">On ${esc(atlasMap(o).title)}</a>`).join("")}</div>
+    ${t ? `<div class="mf-tournav"><button type="button" data-gstep="-1" aria-label="Previous place">‹</button><span>Tour · ${i + 1} of ${t.order.length}</span><button type="button" data-gstep="1" aria-label="Next place">›</button></div>` : ""}`;
+  c.hidden = false; c.scrollTop = 0;
+}
+function gSelect(id, ghostIdx) {
+  const m = atlasMap("world"), ghost = ghostIdx != null ? m.ghosts[ghostIdx] : null, at = ghost || m.places.find(p => p.id === id); if (!at || !D.pageById[id]) return;
+  if (GL.tour && GL.tour.order.indexOf(id) < 0) GL.tour = null;
+  GL.sel = ghost ? "ghost" : id; gCard(id, ghost); gFly(at.lon, at.lat, !!GL.tour);
+}
+function gStep(d) { const t = GL.tour; if (!t) return; const i = (t.order.indexOf(GL.sel) + d + t.order.length) % t.order.length; gSelect(t.order[i]); }
+function gClose() { const c = GL.el && GL.el.querySelector("#gcard"); if (!c || c.hidden) return; c.hidden = true; GL.sel = null; GL.tour = null; GL.el.querySelector("#gtour").textContent = "▶ Tour"; gMarks(); }
+function gDive(k) {   // into a map: turn to its star and close in, then open it
+  GL.from = null; gClose();
+  const s = GSTARS[k]; if (!s) { location.hash = "map/" + k; return; }
+  GL.back = { ...GL.cam };
+  gAnimate({ lon: s.ll[0], lat: Math.min(80, s.ll[1]), k: gMax() / gFit() }, 600, () => { location.hash = "map/" + k; });
+}
+function initGlobe(place) {
+  const el = $("#gstage"); if (!el) return;
+  GL.el = el; GL.sel = null; GL.tour = null;
+  globeTex().then(() => {
+    if (GL.el !== el || !document.contains(el)) return;
+    const from = GL.from; GL.from = null;
+    const back = GL.back || GL.cam || { lon: -45, lat: 28, k: 1 };
+    if (from && GSTARS[from] && !place) {   // back up from a map: start close over its star and rise out
+      GL.cam = { lon: GSTARS[from].ll[0], lat: Math.min(80, GSTARS[from].ll[1]), k: gMax() / gFit() }; gDraw(); gAnimate(back, 650);
+    } else { GL.cam = { ...back }; gDraw(); }
+    GL.back = null;
+    if (place) requestAnimationFrame(() => gSelect(place));
+  }).catch(err => {
+    GL.broken = true; console.error(err);
+    el.querySelector(".gover").innerHTML = `<p class="gnote">The globe can't be drawn here. <a href="#map/world">Open the flat world map</a>.</p>`;
+  });
+  // turning: the ground under the finger follows it, over the poles and round; two fingers or the wheel zoom
+  const pts = new Map(); let moved = false, lastTap = 0;
+  const zoom = (f, anim) => { const k = Math.max(.8, Math.min(gMax() / gFit(), GL.cam.k * f)); if (anim) gAnimate({ ...GL.cam, k }, 260); else { GL.cam.k = k; gLow(); gDraw(); } };
+  const hit = e => e.target.closest(".gpin, .gghost, .gstar, .gchip, .gctl, .gtour, .mf-card");
+  el.addEventListener("pointerdown", e => { if (hit(e) || !GL.cam) return; try { el.setPointerCapture(e.pointerId); } catch (x) {} pts.set(e.pointerId, [e.clientX, e.clientY]); moved = false; GL.tok++; el.classList.add("drag"); });
+  el.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId)) return;
+    const prev = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pts.size === 2) { const o = [...pts.entries()].find(([id]) => id !== e.pointerId)[1], d0 = Math.hypot(prev[0] - o[0], prev[1] - o[1]), d1 = Math.hypot(e.clientX - o[0], e.clientY - o[1]); if (d0 > 0) zoom(d1 / d0); moved = true; return; }
+    const dx = e.clientX - prev[0], dy = e.clientY - prev[1], R = gR(); if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+    const up = Math.cos(GL.cam.lat * D2R) >= 0 ? 1 : -1;
+    GL.cam.lon = wrap180(GL.cam.lon - dx / R * R2D * up); GL.cam.lat = wrap180(GL.cam.lat + dy / R * R2D); gLow(); gDraw();
+  });
+  const up = e => {
+    if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if (!pts.size) el.classList.remove("drag");
+    if (!moved && !pts.size) { const now = Date.now(); if (now - lastTap < 300) zoom(2, true); else if (!GL.tour) gClose(); lastTap = now; }
+  };
+  el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+  el.addEventListener("wheel", e => { e.preventDefault(); GL.tok++; zoom(Math.exp(-e.deltaY / 400)); }, { passive: false });
+  el.addEventListener("click", e => {
+    const d = e.target.closest("[data-dive]"); if (d) { e.preventDefault(); gDive(d.dataset.dive); return; }
+    const p = e.target.closest("[data-gpin]"); if (p) { gSelect(p.dataset.gpin); return; }
+    const g = e.target.closest("[data-gghost]"); if (g) { const gh = atlasMap("world").ghosts[+g.dataset.gghost]; GL.tour = null; gSelect(gh.id, +g.dataset.gghost); return; }
+    const z = e.target.closest("[data-gz]"); if (z) { zoom(+z.dataset.gz, true); return; }
+    const s = e.target.closest("[data-gstep]"); if (s) { gStep(+s.dataset.gstep); return; }
+    if (e.target.closest(".mf-x")) { gClose(); return; }
+    if (e.target.closest("#gtour")) { if (GL.tour) return gClose(); const order = tourOrder(atlasMap("world")); if (!order.length) return; GL.tour = { order }; e.target.closest("#gtour").textContent = "■ End tour"; gSelect(order[0]); }
+  });
+  let sw = null;   // on tour, a sideways swipe on the card steps
+  const card = el.querySelector("#gcard");
+  card.addEventListener("pointerdown", e => { sw = [e.clientX, e.clientY]; });
+  card.addEventListener("pointerup", e => { const s0 = sw; sw = null; if (!s0 || !GL.tour) return; const dx = e.clientX - s0[0]; if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(e.clientY - s0[1])) gStep(dx < 0 ? 1 : -1); });
+}
+addEventListener("keydown", e => {
+  if (!GL.el || !document.contains(GL.el) || MAP || e.target.closest?.("input, textarea")) return;
+  if (GL.tour && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); gStep(e.key === "ArrowRight" ? 1 : -1); }
+  else if (e.key === "Escape") gClose();
+});
+addEventListener("resize", () => { if (GL.el && document.contains(GL.el) && GL.cam) gDraw(); });
 
 /* ---- browse ---- */
 function browseView() {
