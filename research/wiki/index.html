@@ -466,6 +466,19 @@ h2.tocome::before, h2.tocome::after { content:""; flex:1; height:1px; background
 .lv-intro img { width:min(34vh, 30%); border-radius:14px; box-shadow:0 10px 30px #000a; }
 .lv-intro h1 { font:400 2.2rem/1.15 var(--type); border:0; margin:6px 0 12px; padding:0; }
 .lv-intro p { max-width:52ch; font:1.05rem/1.5 var(--body); }
+
+/* the story's moments (FX): a gunshot's flash and jolt; a screen gone red */
+.lv-fx { position:absolute; inset:0; z-index:4; pointer-events:none; opacity:0; transition:opacity 2.5s ease; }
+.live.fx-red .lv-fx { opacity:1; background:radial-gradient(ellipse at center, transparent 40%, #6a060655 72%, #3a0202cc 100%); animation:fxbeat 3.2s ease-in-out infinite; }
+.live.fx-red .lv-ctl { position:relative; z-index:5; }   /* the controls stay clear of the red */
+.live.fx-red { background:#1c0505; transition:background 2.5s ease; }
+.live.fx-red .lv-card, .live.fx-red .lv-ctl { background:#2a0b0b; }
+.lv-fx.flash { animation:fxflash 1.6s ease-out; }
+@keyframes fxflash { 0% { opacity:1; background:#fff4f0; } 12% { opacity:1; background:#d01010; } 100% { opacity:0; background:#5a0505; } }
+@keyframes fxbeat { 0%, 100% { filter:brightness(1); } 12% { filter:brightness(1.35); } 24% { filter:brightness(1); } 36% { filter:brightness(1.2); } }
+.live.jolt .lv-main, .live.jolt .lv-side { animation:fxjolt .5s cubic-bezier(.3,.7,.2,1); }
+@keyframes fxjolt { 0% { transform:translate(0, 0); } 15% { transform:translate(-14px, 9px) rotate(-.6deg); } 35% { transform:translate(10px, -6px); } 55% { transform:translate(-6px, 3px); } 100% { transform:none; } }
+@media (prefers-reduced-motion:reduce) { .live.jolt .lv-main, .live.jolt .lv-side, .live.fx-red .lv-fx { animation:none; } .lv-fx.flash { animation-duration:.01s; } }
 /* play along on a tablet, a computer or a phone on its side: the page's own controls, tappable lines, a page beside */
 .lv-prev2 { font:1rem/1.5 var(--body); color:var(--dim); opacity:.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 html:not(.tv) .lv-script p[data-t]:not([data-t=""]) { cursor:pointer; border-radius:8px; }
@@ -2139,7 +2152,22 @@ function hostCtl(c, t) {
   if (c === "seek" || c === "back") LIVE.shown = new Set(), $("#live .lv-cards") && ($("#live .lv-cards").innerHTML = "");   // going back: the cards start over from there
   LIVE.at = performance.now(); LIVE.line = -2; liveTick();
 }
-const liveWide = () => !TV && innerWidth >= 1000;   // room to open a card's page beside the live view
+const liveWide = () => !TV && innerWidth >= 1000;
+/* moments in the story the live page acts out: [second, effect, until (default: the end of the show)].
+   shot = a flash and a jolt as it happens; red = the screen stays red. Seeking back before a moment undoes it. */
+const FX = {
+  "amv-21": [[388, "shot", 0], [388, "red"]],   // 06:28 "An eruptive punch square upon his chest as the bullet hit": Bowman is shot, and the rest of the show is red
+};
+function liveFx(el, e, t) {
+  const cues = FX[e.id] || [], fx = el.querySelector(".lv-fx"), was = LIVE.fxT == null ? t : LIVE.fxT;
+  LIVE.fxT = t;
+  el.classList.toggle("fx-red", cues.some(([a, k, z]) => k === "red" && t >= a && (z == null || t < z)));
+  for (const [a, k] of cues)   // one-shot moments fire only when the show plays through them, not when you jump past
+    if (k === "shot" && was < a && t >= a && t - was < 3) {
+      fx.classList.remove("flash"); void fx.offsetWidth; fx.classList.add("flash");
+      el.classList.remove("jolt"); void el.offsetWidth; el.classList.add("jolt");
+    }
+}   // room to open a card's page beside the live view
 function liveView() {
   return `<div class="live" id="live"><div class="lv-main">
       <header class="lv-head"><img class="lv-art" alt="" onerror="this.style.visibility='hidden'"><div><div class="eyebrow lv-sub"></div><h1 class="lv-title"></h1></div></header>
@@ -2150,7 +2178,7 @@ function liveView() {
     <div class="lv-side"><div class="lv-map" hidden><div class="lv-sheet"></div><i class="lv-pin"></i><span class="lv-place"></span></div>
       <h5>Just named</h5><div class="lv-cards"></div></div>
     <div class="lv-page" hidden><button type="button" class="lv-px" aria-label="Close">✕</button><div class="lv-pbody"></div></div>
-    <div class="lv-intro" hidden></div></div>`;
+    <div class="lv-intro" hidden></div><div class="lv-fx" aria-hidden="true"></div></div>`;
 }
 /* the live page's taps and keys (not on a TV) */
 document.addEventListener("click", ev => {
@@ -2187,13 +2215,14 @@ function liveTick() {
   const e = D.byId["amv-" + AT];
   if (!e) { el.querySelector(".lv-now").textContent = "Play a show and it'll be told here as you listen."; return; }
   if (e.id !== LIVE.ep) {   // a new show (the first, or the next one on autoplay)
-    LIVE.ep = e.id; LIVE.line = -2; LIVE.shown = new Set(); LIVE.place = undefined; LIVE.intro = null;
+    LIVE.ep = e.id; LIVE.fxT = null; LIVE.line = -2; LIVE.shown = new Set(); LIVE.place = undefined; LIVE.intro = null;
     const art = el.querySelector(".lv-art"); art.style.visibility = ""; art.src = /^https?:\/\//.test(e.art || "") ? e.art : "";
     el.querySelector(".lv-sub").textContent = `${epLabel(e)}${e.group ? " · " + e.group : ""}`;
     el.querySelector(".lv-title").textContent = e.title;
     el.querySelector(".lv-cards").innerHTML = ""; el.querySelector(".lv-map").hidden = true;
   }
   const t = livePos();
+  liveFx(el, e, t);
   // the title card, while the show opens
   const intro = el.querySelector(".lv-intro"), showIntro = t < 30 && LIVE.skipIntro !== e.id;
   if (showIntro && LIVE.intro !== e.id) {

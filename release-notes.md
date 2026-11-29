@@ -1,9 +1,3 @@
-**What's new in 3.11.0**
+**What's new in 3.11.1**
 
-- Play along, everywhere. The TV's live page now works on phones, tablets and computers: the line being read, a card for each person, place and thing as it's named, and a little map that follows the story.
-  - In the app: tap **Play along** in the player, or just turn your phone sideways while a show plays (turn it back to return to the player).
-  - On the website: **Play along** in the player.
-- The live page has its own controls: play/pause, back 15 s, forward 30 s and a progress bar. On a computer, Space plays and pauses and the arrow keys skip.
-- Tap an earlier line to hear it again.
-- On a wide screen, tap a card to open its page beside the live view; the show keeps playing and keeps its place.
-- Fixed: the live map sometimes centred on the wrong spot, and very long paragraphs could run off the screen.
+- Play along acts out the story's moments. In AMV 21, when Bowman is shot (6:28), the screen flashes and jolts, then stays red to the end of the show. Jump back before the shot and the red lifts. (With "reduce motion" on, there's no jolt or pulse; the red stays.)
