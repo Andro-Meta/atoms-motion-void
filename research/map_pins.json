@@ -121,13 +121,41 @@
   ]
  },
  "world": {
-  "fort-alert": [
-   360,
-   48
+  "the-strand-theatre": [
+   159,
+   170
+  ],
+  "hargrove-boarding-house": [
+   290,
+   170
+  ],
+  "south-dakota-badlands": [
+   215,
+   175
+  ],
+  "santa-ana-depot": [
+   172,
+   206
   ],
   "the-castle-in-liechtenstein": [
-   553,
-   120
+   527,
+   164
+  ],
+  "rudolf-island": [
+   661,
+   57
+  ],
+  "fort-alert": [
+   327,
+   54
+  ],
+  "westbrook": [
+   310,
+   18
+  ],
+  "barnabys-island": [
+   83,
+   348
   ]
  },
  "north": {

@@ -114,18 +114,18 @@ INSIDE = {
     "the-storybook-stairs": "westbrook", "the-buttercup-inn": "candy-lemon-district", "sangre-di-cristo": "south-dakota-badlands",
     "the-snack-rink": "hargrove-boarding-house", "lizzy-queelfights-boarding-house": "the-strand-theatre",
 }
-def lonlat(lon, lat): return round((lon + 180) / 360 * 1000), round((90 - lat) / 180 * 500)
+def lonlat(lon, lat): return round((lon + 180) / 360 * 1000), round((100 - lat) / 180 * 560)   # = research/map_world.ll: lat 100 (past the top of the world) to 80 S
 WORLD = [   # (id, lon, lat, kind, rank, note)
     ("the-strand-theatre", -122.7, 45.5, "town", 2, "Portland, Oregon, where he played King Lear. (He also played Lincoln at a Strand in Philadelphia.)"),
     ("hargrove-boarding-house", -75.7, 45.4, "home", 2, "Ottawa, where Sherwin lived in his forties."),
     ("south-dakota-badlands", -102.5, 43.8, "nature", 1, ""),
     ("santa-ana-depot", -117.9, 33.7, "outskirts", 3, "A desert station; the show doesn't say exactly where. Placed by its name."),
     ("the-castle-in-liechtenstein", 9.55, 47.15, "home", 2, "Mr. Grave's castle, though Sherwin is held there inside Grave's own mind."),
-    ("rudolf-island", 743, 257.8, "ice", 2, ""), ("fort-alert", -62.3, 82.5, "ice", 2, ""),
-    ("westbrook", -30, 88.5, "ice", 1, "Somewhere past the top of the world. In AMV 22 Mr. Grave says Antarctic instead; see the dotted pin."),
+    ("rudolf-island", 58.0, 81.8, "ice", 2, "Franz Josef Land, at the edge of the Arctic ice shelf."), ("fort-alert", -62.3, 82.5, "ice", 2, ""),
+    ("westbrook", -70, 93, "ice", 1, "Somewhere past the top of the world. In AMV 22 Mr. Grave says Antarctic instead; see the dotted pin."),
     ("barnabys-island", -150, -12, "nature", 3, "Somewhere in the Pacific; the show doesn't say where."),
 ]
-REGIONS = {"world": [("lemon", -71.6, 44.0, "Lemon, New Hampshire"), ("city", -75.2, 39.95, "The City"), ("north", -48, 70, "The Far North")]}
+REGIONS = {"world": [("lemon", -71.6, 44.0, "Lemon, New Hampshire"), ("city", -75.2, 39.95, "The City"), ("north", -45, 88, "The Far North")]}
 GHOSTS = {"world": [("westbrook", 20, -78, "Or here? In AMV 22 Mr. Grave says he's going to an outpost in the Antarctic. Everything else in the show points north; it may be a slip, or one of Grave's lies.")]}
 CITY = [   # 1000 x 700: Windsor Street across the middle, the river and boardwalk on the right
     ("windsor-street", 120, 330, "town", 1), ("claridge-house", 240, 312, "home", 2), ("the-white-cliffs", 700, 312, "home", 1),
@@ -149,7 +149,7 @@ ELSEWHERE = [   # 1000 x 760: the places inside the stories Sherwin tells and th
     ("cansuttle-court", 430, 120, "home", 2),
 ]
 ATLAS = [
-    ("world", "The world", "Where the stories reach", "Lemon is a small town, but Sherwin's life and stories travel: a polar outpost, a castle, the Badlands, the theatres he played.", 1000, 500),
+    ("world", "The world", "Where the stories reach", "Lemon is a small town, but Sherwin's life and stories travel: a polar outpost, a castle, the Badlands, the theatres he played.", 1000, 560),
     ("lemon", "Lemon & Marked Mountain", "Home", "The town below Marked Mountain, as Sherwin describes it from his cabin.", 1000, 760),
     ("city", "The City", "The First Account", "The unnamed city where a young actor rents rooms, takes the Stalwarts' money and walks home through Gresham Park.", 1000, 700),
     ("north", "The Far North", "The Exponent of Westbrook", "Fort Alert, the sea ice and the station at the top of the world.", 1000, 760),
