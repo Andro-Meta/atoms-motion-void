@@ -1034,13 +1034,16 @@ function soFar(p) {   // the beats you've heard that this page is part of: a who
   const eps = (p.episodes || []).filter(id => D.byId[id]).sort((a, b) => epIndex(a) - epIndex(b));
   if (!eps.length) return "";
   const B = X.beats || {};
-  const mine = id => (B[id] || []).filter(b => p.type === "story" || (b.p || []).includes(p.id));   // b.p: every page the beat is about
-  const spoil = document.body.classList.contains("spoilers"), heard = eps.filter(id => HEARD.has(id)), next = eps.find(id => !HEARD.has(id));
-  const shown = eps.filter(id => (APP ? HEARD.has(id) || spoil : true) && mine(id).length);
+  const spoil = document.body.classList.contains("spoilers"), heard = eps.filter(id => HEARD.has(id));
+  // the show you're part-way through counts once it has named this page, up to where you are
+  const cur = APP && AT && !HEARD.has("amv-" + AT) && eps.includes("amv-" + AT) && (p.type === "story" || metIn(p, "amv-" + AT)) ? "amv-" + AT : null;
+  const mine = id => (B[id] || []).filter(b => (p.type === "story" || (b.p || []).includes(p.id)) && (id !== cur || spoil || b.t == null || b.t <= POS));   // b.p: every page the beat is about
+  const next = eps.find(id => !HEARD.has(id) && id !== cur);
+  const shown = eps.filter(id => (APP ? HEARD.has(id) || id === cur || spoil : true) && mine(id).length);
   const md1 = t => md(t).replace(/^<div class="md">/, "").replace(/<\/div>$/, "").replace(/^<p>|<\/p>$/g, "");
   const beat = (ep, b) => `<li>${md1(b.text)}${b.t != null ? ` ${playLink(ep, b.t, mmss(b.t))}` : ""}</li>`;
   const group = (ep, open, latest) => { const e = D.byId[ep];
-    return `<details class="sf-ep${APP && !HEARD.has(ep) ? " sf-unheard" : ""}"${open ? " open" : ""}><summary><span class="sf-n">${esc(shortEp(ep))}</span> ${esc(e.n != null ? e.title : "")}${latest ? ` <span class="sf-tag">Latest</span>` : ""}${APP && !HEARD.has(ep) ? ` <span class="sf-tag dim">not heard yet</span>` : ""}</summary><ul>${mine(ep).map(b => beat(ep, b)).join("")}</ul></details>`; };
+    return `<details class="sf-ep${APP && !HEARD.has(ep) && ep !== cur ? " sf-unheard" : ""}"${open ? " open" : ""}><summary><span class="sf-n">${esc(shortEp(ep))}</span> ${esc(e.n != null ? e.title : "")}${latest ? ` <span class="sf-tag">Latest</span>` : ""}${ep === cur ? ` <span class="sf-tag">Listening now</span>` : APP && !HEARD.has(ep) ? ` <span class="sf-tag dim">not heard yet</span>` : ""}</summary><ul>${mine(ep).map(b => beat(ep, b)).join("")}</ul></details>`; };
   const who = p.type === "story" ? "this story" : esc(p.name);
   if (!APP) {   // a browser doesn't know what you've heard: every beat, folded away as a spoiler
     if (!shown.length) return "";
@@ -1048,16 +1051,16 @@ function soFar(p) {   // the beats you've heard that this page is part of: a who
       <p class="dimtxt" style="margin:0 0 8px">The key moments for ${who}, episode by episode. In the app this follows your listening and shows only what you've heard.</p>
       <details class="sf-all"><summary>Show all ${shown.reduce((n, id) => n + mine(id).length, 0)} beats (spoilers)</summary>${shown.map(ep => group(ep, true, false)).join("")}</details></div></section>`;
   }
-  const lastHeard = [...shown].reverse().find(id => HEARD.has(id));
+  const lastHeard = cur ? null : [...shown].reverse().find(id => HEARD.has(id));
   const pct = Math.round(heard.length * 100 / eps.length);
   const recent = shown.slice(-2), older = shown.slice(0, -2);
   const body = shown.length ? (older.length ? `<details class="sf-earlier"><summary>Earlier: ${older.length} episode${older.length > 1 ? "s" : ""}, ${older.reduce((n, id) => n + mine(id).length, 0)} moments</summary>${older.map(ep => group(ep, true, false)).join("")}</details>` : "")
       + recent.map(ep => group(ep, true, ep === lastHeard)).join("")
-    : `<p class="dimtxt" style="margin:0">${heard.length ? `Nothing big has happened ${p.type === "story" ? "yet" : "to " + esc(p.name) + " yet"} in what you've heard.` : `You haven't heard an episode with ${esc(p.name)} in it yet.`}</p>`;
-  return `<section class="sofar"><div class="ring" style="--p:${pct}"><b>${heard.length}/${eps.length}<br>heard</b></div><div><h3>${heard.length ? "Story so far" : "Not met yet"}</h3>
-    <p class="dimtxt" style="margin:0 0 8px">${heard.length ? `From the ${heard.length} episode${heard.length > 1 ? "s" : ""} you've heard${spoil ? ", plus the rest (spoilers are on)" : ""}. Tap ▶ to hear the moment.` : ""}</p>
+    : `<p class="dimtxt" style="margin:0">${heard.length || cur ? `Nothing big has happened ${p.type === "story" ? "yet" : "to " + esc(p.name) + " yet"} in what you've heard.` : `You haven't heard an episode with ${esc(p.name)} in it yet.`}</p>`;
+  return `<section class="sofar"><div class="ring" style="--p:${pct}"><b>${heard.length}/${eps.length}<br>heard</b></div><div><h3>${heard.length || cur ? "Story so far" : "Not met yet"}</h3>
+    <p class="dimtxt" style="margin:0 0 8px">${heard.length || cur ? `From ${heard.length ? `the ${heard.length} episode${heard.length > 1 ? "s" : ""} you've heard` : ""}${heard.length && cur ? " and " : ""}${cur ? `${esc(shortEp(cur))} so far` : ""}${spoil ? ", plus the rest (spoilers are on)" : ""}. Tap ▶ to hear the moment.` : ""}</p>
     ${body}
-    <p class="note">${next ? `Up next: ${playLink(next, null, shortEp(next) + (D.byId[next].n != null ? " · " + D.byId[next].title : ""))}${eps.length - heard.length > 1 ? ` · then ${eps.length - heard.length - 1} more` : ""}` : "You've heard every episode " + (p.type === "story" ? "of this story." : "they're in.")}</p></div></section>`;
+    <p class="note">${cur ? `Listening now: ${esc(shortEp(cur))}. ` : ""}${next ? `Up next: ${playLink(next, null, shortEp(next) + (D.byId[next].n != null ? " · " + D.byId[next].title : ""))}${eps.length - heard.length - (cur ? 1 : 0) > 1 ? ` · then ${eps.length - heard.length - (cur ? 1 : 0) - 1} more` : ""}` : cur ? "" : "You've heard every episode " + (p.type === "story" ? "of this story." : "they're in.")}</p></div></section>`;
 }
 
 /* ---- 3. connections web ---- */
