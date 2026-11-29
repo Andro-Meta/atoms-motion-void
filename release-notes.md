@@ -1,3 +1,3 @@
-**What's new in 3.11.1**
+**What's new in 3.11.2**
 
-- Play along acts out the story's moments. In AMV 21, when Bowman is shot (6:28), the screen flashes and jolts, then stays red to the end of the show. Jump back before the shot and the red lifts. (With "reduce motion" on, there's no jolt or pulse; the red stays.)
+- Wiki: the last 11 characters have pictures. The show never says what they look like, so each is a still life of the thing they're known by instead of a made-up face: Budgie's brother's mailbox in the woods, Gary's telephone, the caller's glowing phone line, Harvey's grandmother's locked door, Kedzo's sickbed letter, Keir Lowry's book by the river, noone8million7's letters, Parkman's thin ice, the knifed old man's phone in the pipes, the Radio Ghost's cathedral radio, and the commissioner's empty stand. Every character now has a picture.
