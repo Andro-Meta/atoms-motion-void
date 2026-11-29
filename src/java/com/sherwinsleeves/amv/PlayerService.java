@@ -326,10 +326,10 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
 
     @Override public void onDestroy() {
         save();
-        ui.removeCallbacks(tick);
+        ui.removeCallbacks(tick); ui.removeCallbacks(soundTick);   // both: a sound tick left running asked a released player isPlaying() 5 times a second
         try { unregisterReceiver(noisy); } catch (Exception ignored) {}
         dropFocus();
-        if (mp != null) mp.release();
+        if (mp != null) { mp.release(); mp = null; }
         session.release();
         if (current == this) current = null;
         super.onDestroy();
