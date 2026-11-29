@@ -304,12 +304,12 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
     Images images; android.graphics.Bitmap art; String artFor = "";
     void metadata(Episode e) {
         android.media.MediaMetadata.Builder m = new android.media.MediaMetadata.Builder()
-                .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, e.label())
-                .putString(android.media.MediaMetadata.METADATA_KEY_DISPLAY_TITLE, e.label())
+                .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, e.title)   // the number goes in the track number
+                .putString(android.media.MediaMetadata.METADATA_KEY_DISPLAY_TITLE, e.title)
                 .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, "Sherwin Sleeves")
                 .putString(android.media.MediaMetadata.METADATA_KEY_ALBUM, "Atoms, Motion & the Void")
                 .putString(android.media.MediaMetadata.METADATA_KEY_ALBUM_ARTIST, "Sean Hurley")
-                .putString(android.media.MediaMetadata.METADATA_KEY_GENRE, "Podcast")
+                .putString(android.media.MediaMetadata.METADATA_KEY_GENRE, "Radio Show")
                 .putLong(android.media.MediaMetadata.METADATA_KEY_DURATION, dur());
         if (e.n > 0) m.putLong(android.media.MediaMetadata.METADATA_KEY_TRACK_NUMBER, e.n);
         if (e.art != null && e.art.equals(artFor) && art != null) m.putBitmap(android.media.MediaMetadata.METADATA_KEY_ALBUM_ART, art).putBitmap(android.media.MediaMetadata.METADATA_KEY_DISPLAY_ICON, art);
