@@ -55,9 +55,9 @@ def draw_roads(p, roads):
                 p.d.line(S([(ax + (bx - ax) * t0, ay + (by - ay) * t0), (ax + (bx - ax) * t1, ay + (by - ay) * t1)]), fill=INKC, width=int(X(.9) * 4))
 
 
-def put(paper, name, foot, w, flip=False):
+def put(paper, name, foot, w, flip=False, backing=None):
     """a Muse drawing standing at foot (units), w units wide; returns its box in units"""
-    sw, sh = MS.put(paper, name, (X(foot[0]), X(foot[1])), width=X(w), flip=flip)
+    sw, sh = MS.put(paper, name, (X(foot[0]), X(foot[1])), width=X(w), flip=flip, backing=backing)
     return (foot[0] - w / 2, foot[1] - sh / K, foot[0] + w / 2, foot[1])
 
 

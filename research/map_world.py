@@ -36,7 +36,7 @@ def ice_edge_lat(lon):   # the permanent shelf's edge, ~80 N and wavering; Rudol
 
 def mesa(p, x, y, w, h):
     """a flat-topped, banded butte (the Badlands)"""
-    pts = [(x, y), (x + w * .2, y - h * .55), (x + w * .26, y - h), (x + w * .7, y - h * .96), (x + w * .78, y - h * .5), (x + w, y)]
+    pts = [(x, y), (x + w * .14, y - h * .5), (x + w * .24, y - h), (x + w * .72, y - h * .96), (x + w * .84, y - h * .45), (x + w, y)]
     p.d.polygon([(X(a) * 4, X(b) * 4) for a, b in pts], fill=LANDC)
     p.line([(X(a), X(b)) for a, b in pts], 1.3, .5)
     for k in range(1, 3):   # its bands
@@ -146,7 +146,8 @@ def world():
     dashes(p, [U["fort-alert"], (fx + 2, fy - 14), shack], 1.6)
     dashes(p, [(rx - 6, ry - 1), (rx - 120, ry - 18), (rx - 260, ry - 30), (shack[0] + 14, shack[1] + 1)], 1.3)
     bx, by = U["south-dakota-badlands"]
-    for dx, dy, w, h in ((-12, 2, 8, 6), (-4, 4, 11, 8), (7, 2, 7, 5), (-8, 7, 6, 4), (3, 8, 9, 5)): mesa(p, bx + dx, by + dy, w, h)
+    for dx, dy, w, h in sorted(((-12, 2, 9, 5), (-3, 3, 12, 7), (8, 2, 8, 4), (-8, 7, 9, 4), (4, 8, 10, 5)), key=lambda m: m[1]):   # back to front
+        mesa(p, bx + dx, by + dy, w, h)
     paper = p.onto(paper)
     # a few ranges and forests, Muse's own, clear of the landmarks
     clear = list(U.values()) + [ll(-71.6, 44.0), ll(-75.2, 39.95), shack]
@@ -160,18 +161,21 @@ def world():
         if free(x, y, 22):
             for k in range(3): MS.plant(paper, (X(x + k * 6 - 6), X(y + (k % 2) * 3)), X(r.uniform(8, 11)), r.randrange(999))
     # the landmarks
-    put(paper, "theatre", (U["the-strand-theatre"][0], U["the-strand-theatre"][1] + 3), 26)
-    put(paper, "house", (U["hargrove-boarding-house"][0] - 6, U["hargrove-boarding-house"][1] + 2), 13)
-    put(paper, "water-tower", (U["santa-ana-depot"][0] - 4, U["santa-ana-depot"][1] + 2), 9)
-    put(paper, "barn-long", (U["santa-ana-depot"][0] + 6, U["santa-ana-depot"][1] + 3), 18)
-    put(paper, "castle", (U["the-castle-in-liechtenstein"][0], U["the-castle-in-liechtenstein"][1] + 3), 30)
+    B = LANDC   # each drawing on a solid backing: no coast or crack shows through it
+    put(paper, "theatre", (U["the-strand-theatre"][0] + 9, U["the-strand-theatre"][1] + 3), 24, backing=B)   # just inland of the coast
+    put(paper, "house", (U["hargrove-boarding-house"][0] - 6, U["hargrove-boarding-house"][1] + 2), 13, backing=B)
+    put(paper, "water-tower", (U["santa-ana-depot"][0] - 4, U["santa-ana-depot"][1] + 2), 9, backing=B)
+    put(paper, "barn-long", (U["santa-ana-depot"][0] + 6, U["santa-ana-depot"][1] + 3), 18, backing=B)
+    put(paper, "castle", (U["the-castle-in-liechtenstein"][0], U["the-castle-in-liechtenstein"][1] + 3), 30, backing=B)
     put(paper, "palm-island", (U["barnabys-island"][0], U["barnabys-island"][1] + 8), 46)
-    put(paper, "fort", (U["fort-alert"][0], U["fort-alert"][1] + 3), 22)
-    put(paper, "shack", (shack[0], shack[1] + 2), 11)
-    put(paper, "hills", (rx, ry + 3), 16); put(paper, "cabin", (rx + 2, ry), 6)
-    sx_, sy_ = next((x, y) for y in range(int(ry) + 6, int(ry) + 40) for x in range(int(rx) - 40, int(rx) + 10)
-                    if all(not on_land(x + dx, y + dy) and not inside(ice, x + dx, y + dy) for dx in range(-16, 17, 4) for dy in (-6, 0, 3)))
+    put(paper, "fort", (U["fort-alert"][0], U["fort-alert"][1] + 3), 22)   # on the ice's edge: nothing to hide, no halo
+    put(paper, "shack", (shack[0], shack[1] + 2), 11, backing=(244, 248, 251))
+    SEA = (222, 207, 179)   # the open sea's paper there (measured): Rudolf Island stands on the edge, hiding the edge line behind it
+    put(paper, "hills", (rx, ry + 6), 22, backing=SEA); put(paper, "cabin", (rx + 3, ry + 2), 7)
+    sx_, sy_ = next((x, y) for y in range(int(ry) + 10, int(ry) + 60) for x in range(int(rx) - 40, int(rx) + 20)   # well clear of ice and land
+                    if all(not on_land(x + dx, y + dy) and not inside(ice, x + dx, y + dy) for dx in range(-20, 21, 4) for dy in (-14, -8, 0, 4)))
     put(paper, "dock-boat", (sx_, sy_ + 3), 26)
+    print("Grave's ship at", sx_, sy_)
     return paper.convert("RGB"), {k: [round(v[0]), round(v[1])] for k, v in U.items()}
 
 

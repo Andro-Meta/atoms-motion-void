@@ -120,15 +120,20 @@ def cut(name, trim=True):
         for r in fix.get("rects", ()): d.rectangle(r, fill=0)
         for (ax, ay, bx, by, w) in fix.get("lines", ()): d.line((ax, ay, bx, by), fill=0, width=w)
         out.putalpha(al)
+        b = al.point(lambda v: 255 if v > 40 else 0).getbbox()   # trimmed again to what is left
+        if b: out = out.crop((max(0, b[0] - 4), max(0, b[1] - 4), min(out.width, b[2] + 4), min(out.height, b[3] + 4)))
     return out
 
 
 PAD = 16
 FRAG = 260   # px: ink shapes smaller than this that cross a box edge are dropped
-POST = {"theatre": {"rects": [(186, 0, 280, 57), (178, 0, 186, 28), (266, 96, 280, 221), (0, 209, 280, 221)]},
+POST = {"theatre": {"rects": [(186, 0, 280, 57), (178, 0, 186, 28), (256, 96, 280, 221), (0, 209, 280, 221)]},
         "pond-birch": {"rects": [(55, 0, 105, 17), (295, 0, 334, 24), (0, 48, 26, 104)]},   # pine bits round the pond (measured)
         "manor": {"rects": [(136, 64, 150, 150), (137, 0, 150, 57)]},   # the street-block line beside it
-        "capitol": {"rects": [(0, 0, 30, 10)], "lines": [(29, 6, 51, 27, 6), (51, 27, 61, 41, 5), (62, 97, 67, 120, 5)]}}   # an old route line (measured)
+        "water-tower": {"rects": [(0, 52, 22, 102), (0, 84, 84, 102), (68, 56, 84, 84)]},             # the street grid at its feet
+        "castle": {"rects": [(0, 0, 30, 30), (258, 184, 292, 214), (296, 184, 312, 198)]},   # a stray stroke, a pine tip, a speck
+        "dock-boat": {"rects": [(0, 0, 242, 50), (0, 0, 128, 104), (138, 30, 172, 50), (112, 48, 139, 71)]},               # the boat alone: Grave's ship in open water
+        "capitol": {"lines": [(15, 3, 48, 31, 6), (47, 48, 47, 94, 3), (50, 30, 51, 52, 5), (53, 104, 56, 119, 5)]}}   # an old route line (re-measured on the current cut)
 GROW = {"house": 3, "house-2": 3, "tower": 1, "theatre": 1, "fort": 1, "shack": 2, "manor": 2, "blue-house": 2}   # how far past its box a drawing may reach (default 8): these sit right on their driveways
 WHOLE = {"waves", "forest", "forest-l", "creek", "mountains"}   # textures and wide strips: cut exactly to the box
 HLINES = {}   # (rows to strip a dashed border from; the big Lemon range is no longer used)   # rows (within the cut) of a dashed border to strip
@@ -142,13 +147,23 @@ def stamp(name):
     return _cache[name]
 
 
-def put(canvas, name, foot, width=None, scale=None, flip=False):
-    """lay a stamp so its bottom centre is at foot (pixels); width in pixels or a scale factor"""
+def put(canvas, name, foot, width=None, scale=None, flip=False, backing=None):
+    """lay a stamp so its bottom centre is at foot (pixels); width in pixels or a scale factor. backing: a colour to
+    fill the drawing's silhouette with first, so lines underneath (coasts, cracks) don't show through it"""
     s = stamp(name)
     if flip: s = s.transpose(Image.FLIP_LEFT_RIGHT)
     k = width / s.width if width else (scale or 1)
     if k != 1: s = s.resize((max(1, int(s.width * k)), max(1, int(s.height * k))), Image.LANCZOS)
-    canvas.alpha_composite(s, (int(foot[0] - s.width / 2), int(foot[1] - s.height)))
+    at = (int(foot[0] - s.width / 2), int(foot[1] - s.height))
+    if backing:
+        import numpy as np
+        from scipy import ndimage
+        A = np.asarray(s.split()[3]) > 50
+        sil = ndimage.binary_fill_holes(ndimage.binary_closing(A, iterations=max(2, s.width // 25)))
+        sil = ndimage.binary_dilation(sil, iterations=2)
+        back = Image.new("RGBA", s.size, tuple(backing[:3]) + (255,)); back.putalpha(Image.fromarray((sil * 255).astype("uint8")))
+        canvas.alpha_composite(back, at)
+    canvas.alpha_composite(s, at)
     return s.size
 
 
