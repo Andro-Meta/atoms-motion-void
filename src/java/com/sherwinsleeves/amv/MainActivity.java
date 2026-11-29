@@ -2626,7 +2626,7 @@ public final class MainActivity extends Activity {
         svc(sv -> sv.playAt(q, q.indexOf(e), at));
     }
 
-    boolean following; long followSent;
+    boolean following; long followSent, posSent;
     /** Open the map following the show on screen: it shows each place as it's named, and the trail so far. */
     void openFollow() {
         Episode e = shownEp();
@@ -2718,6 +2718,12 @@ public final class MainActivity extends Activity {
             if (following && wiki.getVisibility() == View.VISIBLE && System.currentTimeMillis() - followSent > 1800) {   // the living map keeps up with the voice
                 followSent = System.currentTimeMillis();
                 wikiView.evaluateJavascript("typeof followAt=='function'&&followAt(" + org.json.JSONObject.quote(e.id.replace(":", "-")) + "," + (p / 1000) + ")", null);
+            }
+            // where the show is, every few seconds while it plays and the wiki is open: pages unlock as the script names
+            // them even while you read (it was only sent when the app moved the wiki, so links followed inside it went stale)
+            if (on && wiki.getVisibility() == View.VISIBLE && wikiView.getUrl() != null && System.currentTimeMillis() - posSent > 4000) {
+                posSent = System.currentTimeMillis();
+                wikiView.evaluateJavascript("typeof setPos=='function'&&setPos(" + org.json.JSONObject.quote(atParam()) + "," + posParam() + ")", null);
             }
             if (on) { if (whereCard.getVisibility() == View.VISIBLE) whereCard.setVisibility(View.GONE); }
             else if (!e.id.equals(whereFor)) { whereFor = e.id; showWhere(e); }

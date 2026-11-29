@@ -553,6 +553,12 @@ function resolve(target) {
    {amv_<special>} is shown openly once its episode is heard. */
 const HEARD = new Set((new URLSearchParams(location.search).get("heard") || "").split(",").filter(Boolean).map(x => "amv-" + x));
 const epOf = tag => tag ? "amv-" + tag.trim().replace(/^amv[\s_-]*0*/i, "").toLowerCase() : "";
+function setPos(at, pos) {   // the app, every few seconds while a show plays: where it is. A page you're reading redraws only when its name has just been said
+  const p = D && D.pageById[decodeURIComponent(location.hash.slice(1))], was = [AT, POS];
+  AT = at || AT; POS = +pos || 0; noted = false;
+  const s = p && AT === was[0] ? saidAt(p, "amv-" + AT) : null;
+  if (s != null && s > was[1] && s <= POS) { const y = scrollY; route(); scrollTo(0, y); }
+}
 function setHeard(list, at, pos) { HEARD.clear(); list.forEach(x => HEARD.add("amv-" + x)); if (at != null) AT = at; if (pos != null) POS = +pos || 0; noted = false; route(); }
 /* where you are in the listening: the app passes the last show you played (?at=24); with what you've heard it orders "Recent" */
 let AT = new URLSearchParams(location.search).get("at") || "";
