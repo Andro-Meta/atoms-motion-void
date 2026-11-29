@@ -1,3 +1,6 @@
-**What's new in 3.9.1**
+**What's new in 3.9.2**
 
-- The wiki's last 122 pages checked line by line against the scripts: 162 corrections. Among them: Nathan Bighead really does die in AMV 3, Sherwin was turned down by the army before the National Corps took him, the Lemon Railway Club's tunnel dinner was the day before Thanksgiving, and the A–Z index now keeps apart the different Geralds, Carls, Charlies, Davids and Neves who share a name.
+- Fixed: with the screen off, the next show could fail to start: the app crashed the moment it was ready. It now carries on.
+- Fixed: after the player was shut down, the app kept checking it five times a second in the background.
+- The wiki keeps up with the show while you read: a page unlocks as soon as the script names it, and its "Story so far" counts the episode you're listening to now.
+- (The jump from AMV 18 to 19 was a "next" from Bluetooth earbuds, not the app.)
