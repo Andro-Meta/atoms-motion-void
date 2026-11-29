@@ -1,3 +1,4 @@
-**What's new in 3.9.4**
+**What's new in 3.9.5**
 
-- Earbud buttons: a stray tap no longer jumps to the next episode. By default your earbuds' next skips 30 seconds ahead and previous goes back 15. In the Sound menu you can choose for them to change the episode instead, or to do nothing. The lock screen's arrows still change the episode.
+- Car stereos: the album now reads "Atoms, Motion & the Void", the artist "Sherwin Sleeves", the genre "Podcast" and the track number is the episode number. The episode's picture is sent too, for cars and lock screens that can show it.
+- Android TV: the app now installs and opens on Android TVs, and works with the remote. A ring shows where you are, and Down goes from row to row. On the globe a list of the maps and places sits beside it, and moving through the list turns the globe to each one.

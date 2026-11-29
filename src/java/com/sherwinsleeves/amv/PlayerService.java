@@ -299,6 +299,29 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
     /** The play history in logcat (tag amvplay): what started, ended, failed or was skipped, and by which button. */
     static void log(String s) { android.util.Log.i("amvplay", s); }
 
+    // What a car stereo, the lock screen and a watch show (over Bluetooth AVRCP: title, artist, album, genre, track number;
+    // newer cars also take the picture). The episode's art loads once in the background, then the metadata is sent again with it.
+    Images images; android.graphics.Bitmap art; String artFor = "";
+    void metadata(Episode e) {
+        android.media.MediaMetadata.Builder m = new android.media.MediaMetadata.Builder()
+                .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, e.label())
+                .putString(android.media.MediaMetadata.METADATA_KEY_DISPLAY_TITLE, e.label())
+                .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, "Sherwin Sleeves")
+                .putString(android.media.MediaMetadata.METADATA_KEY_ALBUM, "Atoms, Motion & the Void")
+                .putString(android.media.MediaMetadata.METADATA_KEY_ALBUM_ARTIST, "Sean Hurley")
+                .putString(android.media.MediaMetadata.METADATA_KEY_GENRE, "Podcast")
+                .putLong(android.media.MediaMetadata.METADATA_KEY_DURATION, dur());
+        if (e.n > 0) m.putLong(android.media.MediaMetadata.METADATA_KEY_TRACK_NUMBER, e.n);
+        if (e.art != null && e.art.equals(artFor) && art != null) m.putBitmap(android.media.MediaMetadata.METADATA_KEY_ALBUM_ART, art).putBitmap(android.media.MediaMetadata.METADATA_KEY_DISPLAY_ICON, art);
+        session.setMetadata(m.build());
+        if (e.art != null && !e.art.isEmpty() && !e.art.equals(artFor)) {
+            final String url = artFor = e.art; art = null;
+            if (images == null) images = new Images(this);
+            images.pool.execute(() -> { android.graphics.Bitmap b = images.load(url, 320);
+                ui.post(() -> { if (url.equals(artFor) && b != null) { art = b; Episode now = now(); if (now != null && url.equals(now.art)) metadata(now); } }); });
+        }
+    }
+
     void changed() { if (onChange != null) ui.post(onChange); }
 
     void foreground() {
@@ -313,10 +336,7 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
                 .addCustomAction(new android.media.session.PlaybackState.CustomAction.Builder(BACK, "Back 15 s", android.R.drawable.ic_media_rew).build())
                 .addCustomAction(new android.media.session.PlaybackState.CustomAction.Builder(FWD, "Forward 30 s", android.R.drawable.ic_media_ff).build())
                 .setState(playing() ? android.media.session.PlaybackState.STATE_PLAYING : android.media.session.PlaybackState.STATE_PAUSED, pos(), playing() ? speed : 0f).build());
-        if (e != null) session.setMetadata(new android.media.MediaMetadata.Builder()
-                .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, e.label())
-                .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, "Atoms, Motion & the Void")
-                .putLong(android.media.MediaMetadata.METADATA_KEY_DURATION, dur()).build());
+        if (e != null) metadata(e);
         PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         Notification n = new Notification.Builder(this, "play")
                 .setSmallIcon(android.R.drawable.ic_media_play)

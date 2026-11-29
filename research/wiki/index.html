@@ -436,7 +436,8 @@ h2.tocome::before, h2.tocome::after { content:""; flex:1; height:1px; background
 .tv .glist { display:block; position:absolute; top:0; right:0; bottom:0; width:min(30%, 300px); overflow-y:auto; z-index:6; padding:8px; background:#121418f0; border-left:1px solid var(--rule); }
 .tv .glist h5 { font:500 .66rem var(--mono); text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin:12px 6px 6px; }
 .tv .glist button { display:flex; align-items:center; gap:8px; width:100%; text-align:left; padding:8px 10px; margin:2px 0; border:2px solid transparent; border-radius:10px; background:none; color:#e9e3d8; font:1rem/1.25 var(--body); }
-.tv .glist button svg { width:18px; height:18px; flex:none; }
+.tv .glist button svg, .tv .glist .gq { width:18px; height:18px; flex:none; }
+.tv .glist .gq { text-align:center; font:700 .9rem/18px var(--body); color:var(--dial); }
 .tv .glist button.faint { color:var(--dim); }
 .tv .glist button:focus { outline:none; border-color:var(--dial); background:#e8a33d22; }
 .tv .gstage .mf-card { left:12px; right:calc(min(30%, 300px) + 12px); top:auto; bottom:12px; width:auto; max-height:40%; }
@@ -1824,6 +1825,7 @@ function glistHtml() {   // TV: the places as a list beside the globe; moving th
   const m = atlasMap("world"), b = (a, t, faint) => `<button type="button" ${a}${faint ? ' class="faint"' : ""}>${t}</button>`;
   return `<nav class="glist" aria-label="Places on the globe"><h5>Maps</h5>
     ${Object.entries(GSTARS).map(([k, s]) => b(`data-dive="${k}" data-gfocus="star"`, `${starSvg(s.c)}${esc(atlasMap(k).title)}`)).join("")}
+    ${["boyhood", "elsewhere"].map(k => b(`data-dive="${k}" title="No fixed place on the globe"`, `<b class="gq" aria-hidden="true">?</b>${esc(atlasMap(k).title)}`)).join("")}
     <h5>Places</h5>${tourOrder(m).map(id => b(`data-gpin="${esc(id)}"`, esc(D.pageById[id].name), unheard(D.pageById[id].first))).join("")}
     ${(m.ghosts || []).filter(g => D.pageById[g.id]).length ? `<h5>Or is it here?</h5>` + m.ghosts.map((g, i) => D.pageById[g.id] ? b(`data-gghost="${i}"`, esc(D.pageById[g.id].name) + "?") : "").join("") : ""}</nav>`;
 }
@@ -2014,7 +2016,7 @@ function initGlobe(place) {
   const list = el.querySelector(".glist");
   if (list) list.addEventListener("focusin", e => {   // TV: the remote's focus picks; the globe turns to it and the card tells about it
     const b = e.target.closest("button"); if (!b || !GL.cam) return;
-    if (b.dataset.dive) { gClose(); const s = GSTARS[b.dataset.dive]; gAnimate({ lon: s.ll[0], lat: s.ll[1], k: Math.max(GL.cam.k, 1.6) }, 380); }
+    if (b.dataset.dive) { gClose(); const s = GSTARS[b.dataset.dive]; if (s) gAnimate({ lon: s.ll[0], lat: s.ll[1], k: Math.max(GL.cam.k, 1.6) }, 380); }
     else if (b.dataset.gghost) gSelect(atlasMap("world").ghosts[+b.dataset.gghost].id, +b.dataset.gghost);
     else gSelect(b.dataset.gpin);
   });
