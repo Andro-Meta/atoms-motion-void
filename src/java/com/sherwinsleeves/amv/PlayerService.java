@@ -44,12 +44,26 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
         session.setCallback(new android.media.session.MediaSession.Callback() {
             @Override public void onPlay() { if (!playing()) toggle(); }
             @Override public void onPause() { if (playing()) toggle(); }
-            @Override public void onSkipToNext() { log("button: next"); skip(1); }   // headphones, car, lock screen
+            @Override public void onSkipToNext() { log("button: next"); skip(1); }   // the lock screen and shade (headphones: below)
             @Override public void onSkipToPrevious() { log("button: previous"); skip(-1); }
             @Override public void onFastForward() { seekBy(30); }
             @Override public void onRewind() { seekBy(-15); }
             @Override public void onCustomAction(String a, android.os.Bundle b) { if (BACK.equals(a)) seekBy(-15); else if (FWD.equals(a)) seekBy(30); }
             @Override public void onSeekTo(long ms) { seekTo((int) ms); }
+            /** Earbuds, headphones and car buttons arrive as key presses: their next / previous do what the Sound menu
+             *  says (a stray tap on an earbud once jumped AMV 18 to 19 with 8 minutes left). The lock screen's arrows
+             *  don't come through here and still change the show. */
+            @Override public boolean onMediaButtonEvent(Intent i) {
+                android.view.KeyEvent k = i.getParcelableExtra(Intent.EXTRA_KEY_EVENT);
+                int c = k == null ? 0 : k.getKeyCode();
+                if (c != android.view.KeyEvent.KEYCODE_MEDIA_NEXT && c != android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS) return super.onMediaButtonEvent(i);
+                if (k.getAction() == android.view.KeyEvent.ACTION_DOWN && k.getRepeatCount() == 0) {
+                    boolean next = c == android.view.KeyEvent.KEYCODE_MEDIA_NEXT; int m = budButtons();
+                    log("button: " + (next ? "next" : "previous") + " (headphones) -> " + BUD_LOG[m]);
+                    if (m == BUDS_SEEK) seekBy(next ? 30 : -15); else if (m == BUDS_SHOWS) skip(next ? 1 : -1);
+                }
+                return true;
+            }
         });
         session.setActive(true);
         registerReceiver(noisy, new android.content.IntentFilter(android.media.AudioManager.ACTION_AUDIO_BECOMING_NOISY));
@@ -233,6 +247,9 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
         } catch (Exception x) { sound = new org.json.JSONObject(); return null; }
     }
     int musicMode() { return prefs.getInt("music_mode", PLAY_ALL); }
+    static final int BUDS_SEEK = 0, BUDS_SHOWS = 1, BUDS_OFF = 2;   // prefs "bud_buttons": what headphones' next / previous do
+    static final String[] BUD_LOG = {"+30 s / -15 s", "next / previous show", "ignored"};
+    int budButtons() { return prefs.getInt("bud_buttons", BUDS_SEEK); }
     boolean autoNext() { return prefs.getBoolean("auto_next", true); }   // Autoplay: on by default
     boolean evenVolume() { return prefs.getBoolean("even_volume", true); }
 

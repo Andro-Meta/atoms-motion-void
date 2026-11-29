@@ -1843,6 +1843,21 @@ public final class MainActivity extends Activity {
             sh.mark(ev[0], even[0]);
         });
         ev[0] = (View) ep[0].getParent().getParent();
+        sh.label("EARBUD BUTTONS");   // in PlayerService's order: BUDS_SEEK, BUDS_SHOWS, BUDS_OFF
+        String[][] buds = {{"Skip 30 seconds", "Next jumps 30 s ahead, previous goes back 15 s, so a stray tap costs half a minute, not your place."},
+                {"Next or previous episode", "The usual: they change the episode."}, {"Do nothing", "Earbud taps leave the show alone."}};
+        View[] bc = new View[buds.length];
+        int bn = p.getInt("bud_buttons", PlayerService.BUDS_SEEK);
+        for (int i = 0; i < buds.length; i++) {
+            final int k = i;
+            TextView[] parts = sh.card(buds[i][0], buds[i][1], i == bn, v -> { p.edit().putInt("bud_buttons", k).apply(); for (int j = 0; j < bc.length; j++) sh.mark(bc[j], j == k); });
+            bc[i] = (View) parts[0].getParent().getParent();
+        }
+        TextView bnote = text(13, DIM);
+        bnote.setText("For earbuds, headphones and car buttons. The arrows on the lock screen and in the notification always change the episode.");
+        bnote.setLineSpacing(0, 1.15f);
+        bnote.setPadding(dp(4), 0, dp(4), 0);
+        sh.body.addView(bnote);
         sh.aside("Test it", this::soundTest);
         sh.button("Done", true, null);
         sh.dlg.setOnDismissListener(d -> p.edit().putBoolean("sound_off", false).apply());   // a test's "as published" comparison never outlives the test
