@@ -90,6 +90,7 @@ public final class MainActivity extends Activity {
     Images images;
     FrameLayout root, player;
     ListView list;
+    boolean TV;   // on a television, driven by a remote
     BaseAdapter adapter;
     LinearLayout header, headerTabs, stickyTabs, mini, contCard;
     ImageView miniArt, bigArt, bgArt, headArt, contArt;
@@ -166,6 +167,7 @@ public final class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        TV = ((android.app.UiModeManager) getSystemService(UI_MODE_SERVICE)).getCurrentModeType() == android.content.res.Configuration.UI_MODE_TYPE_TELEVISION;
         loadFonts(getAssets());
         images = new Images(this);
         getWindow().setStatusBarColor(BG);
@@ -173,6 +175,14 @@ public final class MainActivity extends Activity {
         root = new FrameLayout(this);
         root.setBackgroundColor(BG);
         setContentView(root);
+        // TV remote: a gold ring on whatever has focus (touch never shows it; Android hides focus in touch mode).
+        android.graphics.drawable.GradientDrawable ring = new android.graphics.drawable.GradientDrawable();
+        ring.setStroke(dp(4), FG);   // cream: shows on the gold buttons and the gold-edged cards too ring.setCornerRadius(dp(10));
+        root.getViewTreeObserver().addOnGlobalFocusChangeListener((was, now) -> {
+            if (was != null && was.getForeground() == ring) was.setForeground(null);
+            if (now != null && !now.isInTouchMode() && now.getForeground() == null
+                    && !(now instanceof android.webkit.WebView) && !(now instanceof ListView)) now.setForeground(ring);
+        });
         buildList();
         buildMini();
         buildPlayer();
@@ -376,6 +386,7 @@ public final class MainActivity extends Activity {
         dl.setBackground(got == n ? round(ACCENT, dp(20)) : outline(got > 0 || busy > 0 ? ACCENT : LINE));
         dl.setContentDescription(got == n ? "All downloaded. Tap to remove." : "Download " + h.t);
         dl.setOnClickListener(x -> storyDownloads(h.t, h.eps));
+        if (TV) dl.setFocusable(false);   // the remote goes row to row; the row opens the story
         TextView chev = (TextView) c.getChildAt(2);
         chev.setRotation(open ? 90 : 0);
         chev.setTextColor(open ? PILL_FG : DIM);
@@ -561,8 +572,8 @@ public final class MainActivity extends Activity {
     // ---- the show's page ----
     void buildList() {
         list = new ListView(this);
-        list.setDivider(null);
-        list.setSelector(new android.graphics.drawable.ColorDrawable(0x22FFFFFF));
+        list.setDivider(null); list.setItemsCanFocus(true);   // TV remote: focus the rows' own buttons
+        list.setSelector(pressedOnly());
         list.setPadding(0, 0, 0, dp(100));
         list.setClipToPadding(false);
         header = column();
@@ -730,6 +741,7 @@ public final class MainActivity extends Activity {
         stickyTabs.setBackgroundColor(BG);
         stickyTabs.setElevation(dp(4));
         stickyTabs.setVisibility(View.GONE);
+        stickyTabs.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);   // a copy for fingers; the remote uses the tabs in the list
         root.addView(stickyTabs, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
         list.setOnScrollListener(new AbsListView.OnScrollListener() {
             public void onScrollStateChanged(AbsListView v, int s) {}
@@ -921,6 +933,7 @@ public final class MainActivity extends Activity {
         }
         if (st == Downloads.NONE || st == Downloads.DONE) b.setTextSize(wide ? 14 : 17);
         b.setOnClickListener(v -> dlTap(e));
+        if (TV && !wide) b.setFocusable(false);   // the remote goes row to row (the player keeps its Download button)
     }
 
     void dlTap(Episode e) {
@@ -974,7 +987,7 @@ public final class MainActivity extends Activity {
     void buildPlayer() {
         player = new FrameLayout(this);
         player.setBackgroundColor(BG);
-        player.setClickable(true);
+        player.setClickable(true); player.setFocusable(false);
         bgArt = new ImageView(this);   // the art again, blurred, behind everything
         bgArt.setScaleType(ImageView.ScaleType.CENTER_CROP);
         bgArt.setAlpha(0.55f);
@@ -1467,7 +1480,7 @@ public final class MainActivity extends Activity {
     void buildWiki() {
         wiki = new FrameLayout(this);
         wiki.setBackgroundColor(BG);
-        wiki.setClickable(true);
+        wiki.setClickable(true); wiki.setFocusable(false);
         wiki.setElevation(dp(6));   // over the show's page and its pinned tabs; under the mini player (8), the bar (10) and the player (12)
         wikiView = new android.webkit.WebView(this);
         android.webkit.WebSettings ws = wikiView.getSettings();
@@ -1508,7 +1521,7 @@ public final class MainActivity extends Activity {
         bar.setElevation(dp(10)); bar.setOutlineProvider(null);   // above the pages (the wiki has its own elevation), with no square shadow over the torn edge
         bar.setPadding(dp(4), dp(16), dp(4), dp(4));
         bar.setBaselineAligned(false);
-        bar.setClickable(true);   // taps between the buttons don't fall through to the page
+        bar.setClickable(true); bar.setFocusable(false);   // taps between the buttons don't fall through to the page; the remote focuses the buttons, not the bar
         for (int i = 0; i < BAR.length; i++) {
             final int k = i;
             LinearLayout it = column();
@@ -1972,7 +1985,7 @@ public final class MainActivity extends Activity {
     void buildScript() {
         script = new FrameLayout(this);
         script.setBackgroundColor(BG);
-        script.setClickable(true);
+        script.setClickable(true); script.setFocusable(false);
         LinearLayout c = column();
         script.addView(c, new FrameLayout.LayoutParams(-1, -1));
         LinearLayout bar = new LinearLayout(this);
@@ -2012,8 +2025,8 @@ public final class MainActivity extends Activity {
         ctl.addView(sTime, new LinearLayout.LayoutParams(0, -2, 1));
         c.addView(ctl);
         sList = new ListView(this);
-        sList.setDivider(null);
-        sList.setSelector(new android.graphics.drawable.ColorDrawable(0x22FFFFFF));
+        sList.setDivider(null); sList.setItemsCanFocus(true);
+        sList.setSelector(pressedOnly());
         sList.setPadding(0, dp(8), 0, dp(120));
         sList.setClipToPadding(false);
         TextView foot = sFoot = text(12, DIM);
@@ -3158,6 +3171,13 @@ public final class MainActivity extends Activity {
     }
 
     // ---- little helpers ----
+    /** The list's touch highlight, without the grey band a remote's selection would leave behind the focused row. */
+    static android.graphics.drawable.Drawable pressedOnly() {
+        android.graphics.drawable.StateListDrawable d = new android.graphics.drawable.StateListDrawable();
+        d.addState(new int[]{android.R.attr.state_pressed}, new android.graphics.drawable.ColorDrawable(0x22FFFFFF));
+        return d;
+    }
+
     int dp(float v) { return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics()); }
     TextView text(float sp, int color) { TextView t = new TextView(this); t.setTextSize(sp); t.setTextColor(color); return t; }
     LinearLayout column() { LinearLayout l = new LinearLayout(this); l.setOrientation(LinearLayout.VERTICAL); return l; }
