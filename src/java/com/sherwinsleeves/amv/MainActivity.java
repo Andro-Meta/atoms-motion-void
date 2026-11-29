@@ -183,6 +183,12 @@ public final class MainActivity extends Activity {
             if (now != null && !now.isInTouchMode() && now.getForeground() == null
                     && !(now instanceof android.webkit.WebView) && !(now instanceof ListView)) now.setForeground(ring);
         });
+        // TV remote: the show's list stays laid out under the wiki and the script; it mustn't take the remote's focus from them
+        root.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+            int f = wiki != null && wiki.getVisibility() == View.VISIBLE || script != null && script.getVisibility() == View.VISIBLE
+                    ? ViewGroup.FOCUS_BLOCK_DESCENDANTS : ViewGroup.FOCUS_AFTER_DESCENDANTS;
+            if (list != null && list.getDescendantFocusability() != f) { list.setDescendantFocusability(f); list.setFocusable(f != ViewGroup.FOCUS_BLOCK_DESCENDANTS); }
+        });
         buildList();
         buildMini();
         buildPlayer();
@@ -1697,7 +1703,7 @@ public final class MainActivity extends Activity {
         StringBuilder heard = new StringBuilder();   // episodes you've finished: their spoilers show openly in the wiki ("amv:24" -> "24")
         for (Episode e : all) if (heard(e) && e.id.startsWith("amv:")) heard.append(heard.length() == 0 ? "" : ",").append(e.id.substring(4));
         if (wikiView.getUrl() == null) {
-            wikiView.loadUrl("file:///android_asset/wiki/index.html?heard=" + heard + "&at=" + atParam() + "&pos=" + posParam() + (hash == null || hash.isEmpty() ? "" : "#" + hash));
+            wikiView.loadUrl("file:///android_asset/wiki/index.html?heard=" + heard + "&at=" + atParam() + "&pos=" + posParam() + (TV ? "&tv=1" : "") + (hash == null || hash.isEmpty() ? "" : "#" + hash));
             pendingJs = "setSecrets(" + org.json.JSONObject.quote(secretsStr()) + ");route();" + (js == null ? "" : js);
             return 0;
         }
