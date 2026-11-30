@@ -1,3 +1,3 @@
-**What's new in 3.13.1**
+**What's new in 3.13.2**
 
-- Wiki: Form 287-B is now in real pencil handwriting (the Reenie Beanie font, built into the app so it works offline), sitting on the notebook's blue lines.
+- Maps: a "Discovered only" switch, on by default, shows just the places from shows you've heard. Switch it off to see every place again (the ones still ahead stay faint). The map's tour follows the same choice.

@@ -1505,6 +1505,8 @@ function atlasView() {
 }
 
 /* the full-screen map */
+const canHideUnheard = () => APP && HEARD.size > 0 && !document.body.classList.contains("spoilers");   // only the app knows what you've heard
+let MAP_FOUND = true; try { MAP_FOUND = localStorage.getItem("amv-mapfound") !== "0"; } catch (e) {}   // "Discovered only": on unless you switched it off
 function viewerHtml(m) {
   fixPins();
   const pins = m.places.map(p => ({ ...p, pg: D.pageById[p.id] })).filter(p => p.pg);
@@ -1516,7 +1518,7 @@ function viewerHtml(m) {
   return `<header class="mf-top"><a class="mf-back" href="#map" aria-label="All maps">‹</a>
       <button type="button" class="mf-title" id="mfTitle" aria-haspopup="true"><span class="eyebrow">${esc(m.eyebrow)}</span><b>${esc(m.title)} ▾</b></button>
       <button type="button" class="mf-tourbtn" id="mfTour">▶ Tour</button></header>
-    <div class="mf-chips" role="toolbar" aria-label="Show"><button type="button" class="chip" data-mf="all" aria-pressed="true">Everything</button>${kinds.length > 1 ? kinds.map(k => `<button type="button" class="chip" data-mf="${k}" aria-pressed="false"><i style="background:${KINDS[k][1]}"></i>${KINDS[k][0]}</button>`).join("") : ""}</div>
+    <div class="mf-chips" role="toolbar" aria-label="Show">${canHideUnheard() ? `<button type="button" class="chip" data-found aria-pressed="${MAP_FOUND}">Discovered only</button>` : ""}<button type="button" class="chip" data-mf="all" aria-pressed="true">Everything</button>${kinds.length > 1 ? kinds.map(k => `<button type="button" class="chip" data-mf="${k}" aria-pressed="false"><i style="background:${KINDS[k][1]}"></i>${KINDS[k][0]}</button>`).join("") : ""}</div>
     <div class="mf-seg" role="group" aria-label="Show as"><button type="button" class="on" id="segMap">Map</button><button type="button" id="segList">List</button></div>
     <div class="mapwrap${painted(m) ? " painted" : ""}" id="mapwrap">
       <svg id="mapsvg" viewBox="0 0 ${m.w} ${m.h}" role="application" aria-label="${esc(m.title)}. Drag to move, pinch or double-tap to zoom.">${DEFS}${land(m)}<g id="pins">${(m.ghosts || []).map(ghost).join("")}${(m.regions || []).map(region).join("")}${pins.map(pin).join("")}</g></svg>
@@ -1832,7 +1834,7 @@ function initMap(m) {
   const W = m.w, H = m.h, phone = innerWidth < 720;
   // thin outlines (coasts, contours) keep their width on screen; thick strokes are the land itself (rivers, roads) and scale with it
   for (const el of svg.querySelectorAll(".terrain path, .terrain ellipse, .terrain circle, .terrain rect")) if (parseFloat(el.getAttribute("stroke-width") || "1") <= 3) el.style.vectorEffect = "non-scaling-stroke";
-  const S = MAP = { m, svg, wrap, vb: null, ptrs: new Map(), moved: 0, filter: "all", sel: null, anim: 0, tour: null };
+  const S = MAP = { m, svg, wrap, vb: null, ptrs: new Map(), moved: 0, filter: "all", found: MAP_FOUND && canHideUnheard(), sel: null, anim: 0, tour: null };
   const aspect = () => wrap.clientHeight / wrap.clientWidth;
   const clamp = v => { const w = Math.max(W * .14, Math.min(W * 1.25, v.w)), h = w * aspect();
     return { w, h, x: Math.max(-w / 2, Math.min(W - w / 2, v.x)), y: Math.max(-h / 2, Math.min(H - h / 2, v.y)) }; };   // the centre of the view stays on the map
@@ -1846,7 +1848,7 @@ function initMap(m) {
     const pins = [...svg.querySelectorAll(".pin, .mk")].sort((a, b) => (a.dataset.pin && a.dataset.pin === S.sel ? -1 : b.dataset.pin && b.dataset.pin === S.sel ? 1 : (a.dataset.rank || 0) - (b.dataset.rank || 0)));
     for (const g of pins) {
       g.querySelector(".pk").setAttribute("transform", `translate(${g.dataset.x} ${g.dataset.y}) scale(${(u * .95).toFixed(3)})`);
-      g.style.display = S.filter === "all" || !g.dataset.kind || g.dataset.kind === S.filter ? "" : "none";
+      g.style.display = (S.filter === "all" || !g.dataset.kind || g.dataset.kind === S.filter) && !(S.found && g.classList.contains("faint")) ? "" : "none";
     }
     const vis = pins.filter(g => g.style.display !== "none");
     for (const g of vis) { const d = g.querySelector(".dot, .ring").getBoundingClientRect(); taken.push([d.left, d.top, d.right, d.bottom]); }
@@ -1971,7 +1973,10 @@ function initMap(m) {
   $("#mfq").addEventListener("input", e => { $("#mflistbody").innerHTML = listBody(m, e.target.value); });
   $("#mflist").addEventListener("click", e => { const a = e.target.closest("[data-sel]"); if (!a) return; e.preventDefault(); $("#mflist").hidden = true; selectPlace(a.dataset.sel, true); });
   $("#mfswitch").addEventListener("click", e => { if (e.target.closest("a.on")) { e.preventDefault(); $("#mfswitch").hidden = true; } });
-  full.querySelector(".mf-chips").addEventListener("click", e => { const b = e.target.closest("[data-mf]"); if (!b) return;
+  full.querySelector(".mf-chips").addEventListener("click", e => {
+    const f = e.target.closest("[data-found]");
+    if (f) { S.found = MAP_FOUND = !S.found; f.setAttribute("aria-pressed", S.found); try { localStorage.setItem("amv-mapfound", S.found ? "1" : "0"); } catch (e) {} layout(); return; }
+    const b = e.target.closest("[data-mf]"); if (!b) return;
     full.querySelectorAll("[data-mf]").forEach(c => c.setAttribute("aria-pressed", c === b)); S.filter = b.dataset.mf; layout(); });
   $("#mfTour").addEventListener("click", () => { const order = tourOrder(m); if (!order.length) return; S.tour = { order, i: 0 }; selectPlace(order[0], true); });
   let swipe = null;   // on tour, a sideways swipe on the card steps: left for the next place, right for the one before
@@ -1993,7 +1998,7 @@ function initMap(m) {
 /* the tour: the map's places in the order the shows reach them */
 function tourOrder(m) {
   const idx = id => { const f = D.pageById[id]?.first, i = f ? epIndex(f) : -1; return i < 0 ? 1e9 : i; };
-  return m.places.filter(p => D.pageById[p.id]).map(p => p.id).sort((a, b) => idx(a) - idx(b));
+  return m.places.filter(p => D.pageById[p.id] && !(MAP && MAP.found && unheard(D.pageById[p.id].first))).map(p => p.id).sort((a, b) => idx(a) - idx(b));
 }
 function closeCard() {
   const S = MAP, c = $("#mfcard"); if (!c || c.hidden) return;
