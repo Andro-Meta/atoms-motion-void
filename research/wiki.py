@@ -212,7 +212,9 @@ def front_matter(text):
         if not sep or not k.strip() or line.startswith(" "): continue
         v = re.sub(r"\s+#.*$", "", v).strip()   # trailing "# comment"
         if v.startswith("["):
-            meta[k.strip()] = [x.strip().strip("'\"") for x in re.findall(r'"[^"]*"|\'[^\']*\'|[^,\[\]]+', v) if x.strip()]
+            # an item is "quoted" (commas inside stay; \" is a quote mark) or runs to the next comma. The space after each
+            # comma is skipped first: matched as part of a bare item, it split "Main Street, Lemon" in two (16 lists did)
+            meta[k.strip()] = [x.strip().strip("'\"").replace('\\"', '"') for x in re.findall(r'\s*("(?:[^"\\]|\\.)*"|\'[^\']*\'|[^,\[\]]+)', v) if x.strip()]
         else:
             meta[k.strip()] = v.strip("'\"")
     return meta, m.group(2).strip()
@@ -237,6 +239,8 @@ def pages():
 def test():
     m, b = front_matter('---\nid: x\naka: ["Mr. B", Bee]\nepisodes: [amv_4, amv_6]   # comment\nsummary: Hi: there\n---\nBody')
     assert m == {"id": "x", "aka": ["Mr. B", "Bee"], "episodes": ["amv_4", "amv_6"], "summary": "Hi: there"} and b == "Body", (m, b)
+    m, _ = front_matter('---\naka: ["the main street", "Main Street, Lemon", "Elizabeth \\"Budgie\\" Halliday"]\n---\n')
+    assert m["aka"] == ["the main street", "Main Street, Lemon", 'Elizabeth "Budgie" Halliday'], m   # commas inside quotes stay
     c = credits("x. Music by: Biosphere (Rotation), Kenny Baker, Robert Rich, (Beyond Part 1), Tim Hecker (Harmony in Blue, Chimera), "
                 "Piano Magic (Son de Mar) & Big Black (Kerosene), Harold Budd & Brian Eno, and Low. *Broadcast on NHPR")
     assert c[0] == {"artist": "Biosphere", "song": "Rotation"}, c
