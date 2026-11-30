@@ -1761,6 +1761,15 @@ public final class MainActivity extends Activity {
         return (s != null && s.now() != null && s.now().id.equals(last) ? s.pos() : prefs().getInt("pos_" + last, 0)) / 1000;
     }
 
+    /** Every other show you've started and not finished, "30:1200,41:95" (show:seconds), so the wiki keeps what each
+     *  revealed when you jump to another show (only the last one played used to count). */
+    String partParam() {
+        StringBuilder b = new StringBuilder(); String last = prefs().getString("last", "");
+        for (Episode e : all) { int ms = prefs().getInt("pos_" + e.id, 0);
+            if (e.id.startsWith("amv:") && !e.id.equals(last) && !heard(e) && ms > 0) b.append(b.length() == 0 ? "" : ",").append(e.id.substring(4)).append(':').append(ms / 1000); }
+        return b.toString();
+    }
+
     int curIndex() { android.webkit.WebBackForwardList h = wikiView.copyBackForwardList(); return h.getSize() == 0 ? 0 : h.getCurrentIndex(); }
 
     /** Move the wiki to a page (null: stay) and run some script there; returns the history index it will be at. */
@@ -1768,12 +1777,12 @@ public final class MainActivity extends Activity {
         StringBuilder heard = new StringBuilder();   // episodes you've finished: their spoilers show openly in the wiki ("amv:24" -> "24")
         for (Episode e : all) if (heard(e) && e.id.startsWith("amv:")) heard.append(heard.length() == 0 ? "" : ",").append(e.id.substring(4));
         if (wikiView.getUrl() == null) {
-            wikiView.loadUrl("file:///android_asset/wiki/index.html?heard=" + heard + "&at=" + atParam() + "&pos=" + posParam() + (TV ? "&tv=1" : "") + (hash == null || hash.isEmpty() ? "" : "#" + hash));
+            wikiView.loadUrl("file:///android_asset/wiki/index.html?heard=" + heard + "&at=" + atParam() + "&pos=" + posParam() + "&part=" + partParam() + (TV ? "&tv=1" : "") + (hash == null || hash.isEmpty() ? "" : "#" + hash));
             pendingJs = "setSecrets(" + org.json.JSONObject.quote(secretsStr()) + ");route();" + (js == null ? "" : js);
             return 0;
         }
         boolean moves = hash != null && !hash.equals(wikiHash);
-        wikiView.evaluateJavascript("setSecrets(" + org.json.JSONObject.quote(secretsStr()) + ");setHeard(" + org.json.JSONObject.quote(heard.toString()) + ".split(',').filter(Boolean)," + org.json.JSONObject.quote(atParam()) + "," + posParam() + ");"
+        wikiView.evaluateJavascript("setSecrets(" + org.json.JSONObject.quote(secretsStr()) + ");setHeard(" + org.json.JSONObject.quote(heard.toString()) + ".split(',').filter(Boolean)," + org.json.JSONObject.quote(atParam()) + "," + posParam() + "," + org.json.JSONObject.quote(partParam()) + ");"
                 + (moves ? "location.hash = " + org.json.JSONObject.quote(hash) + ";" : "") + (js == null ? "" : js), null);
         return curIndex() + (moves ? 1 : 0);
     }

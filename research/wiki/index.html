@@ -720,7 +720,12 @@ function setPos(at, pos, playing, dur) {   // the player, every few seconds whil
   const s = p && AT === was[0] ? saidAt(p, "amv-" + AT) : null;
   if (s != null && s > was[1] && s <= POS) { const y = scrollY; route(); scrollTo(0, y); }
 }
-function setHeard(list, at, pos) { HEARD.clear(); list.forEach(x => HEARD.add("amv-" + x)); if (at != null) AT = at; if (pos != null) POS = +pos || 0; noted = false; route(); }
+function setHeard(list, at, pos, part) { HEARD.clear(); list.forEach(x => HEARD.add("amv-" + x)); if (at != null) AT = at; if (pos != null) POS = +pos || 0; if (part != null) PART = parsePart(part); noted = false; route(); }
+/* the other shows you've started and not finished: {"amv-30": seconds}. Each keeps what it revealed when you jump to
+   another show (the app passes ?part=30:1200,41:95; the web player keeps a position per show) */
+const parsePart = str => Object.fromEntries((str || "").split(",").filter(x => x.includes(":")).map(x => { const [e, t] = x.split(":"); return ["amv-" + e, +t || 0]; }));
+let PART = parsePart(new URLSearchParams(location.search).get("part"));
+const reached = ep => ep === "amv-" + AT && AT ? POS : PART[ep];   // how far into an unfinished show you've got (undefined: not started)
 /* where you are in the listening: the app passes the last show you played (?at=24); with what you've heard it orders "Recent" */
 let AT = new URLSearchParams(location.search).get("at") || "";
 let POS = +(new URLSearchParams(location.search).get("pos") || 0);   // seconds into that show: pages it names count from where they are first said
@@ -728,6 +733,8 @@ if (!new URLSearchParams(location.search).has("heard")) try {   // not inside a 
   const pl = k => JSON.parse(localStorage.getItem("amv." + k) || "null");
   (pl("heard") || []).forEach(id => HEARD.add(id.replace(/^amv:/, "amv-")));
   AT = (pl("last") || "").replace(/^amv:/, ""); POS = +(pl("pos:" + pl("last")) || 0);
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), m = k && k.match(/^amv\.pos:amv:(.+)$/);   // every show started
+    if (m && m[1] !== AT && !HEARD.has("amv-" + m[1])) PART["amv-" + m[1]] = +(JSON.parse(localStorage.getItem(k)) || 0); }
 } catch (e) {}
 const LISTENING = () => HEARD.size > 0 || !!AT;   // do we know what you've listened to?
 const met = ep => HEARD.has(ep) || (AT && ep === "amv-" + AT);
@@ -745,7 +752,7 @@ function noteMet() {
    script first names the page (D.mentions, seconds). The narrator is there from the first second; a page the script never
    names outright waits until the show is finished. */
 const saidAt = (p, ep) => p.id === "sherwin-sleeves" ? 0 : ((D.mentions || {})[ep] || {})[p.id];
-const metIn = (p, ep) => HEARD.has(ep) || (!!AT && ep === "amv-" + AT && saidAt(p, ep) != null && saidAt(p, ep) <= POS);
+const metIn = (p, ep) => HEARD.has(ep) || (reached(ep) != null && saidAt(p, ep) != null && saidAt(p, ep) <= reached(ep));
 // rank: when you heard the show (seconds) * 1e6 + its place in the run * 1e4 + where in it the page is named: newest first, exact in JS
 const metRank = (ep, p) => Math.floor((MET_AT[ep] || 0) / 1000) * 1e6 + (D.byId[ep] && D.byId[ep].n != null ? epIndex(ep) : 0) * 1e4 + (p && ep === "amv-" + AT ? saidAt(p, ep) || 0 : 0);
 const lastMet = p => { noteMet(); return Math.max(-1, ...(p.episodes || []).filter(ep => metIn(p, ep)).map(ep => metRank(ep, p))); };   // how recently you met it; -1 never
@@ -1088,7 +1095,7 @@ const unheard = first => APP && HEARD.size && first && D.byId[first] && !HEARD.h
    alone isn't enough: Lemon is met in any show that names it, and a page first named at 5:00 is met at 5:00, not at the end) */
 const unmet = p => !!unheard(p.first) && !(p.episodes || []).some(ep => metIn(p, ep));
 // a Sherwin-ism you haven't heard: none of the shows that use it finished, nor said yet in the one you're on
-const unsaid = s => !!unheard(s.first || s.said.map(x => x[0]).sort((a, b) => epIndex(a) - epIndex(b))[0]) && !s.said.some(([ep, t]) => HEARD.has(ep) || (!!AT && ep === "amv-" + AT && t <= POS));
+const unsaid = s => !!unheard(s.first || s.said.map(x => x[0]).sort((a, b) => epIndex(a) - epIndex(b))[0]) && !s.said.some(([ep, t]) => HEARD.has(ep) || t <= reached(ep));
 
 /* ---- pages you've opened, for Wander and the explored counter ---- */
 let SEEN = new Set(), SEEN_AT = Object.create(null);
@@ -1223,13 +1230,13 @@ function soFar(p) {   // the beats you've heard that this page is part of: a who
   // in the show you're on, a beat shows once you reach it; one with no time of its own waits for the next timed beat after
   // it (or the show's end): shown from the first second, the untimed ones gave the show away
   const at = (list, i) => { for (let j = i; j < list.length; j++) if (list[j].t != null) return list[j].t; return Infinity; };
-  const mine = id => (B[id] || []).filter((b, i, all) => (p.type === "story" || (b.p || []).includes(p.id)) && (id !== cur || spoil || at(all, i) <= POS));   // b.p: every page the beat is about
+  const mine = id => (B[id] || []).filter((b, i, all) => (p.type === "story" || (b.p || []).includes(p.id)) && (HEARD.has(id) || spoil || reached(id) == null || at(all, i) <= reached(id)));   // b.p: every page the beat is about
   const next = eps.find(id => !HEARD.has(id) && id !== cur);
-  const shown = eps.filter(id => (APP ? HEARD.has(id) || id === cur || spoil : true) && mine(id).length);
+  const shown = eps.filter(id => (APP ? HEARD.has(id) || id === cur || reached(id) != null || spoil : true) && mine(id).length);   // shows you've started too, up to where you got
   const md1 = t => md(t).replace(/^<div class="md">/, "").replace(/<\/div>$/, "").replace(/^<p>|<\/p>$/g, "");
   const beat = (ep, b) => `<li>${md1(b.text)}${b.t != null ? ` ${playLink(ep, b.t, mmss(b.t))}` : ""}</li>`;
   const group = (ep, open, latest) => { const e = D.byId[ep];
-    return `<details class="sf-ep${APP && !HEARD.has(ep) && ep !== cur ? " sf-unheard" : ""}"${open ? " open" : ""}><summary><span class="sf-n">${esc(shortEp(ep))}</span> ${esc(e.n != null ? e.title : "")}${latest ? ` <span class="sf-tag">Latest</span>` : ""}${ep === cur ? ` <span class="sf-tag">Listening now</span>` : APP && !HEARD.has(ep) ? ` <span class="sf-tag dim">not heard yet</span>` : ""}</summary><ul>${mine(ep).map(b => beat(ep, b)).join("")}</ul></details>`; };
+    return `<details class="sf-ep${APP && !HEARD.has(ep) && ep !== cur && reached(ep) == null ? " sf-unheard" : ""}"${open ? " open" : ""}><summary><span class="sf-n">${esc(shortEp(ep))}</span> ${esc(e.n != null ? e.title : "")}${latest ? ` <span class="sf-tag">Latest</span>` : ""}${ep === cur ? ` <span class="sf-tag">Listening now</span>` : APP && !HEARD.has(ep) && reached(ep) != null ? ` <span class="sf-tag dim">up to ${mmss(reached(ep))}</span>` : APP && !HEARD.has(ep) ? ` <span class="sf-tag dim">not heard yet</span>` : ""}</summary><ul>${mine(ep).map(b => beat(ep, b)).join("")}</ul></details>`; };
   const who = p.type === "story" ? "this story" : esc(p.name);
   if (!APP) {   // a browser doesn't know what you've heard: every beat, folded away as a spoiler
     if (!shown.length) return "";
