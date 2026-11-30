@@ -1340,7 +1340,11 @@ function neighbours(p) {
   for (const m of (p.body || "").matchAll(/\[\[([^\]|\n]+)(?:\|[^\]\n]+)?\]\]/g)) { const h = resolve(m[1]); if (h) add(h.slice(1), 2); }
   for (const id of D.backlinks[p.id] || []) add(id, 1);
   const mine = new Set(p.episodes || []);
-  for (const id of Object.keys(sc)) sc[id] += Math.min(4, (D.pageById[id].episodes || []).filter(e => mine.has(e)).length);
+  for (const id of Object.keys(sc)) {
+    const shared = (D.pageById[id].episodes || []).filter(e => mine.has(e)).length;
+    if (!shared) { delete sc[id]; continue; }   // only what the shows connect: the wiki's own comparisons and guesses ("like Flip", "probably Ray") don't count
+    sc[id] += Math.min(4, shared);
+  }
   return Object.entries(sc).filter(([id]) => !["topic"].includes(D.pageById[id].type) && !/^a-z/.test(id)).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([id, s]) => ({ p: D.pageById[id], s }));
 }
 function webSvg(p) {

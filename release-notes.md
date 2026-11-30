@@ -1,4 +1,3 @@
-**What's new in 3.14.3**
+**What's new in 3.14.4**
 
-- Wiki spoilers: names of people, places and things you haven't met no longer show anywhere you can reach: page text, headings, summaries, "What links here", "See also", search and Sherwin-isms. Each folds away labelled with its show ("From AMV 20"); tap to read it, or turn on Show spoilers.
-- Section headings after a spoiler block showed as "### ..." on 251 pages; they're proper headings again.
+- Wiki connections: a page's web now links only to people, places and stories it shares a show with. The wiki's own comparisons and guesses no longer appear as connections (Flip Hackery no longer shows Dudgeon Lurie and Sheriff Ray as unknown "?" links).
