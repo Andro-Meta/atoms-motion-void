@@ -130,6 +130,33 @@ def retime(lines, paras):
     return out
 
 
+TOKS = lambda s: [x for x in (re.sub(r"[^a-z0-9]", "", y.lower()) for y in s.split()) if x]
+
+
+def spans(groups, W, est):
+    """[start, end] seconds of each group of words (a paragraph or a transcript line): its first word's start and last
+    word's end in the heard words W ([[start, end, word], ...], research/words/), matched in order. None where fewer
+    than two of its words were heard, or the match lands over 45 s from its estimated time est[i] (a wrong place)."""
+    import difflib
+    flat, owner = [], []
+    for g, s in enumerate(groups):
+        for k, w in enumerate(TOKS(s)): flat.append(w); owner.append((g, k))
+    heard = [(TOKS(w[2]) or [""])[0] for w in W]
+    at = {}   # (group, word index) -> heard word index
+    for a, b, n in difflib.SequenceMatcher(None, flat, heard, autojunk=False).get_matching_blocks():
+        for q in range(n): at[owner[a + q]] = b + q
+    out = []
+    for g, s in enumerate(groups):
+        n = len(TOKS(s)); ks = [k for k in range(n) if (g, k) in at]
+        if len(ks) < 2: out.append(None); continue
+        s0 = W[at[(g, ks[0])]][0] - ks[0] / WPS        # words before the first one heard: at Sherwin's pace
+        s1 = W[at[(g, ks[-1])]][1] + (n - 1 - ks[-1]) / WPS
+        out.append([round(s0, 2), round(s1, 2)] if abs(s0 - est[g]) <= 45 else None)
+    for g in range(1, len(out)):   # never start before the one before ends
+        if out[g] and out[g - 1] and out[g][0] < out[g - 1][1]: out[g][0] = out[g - 1][1]
+    return out
+
+
 def name_for(fname):
     m = re.match(r"AMV(\d+)\.txt$", fname)  # the first batch was named AMV09.txt
     return "amv_%d" % int(m.group(1)) if m else fname[:-4]
@@ -151,10 +178,21 @@ def main():
             for t, p in paras: o.write("%d\t%s\n" % (t, p))
         # the read-along card's anchors: each transcript line's second and first three words, so the highlight is placed
         # between them instead of spread evenly over a paragraph (measured: typical lag 0.9 s -> 0.4 s, worst tenth 8.6 s -> 2.6 s)
-        with open(os.path.join(DST, name_for(f) + ".times"), "w", encoding="utf-8", newline="\n") as o:
-            for t, ln in lines:
-                w = [x for x in (re.sub(r"[^a-z0-9]", "", y.lower()) for y in ln.split()) if x][:3]
-                if len(w) == 3 and not ln.startswith("♪"): o.write("%d\t%s\n" % (t, " ".join(w)))
+        wf = os.path.join(HERE, "words", f[:-4] + ".json")   # heard words (align_words.py): exact times
+        W = json.load(open(wf, encoding="utf-8")) if os.path.exists(wf) and not os.environ.get("AMV_NO_SYNC") else None   # AMV_NO_SYNC=1: release without exact timing
+        lsp = spans([ln for _, ln in lines], W, [t for t, _ in lines]) if W else [None] * len(lines)
+        with open(os.path.join(DST, name_for(f) + ".times"), "w", encoding="utf-8", newline="\n") as o:   # milliseconds
+            for (t, ln), sp in zip(lines, lsp):
+                w = TOKS(ln)[:3]
+                if len(w) == 3 and not ln.startswith("♪"): o.write("%d\t%s\n" % (round(sp[0] * 1000) if sp else t * 1000, " ".join(w)))
+        # tight timing: each paragraph from its first word to its last, so nothing is lit through the music between
+        # (or before the first word, or after the last). One line per paragraph, "start ms<TAB>end ms" (-1: not heard)
+        sync = os.path.join(DST, name_for(f) + ".sync")
+        if W:
+            psp = spans([p for _, p in paras], W, [t for t, _ in paras])
+            with open(sync, "w", encoding="utf-8", newline="\n") as o:
+                for sp in psp: o.write("%d\t%d\n" % ((round(sp[0] * 1000), round(sp[1] * 1000)) if sp else (-1, -1)))
+        elif os.path.exists(sync): os.remove(sync)
         n += 1
     print("%d scripts -> %s" % (n, os.path.normpath(DST)))
     import names_check   # the master transcripts should already use every right spelling, not rely on fixing at build time
@@ -191,7 +229,10 @@ def test():
     assert [t for t, _ in p] == [0, 2, 60], p   # the answer is said at 2 s, not halfway to the next paragraph (30 s)
     p = retime([(0, '"Visit Ironsides."'), (3, '"Sorry?"'), (5, '"A ship."'), (40, "Later.")], [(0, '"Visit Ironsides."'), (9, '"Sorry?"'), (20, '"A ship."'), (40, "Later.")])
     assert [t for t, _ in p] == [0, 3, 5, 40], p   # short lines are found too
-    assert name_for("AMV09.txt") == "amv_9" and name_for("amv_thebellwetherdispatch1.txt") == "amv_thebellwetherdispatch1"
+    W = [[2.9, 3.8, "Count"], [3.8, 4.1, "down"], [4.1, 4.5, "blast"], [30.0, 31.0, "yo"], [31.0, 31.5, "ho"], [60.2, 60.5, "Then"], [60.5, 61.0, "quiet."]]
+    assert spans(["Count down for blast.", "♪ Yo ho.", "Then quiet."], W, [0, 20, 60]) == [[2.9, 4.5], [30.0, 31.5], [60.2, 61.0]], "first word to last"
+    assert spans(["Then quiet.", "Elsewhere."], W, [0, 99]) == [None, None], "too far from the estimate, or not heard"
+    assert name_for("AMV09.txt") =="amv_9" and name_for("amv_thebellwetherdispatch1.txt") == "amv_thebellwetherdispatch1"
     print("ok")
 
 

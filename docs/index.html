@@ -385,30 +385,39 @@ function hostCtl(c, t) {
 $("#pAlong").onclick = () => { go({ player: false, script: false }); show("wiki", "live"); setTimeout(() => feedWiki(true), 600); };
 
 /* ---------- read along: the script under a fixed window, as in the app ---------- */
-let sAt = [], sText = [], lineT = [], lineW = [], anchors = {}, lagMs = -300, raKey = "";
+let sAt = [], sText = [], sSpan = [], lineT = [], lineW = [], anchors = {}, lagMs = -300, raKey = "";
+// each paragraph's first word start and last word end, heard from the audio (scripts/<id>.sync, ms); else its start second
+const pStart = i => sSpan.length ? sSpan[i][0] : sAt[i] * 1000;
+const pEnd = i => { const n = i + 1 < sAt.length ? pStart(i + 1) : pStart(i) + 60000; return sSpan.length ? Math.min(n, sSpan[i][1]) : n; };
+const paraAt = ms => { let i = 0; while (i + 1 < sAt.length && pStart(i + 1) <= ms) i++; return i; };
+const inGap = (i, ms) => sSpan.length > 0 && (ms < pStart(i) || ms > pEnd(i) + 400);   // music or a pause between paragraphs: none lit
 async function loadScript(e) {
-  sAt = []; sText = []; lineT = []; lineW = []; anchors = {}; raKey = "";
+  sAt = []; sText = []; sSpan = []; lineT = []; lineW = []; anchors = {}; raKey = "";
   const base = "scripts/" + e.id.replace(":", "_");
   try {
-    const [txt, times] = await Promise.all([fetch(base + ".txt").then(r => r.ok ? r.text() : ""), fetch(base + ".times").then(r => r.ok ? r.text() : "")]);
+    const [txt, times, sync] = await Promise.all([".txt", ".times", ".sync"].map(x => fetch(base + x).then(r => r.ok ? r.text() : "").catch(() => "")));
     for (const l of txt.split("\n")) { const i = l.indexOf("\t"); if (i > 0) { sAt.push(+l.slice(0, i)); sText.push(l.slice(i + 1)); } }
     for (const l of times.split("\n")) { const i = l.indexOf("\t"); if (i > 0) { lineT.push(+l.slice(0, i)); lineW.push(l.slice(i + 1).split(" ")); } }
+    sSpan = sync.split("\n").filter(l => l.includes("\t")).map(l => l.split("\t").map(Number));
+    if (sSpan.length !== sText.length) sSpan = [];
+    sSpan.forEach((s, i) => { if (s[0] < 0) s[0] = Math.max(sAt[i] * 1000 + 450, i ? sSpan[i - 1][0] : 0); });   // not heard: its estimate
+    sSpan.forEach((s, i) => { if (s[1] < 0) s[1] = i + 1 < sSpan.length ? sSpan[i + 1][0] : s[0] + 60000; });
   } catch (x) {}
-  lagMs = OFFSETS[e.id] != null ? OFFSETS[e.id] : OFFSETS._default;
+  lagMs = sSpan.length ? 0 : OFFSETS[e.id] != null ? OFFSETS[e.id] : OFFSETS._default;
   $("#ra").hidden = !sText.length;
   $("#raCol").innerHTML = sText.map((p, i) => `<p data-i="${i}"${p.startsWith("♪") ? ' class="song"' : ""}>${esc(p)}</p>`).join("");
   $("#raWin").scrollTop = 0;
 }
 const norm = w => w.toLowerCase().replace(/[^a-z0-9]/g, "");
 function charAt(i, ms) {   // where in paragraph i the voice is: between the transcript lines that start inside it
-  const text = sText[i], t0 = sAt[i] * 1000, t1 = i + 1 < sAt.length ? sAt[i + 1] * 1000 : t0 + 60000;
+  const text = sText[i], t0 = pStart(i), t1 = pEnd(i);
   let pts = anchors[i];
   if (!pts) {
     pts = [[0, t0]];
     const toks = [...text.matchAll(/\S+/g)].map(m => [m.index, norm(m[0])]).filter(x => x[1]);
     let k = 0;
     for (let L = 0; L < lineT.length; L++) {
-      const s = lineT[L] * 1000; if (s <= t0 || s >= t1) continue;
+      const s = lineT[L]; if (s <= t0 || s >= t1) continue;
       const w = lineW[L];
       for (let j = k; j + 2 < toks.length; j++) if (toks[j][1] === w[0] && toks[j + 1][1] === w[1] && toks[j + 2][1] === w[2]) { if (s > pts[pts.length - 1][1]) pts.push([toks[j][0], s]); k = j + 1; break; }
     }
@@ -425,17 +434,18 @@ function phrases(t) {   // a sentence, or a clause of a long one; a clause of un
 function readAlong(ms) {
   if (!sText.length || $("#player").style.display !== "block") return;
   ms += lagMs;
-  let i = 0; while (i + 1 < sAt.length && sAt[i + 1] * 1000 <= ms) i++;
+  const i = paraAt(ms), gap = inGap(i, ms), before = ms < pStart(i);
   const t = sText[i], s = phrases(t), at = charAt(i, ms);
   let k = 0; while (k + 1 < s.length && s[k][1] <= at) k++;
-  const key = i + "#" + k; if (key === raKey) return;
+  const key = i + "#" + (gap ? (before ? "b" : "a") : k); if (key === raKey) return;
   const [pi] = raKey ? raKey.split("#").map(Number) : [-1];
   raKey = key;
   if (!window.numbersShowing) $("#raAt").textContent = "following " + clock(sAt[i]);
   const col = $("#raCol");
   if (pi !== i) col.querySelectorAll("p").forEach((p, n) => { p.className = (n < i ? "past " : "") + (sText[n].startsWith("♪") ? "song" : ""); if (n !== i && p.children.length) p.textContent = sText[n]; });
   const p = col.children[i];
-  if (t.startsWith("♪")) p.innerHTML = `<span class="now" style="background:none">${esc(t)}</span>`;
+  if (gap) p.innerHTML = before ? `<span class="now" style="background:none"></span>${esc(t)}` : `<span class="past">${esc(t)}</span><span class="now" style="background:none"></span>`;
+  else if (t.startsWith("♪")) p.innerHTML = `<span class="now" style="background:none">${esc(t)}</span>`;
   else p.innerHTML = `<span class="past">${esc(t.slice(0, s[k][0]))}</span><span class="now">${esc(t.slice(s[k][0], s[k][1]))}</span>${esc(t.slice(s[k][1]))}`;
   const win = $("#raWin"), lh = parseFloat(getComputedStyle(win).lineHeight) || 23;
   const top = Math.max(0, p.querySelector(".now").offsetTop - lh);   // the phrase on the window's second line
@@ -451,15 +461,16 @@ function renderScript() {
   $("#scBody").innerHTML = sText.length ? sText.map((p, i) => `<div class="sp${p.startsWith("♪") ? " song" : ""}" data-i="${i}"><span class="ts">${clock(sAt[i])}</span>${esc(p)}</div>`).join("")
     : '<p class="note" style="padding:16px">No script for this one yet.</p>';
 }
-function scriptPara() { const ms = au.currentTime * 1000 + lagMs; let i = 0; while (i + 1 < sAt.length && sAt[i + 1] * 1000 <= ms) i++; return i; }
+function scriptPara() { const ms = au.currentTime * 1000 + lagMs, i = paraAt(ms); return inGap(i, ms) ? -2 : i; }   // -2: in the music between
 function followScript(force) {
   if (!ST.script || !sText.length) return;
   const i = scriptPara(); if (i === scKey && !force) return;
   scKey = i;
-  $("#scBody").querySelectorAll(".sp").forEach((d, n) => { d.classList.toggle("cur", n === i); d.classList.toggle("past", n < i); });
-  if (force || Date.now() - scTouched > 6000) $("#scBody").children[i]?.scrollIntoView({ block: "center", behavior: force ? "auto" : "smooth" });   // (not while you're scrolling it yourself)
+  const done = i >= 0 ? i : paraAt(au.currentTime * 1000 + lagMs) + 1;
+  $("#scBody").querySelectorAll(".sp").forEach((d, n) => { d.classList.toggle("cur", n === i); d.classList.toggle("past", n < done && n !== i); });
+  if (i >= 0 && (force || Date.now() - scTouched > 6000)) $("#scBody").children[i]?.scrollIntoView({ block: "center", behavior: force ? "auto" : "smooth" });   // (not while you're scrolling it yourself)
 }
-$("#scBody").onclick = ev => { const d = ev.target.closest(".sp"); if (!d) return; au.currentTime = sAt[+d.dataset.i]; au.play().catch(() => {}); scTouched = 0; setTimeout(() => followScript(true), 50); };
+$("#scBody").onclick = ev => { const d = ev.target.closest(".sp"); if (!d) return; au.currentTime = Math.max(0, (pStart(+d.dataset.i) - 250 - lagMs) / 1000); au.play().catch(() => {}); scTouched = 0; setTimeout(() => followScript(true), 50); };
 ["wheel", "touchmove"].forEach(t => $("#script").addEventListener(t, () => scTouched = Date.now(), { passive: true }));
 $("#scClose").onclick = back;
 $("#ra").onclick = ev => { if (ev.target.id === "raWiki") return; ev.preventDefault(); go({ script: true }); };

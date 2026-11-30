@@ -75,7 +75,7 @@
 659	"Small, moving slowly. Oh my..."
 663	"Tell me."
 663	"It's... it's a little boy. Open the hatch, N-11, and get the spare bedroom ready. We're having guests."
-673	♪ Yo ho, yo ho. / Brushless or lather,…, / Fifty cents for shaving cream, a dollar for the lotion. / Old Spice means quality, said the captain to the bosun. / So look for the package with the ship that sails the ocean. / Yo ho, yo ho.
+673	♪ Yo ho, yo ho. / Brushless or lather, choose whichever you've a notion. / Fifty cents for shaving cream, a dollar for the lotion. / Old Spice means quality, said the captain to the bosun. / So look for the package with the ship that sails the ocean. / Yo ho, yo ho.
 695	This is the National Broadcasting Company.
 704	♪ Use Ajax, the foaming cleanser.
 708	Clean pots and pans just like a whiz. Ajax cuts grease faster than any other leading cleanser. You'll stop paying the elbow tax when you start cleaning with Ajax. Ajax really polishes as it cleans.

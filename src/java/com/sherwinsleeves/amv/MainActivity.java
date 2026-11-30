@@ -130,7 +130,15 @@ public final class MainActivity extends Activity {
     TextView sFoot, gapsChip;
     final List<Integer> sAt = new ArrayList<>();      // where each paragraph starts (seconds)
     final List<String> sText = new ArrayList<>();
+    final List<int[]> sSpan = new ArrayList<>();      // each paragraph's first word start and last word end (ms; assets/scripts/<id>.sync)
     int sNow = -1;
+
+    int pStart(int i) { return sSpan.isEmpty() ? sAt.get(i) * 1000 : sSpan.get(i)[0]; }
+    int pEnd(int i) { int n = i + 1 < sAt.size() ? pStart(i + 1) : pStart(i) + 60000; return sSpan.isEmpty() ? n : Math.min(n, sSpan.get(i)[1]); }
+    /** The paragraph started last by posMs (0 before the first). */
+    int paraAt(int posMs) { int i = 0; while (i + 1 < sAt.size() && pStart(i + 1) <= posMs) i++; return i; }
+    /** Between paragraphs: music, a pause, before the first word or after the last (0.4 s grace for the tail of a word). */
+    boolean inGap(int i, int posMs) { return !sSpan.isEmpty() && (posMs < pStart(i) || posMs > pEnd(i) + 400); }   // no .sync: as before, always lit
     long sTouched;
     TextView hereLabel; LinearLayout hereRow; String hereKey = "";
     TextView miniTitle, miniSub, miniPlay, contMore, contLabel, contTitle, contSub, headSub, pTitle, pSub, pDesc, pPlay, pAt, pLen, pSpeed, pDl, pNext;
@@ -1323,11 +1331,9 @@ public final class MainActivity extends Activity {
     void readAlong(Episode e, int posMs) {
         if (readCard.getVisibility() != View.VISIBLE || !e.id.equals(scriptFor) || sText.isEmpty()) return;
         posMs += lagMs;   // measured per show (assets/scripts/offsets.json): where the transcript's clock sits against the voice
-        int i = 0;
-        while (i + 1 < sAt.size() && sAt.get(i + 1) * 1000 <= posMs) i++;
+        int i = paraAt(posMs);
         String t = sText.get(i);
-        long t0 = sAt.get(i) * 1000L, t1 = i + 1 < sAt.size() ? sAt.get(i + 1) * 1000L : t0 + 60000;
-        float f = Math.max(0f, Math.min(1f, (posMs - t0) / (float) Math.max(1, t1 - t0)));
+        boolean gap = inGap(i, posMs), before = posMs < pStart(i);   // nothing lit in the music between paragraphs
         List<int[]> sent = new ArrayList<>();   // [start, end) of each phrase: a sentence, or a clause of a long one
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("[^.!?\u2026,;:\u2014]+(?:[.!?\u2026,;:\u2014]+[\"'\u201d\u2019)]*)?\\s*").matcher(t);
         while (m.find()) if (m.end() > m.start()) sent.add(new int[]{m.start(), m.end()});
@@ -1339,7 +1345,7 @@ public final class MainActivity extends Activity {
         int k = 0;
         int at = charAt(i, posMs);
         while (k + 1 < sent.size() && sent.get(k)[1] <= at) k++;
-        String key = e.id + "#" + i + "#" + k;
+        String key = e.id + "#" + i + "#" + (gap ? (before ? "b" : "a") : k);
         if (key.equals(readKey)) return;
         readKey = key;
         if (!numbersShowing) readAt.setText("following " + Episode.clock(sAt.get(i)));
@@ -1347,13 +1353,18 @@ public final class MainActivity extends Activity {
         if (!(e.id + "#" + sText.size()).equals(raDocFor)) buildReadDoc(e);
         boolean song = t.startsWith("\u266a");
         int p0 = raParaStart[i], a0 = p0 + (song ? 0 : sent.get(k)[0]), a1 = p0 + (song ? t.length() : Math.min(t.length(), sent.get(k)[1]));
+        if (gap) a0 = a1 = p0 + (before ? 0 : t.length());
         android.text.Spannable doc = (android.text.Spannable) readText.getText();
-        int X = android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE;
-        doc.setSpan(raPast, 0, a0, X);   // colour spans only: moving them never re-wraps the text
-        doc.setSpan(raNow, a0, a1, X);
-        if (song) doc.removeSpan(raBg); else doc.setSpan(raBg, a0, a1, X);
-        doc.setSpan(raNext, a1, doc.length(), X);
-        readText.post(() -> glideTo(a0));
+        span(doc, raPast, 0, a0);   // colour spans only: moving them never re-wraps the text
+        span(doc, raNow, a0, a1);
+        span(doc, raBg, a0, song ? a0 : a1);
+        span(doc, raNext, a1, doc.length());
+        final int g0 = a0; readText.post(() -> glideTo(g0));
+    }
+
+    /** Set a colour span, or drop it where it would be empty (a zero-length exclusive span throws). */
+    static void span(android.text.Spannable doc, Object o, int a, int b) {
+        if (b > a) doc.setSpan(o, a, b, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE); else doc.removeSpan(o);
     }
 
     /** One column of every paragraph (lyrics in italics), set once per show. */
@@ -2141,7 +2152,7 @@ public final class MainActivity extends Activity {
         };
         sList.setAdapter(sAdapter);
         c.addView(sList, new LinearLayout.LayoutParams(-1, 0, 1));
-        sList.setOnItemClickListener((p, v, i, id) -> { if (i < sAt.size() && reading != null) { listenFrom(reading, sAt.get(i)); return; } if (i < sAt.size()) { int ms = sAt.get(i) * 1000; svc(s -> { s.seekTo(ms); if (!s.playing()) s.toggle(); }); } });
+        sList.setOnItemClickListener((p, v, i, id) -> { if (i < sAt.size() && reading != null) { listenFrom(reading, sAt.get(i)); return; } if (i < sAt.size()) { int ms = Math.max(0, pStart(i) - 250 - lagMs); svc(s -> { s.seekTo(ms); if (!s.playing()) s.toggle(); }); } });
         sList.setOnTouchListener((v, ev) -> { sTouched = System.currentTimeMillis(); return false; });
         script.setVisibility(View.GONE);
         script.setElevation(dp(16));
@@ -2157,7 +2168,7 @@ public final class MainActivity extends Activity {
      *  four shows: typical lag 0.9 s -> 0.4 s, worst tenth up to 8.6 s -> 2.6 s), else spread evenly. */
     int charAt(int i, int posMs) {
         String text = sText.get(i);
-        int t0 = sAt.get(i) * 1000, t1 = i + 1 < sAt.size() ? sAt.get(i + 1) * 1000 : t0 + 60000;
+        int t0 = pStart(i), t1 = pEnd(i);
         int[][] pts = paraAnchors.get(i);
         if (pts == null) {
             List<int[]> a = new ArrayList<>();
@@ -2167,7 +2178,7 @@ public final class MainActivity extends Activity {
             while (m.find()) { String w = m.group().toLowerCase().replaceAll("[^a-z0-9]", ""); if (!w.isEmpty()) { tokPos.add(new int[]{m.start()}); tok.add(w); } }
             int k = 0;
             for (int L = 0; L < lineT.size(); L++) {
-                int ms = lineT.get(L) * 1000;
+                int ms = lineT.get(L);
                 if (ms <= t0 || ms >= t1) continue;
                 String[] want = lineW.get(L).split(" ");
                 for (int j = k; j + 2 < tok.size(); j++)
@@ -2210,6 +2221,14 @@ public final class MainActivity extends Activity {
             org.json.JSONObject o = new org.json.JSONObject(new String(Episode.read(in), "UTF-8"));
             lagMs = o.optInt(e.id, o.optInt("_default", lagMs));
         } catch (Exception ignored) {}
+        sSpan.clear();   // exact times heard from the audio: no lag to correct; a paragraph not heard keeps its estimate
+        try (java.io.BufferedReader r = new java.io.BufferedReader(new java.io.InputStreamReader(getAssets().open(scriptName(e).replace(".txt", ".sync")), "UTF-8"))) {
+            for (String l; (l = r.readLine()) != null; ) { String[] p = l.split("\t"); if (p.length == 2) sSpan.add(new int[]{Integer.parseInt(p[0]), Integer.parseInt(p[1])}); }
+            if (sSpan.size() != sText.size()) sSpan.clear();
+            for (int i = 0; i < sSpan.size(); i++) if (sSpan.get(i)[0] < 0) sSpan.get(i)[0] = Math.max(sAt.get(i) * 1000 + 450, i > 0 ? sSpan.get(i - 1)[0] : 0);
+            for (int i = 0; i < sSpan.size(); i++) if (sSpan.get(i)[1] < 0) sSpan.get(i)[1] = i + 1 < sSpan.size() ? sSpan.get(i + 1)[0] : sSpan.get(i)[0] + 60000;
+            if (!sSpan.isEmpty()) lagMs = 0;
+        } catch (Exception ignored) { sSpan.clear(); }
         sAdapter.notifyDataSetChanged();
         return !sText.isEmpty();
     }
@@ -2272,13 +2291,12 @@ public final class MainActivity extends Activity {
 
     /** Highlight the paragraph being read, and keep it in view unless the reader is scrolling around. */
     void followScript(int posMs) {
-        int i = 0;
-        while (i + 1 < sAt.size() && sAt.get(i + 1) * 1000 <= posMs) i++;
+        int p = paraAt(posMs), i = inGap(p, posMs) ? -2 : p;   // -2: between paragraphs (music), none lit
         if (i == sNow) return;
-        boolean first = sNow < 0;
+        boolean first = sNow == -1;
         sNow = i;
         sAdapter.notifyDataSetChanged();
-        if (System.currentTimeMillis() - sTouched > 6000) {
+        if (i >= 0 && System.currentTimeMillis() - sTouched > 6000) {
             if (first) sList.setSelectionFromTop(i, dp(80)); else sList.smoothScrollToPositionFromTop(i, dp(80), 400);
         }
     }
@@ -2287,7 +2305,7 @@ public final class MainActivity extends Activity {
     void whosHere(Episode e, int posMs) {
         if (hereRow == null) return;
         int i = -1;
-        if (e.id.equals(scriptFor)) { i = 0; while (i + 1 < sAt.size() && sAt.get(i + 1) * 1000 <= posMs) i++; }
+        if (e.id.equals(scriptFor)) i = paraAt(posMs);
         String key = e.id + "#" + i;
         if (key.equals(hereKey)) return;
         hereKey = key;
@@ -2713,10 +2731,8 @@ public final class MainActivity extends Activity {
         if (pos < 20000 || heard(e) || !loadScript(e)) return;
         if (!dev() && (seen == 0 || away < 12L * 3600 * 1000)) return;
         pos += lagMs;
-        int i = 0;
-        while (i + 1 < sAt.size() && sAt.get(i + 1) * 1000 <= pos) i++;
+        int i = paraAt(pos);
         // the paragraph you stopped in, cut where you stopped (by time through it), and the one before
-        long t0 = sAt.get(i) * 1000L, t1 = i + 1 < sAt.size() ? sAt.get(i + 1) * 1000L : t0 + 60000;
         String cur = sText.get(i);
         int cut = charAt(i, pos);
         int end = cur.indexOf(' ', Math.max(0, cut));
