@@ -459,6 +459,7 @@ h2.tocome::before, h2.tocome::after { content:""; flex:1; height:1px; background
 @media (prefers-reduced-motion: reduce) { .gstar .halo { animation:none; } }
 .gchips { position:absolute; left:10px; right:10px; bottom:10px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap; pointer-events:none; }
 .gchip { pointer-events:auto; display:flex; align-items:center; gap:7px; padding:6px 12px 6px 8px; border-radius:20px; background:#1a1d22ee; border:1.5px solid var(--c); color:#e9e3d8; cursor:pointer; font:600 .86rem var(--body); box-shadow:0 4px 12px #0007; text-decoration:none; }
+.gchip.gfound { --c:var(--dial); padding:6px 12px; } .gchip.gfound[aria-pressed="true"] { background:var(--dial); color:#1a1410; }
 .gchip svg { width:18px; height:18px; flex:none; }
 .gchip.nofix { border-style:dashed; border-color:#9a9184; } .gchip.nofix b { width:18px; text-align:center; font:700 .9rem var(--body); color:#9a9184; } .gchip span { font:500 .64rem var(--mono); color:#9a9184; }
 .gctl { position:absolute; right:10px; top:10px; display:flex; flex-direction:column; gap:6px; z-index:2; }
@@ -1492,7 +1493,7 @@ const land = m => painted(m) ? `<image href="maps/map-${m.id}.webp" x="0" y="0" 
 const GOLD_PIN = `<g transform="translate(-13.4 -38.6) scale(.42)"><path class="dot" d="M32 4C16 4 6 17 6 30c0 22 26 62 26 62s26-40 26-62C58 17 48 4 32 4Z" fill="#e8a33d"/></g><circle class="eye" cy="-26" r="4.8" fill="#1a1410"/>`;
 function preview(m) {
   fixPins();
-  return `<svg viewBox="0 0 ${m.w} ${m.h}" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${DEFS}${land(m)}${m.places.map(p => `<circle cx="${p.x}" cy="${p.y}" r="${m.w / 110}" fill="${KINDS[p.kind][1]}" stroke="var(--paper)" stroke-width="${m.w / 400}"/>`).join("")}</svg>`;
+  return `<svg viewBox="0 0 ${m.w} ${m.h}" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${DEFS}${land(m)}${m.places.filter(p => !hideUnheard(p.id)).map(p => `<circle cx="${p.x}" cy="${p.y}" r="${m.w / 110}" fill="${KINDS[p.kind][1]}" stroke="var(--paper)" stroke-width="${m.w / 400}"/>`).join("")}</svg>`;
 }
 function atlasView() {
   const card = (m, big) => `<a class="atlascard${big ? " big" : ""}" href="#map/${m.id}"><div class="pv">${preview(m)}</div><div class="tx"><div class="eyebrow">${esc(m.eyebrow)}</div><b>${esc(m.title)}</b><span>${esc(m.blurb)}</span>
@@ -1507,6 +1508,8 @@ function atlasView() {
 /* the full-screen map */
 const canHideUnheard = () => APP && HEARD.size > 0 && !document.body.classList.contains("spoilers");   // only the app knows what you've heard
 let MAP_FOUND = true; try { MAP_FOUND = localStorage.getItem("amv-mapfound") !== "0"; } catch (e) {}   // "Discovered only": on unless you switched it off
+const hideUnheard = id => MAP_FOUND && canHideUnheard() && !!D.pageById[id] && unheard(D.pageById[id].first);   // every map and the globe
+const shownCount = k => atlasMap(k).places.filter(p => !hideUnheard(p.id)).length;
 function viewerHtml(m) {
   fixPins();
   const pins = m.places.map(p => ({ ...p, pg: D.pageById[p.id] })).filter(p => p.pg);
@@ -1998,7 +2001,7 @@ function initMap(m) {
 /* the tour: the map's places in the order the shows reach them */
 function tourOrder(m) {
   const idx = id => { const f = D.pageById[id]?.first, i = f ? epIndex(f) : -1; return i < 0 ? 1e9 : i; };
-  return m.places.filter(p => D.pageById[p.id] && !(MAP && MAP.found && unheard(D.pageById[p.id].first))).map(p => p.id).sort((a, b) => idx(a) - idx(b));
+  return m.places.filter(p => D.pageById[p.id] && !hideUnheard(p.id)).map(p => p.id).sort((a, b) => idx(a) - idx(b));
 }
 function closeCard() {
   const S = MAP, c = $("#mfcard"); if (!c || c.hidden) return;
@@ -2058,8 +2061,8 @@ function globeHtml() {
     <div class="gshadow"></div><canvas></canvas><div class="gsprites"></div><div class="gover"></div>
     <button type="button" class="gtour" id="gtour">▶ Tour</button>
     <div class="gctl"><button type="button" data-gz="1.6" aria-label="Zoom in">+</button><button type="button" data-gz="0.625" aria-label="Zoom out">−</button></div>
-    <div class="gchips">${Object.entries(GSTARS).map(([k, s]) => `<a class="gchip" href="#map/${k}" data-dive="${k}" style="--c:var(${s.c})">${starSvg(s.c)}${s.name} <span>${atlasMap(k).places.length}</span></a>`).join("")}
-      ${["boyhood", "elsewhere"].map(k => `<a class="gchip nofix" href="#map/${k}" data-dive="${k}" title="No fixed place on the globe"><b aria-hidden="true">?</b>${esc(atlasMap(k).title)} <span>${atlasMap(k).places.length}</span></a>`).join("")}</div>
+    <div class="gchips">${canHideUnheard() ? `<button type="button" class="gchip gfound" data-gfound aria-pressed="${MAP_FOUND}">Discovered only</button>` : ""}${Object.entries(GSTARS).map(([k, s]) => `<a class="gchip" href="#map/${k}" data-dive="${k}" style="--c:var(${s.c})">${starSvg(s.c)}${s.name} <span>${shownCount(k)}</span></a>`).join("")}
+      ${["boyhood", "elsewhere"].map(k => `<a class="gchip nofix" href="#map/${k}" data-dive="${k}" title="No fixed place on the globe"><b aria-hidden="true">?</b>${esc(atlasMap(k).title)} <span>${shownCount(k)}</span></a>`).join("")}</div>
     <aside class="mf-card" id="gcard" hidden aria-live="polite"></aside>${TV ? glistHtml() : ""}</div>`;
 }
 function glistHtml() {   // TV: the places as a list beside the globe; moving through it turns the globe to each one
@@ -2139,7 +2142,7 @@ function gMarks() {   // the landmarks, pins, the ghost and the stars, where the
   }
   const over = el.querySelector(".gover"); over.innerHTML = "";
   for (const p of m.places) {
-    const pg = D.pageById[p.id], q = gProj(p.lon, p.lat); if (!pg || q.z <= .04) continue;
+    const pg = D.pageById[p.id], q = gProj(p.lon, p.lat); if (!pg || q.z <= .04 || hideUnheard(p.id)) continue;
     const b = document.createElement("button"); b.type = "button"; b.dataset.gpin = p.id;
     b.className = "gpin" + (zoomed || GL.sel === p.id ? "" : " dim") + (GL.sel === p.id ? " sel" : "") + (unheard(pg.first) ? " faint" : "") + (GL.tour && GL.sel !== p.id ? " faded" : "");
     b.style.left = q.x + "px"; b.style.top = q.y + "px"; b.innerHTML = GPIN + `<span class="lbl">${esc(short(pg.name))}</span>`; b.setAttribute("aria-label", pg.name);
@@ -2226,7 +2229,7 @@ function initGlobe(place) {
   // turning: the ground under the finger follows it, over the poles and round; two fingers or the wheel zoom
   const pts = new Map(); let moved = false, lastTap = 0;
   const zoom = (f, anim) => { const k = Math.max(.8, Math.min(gMax() / gFit(), GL.cam.k * f)); if (anim) gAnimate({ ...GL.cam, k }, 260); else { GL.cam.k = k; gLow(); gDraw(); } };
-  const hit = e => e.target.closest(".gpin, .gghost, .gstar, .gchip, .gctl, .gtour, .mf-card, .glist");
+  const hit = e => e.target.closest(".gpin, .gghost, .gstar, .gchip, .gfound, .gctl, .gtour, .mf-card, .glist");
   el.addEventListener("pointerdown", e => { if (hit(e) || !GL.cam) return; try { el.setPointerCapture(e.pointerId); } catch (x) {} pts.set(e.pointerId, [e.clientX, e.clientY]); moved = false; GL.tok++; el.classList.add("drag"); });
   el.addEventListener("pointermove", e => {
     if (!pts.has(e.pointerId)) return;
@@ -2243,6 +2246,7 @@ function initGlobe(place) {
   el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
   el.addEventListener("wheel", e => { e.preventDefault(); GL.tok++; zoom(Math.exp(-e.deltaY / 400)); }, { passive: false });
   el.addEventListener("click", e => {
+    if (e.target.closest("[data-gfound]")) { MAP_FOUND = !MAP_FOUND; try { localStorage.setItem("amv-mapfound", MAP_FOUND ? "1" : "0"); } catch (x) {} route(); return; }   // the same switch as on the maps
     const d = e.target.closest("[data-dive]"); if (d) { e.preventDefault(); gDive(d.dataset.dive); return; }
     const p = e.target.closest("[data-gpin]"); if (p) { if (p.closest(".glist")) location.hash = p.dataset.gpin; else gSelect(p.dataset.gpin); return; }
     const g = e.target.closest("[data-gghost]"); if (g) { const gh = atlasMap("world").ghosts[+g.dataset.gghost]; GL.tour = null; gSelect(gh.id, +g.dataset.gghost); return; }
