@@ -153,7 +153,22 @@ def spans(groups, W, est):
         s1 = W[at[(g, ks[-1])]][1] + (n - 1 - ks[-1]) / WPS
         out.append([round(s0, 2), round(s1, 2)] if abs(s0 - est[g]) <= 45 else None)
     for g in range(1, len(out)):   # never start before the one before ends
-        if out[g] and out[g - 1] and out[g][0] < out[g - 1][1]: out[g][0] = out[g - 1][1]
+        if out[g] and out[g - 1] and out[g][0] < out[g - 1][1]: out[g][0] = out[g - 1][1]; out[g][1] = max(out[g][1], out[g][0])   # (never ends before it starts)
+    return out
+
+
+def songs(paras, psp, blocks):
+    """Sung words are often misheard, so a lyric paragraph's matched words can start late (AMV 9: 8 s). Where the
+    singing's own start/stop (music_timings2: voice loudness) is within 20 s, the paragraph runs from the earlier
+    start to the later stop: lit a little early in the song's intro rather than late."""
+    out = [list(sp) if sp else None for sp in psp]
+    for i, p in enumerate(paras):
+        if not p.startswith("♪") or not out[i]: continue
+        near = [b for b in blocks if b.get("lyrics_start") and abs(b["lyrics_start"] - out[i][0]) <= 20]
+        if not near: continue
+        b = min(near, key=lambda b: abs(b["lyrics_start"] - out[i][0]))
+        out[i][0] = max(min(out[i][0], b["lyrics_start"]), out[i - 1][1] if i and out[i - 1] else 0)
+        if b.get("lyrics_end") and abs(b["lyrics_end"] - out[i][1]) <= 20: out[i][1] = max(out[i][1], b["lyrics_end"])
     return out
 
 
@@ -190,6 +205,8 @@ def main():
         sync = os.path.join(DST, name_for(f) + ".sync")
         if W:
             psp = spans([p for _, p in paras], W, [t for t, _ in paras])
+            mf = os.path.join(HERE, "music2", f[:-4] + ".json")   # where the singing starts and stops, heard on the voice track
+            psp = songs([p for _, p in paras], psp, json.load(open(mf, encoding="utf-8")) if os.path.exists(mf) else [])
             with open(sync, "w", encoding="utf-8", newline="\n") as o:
                 for sp in psp: o.write("%d\t%d\n" % ((round(sp[0] * 1000), round(sp[1] * 1000)) if sp else (-1, -1)))
         elif os.path.exists(sync): os.remove(sync)
@@ -232,6 +249,9 @@ def test():
     W = [[2.9, 3.8, "Count"], [3.8, 4.1, "down"], [4.1, 4.5, "blast"], [30.0, 31.0, "yo"], [31.0, 31.5, "ho"], [60.2, 60.5, "Then"], [60.5, 61.0, "quiet."]]
     assert spans(["Count down for blast.", "♪ Yo ho.", "Then quiet."], W, [0, 20, 60]) == [[2.9, 4.5], [30.0, 31.5], [60.2, 61.0]], "first word to last"
     assert spans(["Then quiet.", "Elsewhere."], W, [0, 99]) == [None, None], "too far from the estimate, or not heard"
+    s = songs(["Said.", "♪ How long", "Then."], [[0, 10], [1100.3, 1130], [1140, 1150]], [{"lyrics_start": 1092.3, "lyrics_end": 1133}])
+    assert s == [[0, 10], [1092.3, 1133], [1140, 1150]], s   # a song starts where the singing does, not at its first recognised word
+    assert songs(["♪ A"], [[50, 60]], [{"lyrics_start": 5}]) == [[50, 60]]   # 45 s away: another song, left alone
     assert name_for("AMV09.txt") =="amv_9" and name_for("amv_thebellwetherdispatch1.txt") == "amv_thebellwetherdispatch1"
     print("ok")
 
