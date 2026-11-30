@@ -47,21 +47,23 @@ def mentions(data, links):
             if script is None: script = [(int(float(t)), x.lower()) for t, _, x in (l.partition("\t") for l in open(os.path.join(d, f), encoding="utf-8")) if not x.startswith("♪")]
             own = [n for n in (re.sub(r"^the ", "", (x or "").strip().strip('"').lower()) for x in [p.get("name")] + list(p.get("aka") or [])) if len(n) >= 5 and n.title() not in COMMON]
             hits = [t for t, x in script if any(re.search(r"(?<![\w'])" + re.escape(n) + r"(?![\w])", x) for n in own)][:1]
-            hits += [s for s in cites(p.get("body", "")).get(ep, [])]
+            hits += [s for s in cites(p.get("body", ""), one_show(p)).get(ep, [])]
             if hits: seen[p["id"]] = min(hits)
         if seen: out[ep] = seen
     return out
 
 
+one_show = lambda p: p["episodes"][0] if len(p.get("episodes") or []) == 1 else None   # its bare times are that show's
 INSTORY = ("character", "place", "thing", "organisation", "story", "theme")   # themes: by their cited times
 
 
-def cites(body):
-    """{show id: [seconds, ...]}: the times a page cites, each for the show named last before it in its paragraph."""
+def cites(body, default=None):
+    """{show id: [seconds, ...]}: the times a page cites, each for the show named last before it in its paragraph.
+    default: a page in only one show writes bare times for it ("All timestamps below are from ...")."""
     out = {}
     for para in body.split("\n"):
-        ep = None
-        for m in re.finditer(r"\[\[(AMV ?(\d+)|amv[_-]([a-z0-9]+))(?:\|[^\]]*)?\]\]|(?<![\d:])(\d{1,2}):(\d\d)(?![\d:])", para):
+        ep = default
+        for m in re.finditer(r"\[\[(AMV ?(\d+)|amv[_-]([a-z0-9]+))(?:\|[^\]]*)?\]\]|(?<![\d:])(\d{1,3}):(\d\d)(?![\d:])", para):
             if m.group(1): ep = "amv-" + (m.group(2) or m.group(3))
             elif ep: out.setdefault(ep, []).append(int(m.group(4)) * 60 + int(m.group(5)))
     return out
@@ -70,6 +72,8 @@ def cites(body):
 def test_cites():
     c = cites("He stops him ([[AMV 16]] 17:48-19:45), then waits (19:00).\nIn [[amv_thestarlightexpress|Starlight]] 58:12.\n12:00 alone.")
     assert c == {"amv-16": [1068, 1185, 1140], "amv-thestarlightexpress": [3492]}, c
+    assert cites("Carl ([[amv_thestarlightexpress|SE]] 108:13).") == {"amv-thestarlightexpress": [6493]}   # the long specials run past 99 minutes
+    assert cites("She waves (09:47).", "amv-x") == {"amv-x": [587]} and cites("She waves (09:47).") == {}   # a one-show page's bare times
 
 
 def wiki_links(data):
