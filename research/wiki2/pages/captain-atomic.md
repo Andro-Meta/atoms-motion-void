@@ -68,6 +68,16 @@ follow the comet's path anyway, to imagine for a while that they are heading hom
 [[amv_captainatomic|Captain Atomic: Rocketing the Void]] is the serial episode from [[AMV 45]] on its own, with Sherwin's frame cut away: it begins
 at the countdown and ends with the last exchange between the Captain and N-11 ([[amv_captainatomic|Rocketing the Void]] 14:42), without
 AMV 45's lullaby or closing narration. Nothing in the plot is new, but it gives some lines in full:
+- The opening monologue's Peter Pan passage: reading it, the Captain "fell in with the pirates"; Captain Hook's clock and
+  enemy were "doubly familiar", but "my alligator was the world itself", and so he applied for the job of spaceman
+  ([[amv_captainatomic|Rocketing the Void]] 03:00–03:23).
+- After the bumpy landing N-11 has to wake him ("Captain Atomic. Sir, wake up"); the touchdown made him sleepy
+  ([[amv_captainatomic|Rocketing the Void]] 07:10–07:17).
+- He asks whether N-11 ever wishes it could scoop up soil with a tail fin; N-11's "one regret" is that its designers gave
+  it no arms, "But then again, I have you", and the Captain asks, "Is that all I am to you? A set of arms?"
+  ([[amv_captainatomic|Rocketing the Void]] 07:31–07:48). He calls his spacesuit a "mummy suit" in which he is all thumbs (07:48).
+- As the surface temperature rises and N-11 insists he return, he answers "Here's your hat. What's your hurry?" and points
+  to the cotton sticker on his spacesuit that reads "Captain" ([[amv_captainatomic|Rocketing the Void]] 08:43–09:09).
 - N-11's reply about stickers: it has no such costume and so lacks all signifying stickers (09:12).
 - "I thought you said it was flat and smooth" and N-11's "I would remember that were it so" (09:25, 09:31).
 - The boy's reason for the rock's name: Spinny, because it spins (13:09–13:17), just as the five-year-old Sherwin
@@ -93,6 +103,9 @@ Captain Atomic is not a stray radio sample: every part of him is tied into [[she
   is what happened at [[westbrook|Westbrook]] in AMV 43–44.
 - **The old man as the Captain.** The old man writes this story, voices the Captain, and casts himself as the
   captain of a rocket that was his cabin ([[AMV 45]] 14:56).
+- **Every day an adventure.** From then on the boy visits the cabin, the old man follows him over the world, and each
+  afternoon, alone, he rewrites "the story of his day into another adventure of Captain Atomic" ([[AMV 45]] 32:51). As
+  the boy grows up and moves to the city, the voice hides "more deeply within the dial" and is seldom heard (33:17–33:38).
 - **The radio ghost.** The voice of the serial is [[the-radio-ghost|the radio ghost]]: the old man speaks to the boy "as the ghost of the world, the ghost of the radio" ([[AMV 45]] 14:39).
 - **Home.** The serial's refrain, can't get back home and trying to find a friend ([[amv_captainatomic|Rocketing the Void]] 01:43–01:56), is the whole Stalwarts
   series in two lines. See [[theme-home]].

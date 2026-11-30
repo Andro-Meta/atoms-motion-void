@@ -14,7 +14,7 @@ summary: Edna's husband, long dead, whose storage unit by the lake holds their l
 - **Long dead.** "It can't be Albert. He's still dead," Edna thinks when she hears someone in the hall. Their son David never visits, calls or sends cards ([[AMV 19]] 17:25-17:33, 18:32-18:43). She wonders why David moved so far away when Albert died long ago (15:05-15:14).
 - **Family.** Their sons were David and Devin. Devin is dead, and Edna keeps his clothes as "part of Devin" ([[AMV 19]] 31:06-31:13).
 - **Appearance.** Edna remembers his face on the pillow, "his reddish hair combed back" ([[AMV 20]] 12:19).
-- **Hats.** A new hat every year from the Bracket Hat Shop, which had the best felt and real Italian feathers. It is a laundry now (03:47-04:28). Edna plans to set a pair of her gloves inside one of his hats on the shelf: "my hands upon your face" (04:09-04:25).
+- **Hats.** A new hat every year from the Bracket Hat Shop, which had the best felt and real Italian feathers. It is a laundry now (03:47-04:28). Edna plans to set a pair of her gloves inside one of his hats on the shelf: "my hands upon your face" (04:09-04:25). Later, when [[mr-grave|Mr. Grave]] terrifies her at the unit, her last thought is of her gloves and Albert's hat ([[AMV 20]] 14:35-14:39).
 - **The facility.** The couple once lived in a house on Lake Drive near the lake, close to the storage facility where Edna carried a box of keepsakes over almost every week: "Our life, Albert. Us." ([[AMV 19]] 31:25-31:47). Edna calls it "Albert's facility" (30:05). They were given two radios as a wedding present, and the spare is in the unit (30:07-30:10; [[AMV 20]] 02:49-02:58).
 
 :::spoiler {AMV 20} Albert the silker

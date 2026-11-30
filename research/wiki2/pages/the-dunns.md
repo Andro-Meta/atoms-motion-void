@@ -21,6 +21,10 @@ Sherwin buys a black wool suit, shoes, a [[the-miners-headlamp|miner's headlamp]
 
 :::spoiler {AMV 33} What the Dunns believe they saw
 Maggie says she saw a ghost on the ridge ([[AMV 33]] 38:14-40:11); Seamus, half asleep, called it a man in his undies but next morning found a black suit and shoes on the porch (40:11-40:26). He recognised them as the suit he had buried his father in, and concluded his father had come back for the clothes to be washed and mended (40:40-41:02). Seamus had refused to bring his father supper the night before he died, out of spite, and carries a deep black guilt about it (42:28-42:38). So he buries the clothes again at the family plot and leaves a cheese sandwich and crackers up on the high ledge as a gesture of mutual forgiveness (41:42-43:23). Sherwin, who caused the whole misunderstanding, cannot bring himself to explain, and in his later dream shouts a blessing of forgiveness from the ridge (53:17).
+
+Before Sherwin learns any of this, he watches from inside the old homestead as Seamus, by flashlight, buries two small wooden boxes in the side yard ([[AMV 33]] 29:23-30:28). Seamus then steps into the house, tests the crackers and sandwich left there, sniffs the open flask and turns it to see its three carved initials, then sets it down and backs away, saying quietly "Hope that does it for you, Dad" (30:50-31:59). He does not search the house for the flask's owner, which puzzles Sherwin (34:11). The yard turns out to be the Dunn family cemetery, which Seamus looks after (33:16-33:54); Sherwin later realises his parade outfit is now buried there and wonders how to recover it without becoming a "grave robber" (45:28).
+
+Later that evening Sherwin sees Seamus on the bald ridge, scanning the rocks "as though he'd lost his watch" and then climbing the ledges using his hands; Sherwin slips away rather than meet him (36:26-37:06). As Sherwin leaves the Dunns' porch he hears Seamus scrambling over the ledges above, placing the cheese sandwich (45:10).
 :::
 
 ## Relationships

@@ -23,6 +23,7 @@ Alice is a blind old woman who lives alone next door to [[old-frederick|Old Fred
 - **Roll-call talk.** Old Frederick says Alice always thinks he will go first and he thinks she will; each hopes to outlast the other so as not to have to mourn (88:51-89:04).
 - **Phone booth.** At the end of Mary Lou's day the ringing booth is Alice or Old Frederick calling, though no one speaks (143:32-143:39).
 - **The last morning.** ||{amv_thestarlightexpress} She is the "special guest" Old Frederick expects, pulling herself along the ropes in her wheelchair; Mary Lou pushes her to his house (151:24-151:45).||
+- **Her side of the field.** Near the end, Mary Lou drives the mule "out into the field deep to the Old Frederick and Alice side", past the white farms, and there finds Carl's body ([[amv_thestarlightexpress|Starlight Express]] 159:43-160:04).
 
 ## Relationships
 - [[old-frederick|Old Frederick]]: he calls her his girlfriend; she called him her lover "just for fun" (58:12-58:39). They mostly hold hands and kiss.

@@ -25,6 +25,12 @@ respectful bow (14:03-14:11).
   (21:01–21:41).|| The boy is bullied because he looks and acts just like Harry Potter (21:45–21:49). He has glasses,
   messy hair, a magic kit since he was six, a cupboard under the stairs and a stuffed owl called Hedwig
   (22:09–22:21).
+- **More of his story.** Harvey and his grandmother had talked about what to do when it happened, and he had
+  written down the phone numbers of whom to call; to feel better he started reading the Harry Potter books again
+  ([[AMV 10]] 21:13–21:21). The likeness to Harry is "not on purpose": he shows the other kids a scar that is
+  there even in his third-grade class photo, "before Harry Potter ever showed up" (21:53–22:05). Every day he goes
+  to the mailbox hoping for letters from Ron and Hermione, and he knows that some day Hagrid will burst the door
+  down and take him off to Hogwarts, where he would be with kids like himself (22:25–22:45).
 
 ## In the story
 Sherwin is recreating his bedridden thirteenth year ("[[thirteenification-of-corners|the Thirteenification of Corners]]") and hunting for the 52 books
@@ -32,7 +38,14 @@ he read in 1950 (01:50, 06:40). He hopes Harvey's hidden notebook will jog the m
 he takes it from the radiator, only to find it blank: Harvey must be tearing the pages out and taping them into the
 book ([[AMV 10]] 16:47–18:35). He then finds and reads the book itself (19:37–22:57). Next he walks to 7 Rammage Road, a small yellow cottage near Lemon Falls.
 Harvey greets him as "Professor". He points his wand at the door ("Grandmother likes me to keep it locked when I'm
-outside") and shouts "Loomose!" at the ceiling light, which comes on (26:43–28:07).
+outside") and shouts "Lumos!" at the ceiling light, which comes on (26:43–28:07).
+
+Sherwin had not meant to go in; he wished only to look over the boy's life "with empathy, but with no hand out"
+([[AMV 10]] 26:31–26:39). He finds Harvey behind a tree beside the house with a butter knife and a plastic bag,
+peeling the bark for pine shavings "for my potion". It would be better to have Snape check it, Harvey says, but
+the Professor could too (27:15–27:43). The spell he shouts at the door knob is "Opensium!" (27:55). Past the
+stairs he opens a triangular door to show where he lives: a small bedroll on the floor, a grimy pillow, and the
+stuffed owl hanging from the bulb chain (28:11–28:23). A second "Lumos!" turns on the kitchen light (28:31).
 
 :::spoiler {AMV 10} The pot of hair
 In the kitchen a pot holds his grandmother's grey wig, "just a wig", Harvey whispers (28:55). He is brewing something
@@ -40,12 +53,20 @@ like the polyjuice potion from her wig, perfume, a sock, her favourite cereal an
 bite taken out, meant to bring her back (29:15–29:43). Sherwin sees "how similar our projects were": both are
 "trying to drive to life… that which had passed into the void" (29:47–29:59).
 
+Harvey empties the pine shavings into the pot and stirs it with a large wooden spoon ([[AMV 10]] 29:03–29:07). Of
+the chocolate bar he says, "She used to let me eat some" (29:31); the list goes on with bits of her clothing and
+jewelry (29:35–29:39).
+
 Harvey asks: will Sherwin snap his wand? Tell on him? Make him go back to school? To each Sherwin says no (30:13–
 30:25). "I am a tremendous leaver-alone of people and things" (31:15). Harvey admits to two problems, the bills and
 getting the food home from the store (30:31-30:43). Later Sherwin sits at the grandmother's desk with his chequebook and works through
 the small stack of Porter bills while Harvey puts the groceries away (31:56–32:04). For now he waves the wand and
 recites the spell from his own thirteen-year-old notebook: "Abracadabra, alakazam, turn these raspberries into
 raspberry jam" (32:17).
+
+When Sherwin says he must have a lot on his mind, Harvey nods vigorously: "I have a lot on my mind." They sit together
+in silence for a while ([[AMV 10]] 30:47–30:53). Sherwin does not call the authorities; he helps people "If they
+ask", and otherwise passes them by (30:59–31:41).
 :::
 
 ## The other Harvey Porter

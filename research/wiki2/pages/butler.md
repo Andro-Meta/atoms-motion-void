@@ -24,7 +24,7 @@ All of it is rumour, which Sherwin passes on as "said" rather than known ([[AMV 
 The worst of the town's talk is that one of the brothers has died, though nobody can say which (20:48-20:54).
 - **If Fortinbras died**, it is whispered that Butler may have slid into the better brother's place as master of the Hall: the pauper becoming the prince (21:02-21:26). No one wonders whether this is a crime; they only consider the windfall (22:43-22:56).
 - **If Butler died**, Fortinbras is thought to have buried him on the grounds without telling any authority. A very still, dead-looking man can be seen from a particular tree, slumped in a chair in the shack (21:26-21:49). The talk takes on a cold feeling of murder, and would shift Fortinbras from stargazing at the top of his castle to the dungeon, if he had one (22:08-22:36).
-- Sherwin remarks that the town cheers one version and jeers the other, and takes this to show how the mind prefers to see the same thing differently when it suits it (22:56-23:22).
+- Sherwin remarks that the town cheers one version and jeers the other, and takes this to show how the mind prefers to see the same thing differently when it suits it (22:56-23:22). He allows that this might be "a difference between rich and poor" (22:56-23:03), and puts it as a fairy tale: "When our frogs change, they become princes," while changed princes become frogs (23:15-23:22).
 
 This is why the villagers gather with binoculars and snack stands at the gap in the wall whenever the bedsheets that close it are taken down for cleaning: they hope to learn something about the two brothers and to spot a crime (29:09-29:59). Someone invites Sherwin to come and help solve the mystery of the missing brother (02:25-02:30).
 

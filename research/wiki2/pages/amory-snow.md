@@ -25,4 +25,5 @@ Amory Snow is known only as the man whose treasure was lost. He never appears in
 
 ## More from the transcripts
 - The sign-up notice for the postcard treasure hunt, read near the end of each part, says "a bag of doubloons" is what the contents of the small New Hampshire treasure "most resemble from the days of Amory Snow" ([[amv_thebellwetherdispatch1|Dispatch 1]] 16:28; [[amv_thebellwetherdispatch3|Dispatch 3]] 31:32; [[amv_thebellwetherdispatch4|Dispatch 4]] 22:43; [[amv_thebellwetherdispatch5|Dispatch 5]] 23:15; [[amv_thebellwetherdispatch6|Dispatch 6]] 21:46).
+- In [[amv_thebellwetherdispatch2|Dispatch 2]] the same notice invites those "eager to uncover a portion of the buried treasure of Amory Snow" to sign up, and repeats the doubloons line (22:14-22:58). Finders are asked to take only a single sample and leave the rest for others (22:58-23:06).
 - Snow's own treasure is never seen or described (the doubloons describe the postcard prize), and the show never says what Snow owned or where it was hidden.

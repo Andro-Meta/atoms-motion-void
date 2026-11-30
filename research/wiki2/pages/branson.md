@@ -27,6 +27,11 @@ always seeming to know more than he says.
 - **A step ahead.** Sherwin never likes him, and always feels that Branson is working from "a much more complete and
   comprehensive playbook" ([[AMV 12]] 04:45).
 - **Drinks for his melancholy** ([[AMV 12]] 05:31). He stays at the Palisades when in town ([[AMV 4]] 05:17).
+- **A busy man.** Sherwin never thinks him friendly or likeable, but sees him as "a businessman with very little
+  excess time", bearing "a million small stresses" ([[AMV 12]] 03:35–03:48).
+- **Guarded.** In his office he is always shuffling papers out of view, his "frozen eyes" tracking Sherwin's so he
+  cannot pick at his things ([[AMV 12]] 12:43). His hat and coat are "ever-present" (14:24), and he keeps the key to
+  his handcuffs on a necklace (14:29–14:35).
 
 ## In the story
 ### AMV 4: the recruitment
@@ -47,6 +52,9 @@ Pennbennies]] ([[AMV 6]] 05:13).
 
 ### AMV 12: the exit
 :::spoiler {AMV 12} Branson's last night
+By now Sherwin has recorded for the Stalwarts for several years. Branson's weekly stipend kept him "in a warm bed",
+though a little stage success later turns the work into a "guilt-hung" hobby ([[AMV 12]] 01:26–01:44).
+
 Years later, ill and breathless, Branson turns up at Sherwin's home for the first time. "Time for you to start up
 with your Honolican, Sherwin," he says ([[AMV 12]] 04:09). He gives Sherwin his own old black observation suit, the
 [[the-honolican|Honolican]] ("It used to be mine long ago"). He names a new contact, an elderly black man called
@@ -55,9 +63,20 @@ says, is in the training manual he gave Sherwin on their first day: *[[streamlin
 the Futurist]]* (09:26–09:34). As he stands to go, Sherwin "could have sworn that his upward momentum lifted him from
 the ground" (08:44).
 
+During the visit Branson turns down a drink: "No, thanks, drunk already, Sherwin." Sherwin notes that the drink no
+longer drives off his sadness ([[AMV 12]] 05:31–05:42). He wants to be quick, with "a lot of work left to do today,
+and then I'm gone" (05:49–05:54). Sherwin is to turn in his recording device and tapes to Doppler, who will pay him
+(06:49). Of the suit, Branson says he used to wear the whole thing at home or in the office; it closes down the
+senses "but somehow sharpens them", and the effort makes you peaceful (07:44–08:03). He tells Sherwin to start that
+night, admitting "I'm supposed to make sure you do, but I don't have time" (08:17–08:23), and adds "Wait till dark,
+obviously" (08:40). When Sherwin says he read the book and hid it, Branson approves: "all but forget it until you
+need it" (09:37–09:45).
+
 That night Sherwin, in the suit, climbs to [[bransons-office|Branson's office]] window to steal the book. He watches Branson pile his
 papers and books, take off his hat and coat, handcuff himself to [[bransons-iron-ball|an iron ball]], and light the pile with his cigar
-(14:03–14:59). Sherwin climbs in and saves three books from the blaze, among them the book he came for, with its author's name burned off (17:17–18:24). From the doorway he then sees Branson unlock
+(14:03–14:59). Sherwin climbs in and saves three books from the blaze, among them the book he came for, with its author's name burned off (17:17–18:24). Outside, beyond the fence, Branson is still struggling with the cannonball. He gazes at his
+office window, looks down over the street "as though bidding it farewell", and even seems to look toward Sherwin in
+the dark doorway (18:47–19:09). From the doorway he then sees Branson unlock
 the cuff, drop the ball, and rise "with the softened speed of a helium balloon" into the sky until he blinks away
 (19:14–21:05).
 :::
@@ -83,7 +102,8 @@ the cuff, drop the ball, and rise "with the softened speed of a helium balloon" 
   chained to keep him from floating off. This is an inference: the show never explains it.||
 - Sherwin says he is going to "play with the great and furious fire" for the second time in his life ([[AMV 12]] 15:11); the first was presumably the Antioch fire of [[AMV 5]]. See [[theme-fire]].
 - One of the books Sherwin saves from Branson's fire is *The Rule Book of Calendars* by [[harvey-porter|Harvey
-  Porter]], the name of a Lemon boy from [[AMV 10]] ([[AMV 12]] 17:53).
+  Porter]], the name of a Lemon boy from [[AMV 10]] ([[AMV 12]] 17:53). Another is *Mass Observation* by Charles Madge
+  ([[AMV 12]] 17:41–17:47).
 
 ## Open questions
 - What, or where, is Bolly High?

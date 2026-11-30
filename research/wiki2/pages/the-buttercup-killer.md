@@ -24,6 +24,8 @@ summary: The unseen murderer of Miriam Lettsky in One Fell Swoop, who keeps comi
 ## What is known
 - The killer is apparently a resident of the Buttercup (Smoke's deduction).
 - They wear black boots, according to Mister, and have used the fire ladder.
+- Smoke credits them with "a degree of cleverness". He calls the open door "a bright false clue", planted evidence left for the police, and admits that "Miriam's killer might be smart, might have a devious plan" ([[amv_onefellswoopchapters1through4|OFS 1–4]] 61:00-61:33). Before that, he pictures the killer still in the stairwell, listening for the fallout of the window he has broken (60:20-60:31).
+- On the second visit the cat clock reads 11:13 against the 11:11 of Smoke's mental picture, so the killer plugged it back in two minutes earlier ([[amv_onefellswoopchapters1through4|OFS 1–4]] 63:33-63:39).
 - They are patient and deliberate. They keep coming back to revise the scene, and each revision tells a different story. Smoke recalls a saying, "how you do things is what they are", and wonders whether the way the killer works reveals who they are (OFS 5–8 22:58–23:15).
 
 ## Open questions

@@ -34,11 +34,11 @@ Replaying the alley, Richard realises the twin car's driver left his door ajar, 
 :::
 
 :::spoiler {amv_unputdownablechapter3} How he was fooled
-The kidnapping was staged. Allison and her father planned it, and she mouthed "Follow K" to send Richard the wrong way. She tells her father that Richard will look for her, may be in love with her, and "doesn't know"; she says he "remains unaware of who he is" ([[amv_unputdownablechapter3|Ch 3]] 27:19–27:47, 30:43–30:57). She bids farewell to "the man, or whatever he truly was" (30:57).
+The kidnapping was staged. Allison and her father planned it, and she mouthed "Follow K" to send Richard the wrong way. She tells her father that Richard will look for her, may be in love with her, and "doesn't know"; she says he "remains unaware of who he is" ([[amv_unputdownablechapter3|Ch 3]] 27:19–27:47, 30:43–30:57). She bids farewell to "the man, or whatever he truly was" (30:57). As the car pulls away she feels "a small part of herself falling into grief": she would, odd as it was, miss him, and did not like the idea of never seeing him again (30:04–30:20).
 :::
 
 :::spoiler {amv_unputdownablechapter4} The beach
-The man he calls Bart Z climbs out of the wreck of Richard's car, strokes his face, calls him "the novelist," and says everyone is looking forward to his novel ([[amv_unputdownablechapter4|Ch 4]] 29:36–32:08). Allison is not in the car. When Richard says "Start," the ruined car tries to obey and catches fire, and he takes comfort that she is alive somewhere (34:43–35:51).
+The man he calls Bart Z climbs out of the wreck of Richard's car, strokes his face, calls him "the novelist," and says everyone is looking forward to his novel ([[amv_unputdownablechapter4|Ch 4]] 29:36–32:08). Richard, his hands cuffed behind his back, notices that Z's lips do not move when he speaks (28:14, 31:09–31:20). When Richard asks whether Allison is all right, Z answers, "Oh, you don't want to know that, Mr. Spring" (33:02–33:16). As the boats leave, [[officer-jenks|Officer Jenks]] calls down from the cliff through a megaphone, "Find your car, all right, Mr. Spring?", and is gone before Richard can answer (33:46–34:17). Allison is not in the car. When Richard says "Start," the ruined car tries to obey and catches fire, and he takes comfort that she is alive somewhere (34:43–35:51).
 :::
 
 :::spoiler {amv_unputdownablechapter5} What Allison knew about him

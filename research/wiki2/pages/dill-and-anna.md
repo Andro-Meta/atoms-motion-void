@@ -19,6 +19,9 @@ Dill and Anna are the absent couple behind [[the-moonshiner|the Moonshiner's]] g
 ## In the vows
 Two of her vows are about them: not to hate her brother Dill but always love him, and not to hate her best friend Anna but always love her; a third is never to kill them and take their money ([[AMV 27]] 14:13-14:21). Her summoning fire is lit because she is "off soon with the knife" (27:31-27:37).
 
+## Sherwin's anger
+Drunk on the moonshine and caught up in her story, [[sherwin-sleeves|Sherwin]] feels her "brutal anger" and a murderous impulse of his own: "We could go in the night with knives and find this Dill and this Anna" ([[AMV 27]] 29:59-30:11). He imagines standing over their pillows and first explaining to them their damage: their sister and best friend would have shared, and "It was her that bought the ticket and carried it home" (30:15-30:33). Over this he feels forgiveness and tenderness, though for the woman rather than for the couple (30:37-30:45).
+
 ## The glass house
 :::spoiler {AMV 27} The end of AMV 27
 Led by [[the-blue-jay|a blue jay]] and [[the-bear|a bear]] on Sherwin's drunken night walk, Sherwin and the woman come to a long, well-kept yard of rocks, exotic trees and fountains, and a house "of glass and sharp-reaching peaks" ([[AMV 27]] 35:43-36:08). Through the window they see a man and a woman, a happy-looking couple, watching a very large television (bought, Sherwin imagines, with the lottery money), with the same baseball game the moonshiner watches with the sound knob broken off at home (16:50–17:08), here with the announcer's voice audible (36:13-36:40). The jay becomes a knife, which Sherwin hands to her; as she presses up against the glass it bursts back into wings, and Dill and Anna turn slowly from their game to look at the figure at their window. At that moment Sherwin finds himself driving home (36:48-37:30).

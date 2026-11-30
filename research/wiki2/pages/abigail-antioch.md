@@ -21,7 +21,15 @@ parents ([[AMV 5]] 03:01, 05:20). [[Sherwin Sleeves]] tells her story in [[AMV 5
   hang from the second-floor window (05:20–06:30). Young Sherwin, who then hoped to make a living [[timber-and-four|calling out warnings]], shouted "Timber" at each falling tree (05:41).
 - **The twins.** She had twins and named them Adam and Eve. The town turned against them. Her [[abigails-church|church]] barred her,
   the council and papers hinted at witchcraft, and she "essentially barricaded herself in" while vigils, some with
-  stones, gathered outside (06:51–10:30).
+  stones, gathered outside (06:51–10:30). The church's late-night special council, held with candles
+  and incense, concluded that the children were "of rugged and unfavorable condition" ([[AMV 5]] 08:30–08:48).
+  By about seven or eight months after the birth she had shut herself in; the prayer vigils were held daily in
+  the late afternoons and "were not supposed to be angry events" (10:11–10:30).
+- **Young Sherwin's view.** Sherwin, living close by, had "no real position around Miss Antioch other than
+  excitement and pleasure". Planning to become a mailman, he imagined running up her steps with her mail and being
+  invited inside to bear witness to whatever went on behind the shade-drawn gable windows, and perhaps to swim in
+  her pool ([[AMV 5]] 09:21–10:11). As things heated up he visited more and more to watch from a distance, until he
+  fell ill with the fever that runs through the rest of the story (10:50–11:10).
 - **The fire.** On the night her house burned, she was held back by two policemen. She was in a torn and burned
   nightgown, with black smears up her arms and gashes "as though she'd fallen through the splintering floor", and
   her voice "gritted out her children's names in alternation. Adam. Eve." ([[AMV 5]] 15:10–15:30)

@@ -25,6 +25,10 @@ She hands Sherwin the manuscript, explaining that Gordon could not write its fin
 Harriet buries the manuscript in Gordon's plot with the words "Thank you for trying", then collapses, exhausted, on the grass ([[AMV 35]] 28:34-28:52). Sherwin, who has decided the book can only end with her own words, copies the first line of her final poem into the last line of Gordon's novel and reads the last page aloud (29:25-29:51). She shakes, then digs up the box again (30:17). Sherwin does not know whether she will give the two finished books to the publisher or bury them together, but thinks that "Gabrielle Weasley could not be saved in Gordon's book, but perhaps Harriet could be saved from her own" (30:45).
 :::
 
+## Gabrielle Weasley in the novel
+- The episode opens with the first page of *Lemay's Last Case*. Gabrielle Weasley lies dead in the grass of the orchards in an old blue dress, pen in hand, "writing in her notebook, as always" ([[AMV 35]] 00:21-00:31). Lemay supposes a natural death, a heart attack or stroke, since the "unknown poet" was friendless and without enemies (00:36-00:47).
+- In the last pages Lemay digs at her grave and finds her missing notebook buried there, and knows that whoever buried it killed her. Herman Leaves appears and tells the dying detective that, as she lay dying, she wrote the murderer's identity in her final poem ([[AMV 35]] 19:46-20:55). Herman Leaves reads "the last poem out", and the manuscript ends there (21:31-21:38).
+
 ## Relationships
 She and [[Gordon Beasley]] are bound by his betrayal of her trust and by his hope that she would write her way out of her seclusion. [[Lemay]] is the detective in her husband's book; [[Sherwin Sleeves]] is her reluctant helper.
 

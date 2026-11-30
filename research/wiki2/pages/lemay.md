@@ -17,6 +17,8 @@ Detective Lemay is the fictional sleuth of [[Gordon Beasley]]'s unpublished fina
 
 :::spoiler {AMV 35} The last page
 The detective keeps returning to the grave, nursing a chest pain that has been building for weeks and a wish to undo the crime and "bring her back to life". Digging at the grave, he finds the poet's buried notebook and confronts Herman Leaves, who has appeared behind the stone. As the pain blossoms in his chest, Lemay falls and dies, never hearing the poem's indictment of the murderer or "how his last case really ended" ([[AMV 35]] 18:45-21:38; repeated at 31:12-32:59). Herman Leaves then reads the poem aloud. In the version Sherwin completes, the first line of Harriet's own final poem becomes the book's last line.
+
+The moment his fingers touch the buried notebook, Lemay knows "that whoever had buried it had killed her", and he accuses Herman Leaves: "it was you who killed Gabrielle Weasley" ([[AMV 35]] 19:46-20:21). As he lies dying, Herman Leaves whispers that the poet wrote down the murderer's identity in her final poem; Lemay gasps, "So that's why you buried the book", and the old man takes the notebook from his weakened hands while Lemay whispers again, "It was you" (20:48-21:23).
 :::
 
 ## Trivia

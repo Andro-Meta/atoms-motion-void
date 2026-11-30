@@ -23,6 +23,8 @@ summary: A family in a little blue house on the hill who have lived by flashligh
 - **The phone calls.** Two or three times a year a stranger passing through sees flashlight beams in all four windows, takes them for lightsaber battles and then a robbery in progress, and calls the sheriff, who answers that it is just the Flashlight Jaspers and they are doing fine (12:31–15:19).
 
 ## In the story
+Sherwin comes to the story "through the agency of our game": he and the sheriff are midway through a game of Chesskers in the station-house, by the light of an office candle Sherwin has lit with his pocket-matches, when the phone rings. They leave the game unfinished and drive up to the blue house in the sheriff's cruiser ([[AMV 47]] 09:13–10:12). The strangers who usually phone about the house are never from Lemon, "as everyone in Lemon knows about the curious family on the hill" (12:39–12:46).
+
 The night's call comes from their neighbours [[the-allnuts|the Allnuts]], who live 200 yards downhill in a half-finished house. There have been no flashlights for two hours, and they cannot get Vernon on the tin-can line ([[AMV 47]] 21:31–22:18). The house has no locks, and the front door does not even have a knob (26:08–26:24). Sherwin and [[sheriff-ray|Sheriff Ray]] find floor beds made of sheets and [[the-can|a tin-can telephone]] strung to the Allnuts' house (26:40–28:28). The sheriff goes down to the Allnuts for their flashlight. The storm then pressure-locks every knobless door, and Sherwin, looking for a tool, works his way through four bare rooms (29:08–31:36).
 
 :::spoiler {AMV 47} The fourth room (AMV 47)

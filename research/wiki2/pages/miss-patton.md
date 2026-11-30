@@ -22,6 +22,8 @@ She ran a [[the-snack-rink|snack rink]]: a skating rink with food, a brazier and
 ## Today
 Sherwin says she probably still runs the [[hargrove-boarding-house|Hargrove boarding-house]]; they have met a few times over the years, and she once visited him in Lemon briefly (31:36). Each year he writes an invitation to [[sherwins-snack-park|the snack-park]] he has built in the woods near [[Marked Mountain]], giving directions in his holiday note (32:25-34:03). He tells himself he does not expect her to come (35:01-35:49).
 
+If she did come, he says, it would mean he had rightly understood her long-ago offer to go out on the ice together "for the figure of the atomic particle" ([[AMV 30]] 35:23). This year he finds no one at the snack-park and "no sign of her smaller steps on the trail" (36:02-36:31). In the old trailer he drinks gin, "the closest thing to the old mountain drink that Miss Patton served", and plays the old Christmas song on the piano (37:24).
+
 :::spoiler {AMV 30} The figure on the hill
 At the very end, as Sherwin leaves the old trailer for a last pass around the ice, he sees a figure coming down the path he made, in a green and pink jacket with white skates over her shoulders, and runs for his own skates (41:44-42:05). He says "my dream is" that he will already be circling when she arrives; the story ends with him unable to say the words and hoping she will take the centre (42:05-42:44). Whether she is real or imagined is left open.
 :::

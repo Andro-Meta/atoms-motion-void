@@ -15,6 +15,11 @@ even then" (06:59). He is a voice and a shadow more than a man. Even a foot away
 
 ## In the story
 ### AMV 16: "He's got you to a tee"
+While Sherwin waits outside the theatre's alley door for his double to come out, he notices "an unexpected white jet
+of smoke" about ten yards to his left, piping "with regularity" from the trunk of one of the Gresham Park oaks. He
+feels no curiosity about it and makes no theory to account for it ([[AMV 16]] 06:33–06:54). Only later does he
+realise it was Cassidy (06:59).
+
 Sherwin follows the impostor "Sherwin" ([[artur-barrel-bain|Artur Barrel-Bain]]) home. Outside [[183-hollowing|183 Hollowing Avenue]],
 mortified to watch "himself" peep into a young couple's window, he starts to step in. A shadowy figure in a garden
 stops him. "You'll not have contact with Mr. Sherwin." Sherwin protests that the man is "not doing me right" and

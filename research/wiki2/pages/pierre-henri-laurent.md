@@ -27,7 +27,7 @@ Later, still shining with poison, he shouts up from the street at an officer on 
 :::
 
 ## Relationships
-- **[[anne-sylvie|Anne Sylvie]]**: his subordinate; Smoke reckons half her job is convincing him he is wrong (56:29–56:38). He calls her Sylvie.
+- **[[anne-sylvie|Anne Sylvie]]**: his subordinate; Smoke reckons half her job is convincing him he is wrong (56:29–56:38). He calls her Sylvie. Smoke recalls a crime scene where H.L. ordered her team to search the trash bins for a missing weapon; she undid her top button, said "I'm going home to sleep", and he only nodded mutely ([[amv_onefellswoopchapters58|OFS 5–8]] 78:49–79:08). After his "table lick of poison", Smoke guesses H.L. may be half asleep in the hall, and that Anne might help him to his car (80:03–80:18).
 - **[[terry|Terry]] and [[box|Box]]**: his sub-detectives, who bicker over pens and laugh on cue at his jokes (63:15–64:13, 67:57–68:13).
 - **A sister**, whose flat he says smells like this tea, "like an old lady funeral parlor for cats" (67:40–68:13).
 - **[[alistair-smoke|Smoke]]**, who predicts that once H.L. has Regina in custody the case will be closed and the flat cleaned out, and so must keep her out of his hands (75:06–76:17).

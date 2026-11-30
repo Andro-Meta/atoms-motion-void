@@ -15,6 +15,10 @@ Lumpy to the Lamppost", its title. Sherwin's narration describes him in the date
 script.
 
 ## In the play
+- **The one he could not bully.** While Sherwin, as Max, hectored and tortured everyone else on stage, Lumpy was the
+  one character he "could not ill-treat, no matter how hard I tried". Lumpy refuses, "gently but firmly", in his
+  "uncooked vegetable voice", whether told to mow the lawn or to stop watering a tree, and keeps his employment card in
+  his back pocket ([[AMV 11]] 11:11–11:54).
 - **The card.** Lumpy answers every order from Max with "the card doesn't say so". He means his notarised employment
   card, which spells out his duties on the Fox estate, Cansuttle Court, and threatens stiff penalties if the covenant
   with him is broken ([[AMV 11]] 11:40–12:13).

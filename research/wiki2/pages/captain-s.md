@@ -13,6 +13,10 @@ summary: The name pencilled on Sherwin's invitations from Lemon's railway club, 
 ## What the club says
 The club remembers a "great debate of 58" and a Thanksgiving dinner held in the dark inside a train stopped in a tunnel. A conductor from New York gave a speech there that the club never forgot; Balfour's note says it described the human plight and freed them, as far as such things can, from the burden of what then seemed an enormous calamity (23:06-25:13). The club has restored three cars of the Flying Yankee and wants him to give the speech again in the same tunnel, fifty years on.
 
+The notes assume Sherwin will follow the code, but he says plainly that he "was not a captain" and that 58 meant no more to him than 57 or 59 ([[AMV 34]] 06:04-06:14). He comes to suspect that Balfour is staring at him from his glass office at the bank, and links the stare to the pencilled "Captain S." and the 58 (08:57-10:08). When Sherwin sneaks into the bank to test this, Balfour comes out of his office to meet him, greets him as "Captain", and hands him an envelope with "Captain S" scribbled on the front (15:08-18:19). Balfour tells him the club has planned the dinner in the dark for almost twenty years, and that when Sherwin moved to town they said "It's like fate" that "the captain should return" (19:10-19:25). The dinner, he says, would be free, "part of the club's ongoing thanks to you" (19:54).
+
+On the night of the dinner Balfour intercepts him in the dark by the depot, calls him "Captain Sherwin", and sneaks him into the observation car so that he will be a surprise to the other members ([[AMV 34]] 44:42-45:21).
+
 ## What Sherwin finds
 Sherwin goes to the library basement and reads microfiche of [[the-lemon-times|the Lemon Times]] for 1958 to identify the real Captain S. ([[AMV 34]] 30:23-30:53). The 1958 debate was over whether the town should pay to finish a tunnel through [[marked-mountain|Marked Mountain]] for a railway line when its builder went bankrupt; the town council secretly condemned the tunnel instead (31:45-34:47).
 

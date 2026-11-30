@@ -46,6 +46,15 @@ reads "Something occurred and just went back" ([[AMV 17]]
 activity, with a warm hand on his cheek, which he comes to find the most entirely right way to terminate an activity
 ([[AMV 17]] 20:26–21:47).
 
+His days fall into a routine: he spends the day in her silent company and goes out at night to watch over Sherwin
+([[AMV 17]] 02:05). He thinks of petitioning her to raise his limit of eleven prescribed cigarettes, but would rather
+raise it aloud than by note, since their notes are "so incompatible with subtlety" (16:39–16:47). He keeps expecting
+her to lift the ban on speech, but it goes on (17:01). A typical plain note reads "Get dressed, time for breakfast,
+wear the red tie and black shoes I've set out"; a typical riddle, "What do you think of it?" (17:15). When she hands
+over a riddle she seems thrilled, as though listening to barely detectable deep-water music (18:01). He answers her
+mostly with nods, or with an anxious shrug at the riddles (18:30–18:43), and wonders whether she is a light-hearted
+woman playing a surrealist joke or someone serious and deeply wise (19:10).
+
 ### AMV 18: two words
 :::spoiler {AMV 18} Who Tristam is
 One night she takes down a framed clipping about the midnight fire at the Antioch homestead and holds it to his forehead
@@ -54,9 +63,15 @@ and Artur Barrel-Bain were the [[the-antioch-twins|Antioch twins]] (08:26). He h
 them dead. Tristam then speaks for the first and only time, in a light, pure, slightly decorative voice.
 She says two words, "thank you" (08:44–09:18).
 
+Before the revelation she takes his hand, as she sometimes does to help him concentrate, then sets her other hand on
+his cheek; he has never had this two-handed treatment before ([[AMV 18]] 07:28–07:59). Sherwin never gets formal
+confirmation from her, and takes her two words as perhaps an indirect acknowledgement of the fire they shared (08:44–09:04).
+
 She has also been having him read aloud from a living book of forest debris, the *Book of the
 [[bodhi-seti-satva|Bodhi Seti Satva]]*, a paragraph or two at a time. It shows him that the swap is a practice
-called remote self-observation. Her note tells him what comes next: he will spend the following days with Sherwin
+called remote self-observation. She never lets him read more than a paragraph or two at a time, but
+brings him to the reading room perhaps a dozen times a day, and keeps the book in a shallow dish over a small
+puddle of what looks like gravy ([[AMV 18]] 14:23–14:43). Her note tells him what comes next: he will spend the following days with Sherwin
 until his end ([[AMV 18]] 17:49). At the deathbed of his double she sits with her hand on the dying man's cheek
 (24:44).
 :::
@@ -65,7 +80,10 @@ until his end ([[AMV 18]] 17:49). At the deathbed of his double she sits with he
 :::spoiler {AMV 19} Tristam's farewell
 After the Stalwarts take Artur's body, Tristam drifts slowly about Sherwin's old room, moving a paper clip, a pin, a
 feather, and leaves ([[AMV 19]] 03:06–03:33). Her final note describes the morphine ghost state ahead of him, like an
-engine disconnected from the wheels, and leaves him the largest of Artur's keys (03:46–05:51). It reveals that
+engine disconnected from the wheels, and leaves him the largest of Artur's keys (03:46–05:51). It warns that he may
+not even want to get up to eat, and says she will return to make sure he is not engaging in "this extreme form of
+inaction" (05:23–05:30). Later, living on crackers, Sherwin wonders whether this is the extreme form she meant, and
+decides it is not (20:02–20:17). It reveals that
 the book was finished after all: while Sherwin slept in the study she sat at the typewriter and transcribed his
 unconscious dictation (09:40–09:43). The note ends by declaring the old business done and the new begun (10:36–10:41). She does not appear again.
 :::
@@ -80,6 +98,7 @@ unconscious dictation (09:40–09:43). The note ends by declaring the old busine
 ## Quotes
 - "No talking for today, if that's all right." (note, [[AMV 15]] 24:11)
 - "Good morning, brother." (note, [[AMV 15]] 24:46)
+- "What do you think of it?" (riddle note, [[AMV 17]] 17:15)
 - ||{AMV 18} "Thank you." ([[AMV 18]] 09:18)||
 
 ## Trivia

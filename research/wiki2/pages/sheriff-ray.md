@@ -13,6 +13,7 @@ summary: Lemon's one-man police force, a frail young sheriff with a deep campfir
 ## Appearance and manner
 - He is one of those laconic old-time persons who, though young and frail, has a deep cowboy-flavoured voice that does the whole work of his being ([[AMV 47]] 03:51–03:59). He cannot be anyone's physical idea of a sheriff, yet he is thought essential to the well-being of Lemon, and he keeps his job and his town safe through the smoky temper of his throat, a stick-waving-in-the-campfire sort of voice (03:59–04:33).
 - He is almost never completely serious and ever indifferent to final results, except at Chesskers, because more than anything he likes to win (04:33–04:40, 21:59).
+- When the station phone rings he stands from his chair to take the call, "as though he may have to run off without a lost second", which makes Sherwin rise too, "as though I were his eager deputy" ([[AMV 47]] 09:45–09:59). He greets the strangers who report a robbery at the Jaspers' house "with sighs and some ironic laughter" (13:05–13:11).
 - He has a habit of repeating what callers tell him back to them, what he calls the dog pile of facts (13:11–13:27). At the Jaspers' house he tells Sherwin that someone has got his flashlight, and calls the empty house a maze of emptiness (25:52, 26:04).
 
 ## In the story
@@ -24,6 +25,7 @@ summary: Lemon's one-man police force, a frail young sheriff with a deep campfir
 - Mr. Allnut, the Jaspers' neighbour, who calls him when Vernon cannot be raised on the tin-can telephone ([[AMV 47]] 21:39–22:11).
 
 ## Trivia
+- He treats his win in the first ever Chesskers game as proof that he authored the game. His victory cry, "Madrigal", was a word he had in fact said separately that night, to signal that he had to return to duty when the boys' performance ended ([[AMV 47]] 07:08–07:35).
 - He tells a caller that a robbery in progress would be a 211 in police code, if there were anyone else to call it to ([[AMV 47]] 14:38–14:45).
 - Lemon has a local constable who moves [[flip-hackery|Flip Hackery]] off the road ([[AMV 46]] 01:08), and the police look into Avis's coop fire ([[AMV 48]] 18:13). Both are probably Ray too (inference).
 - Not to be confused with [[tommy-till|Sheriff Tommy Till]] of [[AMV 37]].

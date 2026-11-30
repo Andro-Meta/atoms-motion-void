@@ -32,7 +32,7 @@ Then Abigail had twins, and named them, "sweetly, awfully", Adam and Eve ([[AMV 
 Abigail barricaded herself in, and vigils outside grew ugly.
 
 ### The fire (some months later)
-Some months after the birth the Antioch house burned ([[AMV 5]] 07:44-14:06). Sherwin, feverish in bed, watches his boyhood self
+Some months after the birth the Antioch house burned ([[AMV 5]] 07:44-14:06). Sherwin says it was "probably seven or eight months since the birth of Adam and Eve" when Abigail had barricaded herself in and his fever began (10:11-11:10). Sherwin, feverish in bed, watches his boyhood self
 wake, put on his glass [[space-ranger-helmet|Space Ranger helmet]], run into the burning house, and carry out one baby from each crib. The babies,
 long since dead, float free of his arms in the pool ([[AMV 5]] 17:36-18:51). That was also the official story, and what Sherwin had been told
 ([[AMV 18]] 08:31). The fire is almost certainly the one Sherwin confesses, without names, at 13 in [[AMV 2]] (26:06), though in AMV 5 he places the birth at about twelve.
@@ -43,7 +43,7 @@ Some forty years later, [[tristam-barrel-bain|Tristam Barrel-Bain]] shows Sherwi
 Barrel-Bain were the Antioch twins, who somehow had not died ([[AMV 18]] 08:26–08:31). So Adam grew up to be the playwright
 [[artur-barrel-bain|Artur Barrel-Bain]] and Eve to be Tristam. They found the man who had tried to save them and
 brought him through the Bodhi Seti Satva. Artur gave him his own death to watch, and Tristam thanked him with the only
-words she speaks on the show (09:18). Sherwin admits he will never have any formal confirmation (08:44).
+words she speaks on the show (09:18). Sherwin admits he will never have any formal confirmation (08:44). He calls the discovery that they were the "unexplainably unperished Antioch twins" the launch of his "downward adventure" ([[AMV 18]] 11:57-12:12). The second discovery follows: that week Tristam had him read aloud from a living book of forest-floor scraps titled "The Book of the Bodhi Seti Satva" (12:15-13:09).
 :::
 
 ## Appearances

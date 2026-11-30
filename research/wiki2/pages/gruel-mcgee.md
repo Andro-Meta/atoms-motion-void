@@ -14,6 +14,7 @@ summary: The nickname the local children have given Sherwin Sleeves, revealed in
 After Jane tells him how she and her friends named the diving recluse of Glister Hall "Dainty Marblehead", Sherwin asks whether they have a nickname for him. Her smile falls away. She refuses at first, but he promises to laugh at whatever it is and never complain. She writes it on a piece of paper that he must not read until she has gone. Before bed he opens it: "Your name, Jane had written, is Gruel McGee" ([[AMV 54]] 14:02–14:37). "And Gruel McGee did laugh". As he falls asleep he tries to recall "all the different soups I must have spilled down my shirt front" (14:43–15:00).
 
 ## In the story
+- The name is heard first in the episode's opening announcement, "Chapter Five, How Fortinbras Met Gruel McGee", before Sherwin himself learns it ([[AMV 54]] 00:22).
 - The song after the note scene repeats "Your name is Gruel McGee" (15:03–16:28).
 - On the wall, in the newsreel playing in his head, the world learns that Gruel McGee, formerly Sherwin Sleeves, has reset the limits for old people and walls ([[AMV 54]] 32:25–32:40). An old lady on the Matterhorn calls out "if Gruel McGee can do it" (32:40–32:47).
 

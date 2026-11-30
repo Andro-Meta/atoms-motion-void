@@ -26,7 +26,7 @@ They sit equidistant, a king and two queens, hands on knees (08:11), and walk in
 ## In the story
 Sherwin is doing Bodleian at the Homer Marks Theatre in Toledo at the time ([[AMV 6]] 07:55). He follows the
 Pennbennies, imitating them on a nearby bench, hands on knees, back rigid (10:47). He is not surprised to find them
-turning down Windsor Street into his own building, the [[the-white-cliffs|White Cliffs]] (11:02–11:09).
+turning down Windsor Street into his own building, the [[the-white-cliffs|White Cliffs]] (11:02–11:09). Following them the next day, he finds that they stay inside all morning, until exactly two o'clock, in what he knows from his own apartment to be a small two-room space (14:30–14:43). Just before their return he has "three minutes to spare" by his watch, but hears their footsteps early, and concludes his assumptions about the exactness of their schedule were made too hastily (18:01–18:30).
 
 He learns that they are out from two to five, and lets himself into their unlocked apartment. Inside there is white
 linoleum, one table, four bare chairs and four glasses, though there are only three of them (15:35–16:42). He hides

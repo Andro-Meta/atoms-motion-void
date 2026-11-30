@@ -32,19 +32,26 @@ stations (06:59):
 
 ## In the story
 :::spoiler {AMV 40} AMV 40
-Sherwin tries to ignore him. From the first bench he watches the infuriating Owen carry out his duties (10:11). When
+Sherwin tries to ignore him. From the first bench he watches the infuriating Owen carry out his duties: large sums of pull-ups from the birch branch, a hundred push-ups on the ground, then his boulder
+(10:11-10:24). When
 Sherwin sets off for the second bench, Owen, heaving under his workout tree, murmurs that it is the second bench, he
 gathers, and adds grandly that Sherwin should keep looking when he gets there, because it is not just what he sees now
-(14:33-15:18). Sherwin, who speaks to him as though he were in hospice (14:50), refuses to ask what he knows, too pleased
-to have some purpose to the day (15:41), and Owen dismisses him with "Go on, then" (16:00).
+(14:33-15:18). The exchange opens with civil nods and a whispered "So?", very nearly a cough (14:33-14:42), and Owen's
+advice includes the single word "Earshot" (15:17). Sherwin, who speaks to him as though he were in hospice (14:50), refuses to ask what he knows, too pleased
+to have some purpose to the day (15:41), and Owen dismisses him with "Go on, then" (16:00). When Sherwin glances back, Owen has dropped to give himself twenty
+behind a snowbank (16:07-16:13).
 
 Lost on the hill, Sherwin recalls Owen's unwanted suggestion that his ears would help him more than his eyes (17:39),
-and finds the second bench by sound. On the recording there he hears his own voice remark on Owen (20:10). Then he sees
-Owen on the far side of the river, gambolling down through the snow. Owen stops, waves his arms over a green patch by
+and finds the second bench by sound. On the recording there he hears his own voice remark on Owen (20:10): "Oh, look at Owen," and "He knew it was amazing, I'd give him that" (20:10-20:16), followed by
+"One wonders about his mental status" (20:30), apparently also about Owen (inference). The recording also catches the
+old women's laughter at Owen on his rock (21:12). Then he sees Owen on the far side of the river, gambolling down
+through the snow. Sherwin is sure Owen knew he would be at the second bench, and doubts that the hill running is just
+part of his routine (21:28-21:36). Owen stops, waves his arms over a green patch by
 the water, and runs off up the hill: the place of the third bench (21:18-21:58).
 
 Sherwin is furious with Owen (22:11) and suspects a cruel practical joke bearing the signature of "nasty tracksuit Owen
-Martindale" (25:05-25:17). Crossing the ice, he wonders what Owen is up to (27:03).
+Martindale" (25:05-25:17). He crosses the river so as not to lose sight of "Owen's sinister green oasis" (26:26), and
+out on the ice he wonders what Owen is up to (27:03).
 :::
 
 :::spoiler {AMV 41} AMV 41
