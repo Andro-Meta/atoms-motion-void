@@ -1084,6 +1084,9 @@ const playLink = (ep, t, label) => APP ? `<a class="play" href="amv://play?ep=${
 const typeColor = t => `var(--c-${t || "topic"})`;
 /* spoiler-safe in the app: something first met in an episode you haven't finished is masked (unless spoilers are on) */
 const unheard = first => APP && HEARD.size && first && D.byId[first] && !HEARD.has(first) && !document.body.classList.contains("spoilers");
+/* a page you haven't met yet: not in any show you've finished, and not yet named in the one you're on (its first show
+   alone isn't enough: Lemon is met in any show that names it, and a page first named at 5:00 is met at 5:00, not at the end) */
+const unmet = p => !!unheard(p.first) && !(p.episodes || []).some(ep => metIn(p, ep));
 
 /* ---- pages you've opened, for Wander and the explored counter ---- */
 let SEEN = new Set(), SEEN_AT = Object.create(null);
@@ -1259,14 +1262,14 @@ function webSvg(p) {
   const pos = ns.map((n, i) => { const ring = i < 6 ? 150 : 225, k = i < 6 ? i : i - 6, cnt = i < 6 ? Math.min(6, ns.length) : ns.length - 6;
     const a = -Math.PI / 2 + (k + (i < 6 ? 0 : .5)) * 2 * Math.PI / cnt; return { ...n, x: cx + ring * Math.cos(a) * 1.15, y: cy + ring * Math.sin(a) * .92, a }; });
   const lines = pos.map(n => `<line x1="${cx}" y1="${cy}" x2="${n.x.toFixed(1)}" y2="${n.y.toFixed(1)}" stroke-width="${(1 + 5 * n.s / max).toFixed(1)}"/>`).join("");
-  const node = n => { const q = unheard(n.p.first), lab = q ? "?" : n.p.name.length > 22 ? n.p.name.slice(0, 21) + "…" : n.p.name, right = Math.cos(n.a) >= -0.05;
+  const node = n => { const q = unmet(n.p), lab = q ? "?" : n.p.name.length > 22 ? n.p.name.slice(0, 21) + "…" : n.p.name, right = Math.cos(n.a) >= -0.05;
     const r = 9 + 7 * n.s / max, ty = Math.abs(Math.sin(n.a)) > .8 ? (Math.sin(n.a) > 0 ? r + 18 : -r - 8) : 5, tx = Math.abs(Math.sin(n.a)) > .8 ? 0 : (right ? r + 6 : -r - 6);
     return `<g class="n${q ? " q" : ""}" tabindex="0" role="link" data-go="${n.p.id}" aria-label="${esc(q ? "Not met yet" : n.p.name)}"><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${r.toFixed(1)}" fill="${typeColor(n.p.type)}"/><text x="${(n.x + tx).toFixed(1)}" y="${(n.y + ty).toFixed(1)}" text-anchor="${Math.abs(Math.sin(n.a)) > .8 ? "middle" : right ? "start" : "end"}">${esc(lab)}</text></g>`; };
   const types = [...new Set([p.type, ...ns.map(n => n.p.type)])];
   return `<h2>Connections</h2><svg class="web" viewBox="-60 -10 ${W + 120} ${H + 30}" role="group" aria-label="Pages connected to ${esc(p.name)}">${lines}
     ${pos.map(node).join("")}<g class="me"><circle cx="${cx}" cy="${cy}" r="24" fill="${typeColor(p.type)}" stroke="var(--paper)" stroke-width="4"/><text x="${cx}" y="${cy + 50}" text-anchor="middle" style="font:20px var(--type);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px">${esc(p.name)}</text></g></svg>
     <div class="legend">${types.map(t => `<span><i style="background:${typeColor(t)}"></i>${TYPES[t] || t}</span>`).join("")}<span>thicker line = more shared episodes</span></div>
-    <ul class="weblist">${ns.map(n => { const q = unheard(n.p.first), shared = (n.p.episodes || []).filter(e => (p.episodes || []).includes(e)).length;
+    <ul class="weblist">${ns.map(n => { const q = unmet(n.p), shared = (n.p.episodes || []).filter(e => (p.episodes || []).includes(e)).length;
       return `<li><a href="#${n.p.id}" data-go="${n.p.id}"><i style="background:${typeColor(n.p.type)}"></i><span><b>${esc(q ? "Someone you haven't met yet" : n.p.name)}</b><small>${TYPES[n.p.type] || ""}${shared ? ` · ${shared} shared episode${shared > 1 ? "s" : ""}` : ""}</small></span><em style="--w:${Math.round(100 * n.s / max)}%"></em></a></li>`; }).join("")}</ul>`;
 }
 
@@ -1276,7 +1279,7 @@ try { WANDERED = new Set(JSON.parse(localStorage.getItem("amv-wandered") || "[]"
 function markWandered(id) { if (WANDERED.has(id)) return; WANDERED.add(id); try { localStorage.setItem("amv-wandered", JSON.stringify([...WANDERED])); } catch (e) {} }
 function dealPage() {
   const pool = D.pages.filter(p => !["topic"].includes(p.type) && !/^a-z/.test(p.id) && p.summary && !dealt.includes(p.id));
-  const safe = pool.filter(p => !unheard(p.first)), base = safe.length ? safe : pool;   // pages you've met first
+  const safe = pool.filter(p => !unmet(p)), base = safe.length ? safe : pool;   // pages you've met first
   const fresh = base.filter(p => !SEEN.has(p.id) && !WANDERED.has(p.id)), from = fresh.length ? fresh : base;
   const linked = new Set([...SEEN].filter(id => D.pageById[id]).flatMap(id => [...(D.backlinks[id] || [])]));   // only real pages (an old #constructor visit is ignored)
   const weighted = from.flatMap(p => linked.has(p.id) ? [p, p, p] : [p]);
@@ -1286,7 +1289,7 @@ function dealPage() {
 }
 function wanderView() {
   const p = dealPage(); markWandered(p.id);   // Wander keeps its own count: cards dealt. "Explored" stays pages you opened
-  const n = D.pages.length, got = WANDERED.size, q = unheard(p.first);
+  const n = D.pages.length, got = WANDERED.size, q = unmet(p);
   const art = !q && (D.placeArt || []).includes(p.id) ? `<img class="wimg" src="places/${p.id}.webp" alt="">`
     : !q && (D.portraits || []).includes(p.id) ? `<img class="wimg face" src="portraits/${p.id}.webp" alt="">` : "";
   const isms = (X.sayings || []).filter(x => x.meaning && !unheard(x.first)), ism = isms.length ? isms[Math.floor(Math.random() * isms.length)] : null;
@@ -1487,7 +1490,7 @@ const ART = {
 };
 
 /* the atlas page: one card per map, each with a live little picture of it */
-function heardCount(m) { return m.places.filter(p => D.pageById[p.id] && !unheard(D.pageById[p.id].first)).length; }
+function heardCount(m) { return m.places.filter(p => D.pageById[p.id] && !unmet(D.pageById[p.id])).length; }
 /* the painted maps (the redesign): parchment and ink under the live pins; the drawn maps stay for any without one */
 // on a painted map the pins move to where the painting drew each place (research/map_pins.json); once, when a map first draws
 // (D arrives after this script runs, so never at load)
@@ -1516,13 +1519,13 @@ function atlasView() {
 /* the full-screen map */
 const canHideUnheard = () => APP && HEARD.size > 0 && !document.body.classList.contains("spoilers");   // only the app knows what you've heard
 let MAP_FOUND = true; try { MAP_FOUND = localStorage.getItem("amv-mapfound") !== "0"; } catch (e) {}   // "Discovered only": on unless you switched it off
-const hideUnheard = id => MAP_FOUND && canHideUnheard() && !!D.pageById[id] && unheard(D.pageById[id].first);   // every map and the globe
+const hideUnheard = id => MAP_FOUND && canHideUnheard() && !!D.pageById[id] && unmet(D.pageById[id]);   // every map and the globe
 const shownCount = k => atlasMap(k).places.filter(p => !hideUnheard(p.id)).length;
 function viewerHtml(m) {
   fixPins();
   const pins = m.places.map(p => ({ ...p, pg: D.pageById[p.id] })).filter(p => p.pg);
   const kinds = Object.keys(KINDS).filter(k => pins.some(p => p.kind === k));
-  const pin = p => `<g class="pin${unheard(p.pg.first) ? " faint" : ""}" data-pin="${p.id}" data-x="${p.x}" data-y="${p.y}" data-rank="${p.rank}" data-kind="${p.kind}" tabindex="0" role="button" aria-label="${esc(p.pg.name)}">
+  const pin = p => `<g class="pin${unmet(p.pg) ? " faint" : ""}" data-pin="${p.id}" data-x="${p.x}" data-y="${p.y}" data-rank="${p.rank}" data-kind="${p.kind}" tabindex="0" role="button" aria-label="${esc(p.pg.name)}">
       <g class="pk" transform="translate(${p.x} ${p.y})">${painted(m) ? `<circle class="halo" r="20" cy="-24"/>${GOLD_PIN}<text x="15" y="-20">${esc(short(p.pg.name))}</text>` : `<circle class="halo" r="20"/><circle class="dot" r="13" fill="${KINDS[p.kind][1]}"/>${ICON[p.kind]}<text x="19" y="5">${esc(short(p.pg.name))}</text>`}</g></g>`;
   const region = r => `<g class="mk region" data-region="${r.map}" data-x="${r.x}" data-y="${r.y}" tabindex="0" role="button" aria-label="Open the map: ${esc(r.label)}"><g class="pk"><circle r="17" class="ring"/><path d="M-6 0h12M1-6l6 6-6 6" stroke="var(--paper)" stroke-width="2.4" fill="none" stroke-linecap="round"/><text x="23" y="5">${esc(r.label)} →</text></g></g>`;
   const ghost = (g, i) => `<g class="mk ghost" data-ghost="${i}" data-x="${g.x}" data-y="${g.y}" tabindex="0" role="button" aria-label="Another place it might be"><g class="pk"><circle r="14" class="ring"/><text class="q" y="6" text-anchor="middle">?</text><text x="20" y="5">${esc(short(D.pageById[g.id].name))}?</text></g></g>`;
@@ -2022,7 +2025,7 @@ function selectPlace(id, fly, ghost) {
   const at = ghost || S.m.places.find(x => x.id === pinId);
   if (S.tour && S.tour.order[S.tour.i] !== id) { const i = S.tour.order.indexOf(id); if (i < 0) S.tour = null; else S.tour.i = i; }
   S.sel = pinId; S.svg.querySelectorAll(".pin").forEach(g => g.classList.toggle("sel", g.dataset.pin === pinId)); S.layout();
-  const q = unheard(p.first), entry = S.m.places.find(x => x.id === id), kind = KINDS[(entry || at || {}).kind] || ["Place", "var(--c-place)"];
+  const q = unmet(p), entry = S.m.places.find(x => x.id === id), kind = KINDS[(entry || at || {}).kind] || ["Place", "var(--c-place)"];
   const near = at ? S.m.places.filter(o => o.id !== pinId && D.pageById[o.id]).map(o => [o, Math.hypot(o.x - at.x, o.y - at.y)]).sort((a, b) => a[1] - b[1]).slice(0, 4) : [];
   const kids = Object.keys(X.inside).filter(c => X.inside[c] === id && D.pageById[c]);
   const others = mapsOf(id).filter(x => x !== S.m.id);
@@ -2080,7 +2083,7 @@ function glistHtml() {   // TV: the places as a list beside the globe; moving th
   return `<nav class="glist" aria-label="Places on the globe"><h5>Maps</h5>
     ${Object.entries(GSTARS).map(([k, s]) => b(`data-dive="${k}" data-gfocus="star"`, `${starSvg(s.c)}${esc(atlasMap(k).title)}`)).join("")}
     ${["boyhood", "elsewhere"].map(k => b(`data-dive="${k}" title="No fixed place on the globe"`, `<b class="gq" aria-hidden="true">?</b>${esc(atlasMap(k).title)}`)).join("")}
-    <h5>Places</h5>${tourOrder(m).map(id => b(`data-gpin="${esc(id)}"`, esc(D.pageById[id].name), unheard(D.pageById[id].first))).join("")}
+    <h5>Places</h5>${tourOrder(m).map(id => b(`data-gpin="${esc(id)}"`, esc(D.pageById[id].name), unmet(D.pageById[id]))).join("")}
     ${(m.ghosts || []).filter(g => D.pageById[g.id]).length ? `<h5>Or is it here?</h5>` + m.ghosts.map((g, i) => D.pageById[g.id] ? b(`data-gghost="${i}"`, esc(D.pageById[g.id].name) + "?") : "").join("") : ""}</nav>`;
 }
 function locatorHtml(m) {   // a map's corner: the little flat world with this map's star; back up to the globe
@@ -2154,7 +2157,7 @@ function gMarks() {   // the landmarks, pins, the ghost and the stars, where the
   for (const p of m.places) {
     const pg = D.pageById[p.id], q = gProj(p.lon, p.lat); if (!pg || q.z <= .04 || hideUnheard(p.id)) continue;
     const b = document.createElement("button"); b.type = "button"; b.dataset.gpin = p.id;
-    b.className = "gpin" + (zoomed || GL.sel === p.id ? "" : " dim") + (GL.sel === p.id ? " sel" : "") + (unheard(pg.first) ? " faint" : "") + (GL.tour && GL.sel !== p.id ? " faded" : "");
+    b.className = "gpin" + (zoomed || GL.sel === p.id ? "" : " dim") + (GL.sel === p.id ? " sel" : "") + (unmet(pg) ? " faint" : "") + (GL.tour && GL.sel !== p.id ? " faded" : "");
     b.style.left = q.x + "px"; b.style.top = q.y + "px"; b.innerHTML = GPIN + `<span class="lbl">${esc(short(pg.name))}</span>`; b.setAttribute("aria-label", pg.name);
     over.appendChild(b);
   }
@@ -2193,7 +2196,7 @@ function gFly(lon, lat, close) {   // turn the place to the middle of what the c
   gAnimate({ lon: lon - Math.asin(cl(dx / (R * Math.max(.3, Math.cos(lat * D2R))))) * R2D, lat: Math.max(-89, Math.min(89, lat + Math.asin(cl(dy / R)) * R2D)), k }, 380);
 }
 function gCard(id, ghost) {
-  const c = GL.el.querySelector("#gcard"), p = D.pageById[id], m = atlasMap("world"), entry = m.places.find(x => x.id === id), q = !ghost && unheard(p.first);
+  const c = GL.el.querySelector("#gcard"), p = D.pageById[id], m = atlasMap("world"), entry = m.places.find(x => x.id === id), q = !ghost && unmet(p);
   const kind = KINDS[(entry || {}).kind] || ["Place", "var(--c-place)"], others = mapsOf(id).filter(x => x !== "world"), t = GL.tour, i = t ? t.order.indexOf(id) : -1;
   c.innerHTML = `<button type="button" class="mf-x" aria-label="${t ? "End the tour" : "Close"}">×</button>
     ${!q && !ghost && (D.placeArt || []).includes(p.id) ? `<img class="mf-pic" src="places/${esc(p.id)}.webp" alt="" loading="lazy">` : ""}
