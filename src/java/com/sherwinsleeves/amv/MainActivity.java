@@ -40,16 +40,20 @@ public final class MainActivity extends Activity {
 
     /**
      * Stories told across several shows, in story order: name | short row label (blank = none) | episode ids | note.
-     * Arcs Sean names himself (his titles and descriptions), plus two First Account chapters Michael asked for. Adding one is one line.
+     * Arcs Sean names himself (his titles and descriptions), plus chapters of the First and Second Accounts Michael asked for. Adding one is one line.
      */
     static final String[] ARCS = {
         "The First Account||amv:4 amv:5 amv:6 amv:7 amv:8 amv:9 amv:10 amv:11 amv:12 amv:13 amv:14 amv:15 amv:16 amv:17 amv:18 amv:19 amv:20 amv:21 amv:22 amv:23 amv:24|The one big story, from AMV 4 (Branson recruits Sherwin) to AMV 24. Sean files AMV 1–24 as the First Account and says the serial begins “at about Episode 3 or 4”; AMV 1–3 stand on their own.  (radioghost.com/?page_id=58)",
         "Barrel-Bain (a First Account chapter)|Barrel-Bain|amv:13 amv:14 amv:15 amv:16 amv:17 amv:18|Sherwin trades lives with the playwright Artur Barrel-Bain. A chapter of the First Account, from the episodes themselves.",
         "Mr. Grave (a First Account chapter)|Mr. Grave|amv:19 amv:20 amv:21 amv:22 amv:23 amv:24|The Morphine Ghost, the Bildeberg Silka and the journey north to Westbrook. The First Account's last chapter, from the episodes themselves.",
         "The Exponent of Westbrook|Westbrook|amv:9 amv:23 amv:43|",
+        "Arrival on Marked Mountain (a Second Account chapter)|Arrival|amv:25 amv:26 amv:27|Sherwin's first days in Lemon, and what came with the cabin: the hail-dented car, Albert's mailbox, the old map of the seven lakes.",
         "The Race Car Robber|Race Car Robber|amv:28 amv:29|",
+        "Half a Hermit (a Second Account chapter)|Half a Hermit|amv:30 amv:31|Two rituals of a man alone: the Christmas skate and the letter to Miss Patton, and the newspaper he hides from himself.",
+        "The Holiday Specials (a Second Account chapter)|Holiday Specials|amv:32 amv:33 amv:34 amv:35|Lemon's year: the fireworks night, the Demon of Lemon Festival, the Railway Club's Thanksgiving dinner (the 2008 NHPR specials), and Lemay's Last Case as a coda.",
         "The Orwell Storyteller|Orwell Storyteller|amv:36 amv:37|Part 3 (AMV 38) was written in 2009 but never produced.  (radioghost.com/?p=1883)",
         "The Stalwarts|Stalwarts|amv:40 amv:41 amv:42 amv:43 amv:44 amv:45|A six-part series, never before publicly released.",
+        "Lemon's Eccentrics (a Second Account chapter)|Lemon's Eccentrics|amv:46 amv:47|Back in Lemon after the series: Flip Hackery and the Goose Hollow sisters, then Sheriff Ray and the Flashlight Jaspers.",
         "The Fingerprints of the Fallen Down|Fingerprints|amv:48 amv:49|A metaphysical murder mystery: Part One (AMV 48) and Part Two (AMV 49). No Part Three followed; the 2020 Montminny special only shares the title.  (radioghost.com/?p=2053, ?p=2495)",
         "Night Stories|Night Stories|amv:50 amv:51 amv:52 amv:53 amv:54|Sean calls AMV 50 and 51 “Night Stories”, to be heard at night before bed; the episodes count their chapters through to Chapter Five (AMV 54).  (radioghost.com/?p=2807, ?p=2817)",
         "The Bellwether Dispatch||amv:thebellwetherdispatch1 amv:thebellwetherdispatch2 amv:thebellwetherdispatch3 amv:thebellwetherdispatch4 amv:thebellwetherdispatch5 amv:thebellwetherdispatch6 amv:thebellwetherdispatch7|",
@@ -544,7 +548,7 @@ public final class MainActivity extends Activity {
         k.setLetterSpacing(0.12f);
         k.setText(chapter ? "CHAPTER" : "A STORY IN " + a.parts.size() + " PARTS");
         t.setTypeface(SERIF_B);
-        t.setText(a.name.replace(" (a First Account chapter)", ""));
+        t.setText(a.name.replaceAll(" \\(a (First|Second) Account chapter\\)", ""));
         t.setPadding(0, dp(2), 0, 0);
         m.addView(k); m.addView(t);
         String note = a.note.replaceAll("\\s*\\((radioghost|from the episodes)[^)]*\\)\\s*$", "").replace(" A chapter of the First Account, from the episodes themselves.", "").replace(" The First Account's last chapter, from the episodes themselves.", "").trim();
@@ -3049,7 +3053,7 @@ public final class MainActivity extends Activity {
             else if (st != Downloads.NONE) busy++;
         }
         int n = a.parts.size();
-        String name = a.name.replace(" (a First Account chapter)", "");
+        String name = a.name.replaceAll(" \\(a (First|Second) Account chapter\\)", "");
         if (done == n) {
             final long b = bytes;
             action(dlg, c, "\u2715", "Remove \u201c" + name + "\u201d downloads", n + " episodes \u00b7 frees " + Downloads.size(b), true,

@@ -1,3 +1,4 @@
-**What's new in 3.12.0**
+**What's new in 3.13.0**
 
-- Wiki: two books from the story you can read. *Streamlines of the Futurist*, the Stalwarts' handbook, opens after AMV 12; its entries are burned away until you've heard the episode they come from, then they fill in. *The Book of the Bodhi Seti Satva* opens after AMV 18. It's alive: it gives you a paragraph or two at a time, grows shoots as you read, and its last chapters stay grown shut until AMV 19. The lines the show itself reads out are marked; tap one to hear that moment. Find them on each book's page, or under "Found in the margins".
+- The Second Account in chapters. It isn't one serial like the First Account, but read in order it falls into chapters, now named on the Listen page and in the wiki: Arrival on Marked Mountain (AMV 25–27), Half a Hermit (30–31), The Holiday Specials (32–35) and Lemon's Eccentrics (46–47), alongside the Race Car Robber, the Orwell Storyteller and the Stalwarts.
+- Wiki: Form 287-B. Once you've heard AMV 26, open Budgie's envelope (no postage, a smear of chocolate cake) and fill in her pencilled residency form, word for word as she wrote it. Tick the third box at your own risk.

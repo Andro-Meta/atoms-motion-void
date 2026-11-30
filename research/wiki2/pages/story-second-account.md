@@ -35,9 +35,11 @@ something small: an unpaid form in his mailbox, a cord across a road, a balloon 
 Then someone mistakes him for someone else, and he goes along with it. In Lemon he is taken for a spirit guide, a car
 thief, a commissioner, a ghost and a famous conductor, and he is written into a novel as its murderer.
 
-## The episodes, grouped
+## Chapters
 
-### Arrival: the cabin and its land (AMV 25–27)
+Unlike the First Account, AMV 25–48 is not one serial. It is mostly stand-alone tales, tied together by the town rather than by a plot, with short serials inside. Read in order, it falls into eight chapters. Only [[story-stalwarts-series|the Stalwarts series]] reaches back into the First Account.
+
+### I. Arrival on Marked Mountain (AMV 25–27)
 - **[[AMV 25]] — A Plague of Ice.** The rusting Ford farm truck in his meadow, the
   [[the-ford-clumpster|Ford Clumpster]], and the hailstorm of his first week in Lemon, when he ran out with a
   bread-lined batter bowl on his head to rescue a furry creature ([[AMV 25]] 11:45, 16:49).
@@ -50,12 +52,12 @@ thief, a commissioner, a ghost and a famous conductor, and he is written into a 
   leads him along a stolen electric cord to [[minishing-lake|Minishing Lake]], where [[the-moonshiner|a vow-making
   moonshiner]] takes him for the spirit she summoned.
 
-### The two-parter: the Race Car Robber (AMV 28–29)
+### II. The Race Car Robber (AMV 28–29)
 Sherwin's first-ever haircut, at the [[lemon|Lemon]] barbershop, ends with him accused of stealing a stock car, chased
 to the Bradleton Fair at over a hundred miles an hour, and driving off into an orchard with a platinum-haired
 photographer called [[neve|Neve]]. Full story: [[story-race-car-robber]].
 
-### Rituals and seasons (AMV 30–31)
+### III. Half a Hermit (AMV 30–31)
 - **[[AMV 30]] — The Christmas Skater.** Every Christmas Day he skates down the frozen stream behind his cabin, a
   tradition from when he was forty-six and living in Ottawa ([[AMV 30]] 08:41). He still writes every year to
   [[miss-patton|Miss Patton]], who once seemed to say "We should skate later" and never came ([[AMV 30]] 25:46,
@@ -64,7 +66,7 @@ photographer called [[neve|Neve]]. Full story: [[story-race-car-robber]].
   subscribes to [[the-lemon-times|the Lemon Times]] for [[the-bird-count|the bird count]], and then, for the pleasure of the hunt, hides
   each paper from himself ([[AMV 31]] 20:49).
 
-### The holiday tales (AMV 32–35)
+### IV. The Holiday Specials (AMV 32–35)
 Four Lemon stories, three of them set on or near a holiday:
 - **[[AMV 32]] — Sarro's Balloon.** On a sleepless night of fireworks Sherwin
   catches a storm-driven hot-air balloon ([[AMV 32]] 07:13) and drifts all night with its drunken pilot,
@@ -82,7 +84,7 @@ Four Lemon stories, three of them set on or near a holiday:
   [[gordon-beasley|Gordon]]'s last mystery novel, in which a character based on Sherwin is the murderer ([[AMV 35]]
   11:43, 29:32).
 
-### Away from Lemon: The Orwell Storyteller (AMV 36–38)
+### V. Away from Lemon: The Orwell Storyteller (AMV 36–38)
 A newly retired Sherwin, following *[[the-way-of-keir-lowry|The Way of Keir Lowry]]*, boards a night train in the
 desert to go "home", ends up in the bedroom of its owner [[neve-kimble|Neve Kimble]], and is put off in the South
 Dakota Badlands, where Sheriff [[tommy-till|Tommy Till]] shows him to a cell in the cliffs to read Chapter 30 ([[AMV 37]] 36:24–38:28). Part 3,
@@ -91,7 +93,7 @@ Dakota Badlands, where Sheriff [[tommy-till|Tommy Till]] shows him to a cell in 
 ### The lost episode (AMV 39)
 A lost stand-alone chapter of which nothing is known, not even its title. See [[the-lost-episodes]].
 
-### The Stalwarts series (AMV 40–45)
+### VI. The Stalwarts series (AMV 40–45)
 A six-part serial, and the only stretch of the Second
 Account that reaches back into the First. Old Sherwin of Lemon follows
 [[the-three-benches|three benches]] by the Lemon River, sees a film of himself pretending to die, and finds a box
@@ -108,7 +110,7 @@ said did not exist, names the Westbrook book [[the-book-of-privy-counsel|the Boo
 :::
 See [[story-stalwarts-series]] and [[story-exponent-of-westbrook]].
 
-### Back in Lemon (AMV 46–48)
+### VII. Lemon's Eccentrics (AMV 46–47), and VIII. The Fingerprints begin (AMV 48)
 - **[[AMV 46]] — Flip Hackery & The Goose Hollow Girls.** Two Lemon eccentrics. [[flip-hackery|Flip Hackery]] stands
   on the median line of Main Street eating lunch from his pockets, a habit that began twelve years earlier when he
   broke his ankle mid-street and was stranded beside a funeral procession of some 180 cars ([[AMV 46]] 06:10). Then

@@ -180,6 +180,34 @@ a.play::before { content:"▶"; font-size:.65rem; }
 .bk-burnt h3.bk-h, .bk-burnt h2.ttl { color:#c9a777; margin-top:4px; } .bk-burnt p { margin:4px 0; font-style:italic; } .bk-burnt span { font:.72rem var(--mono); color:#d6863a; letter-spacing:.06em; }
 .bk-bodhi { background:#e9e4cf; } .bk-end { font-style:italic; color:#5a4f44; text-align:center; margin:22px 0 0; }
 .bk-cover { display:block; width:min(420px, 100%); margin:6px auto -8px; }
+.f-env { position:relative; max-width:440px; margin:18px auto; cursor:pointer; outline:none; }
+.f-envfront { position:relative; height:200px; background:#e8dcc0; border-radius:3px; box-shadow:0 10px 30px #0006; overflow:hidden; transition:transform .45s ease, opacity .45s; }
+.f-env:focus-visible .f-envfront { outline:2px solid var(--dial); outline-offset:3px; }
+.f-env.open .f-envfront { transform:translateY(-30px) rotate(-3deg); opacity:.55; }
+.f-from { position:absolute; left:16px; top:14px; font:.72rem var(--mono); letter-spacing:.14em; color:#5d4a37; border:1px solid #8a7458; padding:3px 7px; }
+.f-to { position:absolute; left:42%; top:96px; font:1.05rem/1.35 cursive; color:#3c3c3c; }
+.f-nostamp { position:absolute; right:14px; top:12px; width:58px; height:68px; border:1.5px dashed #a8987c; font:.6rem var(--mono); color:#a8987c; display:flex; align-items:center; justify-content:center; text-align:center; }
+.f-cake { position:absolute; left:58%; top:20px; width:64px; height:30px; border-radius:50% 40% 55% 45%; background:radial-gradient(#4a2c17cc, #5c381c55 60%, transparent 72%); transform:rotate(-18deg); }
+.f-cake.b { left:22%; top:150px; width:30px; height:16px; opacity:.7; }
+.f-hint { display:block; text-align:center; font:.75rem var(--mono); color:var(--dim); margin-top:8px; } .f-env.open .f-hint { display:none; }
+.f-sheet { position:relative; max-width:560px; margin:-10px auto 18px; padding:26px 26px 30px 40px; background:#fbfaf4 repeating-linear-gradient(180deg, transparent 0 29px, #9cc3e6 29px 30px); background-position:0 12px; box-shadow:0 12px 34px #0007; transform:rotate(.5deg); animation:fslide .6s ease; }
+.f-sheet[hidden] { display:none; }
+@keyframes fslide { from { transform:translateY(-40px) rotate(-2deg); opacity:0; } }
+@media (prefers-reduced-motion:reduce) { .f-sheet, .f-envfront { animation:none; transition:none; } }
+.f-ghost { position:absolute; inset:30px 20px; width:calc(100% - 40px); height:60%; fill:none; stroke:#6a6a6a; stroke-width:2.4; opacity:.08; }
+.f-hand { position:relative; font:1.08rem/30px cursive; color:#4b4b4b; text-shadow:0 0 .4px #4b4b4b; }
+.f-hand p { margin:0 0 30px; }
+.f-title { font-size:1.6rem; text-decoration:underline double; letter-spacing:.06em; margin-bottom:0 !important; }
+.f-sub { font-size:1.1rem; }
+.f-box { display:inline-block; vertical-align:middle; width:34px; height:30px; padding:0; margin:0 4px; border:0; background:none; cursor:pointer; }
+.f-box svg { width:100%; height:100%; overflow:visible; } .f-box path { fill:none; stroke:#555; stroke-width:1.6; stroke-linejoin:round; }
+.f-box path.tick { stroke:#333; stroke-width:2.6; stroke-linecap:round; }
+.f-box:focus-visible { outline:2px solid var(--dial); border-radius:4px; }
+.f-hand input { font:1.05rem cursive; color:#2f2f2f; background:transparent; border:0; border-bottom:1px solid #8aa; width:min(100%, 320px); padding:0 2px; }
+.f-name input { width:150px; margin-left:8px; }
+.f-sign span { font-size:1.25rem; }
+.f-bottom { display:flex; gap:22px; align-items:center; margin-top:8px; } .f-arrow { font-size:.9rem; color:#777; }
+.f-after { text-align:center; font-style:italic; max-width:560px; margin:0 auto 14px; }
 .bookpage .blank { height:150px; margin:18px 0 6px; background:repeating-linear-gradient(0deg, transparent 0 27px, #c9b99a55 27px 28px); position:relative; }
 .bookpage .blank span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:italic 1rem var(--body); color:#8a7d6c; }
 .bookpage .candle { position:absolute; right:22px; top:20px; width:10px; height:28px; background:#efe3c4; border-radius:2px; box-shadow:0 0 0 1px #d6c6a2; }
@@ -793,6 +821,7 @@ function entityPage(p) {
     ${p.type === "place" && homeMap(p.id) ? `<p><a class="btn ghost" href="#map/${homeMap(p.id)}/${p.id}">See it on the map</a></p>` : ""}
     ${APP && p.type === "story" && (p.episodes || []).some(id => D.byId[id] && !D.byId[id].missing) ? `<p class="listen">${playLink((p.episodes || []).find(id => D.byId[id] && !D.byId[id].missing), null, "Listen from the beginning")}</p>` : ""}
     ${bookOpen(p.id) ? `<p><a class="btn" href="#book/${p.id}">Open the book</a></p>` : ""}
+    ${p.id === "form-287-b" && bookHas("amv-26") ? `<p><a class="btn" href="#form-287-b/fill">Fill in the form</a></p>` : ""}
     ${soFar(p)}
     <div class="page"><div>${md(p.body)}
       ${["character", "place", "thing", "organisation", "story"].includes(p.type) ? webSvg(p) : ""}
@@ -973,6 +1002,7 @@ function route() {
   else if (h.startsWith("script/") && D.byId[h.slice(7)] && (X.scripts || {})[h.slice(7)]) html = scriptView(D.byId[h.slice(7)]);
   else if (h === "live") html = liveView();
   else if (h.startsWith("book/") && (D.books || {})[h.slice(5)]) html = bookView(h.slice(5));
+  else if (h === "form-287-b/fill") html = formView();
   else if (isView(h)) html = VIEWS.get(h)();
   else if (D.pageById[h]) html = entityPage(D.pageById[h]);
   else if (D.byId[h]) html = episodePage(D.byId[h]);
@@ -1566,6 +1596,52 @@ function bookView(id) {
   return head + cover + `<div class="bookpage bk-bodhi">${body}${foot}</div>` + note;
 }
 
+/* ---- Form 287-B (AMV 26): Budgie's pencilled residency form, to fill in. The words are hers (AMV 26 05:17-06:32) ---- */
+function wobbly(seed, w, h) {   // a badly drawn box
+  const r = i => ((Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453) % 1 + 1) % 1, j = i => (r(i) - .5) * 4;
+  return `M${2 + j(1)} ${3 + j(2)} L${w - 2 + j(3)} ${2 + j(4)} L${w - 3 + j(5)} ${h - 2 + j(6)} L${3 + j(7)} ${h - 3 + j(8)} Z`;
+}
+const formBox = (k, on) => `<button type="button" class="f-box${on ? " on" : ""}" data-box="${k}" aria-pressed="${!!on}" aria-label="Box ${k}"><svg viewBox="0 0 30 26"><path d="${wobbly(k + 3, 30, 26)}"/>${on ? `<path class="tick" d="M6 13 l6 7 l14 -19"/>` : ""}</svg></button>`;
+function formView() {
+  if (!bookHas("amv-26")) return `<p class="note">Your mailbox is empty.</p>`;
+  let st = {}; try { st = JSON.parse(localStorage.getItem("amv-287b") || "{}"); } catch (e) {}
+  const edge = Array.from({ length: 41 }, (_, i) => `${i % 2 ? 9 : 2 + (i * 7) % 4}px ${100 - i * 2.5}%`).join(", ");
+  const ghost = Array.from({ length: 7 }, (_, i) => `<path d="M${20 + (i % 3) * 30} ${60 + i * 34} q 40 -14 80 0 t 80 2 t 70 -6 t 60 4" />`).join("");
+  const done = st.b3 ? `<p class="f-after">You have told Budgie you cannot return the form, by returning it. <span class="dimtxt">“The magical floating impossibility of checking the third box and then sending that off.” ${playLink("amv-26", 491, "AMV 26 · 8:11")}</span></p>` : "";
+  return `<div class="eyebrow"><a href="#form-287-b">Form 287-B</a> · from your mailbox in the woods</div><h1>Form 287-B</h1>
+    <div class="f-env${st.open ? " open" : ""}" id="f-env" role="button" tabindex="0" aria-label="Open the envelope">
+      <div class="f-envfront"><span class="f-from">LEMON TOWN HALL</span><span class="f-to">Sherwin Sleeves</span><span class="f-nostamp">no postage</span><i class="f-cake"></i><i class="f-cake b"></i></div>
+      <span class="f-hint">Tap to open</span></div>
+    <div class="f-sheet" id="f-sheet" style="clip-path:polygon(100% 0, 100% 100%, ${edge}, 0 0)"${st.open ? "" : " hidden"}>
+      <svg class="f-ghost" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">${ghost}</svg>
+      <div class="f-hand">
+        <p class="f-title">FORM 287-B</p>
+        <p class="f-sub">Confirmation of your Official Residency</p>
+        <p>Dear Sir, this is Form 287-B, confirmation of your official residency.</p>
+        <p>We have requested that you, Sherwin Sleeves, as a new resident of Lemon, confirm your residency as inscribed below by marking the box as indicated by the shape of the box, ${formBox(1, st.b1)} by putting a checkmark in said box, along with listing any dependents, including pets and any plants on the line created to support such a list,</p>
+        <p class="f-line"><input id="f-dep" type="text" maxlength="60" value="${esc(st.dep || "")}" placeholder="dependents (pets &amp; plants)" aria-label="Dependents, including pets and any plants"></p>
+        <p>including verification of, or the correct spelling of, your name. Your name, as it is spelled, by either re-spelling it or marking the box in the space of the box ${formBox(2, st.b2)} with a check next to the spelling,</p>
+        <p class="f-name">SHERWIN SLEEVES <input id="f-spell" type="text" maxlength="30" value="${esc(st.spell || "")}" placeholder="re-spell" aria-label="Re-spell your name"></p>
+        <p>as is offered in this, Form 287-B, as has been created in the shape of a box.</p>
+        <p>Failing to return this form promptly will result in a maximum summons to appear before the local magistrate, where fines and penalties will be levied, followed by a brief incarceration whose length of stay will be determined at the time by myself and said magistrate.</p>
+        <p>If you cannot return this form as requested, please check the box as so indicated by the third box on the bottom of the page and return to me as soon as possible.</p>
+        <p class="f-sign">Signed, Town Clerk,<br><span>Elizabeth Budgie Halliday</span></p>
+        <div class="f-bottom">${formBox(4, st.b4)}${formBox(5, st.b5)}${formBox(3, st.b3)}</div>
+      </div>
+    </div>
+    ${done}
+    <p class="note">The form is Budgie's, word for word (${playLink("amv-26", 317, "AMV 26 · 5:17")}): pencil on a sheet torn from a schoolboy's spiral notebook, an envelope with no postage and a smear of chocolate cake, and the ghost of an earlier message, rubbed out. Tick the boxes, list your dependents (Sherwin's answer was 0, though he intends one day to have a fern), and return it.</p>`;
+}
+function formSave(patch) { let st = {}; try { st = JSON.parse(localStorage.getItem("amv-287b") || "{}"); } catch (e) {} Object.assign(st, patch); try { localStorage.setItem("amv-287b", JSON.stringify(st)); } catch (e) {} }
+document.addEventListener("click", ev => {
+  if (!$("#f-sheet")) return;
+  const env = ev.target.closest("#f-env"), b = ev.target.closest(".f-box");
+  if (env && !env.classList.contains("open")) { env.classList.add("open"); formSave({ open: true }); setTimeout(() => { $("#f-sheet").hidden = false; $("#f-sheet").scrollIntoView({ behavior: "smooth", block: "start" }); }, 450); return; }
+  if (b) { const k = "b" + b.dataset.box, y = scrollY; let st = {}; try { st = JSON.parse(localStorage.getItem("amv-287b") || "{}"); } catch (e) {} formSave({ [k]: !st[k] }); route(); scrollTo(0, y); }
+});
+document.addEventListener("keydown", ev => { if ((ev.key === "Enter" || ev.key === " ") && ev.target.id === "f-env") { ev.preventDefault(); ev.target.click(); } });
+document.addEventListener("input", ev => { if (ev.target.id === "f-dep") formSave({ dep: ev.target.value }); if (ev.target.id === "f-spell") formSave({ spell: ev.target.value }); });
+
 /* ---- hidden features (found in the margins) ---- */
 function marginsHtml() {
   const f = [], d = doorState();
@@ -1662,7 +1738,7 @@ function stalwartView() {
       <div class="sc-line">You have been noticed.</div>${HEARD.has("amv-45") ? `<div class="sc-line">The benches have been found.</div>` : ""}</div>
     <h2>Persons recorded <span class="dimtxt" style="font-size:.8rem">${people.length}</span></h2>
     <div class="grid">${people.map(p => `<a class="card file" href="#${p.id}"><b>${esc(p.name)}</b><span>${esc(p.summary)}</span><span class="dimtxt">first recorded in ${esc(shortEp(p.first))}</span></a>`).join("")}</div>
-    ${rank === "Stalwart" ? `<h2>Cases closed <span class="dimtxt" style="font-size:.8rem">${cases.length}</span></h2>${cases.length ? `<div class="grid">${cases.map(a => `<div class="card file"><b>${esc(a.name.replace(/ \\(a First Account chapter\\)/, ""))}</b><span class="stamp">CLOSED</span><span class="dimtxt">${a.parts.length} parts</span></div>`).join("")}</div>` : `<p class="note">No cases closed yet.</p>`}` : `<p class="note">More of the file opens to a full Stalwart.</p>`}`;
+    ${rank === "Stalwart" ? `<h2>Cases closed <span class="dimtxt" style="font-size:.8rem">${cases.length}</span></h2>${cases.length ? `<div class="grid">${cases.map(a => `<div class="card file"><b>${esc(a.name.replace(/ \(a (First|Second) Account chapter\)/, ""))}</b><span class="stamp">CLOSED</span><span class="dimtxt">${a.parts.length} parts</span></div>`).join("")}</div>` : `<p class="note">No cases closed yet.</p>`}` : `<p class="note">More of the file opens to a full Stalwart.</p>`}`;
 }
 
 function numbersView() {
