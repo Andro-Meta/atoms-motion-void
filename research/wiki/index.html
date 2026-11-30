@@ -771,7 +771,7 @@ function md(text) {
     return `<details class="spoiler${h ? " heard" : ""}"${h ? " open" : ""}><summary>${esc(t || "Reveal")}</summary>\n\n${inner}\n\n</details>`; });
   s = s.replace(/\|\|(?:\{([^}]+)\}\s*)?([^|\n](?:(?!\n\s*\n)[\s\S])*?)\|\|/g, (m, tag, x) => HEARD.has(epOf(tag)) ? `<span class="sp open heard">${x}</span>`
     : `<span class="sp" tabindex="0" role="button"${tag && D.byId[epOf(tag)] ? ` data-from="From ${esc(shortEp(epOf(tag)))}"` : ""} aria-label="Spoiler${tag && D.byId[epOf(tag)] ? " from " + esc(shortEp(epOf(tag))) : ""}, tap to reveal">${x}</span>`);
-  s = s.replace(/\[\[([^\]|\n]+)(?:\|([^\]\n]+))?\]\]/g, (m, target, label) => {
+  s = s.replace(/\[\[([^\]|\n]+)(?:\|([^\]]+))?\]\]/g, (m, target, label) => { label = label && label.replace(/\s*\n\s*/g, " ");   // a label may wrap onto the next line
     const href = resolve(target), text = label || target.replace(/^amv[-_]/i, "AMV ").replace(/-/g, " ");
     return href ? `<a href="${href}">${label || target}</a>` : `<a class="red" title="No page yet" href="#search-${encodeURIComponent(norm(target)).replace(/%20/g, "-")}">${label || target}</a>`;
   });
@@ -885,14 +885,15 @@ function gateBody1(body) {   // paragraph by paragraph (a list item with its wra
     if (tag == null) { out.push(...cur); cur = []; return; }
     const ls = plain.split("\n"), m = ls[0].match(/^(\s*(?:[-*]|\d+\.)\s+)?([\s\S]*)$/);
     ls[0] = `${m[1] || ""}||${tag ? `{${tag}} ` : ""}${m[2]}`; ls[ls.length - 1] += "||";
-    out.push(...ls); cur = [];
+    out.push(ls.map((l, i) => i ? l.trim() : l).join(" ")); cur = [];   // one line: a [[link|label]] wrapped over two lines stays a link
   };
   for (const line of lines) {
     if (/^:::/.test(line)) { flush(); out.push(line); continue; }   // a spoiler block's own lines fold too: it opens once its show is heard
     if (/^\s*\|/.test(line) && !/^\s*\|[\s:|-]+\|?\s*$/.test(line)) {   // a table row (not the |---| line): every cell but the first folds
       flush(); const t = foldTag(line);
       if (t == null) { out.push(line); continue; }
-      const cells = line.split("|"); out.push(cells.map((c, i) => i < 2 || i === cells.length - 1 || !c.trim() ? c : " " + foldSpan(c.trim(), t) + " ").join("|")); continue;
+      const cells = line.replace(/\[\[[^\]]*\]\]/g, m => m.replace(/\|/g, "\u0001")).split("|");   // a [[link|label]]'s bar isn't a cell edge
+      out.push(cells.map((c, i) => i < 2 || i === cells.length - 1 || !c.trim() ? c : " " + foldSpan(c.trim(), t) + " ").join("|").replace(/\u0001/g, "|")); continue;
     }
     const hd = line.match(/^(\s*#{1,6}\s+)(.+)$/);   // a heading that names someone you haven't met folds too
     if (hd) { flush(); const t = foldTag(hd[2]); out.push(t == null ? line : hd[1] + foldSpan(esc(hd[2]), t)); continue; }
