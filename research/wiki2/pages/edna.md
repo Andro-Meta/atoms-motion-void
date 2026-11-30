@@ -28,7 +28,7 @@ Sherwin slips into her mind, and her small grief-filled life briefly becomes the
 ### AMV 19: the key and the bird
 :::spoiler {AMV 19} How Edna gets the key
 Sherwin, sitting by his window with Tristam's note and the largest of Artur's keys, drifts into Edna as she does her
-laundry. A [[the-blackbird|blackbird]] lands on his sill. He bargains with it, leaves the key out, and rides the bird as it carries the
+laundry. For hours he moves between the bird, "Edna next door" and his own body ([[AMV 19]] 19:16–19:27); when he sets the key on his sill that night, Edna is asleep "in the cleanest fullest set of nice sheets" (22:06–22:19). A [[the-blackbird|blackbird]] lands on his sill. He bargains with it, leaves the key out, and rides the bird as it carries the
 key away. The bird knocks Edna's radio off her sill, and it smashes five storeys below. A man in the street shouts
 "Thank God", and Edna calls back that she has had not one complaint ([[AMV 19]] 28:46–29:46). Remembering the spare radio, she
 finds the key on her own sill and takes the last bus to the storage facility down by the lake. The key opens door 13
@@ -42,11 +42,11 @@ In her container at the Bristol storage facility, a trim man in a charcoal suit 
 Grave]] and says the facility is under watch ([[AMV 20]] 07:50). He tells her that her husband "used to be a silker".
 It is a word she has not heard in years, which Albert used to whisper to her under the covers about "the meetings
 with the burg and the billon". She cannot remember the name, and Grave supplies it: "The Bilderbergs" (11:58–12:47). Grave asks again and again what
-sort of bird it was. Sherwin sees her again outside the storage facility, propped against Grave near a compound of barracks and soldiers in the Bristol forest by [[lake-regent|Lake Regent]] (25:05-25:35).
+sort of bird it was. Asked what brought her back, she gasps "We pay a yearly fee", then admits she came for her radio because a bird knocked her other one into the street (11:08–11:41). Grave claims he knew Albert, that he is "a silker too" and still goes to such meetings, and that the two men "would be brothers" (12:02, 12:47–12:55). He gets her to confirm she still rooms at the William Pines, on the fifth floor (13:00–13:12). Leading her outside past the bunkers, he warns that the men there have guns and "take old women out into the woods" (14:21–14:25). Numb with terror, she finally whispers "It was a blackbird" (15:13). Sherwin, pushed out of her, can still hear the conversation from the bird (09:52, 10:54). Sherwin sees her again outside the storage facility, propped against Grave near a compound of barracks and soldiers in the Bristol forest by [[lake-regent|Lake Regent]] (25:05-25:35). Grave is slapping her face lightly to revive her, and two guards hold her under the arms (25:11, 25:41). Sherwin finds the place by picturing "Edna's house on the lake", which he calls "the old fallen-down house near Lake Regent" (23:28–23:36); the bird flies past it on the way (24:56).
 
 Sherwin, flung out of her by Grave's eyes, follows in the bird. He sees a guard carry her, unconscious, into the
 woods, set her against a tree and draw a weapon (26:10, 30:02-30:17). Inside [[mr-bowman|Mr. Bowman]] he runs to save her (32:00). After Bowman is shot, Grave tells his
-soldiers to "Take her home". She is alive, if unconscious ([[AMV 21]] 13:18–13:27), and so, he says, is the bird.
+soldiers to "Take her home". She is alive, if unconscious ([[AMV 21]] 13:18–13:27), and so, he says, is the bird. Earlier, as he nears the facility inside Bowman, Sherwin can feel her only faintly, "splayed out in the snow" in the forest, and is not sure whether the soldier fired ([[AMV 21]] 03:32–03:55).
 :::
 
 ### AMV 22

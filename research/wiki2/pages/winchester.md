@@ -3,7 +3,7 @@ id: winchester
 type: character
 name: Winchester
 aka: ["Mr. Winchester", "the Demon of Lemon", "the water witch"]
-episodes: [amv_7, amv_8, amv_33]
+episodes: [amv_7, amv_8]
 first: amv_7
 related: [sherwin-sleeves, the-linney, the-mourners-companion, demon-of-lemon, marked-mountain, lemon, theme-identity]
 summary: A huge, weeping, overdressed old man who shares Sherwin's secret name for a hidden pond.
@@ -19,6 +19,7 @@ tales, and possibly something stranger. He seems, too, to be a kind of double of
 - **His horse.** He rides a black horse with a grey mane, [[Arano]] ([[AMV 8]] 08:58).
 - **His drink.** He drinks scotch and whiskey with gusto, Sherwin's included ([[AMV 8]] 08:48, 29:58).
 - **His trade.** The Winchesters, he says, have always been dowsers ([[AMV 8]] 09:27). He also brews [[winchesters-tea|herbal teas]] that, misused, can create the very ailments they treat (10:41).
+- **The weight of his clothes.** Walking under them later, Sherwin speaks of "the hundred or so pounds of Winchester's hat and coat" ([[AMV 8]] 20:21).
 
 ## In the story
 ### AMV 7: The Mourner's Companion
@@ -31,7 +32,13 @@ interviews a girl, Annie Robbins, about everything she loves, and then dictates 
 personal fairy tale (17:08–20:31). Sherwin becomes the reader, telling the tales to Annie, Kevin Stevens, Mary
 Montgomery and others. Each child grows radiant, and after two or three readings is gone from the ward (23:10–24:30). When Winchester relapses, Sherwin interviews him and
 writes *his* tale. His favourite colour, like Sherwin's, is green (25:17). Then Sherwin collapses. Winchester, suddenly
-strong, carries him to bed and recites the story, and Sherwin hears that it is the same as his own (27:34). The tale is a train ride through the dark that ends gently at the sea. Sherwin wakes with his fear of death dissolved (32:44).
+strong, takes much of his weight, walks him to his room, lays him in bed (26:25-26:35) and recites the story, and Sherwin hears that it is the same as his own (27:34). The tale is a train ride through the dark that ends gently at the sea. Sherwin wakes with his fear of death dissolved (32:44).
+
+Winchester's operation is set for eight, after he goes in at four: "Removing things," he says, tapping his chest ([[AMV 7]] 09:05–09:12). Part of what draws Sherwin is wanting to find out how Winchester came to give the pond the same pet name (08:51). When Sherwin agrees to come, Winchester comes toward him, arms still wide (09:31).
+
+A patient chart shows Winchester on the floor above Sherwin's. The third floor is "a veritable funhouse" of finger paintings, tiny chairs and tiny tables ([[AMV 7]] 13:31–13:45). On Sherwin's first visit Winchester is sitting up in bed with a bowl of uneaten ice cream, and speaks in a rasp (16:42–16:49). The next afternoon, after his operation, he is "nearly doubled over in post-surgical stooping", yet hurries into Annie's room ahead of Sherwin (18:40–18:48).
+
+Winchester's method: he asks each child about their likes, beginning with Annie's favourite colour (red), then rain, snow, meadows, trains and France, while Sherwin writes the answers down ([[AMV 7]] 19:44–19:54). He rarely relies on Sherwin's notes, only now and then confirming a fact, such as Kevin's favourite food being cheese noodles. Sherwin calls him "a solid listener, a deep listener" (22:50–22:57). His tales are strictly fairy tales, always involving sleeping princes and princesses or cursed frogs (25:29). After a week he seems to be getting stronger (23:53). In his own interview he names animal crackers, fierce storms and raging seas, and long trips over dark country in empty trains (25:20). When Sherwin collapses, Winchester takes much of his weight, walks him to his room and holds water to his lips (26:25–26:35).
 
 :::spoiler {AMV 7} The end of AMV 7
 On his last day Sherwin goes up to mourn Winchester, and tells the nurse that Mr. Winchester has died. She corrects him: Mr. Winchester lived, and departed a few hours ago. The third floor, it turns out, was a tonsil and adenoid wing ([[AMV 7]] 32:58–33:09), which presumably explains the children who had been disappearing from it (24:20-24:42, inference). Sherwin's conclusion: perhaps no one else is dying, just oneself (33:15).
@@ -46,6 +53,8 @@ gone ([[AMV 8]] 16:23–17:11). Rifle shots follow. Sherwin puts on the enormous
 collapses, and wakes running effortlessly alongside the horsemen, breathing sweet cold air. The chase ends back at
 his own cabin, where Winchester stands on the cliff with a whiskey bottle. One man shoots, Sherwin cries out, and Winchester vanishes (27:05–27:53). Finding a stranger in the Demon's coat and hat, the men leave. In the
 moonlit basin Sherwin finds Winchester lying under his rock with the bottle. The two trade their line about breathing and everlasting joy (30:04–30:12).
+
+At the cliff, Arano sleeps in the stones near a pool, and the hunters regard Winchester as "something a little more or less than human" ([[AMV 8]] 26:30–26:42). He keeps his back to them and drinks; Sherwin believes he means to be shot in the back and sail off the cliff (26:48). At the first shot his body winces slightly, and he raises the bottle again (27:05–27:13). His only way out lay through the hunters' ranks, and two of them search the promontory until satisfied he is gone (27:53–28:08).
 :::
 
 ## Relationships
