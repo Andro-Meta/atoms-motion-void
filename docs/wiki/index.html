@@ -173,6 +173,13 @@ a.play::before { content:"▶"; font-size:.65rem; }
 .bookpage h2.ttl { font:1.7rem/1.2 var(--type); text-align:center; margin:8px 0 22px; border:0; color:#2b2622; }
 .bookpage .ep { font-style:italic; color:#5a4f44; margin:0 0 18px; } .bookpage .ep b { font-style:normal; font-weight:400; }
 .bookpage p.first::first-letter { float:left; font:3.2rem/0.8 var(--type); padding:6px 8px 0 0; color:#7a3d0a; }
+.bk-cite { white-space:nowrap; } .bookpage .bk-cite a.play { padding:0 7px; margin:0 0 0 2px; font-size:.58rem; line-height:1.5; min-height:0; vertical-align:2px; display:inline-block; }
+.bookpage h3.bk-h { font:1.15rem var(--type); margin:22px 0 6px; border:0; color:#2b2622; } .bookpage h2.ttl { margin-top:26px; }
+.bookpage h2.ttl:first-child { margin-top:0; }
+.bk-burnt { margin:16px 0; padding:10px 14px; border-radius:4px; background:radial-gradient(ellipse at 30% 40%, #2a1d14, #120c08 75%); color:#a58f72; box-shadow:inset 0 0 18px #000; }
+.bk-burnt h3.bk-h, .bk-burnt h2.ttl { color:#c9a777; margin-top:4px; } .bk-burnt p { margin:4px 0; font-style:italic; } .bk-burnt span { font:.72rem var(--mono); color:#d6863a; letter-spacing:.06em; }
+.bk-bodhi { background:#e9e4cf; } .bk-end { font-style:italic; color:#5a4f44; text-align:center; margin:22px 0 0; }
+.bk-cover { display:block; width:min(420px, 100%); margin:6px auto -8px; }
 .bookpage .blank { height:150px; margin:18px 0 6px; background:repeating-linear-gradient(0deg, transparent 0 27px, #c9b99a55 27px 28px); position:relative; }
 .bookpage .blank span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:italic 1rem var(--body); color:#8a7d6c; }
 .bookpage .candle { position:absolute; right:22px; top:20px; width:10px; height:28px; background:#efe3c4; border-radius:2px; box-shadow:0 0 0 1px #d6c6a2; }
@@ -785,6 +792,7 @@ function entityPage(p) {
     ${p.summary ? `<p class="lede">${esc(p.summary)}</p>` : ""}
     ${p.type === "place" && homeMap(p.id) ? `<p><a class="btn ghost" href="#map/${homeMap(p.id)}/${p.id}">See it on the map</a></p>` : ""}
     ${APP && p.type === "story" && (p.episodes || []).some(id => D.byId[id] && !D.byId[id].missing) ? `<p class="listen">${playLink((p.episodes || []).find(id => D.byId[id] && !D.byId[id].missing), null, "Listen from the beginning")}</p>` : ""}
+    ${bookOpen(p.id) ? `<p><a class="btn" href="#book/${p.id}">Open the book</a></p>` : ""}
     ${soFar(p)}
     <div class="page"><div>${md(p.body)}
       ${["character", "place", "thing", "organisation", "story"].includes(p.type) ? webSvg(p) : ""}
@@ -964,6 +972,7 @@ function route() {
   if (h.startsWith("search-")) html = searchPage(h.slice(7).replace(/-/g, " "));
   else if (h.startsWith("script/") && D.byId[h.slice(7)] && (X.scripts || {})[h.slice(7)]) html = scriptView(D.byId[h.slice(7)]);
   else if (h === "live") html = liveView();
+  else if (h.startsWith("book/") && (D.books || {})[h.slice(5)]) html = bookView(h.slice(5));
   else if (isView(h)) html = VIEWS.get(h)();
   else if (D.pageById[h]) html = entityPage(D.pageById[h]);
   else if (D.byId[h]) html = episodePage(D.byId[h]);
@@ -1514,6 +1523,49 @@ function openViewer(mid, place) {
 function closeViewer() { const el = $("#mapfull"); if (el) { el.hidden = true; el.innerHTML = ""; } document.body.classList.remove("mapopen"); if (MAP) GL.from = MAP.m.id; MAP = null; FOLLOW = null; }
 
 
+/* ---- the books in the story (research/books): readable once you've heard where they turn up ---- */
+const bookHas = ep => !ep || document.body.classList.contains("spoilers") || HEARD.has(ep);
+const bookOpen = id => { const b = (D.books || {})[id]; return !!b && bookHas(b.unlock); };
+function bookCites(html) {   // ⟦AMV 18 13:26–13:48⟧ / ⟦after AMV 19 07:09⟧: a small link to hear it
+  return html.replace(/⟦(after )?AMV (\d+)(?: (\d+):(\d+))?[^⟧]*⟧/g, (m, af, n, mm, ss) =>
+    `<sup class="bk-cite">${playLink("amv-" + n, mm != null ? +mm * 60 + +ss : null, (af ? "after " : "") + "AMV " + n + (mm != null ? " · " + mm + ":" + ss : ""))}</sup>`);
+}
+const bookMd = t => { const c = []; t = t.replace(/⟦[^⟧]*⟧/g, m => (c.push(m), "§§" + (c.length - 1) + "§§"));   // md() would link "AMV 12" inside the mark
+  return md(t).replace(/§§(\d+)§§/g, (m, i) => bookCites(c[+i])); };
+const BODHI_GAP = 10 * 60e3;   // ponytail: one sitting per 10 minutes, two paragraphs each ("a paragraph or two at a time"); tune here
+function bookView(id) {
+  const b = D.books[id], page = D.pageById[id];
+  if (!bookHas(b.unlock)) return `<p class="note">Nothing here. Yet.</p>`;
+  const head = `<div class="eyebrow"><a href="#${id}">${esc(page ? page.name : b.title)}</a> · the book</div><h1>${esc(b.title)}</h1>`;
+  const note = `<p class="note">The marked lines are the show's own words; tap one to hear it. The rest is apocrypha, written for this notebook.</p>`;
+  const hd = x => x.h ? `<h${x.lv} class="${x.lv === 2 ? "ttl" : "bk-h"}">${esc(x.h)}</h${x.lv}>` : "";
+  if (id !== "bodhi-seti-satva") {   // Streamlines: entries from episodes not yet heard are burned; they come from the future
+    return head + `<div class="bookpage bk-streamlines">${b.sections.map(x => bookHas(x.unlock) ? hd(x) + bookMd(x.body)
+      : `<div class="bk-burnt">${hd(x)}<p>This page is burned away. It has not been written yet.</p><span>It comes from the future · ${esc(shortEp(x.unlock))}</span></div>`).join("")}</div>` + note;
+  }
+  // the Bodhi Seti Satva is alive: a paragraph or two per sitting, and it grows as you read
+  const paras = []; b.sections.forEach(x => x.body.split(/\n\s*\n/).filter(t => t.trim()).forEach(t => paras.push({ x, t })));
+  const shut = paras.findIndex(q => !bookHas(q.x.unlock)), avail = shut < 0 ? paras.length : shut;
+  let st = { n: 0, t: 0 }; try { st = JSON.parse(localStorage.getItem("amv-bodhi") || "null") || st; } catch (e) {}
+  const all = document.body.classList.contains("spoilers");
+  if (!all && st.n < avail && Date.now() - st.t >= BODHI_GAP) { st = { n: Math.min(avail, st.n + 2), t: Date.now() }; try { localStorage.setItem("amv-bodhi", JSON.stringify(st)); } catch (e) {} }
+  const n = all ? paras.length : Math.min(st.n, avail), k = n / paras.length;
+  const shoots = Array.from({ length: Math.round(k * 9) }, (_, i) => { const x = 30 + i * 26 + (i % 2) * 7, h = 14 + ((i * 37) % 22) * k;
+    return `<path d="M${x} 64 q ${i % 2 ? 6 : -6} ${-h / 2} 0 ${-h}" stroke="#6f9a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="${x}" cy="${64 - h}" r="2.6" fill="#8fbf52"/>`; }).join("");
+  const roots = k >= 1 ? `<path d="M40 112 q 30 24 70 10 t 90 8 t 60 -6" stroke="#efe6d2" stroke-width="1.6" fill="none" opacity=".8"/><path d="M80 112 q 10 30 50 26" stroke="#efe6d2" stroke-width="1.2" fill="none" opacity=".6"/>` : "";
+  const cover = `<svg class="bk-cover" viewBox="0 0 280 140" role="img" aria-label="The living book, ${n ? Math.round(k * 100) + "% read" : "unopened"}">
+    <rect x="18" y="62" width="244" height="52" rx="10" fill="#5b4632"/><rect x="24" y="66" width="232" height="44" rx="8" fill="#7c6a4c"/>
+    <path d="M30 78 h220 M34 92 h210" stroke="#a5b47a" stroke-width="3" opacity=".5" stroke-dasharray="7 5 2 6"/>
+    <ellipse cx="140" cy="122" rx="128" ry="10" fill="#4a3a22" opacity=".55"/>${shoots}${roots}</svg>`;
+  let last = null;
+  const body = paras.slice(0, n).map(q => { const h = q.x !== last ? hd(q.x) : ""; last = q.x; return h + bookMd(q.t); }).join("");
+  const left = Math.max(1, Math.ceil((st.t + BODHI_GAP - Date.now()) / 60e3));
+  const foot = n >= paras.length ? `<p class="bk-end">Roots have grown loosely around your wrist. The book does not close.</p>`
+    : n >= avail ? `<p class="bk-end">The next pages have grown shut. They open after ${esc(shortEp(paras[avail].x.unlock))}.</p>`
+    : `<p class="bk-end">The book closes on your hand. Tristam never let you read more than a paragraph or two at a time. Come back in ${left} ${left === 1 ? "minute" : "minutes"}.</p>`;
+  return head + cover + `<div class="bookpage bk-bodhi">${body}${foot}</div>` + note;
+}
+
 /* ---- hidden features (found in the margins) ---- */
 function marginsHtml() {
   const f = [], d = doorState();
@@ -1523,11 +1575,14 @@ function marginsHtml() {
   if (d) f.push(["#chapter30", "Chapter 30", d.open ? "The door gave way" : "A door, a bit too heavy to open \u00b7 " + d.left + (d.left === 1 ? " day" : " days")]);
   if (SECRETS.christmas) f.push(["#christmas", "On the air", "Heard live, Christmas Eve " + String(SECRETS.christmas).split("+").join(", ")]);
   if (SECRETS.admiral) f.push(["#admirals", "The Admiral's Lounge", "Member No. " + (SECRETS.member || SECRETS.admiral) + " \u00b7 Flight 19"]);
+  if (bookOpen("streamlines-of-the-futurist")) f.push(["#book/streamlines-of-the-futurist", "Streamlines of the Futurist", "Saved from the fire \u00b7 still being written"]);
+  if (bookOpen("bodhi-seti-satva")) f.push(["#book/bodhi-seti-satva", "The Book of the Bodhi Seti Satva", "Alive, in a shallow dish"]);
   if (!f.length) return "";
   const hints = [[SECRETS.numbers, "Some numbers are broadcast late at night."], [(SECRETS.post || []).length, "Lemon's weather still comes by post."], [SECRETS.stalwart, "Somebody has been noticing you."],
-    [d, "A book asks you to put it down and wait."], [SECRETS.christmas, "One night a year, a last broadcast goes out."], [SECRETS.admiral, "Invitations go out to those falling to their own ends."]];
+    [d, "A book asks you to put it down and wait."], [SECRETS.christmas, "One night a year, a last broadcast goes out."], [SECRETS.admiral, "Invitations go out to those falling to their own ends."],
+    [bookOpen("streamlines-of-the-futurist"), "A burned book is still being written."], [bookOpen("bodhi-seti-satva"), "Some books have to be kept in a dish."]];
   const hint = hints.find(([got]) => !got);
-  return `<h2>Found in the margins <span class="dimtxt" style="font-size:.8rem">${f.length} of 6</span></h2><div class="grid">${f.map(([h, t, sub]) => `<a class="card" href="${h}"><b>${esc(t)}</b><span>${esc(sub)}</span></a>`).join("")}</div>
+  return `<h2>Found in the margins <span class="dimtxt" style="font-size:.8rem">${f.length} of 8</span></h2><div class="grid">${f.map(([h, t, sub]) => `<a class="card" href="${h}"><b>${esc(t)}</b><span>${esc(sub)}</span></a>`).join("")}</div>
     ${hint ? `<p class="note">${esc(hint[1])}</p>` : ""}`;
 }
 

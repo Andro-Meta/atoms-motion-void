@@ -78,7 +78,43 @@ for _f in ("premises_a.json", "premises_b.json"):
     if os.path.exists(os.path.join(HERE, _f)): PREMISES.update(json.load(open(os.path.join(HERE, _f), encoding="utf-8")))
 
 
+def books():
+    """research/books/<page id>.md: the books in the story, readable once you've heard where they turn up.
+    '# title', then '## '/'### ' sections; '*Unlocks: AMV n*' under a heading (or before the first one, for the book)
+    holds it back until AMV n is heard. Draft notes (a first italic line starting '*⟦' or '*Draft') are dropped."""
+    out, d = {}, os.path.join(HERE, "books")
+    for f in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        if not f.endswith(".md"): continue
+        title, unlock, secs, cur = "", None, [], {"h": "", "lv": 2, "unlock": None, "body": []}
+        for ln in read(os.path.join(d, f)).splitlines():
+            m = re.match(r"^\*Unlocks: AMV (\d+)", ln)
+            if ln.startswith("# "): title = ln[2:].strip()
+            elif re.match(r"^\*(⟦|Draft)", ln) or ln.strip() == "---": continue
+            elif m:
+                if cur["h"] or secs: cur["unlock"] = "amv-" + m.group(1)
+                else: unlock = "amv-" + m.group(1)
+            elif re.match(r"^#{2,3} ", ln):
+                secs.append(cur); cur = {"h": ln.lstrip("#").strip(), "lv": ln.index(" "), "unlock": None, "body": []}
+            else: cur["body"].append(ln)
+        secs.append(cur)
+        secs = [dict(x, body="\n".join(x["body"]).strip()) for x in secs]
+        out[f[:-3]] = {"title": title, "unlock": unlock, "sections": [x for x in secs if x["h"] or x["body"]]}
+    return out
+
+
+def test_books():
+    b = books()
+    assert set(b) >= {"streamlines-of-the-futurist", "bodhi-seti-satva"}, b.keys()
+    s = b["streamlines-of-the-futurist"]
+    assert s["unlock"] == "amv-12" and s["title"] == "Streamlines of the Futurist", s["unlock"]
+    h = {x["h"]: x for x in s["sections"]}
+    assert h["Honolican"]["unlock"] == "amv-12" and h["Clue"]["unlock"] == "amv-41" and h["Overseer"]["unlock"] is None
+    assert not any("Draft" in x["body"] or "marks text taken" in x["body"] for x in s["sections"])
+    assert b["bodhi-seti-satva"]["unlock"] == "amv-18"
+
+
 def main():
+    test_books()
     d = json.load(open(os.path.join(APP, "assets", "episodes.json"), encoding="utf-8"))
     A = arcs()
     serials, beside = app_lists()
@@ -156,6 +192,7 @@ def main():
         "portraits": json.loads(read(os.path.join(HERE, "portraits.json")) or "[]"),
         "thingGroup": json.load(open(os.path.join(HERE, "thing_groups.json"), encoding="utf-8")),   # Things & societies split: objects / writing / roles / societies
         "placeArt": sorted(f[:-5] for f in os.listdir(os.path.join(HERE, "..", "assets", "wiki", "places")) if f.endswith(".webp")) if os.path.isdir(os.path.join(HERE, "..", "assets", "wiki", "places")) else [],   # page ids with a place picture (make_ui_art.py)
+        "books": books(),   # the books in the story (research/books, see books())
         "pinFix": json.loads(read(os.path.join(HERE, "map_pins.json")) or "{}"),   # where pins sit on the painted maps
         "mapArt": sorted(f[4:-5] for f in os.listdir(os.path.join(HERE, "..", "assets", "wiki", "maps")) if f.endswith(".webp")) if os.path.isdir(os.path.join(HERE, "..", "assets", "wiki", "maps")) else [],   # maps with a painted background   # page ids with a portrait (make_portraits.py)   # the Bellwether postcards (a hidden feature)
     }
