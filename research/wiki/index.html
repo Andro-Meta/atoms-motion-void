@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Sherwin Sleeves Notebooks</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&family=Reenie+Beanie&display=swap">
 <style>
 /* Layout: a notebook on a radio desk. Left index (top bar on phones), one reading column with an infobox; every view is a hash route. */
 :root {
@@ -185,7 +185,7 @@ a.play::before { content:"▶"; font-size:.65rem; }
 .f-env:focus-visible .f-envfront { outline:2px solid var(--dial); outline-offset:3px; }
 .f-env.open .f-envfront { transform:translateY(-30px) rotate(-3deg); opacity:.55; }
 .f-from { position:absolute; left:16px; top:14px; font:.72rem var(--mono); letter-spacing:.14em; color:#5d4a37; border:1px solid #8a7458; padding:3px 7px; }
-.f-to { position:absolute; left:42%; top:96px; font:1.05rem/1.35 cursive; color:#3c3c3c; }
+.f-to { position:absolute; left:42%; top:96px; font:1.45rem/1.2 'Reenie Beanie', cursive; color:#3c3c3c; }
 .f-nostamp { position:absolute; right:14px; top:12px; width:58px; height:68px; border:1.5px dashed #a8987c; font:.6rem var(--mono); color:#a8987c; display:flex; align-items:center; justify-content:center; text-align:center; }
 .f-cake { position:absolute; left:58%; top:20px; width:64px; height:30px; border-radius:50% 40% 55% 45%; background:radial-gradient(#4a2c17cc, #5c381c55 60%, transparent 72%); transform:rotate(-18deg); }
 .f-cake.b { left:22%; top:150px; width:30px; height:16px; opacity:.7; }
@@ -195,17 +195,17 @@ a.play::before { content:"▶"; font-size:.65rem; }
 @keyframes fslide { from { transform:translateY(-40px) rotate(-2deg); opacity:0; } }
 @media (prefers-reduced-motion:reduce) { .f-sheet, .f-envfront { animation:none; transition:none; } }
 .f-ghost { position:absolute; inset:30px 20px; width:calc(100% - 40px); height:60%; fill:none; stroke:#6a6a6a; stroke-width:2.4; opacity:.08; }
-.f-hand { position:relative; font:1.08rem/30px cursive; color:#4b4b4b; text-shadow:0 0 .4px #4b4b4b; }
+.f-hand { position:relative; font:1.5rem/30px 'Reenie Beanie', cursive; color:#4b4b4b; text-shadow:0 0 .4px #4b4b4b; }
 .f-hand p { margin:0 0 30px; }
-.f-title { font-size:1.6rem; text-decoration:underline double; letter-spacing:.06em; margin-bottom:0 !important; }
-.f-sub { font-size:1.1rem; }
+.f-title { font-size:2.2rem; text-decoration:underline double; letter-spacing:.06em; margin-bottom:0 !important; }
+.f-sub { font-size:1.65rem; }
 .f-box { display:inline-block; vertical-align:middle; width:34px; height:30px; padding:0; margin:0 4px; border:0; background:none; cursor:pointer; }
 .f-box svg { width:100%; height:100%; overflow:visible; } .f-box path { fill:none; stroke:#555; stroke-width:1.6; stroke-linejoin:round; }
 .f-box path.tick { stroke:#333; stroke-width:2.6; stroke-linecap:round; }
 .f-box:focus-visible { outline:2px solid var(--dial); border-radius:4px; }
-.f-hand input { font:1.05rem cursive; color:#2f2f2f; background:transparent; border:0; border-bottom:1px solid #8aa; width:min(100%, 320px); padding:0 2px; }
+.f-hand input { font:1.6rem 'Reenie Beanie', cursive; color:#2f2f2f; background:transparent; border:0; border-bottom:1px solid #8aa; width:min(100%, 320px); padding:0 2px; }
 .f-name input { width:150px; margin-left:8px; }
-.f-sign span { font-size:1.25rem; }
+.f-sign span { font-size:1.85rem; }
 .f-bottom { display:flex; gap:22px; align-items:center; margin-top:8px; } .f-arrow { font-size:.9rem; color:#777; }
 .f-after { text-align:center; font-style:italic; max-width:560px; margin:0 auto 14px; }
 .bookpage .blank { height:150px; margin:18px 0 6px; background:repeating-linear-gradient(0deg, transparent 0 27px, #c9b99a55 27px 28px); position:relative; }
