@@ -48,6 +48,8 @@ main, .col, .page > * { min-width:0; }
 /* spoilers */
 .sp { background:var(--veil); color:transparent; border-radius:4px; padding:0 3px; cursor:pointer; transition:color .15s, background .15s; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
 .sp a { color:transparent; pointer-events:none; }
+.sp[data-from]:not(.open)::before { content:attr(data-from); color:var(--dim); font:.68rem var(--mono); letter-spacing:.04em; padding:0 4px; white-space:nowrap; }
+body.spoilers .sp[data-from]::before { content:none; }
 .sp.open, body.spoilers .sp { background:var(--dial-soft); color:inherit; cursor:auto; }
 .sp.open a, body.spoilers .sp a { color:var(--link); pointer-events:auto; }
 details.spoiler { border:1px dashed var(--dial); border-radius:10px; padding:10px 16px; margin:14px 0; background:var(--paper); }
@@ -767,7 +769,7 @@ function md(text) {
   s = s.replace(/^:::spoiler\s*(?:\{([^}]+)\}\s*)?(.*)\n([\s\S]*?)\n:::\s*$/gm, (m, tag, title, inner) => { const h = HEARD.has(epOf(tag));
     return `<details class="spoiler${h ? " heard" : ""}"${h ? " open" : ""}><summary>${esc(title || "Reveal")}</summary>\n\n${inner}\n\n</details>`; });
   s = s.replace(/\|\|(?:\{([^}]+)\}\s*)?([^|\n](?:(?!\n\s*\n)[\s\S])*?)\|\|/g, (m, tag, x) => HEARD.has(epOf(tag)) ? `<span class="sp open heard">${x}</span>`
-    : `<span class="sp" tabindex="0" role="button" aria-label="Spoiler, tap to reveal">${x}</span>`);
+    : `<span class="sp" tabindex="0" role="button"${tag && D.byId[epOf(tag)] ? ` data-from="From ${esc(shortEp(epOf(tag)))}"` : ""} aria-label="Spoiler${tag && D.byId[epOf(tag)] ? " from " + esc(shortEp(epOf(tag))) : ""}, tap to reveal">${x}</span>`);
   s = s.replace(/\[\[([^\]|\n]+)(?:\|([^\]\n]+))?\]\]/g, (m, target, label) => {
     const href = resolve(target), text = label || target.replace(/^amv[-_]/i, "AMV ").replace(/-/g, " ");
     return href ? `<a href="${href}">${label || target}</a>` : `<a class="red" title="No page yet" href="#search-${encodeURIComponent(norm(target)).replace(/%20/g, "-")}">${label || target}</a>`;
@@ -827,6 +829,30 @@ const TGROUPS = { objects: ["Objects", "Things you could pick up: clocks, cars, 
 const gkey = p => p.type === "thing" || p.type === "organisation" ? (D.thingGroup || {})[p.id] || (p.type === "organisation" ? "societies" : "objects") : p.type;
 const catOf = t => ({ character: "characters", place: "places", thing: "things", organisation: "things", theme: "themes", story: "stories" }[t] || "stories");
 
+/* A page's text is written for someone who has heard every show. Each paragraph or list item that cites only shows you
+   haven't reached (or, in a show you're part-way through, only moments past where you are) folds into a tap-to-reveal
+   spoiler, so meeting a page early never gives away what later shows add to it. Text citing nothing stays open. */
+function citesIn(line) {   // [[show, seconds or null], ...]: each time belongs to the show cited last before it
+  const out = []; let ep = null;
+  for (const m of line.matchAll(/\[\[(AMV ?(\d+)|amv[_-]([a-z0-9]+))(?:\|[^\]]*)?\]\]|(?<![\d:])(\d{1,2}):(\d\d)(?![\d:])/g)) {
+    if (m[1]) { ep = "amv-" + (m[2] || m[3]); out.push([ep, null]); }
+    else if (ep) { const last = out[out.length - 1]; if (last[0] === ep && last[1] == null) last[1] = +m[4] * 60 + +m[5]; else out.push([ep, +m[4] * 60 + +m[5]]); }
+  }
+  return out.filter(([e]) => D.byId[e]);
+}
+function gateBody(body) {
+  if (!APP || !LISTENING() || document.body.classList.contains("spoilers")) return body;
+  let inBlock = false, inSpan = false;
+  return String(body || "").split("\n").map(line => {
+    if (/^:::/.test(line)) { inBlock = !inBlock && /^:::spoiler/.test(line); return line; }
+    const bars = (line.match(/\|\|/g) || []).length, was = inSpan; if (bars % 2) inSpan = !inSpan;   // a ||spoiler|| running over several lines
+    if (inBlock || was || bars || !line.trim() || /^\s*(#|\||<)/.test(line)) return line;
+    const c = citesIn(line);
+    if (!c.length || c.some(([e, t]) => HEARD.has(e) || (reached(e) != null && t != null && t <= reached(e)))) return line;
+    const m = line.match(/^(\s*(?:[-*]|\d+\.)\s+)?([\s\S]*)$/);
+    return `${m[1] || ""}||{${c[0][0]}} ${m[2]}||`;
+  }).join("\n");
+}
 function entityPage(p) {
   const back = [...(D.backlinks[p.id] || [])].filter(id => id !== p.id).map(id => D.pageById[id]).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
   const pic = (D.placeArt || []).includes(p.id) ? `<img class="placeart" src="places/${p.id}.webp" alt="${esc(p.name)}" loading="lazy">` : "";
@@ -838,7 +864,7 @@ function entityPage(p) {
     ${bookOpen(p.id) ? `<p><a class="btn" href="#book/${p.id}">Open the book</a></p>` : ""}
     ${p.id === "form-287-b" && bookHas("amv-26") ? `<p><a class="btn" href="#form-287-b/fill">Fill in the form</a></p>` : ""}
     ${soFar(p)}
-    <div class="page"><div>${md(p.body)}
+    <div class="page"><div>${md(gateBody(p.body))}
       ${["character", "place", "thing", "organisation", "story"].includes(p.type) ? webSvg(p) : ""}
       ${back.length ? `<h2>What links here</h2><ul class="links">${back.map(b => `<li><a href="#${b.id}">${esc(b.name)}</a> <span class="dimtxt">${TYPES[b.type] || ""}</span></li>`).join("")}</ul>` : ""}
     </div>${infobox(p)}</div>`;
