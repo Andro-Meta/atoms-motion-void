@@ -78,7 +78,7 @@ on this planet (27:02). The series spends years explaining what he meant.
   (34:26).
   :::
 - **[[AMV 45]]** — ||{AMV 45} the old man turns the cabin into a rocket and himself into its captain (14:56), and the programme
-  *Rocketing the Void* begins: a spaceman scanning alien galaxies with his crusty talking ship (16:12–17:31). The voice
+  *Rocketing the Void* begins: a spaceman scanning alien galaxies with his trusty talking ship (16:12–17:31). The voice
   the child heard from space was always his own, from later.|| See [[the-radio-ghost]].
 
 ### The Fingerprints of the Fallen Down (AMV 48–49)

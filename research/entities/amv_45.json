@@ -13,7 +13,7 @@
  {"name": "Westbrook", "type": "place", "aka": ["Westbrook Station"], "times": ["10:50"], "note": "Station from which Sherwin's book came"},
  {"name": "Rocketing the Void", "type": "work", "aka": [], "times": ["17:01", "17:31", "28:16"], "note": "Radio serial the ghost broadcasts to the boy: Captain Atomic and his talking spaceship N-11 roam alien galaxies trying to get home"},
  {"name": "Captain Atomic", "type": "character", "aka": ["the captain of the rocket"], "times": ["14:56", "22:06", "22:47", "28:16", "32:51"], "note": "Lonely spaceman hero of Rocketing the Void, the ghost's version of himself; finds a little boy alone on the planet Old Ironsides"},
- {"name": "N-11", "type": "character", "aka": [], "times": ["17:16", "19:25", "19:54", "26:45", "29:37"], "note": "Captain Atomic's crusty, armless talking spaceship"},
+ {"name": "N-11", "type": "character", "aka": [], "times": ["17:16", "19:25", "19:54", "26:45", "29:37"], "note": "Captain Atomic's trusty, armless talking spaceship"},
  {"name": "Freeman's comet", "type": "thing", "aka": ["the Freeman comet"], "times": ["19:25", "20:59", "21:26", "29:44"], "note": "Comet that could lead Captain Atomic back to Earth; the comet that crashed into Old Ironsides proves not to be it"},
  {"name": "blue stonium", "type": "thing", "aka": [], "times": ["21:26", "24:48", "29:37"], "note": "Substance of Freeman's comet that Captain Atomic must sample for chemical spherics"},
  {"name": "Old Ironsides", "type": "place", "aka": [], "times": ["21:43", "22:06", "24:03", "29:51"], "note": "Smooth iron and wood planet that caught the comet, named by Captain Atomic after the old ship; where the boy lives alone"},
