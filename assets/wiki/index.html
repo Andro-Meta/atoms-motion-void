@@ -767,8 +767,9 @@ const found = id => { try { AMVApp.found(id); } catch (e) {} };
 const NUMBERS = "4815162342";
 function md(text) {
   let s = String(text || "");
-  s = s.replace(/^:::spoiler\s*(?:\{([^}]+)\}\s*)?(.*)\n([\s\S]*?)\n:::\s*$/gm, (m, tag, title, inner) => { const h = HEARD.has(epOf(tag));
-    return `<details class="spoiler${h ? " heard" : ""}"${h ? " open" : ""}><summary>${esc(title || "Reveal")}</summary>\n\n${inner}\n\n</details>`; });
+  s = s.replace(/^:::spoiler[ \t]*(?:\{([^}]+)\}[ \t]*)?(.*)\n([\s\S]*?)\n:::[ \t]*$/gm, (m, tag, title, inner) => { const h = HEARD.has(epOf(tag));
+    const t = !h && title && gated() && foldTag(title) != null ? (D.byId[epOf(tag)] ? `From ${shortEp(epOf(tag))}` : "Reveal") : title;   // a closed block's title can name who's inside
+    return `<details class="spoiler${h ? " heard" : ""}"${h ? " open" : ""}><summary>${esc(t || "Reveal")}</summary>\n\n${inner}\n\n</details>`; });
   s = s.replace(/\|\|(?:\{([^}]+)\}\s*)?([^|\n](?:(?!\n\s*\n)[\s\S])*?)\|\|/g, (m, tag, x) => HEARD.has(epOf(tag)) ? `<span class="sp open heard">${x}</span>`
     : `<span class="sp" tabindex="0" role="button"${tag && D.byId[epOf(tag)] ? ` data-from="From ${esc(shortEp(epOf(tag)))}"` : ""} aria-label="Spoiler${tag && D.byId[epOf(tag)] ? " from " + esc(shortEp(epOf(tag))) : ""}, tap to reveal">${x}</span>`);
   s = s.replace(/\[\[([^\]|\n]+)(?:\|([^\]\n]+))?\]\]/g, (m, target, label) => {
@@ -813,13 +814,14 @@ function buildGraph() {
 /* ---------- views ---------- */
 function infobox(p) {
   const eps = (p.episodes || []).map(id => D.byId[id]).filter(Boolean);
-  const rel = (p.related || []).map(id => { const r = D.pageById[id]; return r ? `<a href="#${id}">${esc(r.name)}${r.type === "story" && D.pages.some(o => o !== r && o.name === r.name) ? " (story)" : ""}</a>` : ""; }).filter(Boolean);
+  const relNot = (p.related || []).filter(id => D.pageById[id] && unmet(D.pageById[id])).length;   // not met yet: counted, never named
+  const rel = (p.related || []).filter(id => !(D.pageById[id] && unmet(D.pageById[id]))).map(id => { const r = D.pageById[id]; return r ? `<a href="#${id}">${esc(r.name)}${r.type === "story" && D.pages.some(o => o !== r && o.name === r.name) ? " (story)" : ""}</a>` : ""; }).filter(Boolean);
   return `<aside class="infobox"><h4>${esc(p.name)}</h4><dl>
     <dt>Type</dt><dd>${TGROUPS[gkey(p)] ? `<a href="#${gkey(p)}">${TGROUPS[gkey(p)][0]}</a>` : `<a href="#${catOf(p.type)}">${TYPES[p.type] || "Page"}</a>`}</dd>
     ${(p.aka || []).length ? `<dt>Also called</dt><dd>${p.aka.map(esc).join(", ")}</dd>` : ""}
     ${p.first && D.byId[p.first] ? `<dt>First appears</dt><dd><a href="#${p.first}">${esc(epLabel(D.byId[p.first]))}</a></dd>` : ""}
     ${eps.length ? `<dt>Appears in (${eps.length})</dt><dd class="chipl">${eps.map(e => `<a href="#${e.id}" title="${esc(e.title)}">${e.n != null ? e.n : e.on ? "ON " + e.on : "★"}</a>`).join("")}</dd>` : ""}
-    ${rel.length ? `<dt>See also</dt><dd>${rel.join(" · ")}</dd>` : ""}
+    ${rel.length || relNot ? `<dt>See also</dt><dd>${rel.join(" · ")}${relNot ? `${rel.length ? " · " : ""}<span class="dimtxt">${relNot} not met yet</span>` : ""}</dd>` : ""}
   </dl></aside>`;
 }
 /* Things & societies in four groups (research/thing_groups.json); a page added later falls back by its type */
@@ -841,25 +843,71 @@ function citesIn(line) {   // [[show, seconds or null], ...]: each time belongs 
   }
   return out.filter(([e]) => D.byId[e]);
 }
-function gateBody(body) {
-  if (!APP || !LISTENING() || document.body.classList.contains("spoilers")) return body;
-  let inBlock = false, inSpan = false;
-  return String(body || "").split("\n").map(line => {
-    if (/^:::/.test(line)) { inBlock = !inBlock && /^:::spoiler/.test(line); return line; }
-    const bars = (line.match(/\|\|/g) || []).length, was = inSpan; if (bars % 2) inSpan = !inSpan;   // a ||spoiler|| running over several lines
-    if (inBlock || was || bars || !line.trim() || /^\s*(#|\||<)/.test(line)) return line;
-    const c = citesIn(line);
-    if (!c.length || c.some(([e, t]) => HEARD.has(e) || (reached(e) != null && t != null && t <= reached(e)))) return line;
-    const m = line.match(/^(\s*(?:[-*]|\d+\.)\s+)?([\s\S]*)$/);
-    return `${m[1] || ""}||{${c[0][0]}} ${m[2]}||`;
-  }).join("\n");
+let UNMET_RE = { key: "", re: null };
+function unmetNames() {   // names of pages you haven't met, as plain words in text (not inside the name of one you have)
+  const key = [...HEARD].join() + "|" + AT + "|" + POS + "|" + JSON.stringify(PART);
+  if (UNMET_RE.key === key) return UNMET_RE.re;
+  const met = D.pages.filter(p => !unmet(p)).flatMap(p => [p.name, ...(p.aka || [])]).map(n => n.toLowerCase());
+  const byName = new Map();
+  for (const p of D.pages) if (p.type !== "topic" && unmet(p)) for (const n of [p.name, ...(p.aka || [])]) {
+    const x = (n || "").replace(/^the /i, "").trim();
+    if (x.length >= 6 && /^[A-Z]/.test(x) && !met.some(m => m.includes(x.toLowerCase()))) byName.set(x, p);
+  }
+  const names = [...byName.keys()].sort((a, b) => b.length - a.length);
+  UNMET_RE = { key, re: names.length ? { re: new RegExp("(?<![\\w'])(" + names.map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?![\\w])", "g"), byName } : null };
+  return UNMET_RE.re;
+}
+/* the show to fold text behind ("" if none known), or null to leave it open: it cites only shows you haven't reached,
+   or names (linked or not) someone or somewhere you haven't met */
+function foldTag(plain) {
+  const reachedCite = ([e, t]) => HEARD.has(e) || (reached(e) != null && t != null && t <= reached(e));
+  const c = citesIn(plain);
+  const later = [...plain.matchAll(/\[\[([^\]|\n]+)(?:\|[^\]\n]+)?\]\]/g)].map(m => (resolve(m[1]) || "").slice(1)).map(id => D.pageById[id]).filter(q => q && q.type !== "topic" && unmet(q));
+  const U = unmetNames(); if (U) for (const m of plain.replace(/\[\[[^\]]*\]\]/g, " ").matchAll(U.re)) later.push(U.byName.get(m[1]));
+  if (!later.length && (!c.length || c.some(reachedCite))) return null;
+  return [...c.filter(x => !reachedCite(x)).map(x => x[0]), ...later.map(q => q.first)].filter(e => D.byId[e]).sort((a, b) => epIndex(a) - epIndex(b))[0] || "";
+}
+const foldSpan = (html, tag) => `<span class="sp" tabindex="0" role="button"${tag ? ` data-from="From ${esc(shortEp(tag))}"` : ""} aria-label="Spoiler${tag ? " from " + esc(shortEp(tag)) : ""}, tap to reveal">${html}</span>`;
+const gated = () => APP && LISTENING() && !document.body.classList.contains("spoilers");
+/* a page's one-line summary, folded where it gives a later show away (it is written for the whole run) */
+const sumHtml = p => { const t = gated() ? foldTag(p.summary || "") : null; return t == null ? esc(p.summary || "") : foldSpan(esc(p.summary || ""), t); };
+function gateBody(body) {   // paragraph by paragraph (a list item with its wrapped lines, or a run of text lines), and table rows
+  if (!gated()) return body;
+  const lines = String(body || "").split("\n"), out = [];
+  let cur = [];
+  const flush = () => {
+    if (!cur.length) return;
+    const text = cur.join("\n"), bars = (text.match(/\|\|/g) || []).length;
+    if (bars % 2) { out.push(...cur); cur = []; return; }   // a spoiler running on past this paragraph: leave it be
+    const plain = text.replace(/\|\|(?:\{[^}]+\}\s*)?/g, "");   // a paragraph with a small spoiler inside folds whole
+    const tag = foldTag(plain);
+    if (tag == null) { out.push(...cur); cur = []; return; }
+    const ls = plain.split("\n"), m = ls[0].match(/^(\s*(?:[-*]|\d+\.)\s+)?([\s\S]*)$/);
+    ls[0] = `${m[1] || ""}||${tag ? `{${tag}} ` : ""}${m[2]}`; ls[ls.length - 1] += "||";
+    out.push(...ls); cur = [];
+  };
+  for (const line of lines) {
+    if (/^:::/.test(line)) { flush(); out.push(line); continue; }   // a spoiler block's own lines fold too: it opens once its show is heard
+    if (/^\s*\|/.test(line) && !/^\s*\|[\s:|-]+\|?\s*$/.test(line)) {   // a table row (not the |---| line): every cell but the first folds
+      flush(); const t = foldTag(line);
+      if (t == null) { out.push(line); continue; }
+      const cells = line.split("|"); out.push(cells.map((c, i) => i < 2 || i === cells.length - 1 || !c.trim() ? c : " " + foldSpan(c.trim(), t) + " ").join("|")); continue;
+    }
+    const hd = line.match(/^(\s*#{1,6}\s+)(.+)$/);   // a heading that names someone you haven't met folds too
+    if (hd) { flush(); const t = foldTag(hd[2]); out.push(t == null ? line : hd[1] + foldSpan(esc(hd[2]), t)); continue; }
+    if (!line.trim() || /^\s*</.test(line)) { flush(); out.push(line); continue; }
+    if (/^\s{0,3}(?:[-*]|\d+\.)\s/.test(line)) flush();   // a new list item
+    cur.push(line);
+  }
+  flush();
+  return out.join("\n");
 }
 function entityPage(p) {
   const back = [...(D.backlinks[p.id] || [])].filter(id => id !== p.id).map(id => D.pageById[id]).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
   const pic = (D.placeArt || []).includes(p.id) ? `<img class="placeart" src="places/${p.id}.webp" alt="${esc(p.name)}" loading="lazy">` : "";
   const face = (D.portraits || []).includes(p.id) ? `<img class="portrait" src="portraits/${p.id}.webp" alt="Portrait of ${esc(p.name)}" width="132" height="132" loading="lazy" onerror="this.removeAttribute('src')">` : "";
   return `${pic}${face ? `<div class="phead">${face}<div>` : ""}<div class="eyebrow">${TYPES[p.type] || "Page"}</div><h1>${esc(p.name)}</h1>${face ? "</div></div>" : ""}
-    ${p.summary ? `<p class="lede">${esc(p.summary)}</p>` : ""}
+    ${p.summary ? `<p class="lede">${sumHtml(p)}</p>` : ""}
     ${p.type === "place" && homeMap(p.id) ? `<p><a class="btn ghost" href="#map/${homeMap(p.id)}/${p.id}">See it on the map</a></p>` : ""}
     ${APP && p.type === "story" && (p.episodes || []).some(id => D.byId[id] && !D.byId[id].missing) ? `<p class="listen">${playLink((p.episodes || []).find(id => D.byId[id] && !D.byId[id].missing), null, "Listen from the beginning")}</p>` : ""}
     ${bookOpen(p.id) ? `<p><a class="btn" href="#book/${p.id}">Open the book</a></p>` : ""}
@@ -867,7 +915,7 @@ function entityPage(p) {
     ${soFar(p)}
     <div class="page"><div>${md(gateBody(p.body))}
       ${["character", "place", "thing", "organisation", "story"].includes(p.type) ? webSvg(p) : ""}
-      ${back.length ? `<h2>What links here</h2><ul class="links">${back.map(b => `<li><a href="#${b.id}">${esc(b.name)}</a> <span class="dimtxt">${TYPES[b.type] || ""}</span></li>`).join("")}</ul>` : ""}
+      ${back.length ? `<h2>What links here</h2><ul class="links">${back.filter(b => !unmet(b)).map(b => `<li><a href="#${b.id}">${esc(b.name)}</a> <span class="dimtxt">${TYPES[b.type] || ""}</span></li>`).join("")}${back.some(unmet) ? `<li class="dimtxt">and ${back.filter(unmet).length} page${back.filter(unmet).length > 1 ? "s" : ""} you haven't met yet</li>` : ""}</ul>` : ""}
     </div>${infobox(p)}</div>`;
 }
 
@@ -880,7 +928,7 @@ function scriptView(e) {
 }
 function episodePage(e) {
   const i = D.list.indexOf(e), prev = D.list[i - 1], next = D.list[i + 1];
-  const who = (D.inEpisode[e.id] || []).slice().sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name));
+  const who = (D.inEpisode[e.id] || []).filter(p => !unmet(p)).slice().sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name));
   const groups = {};
   for (const p of who) (groups[TYPES[p.type] || "Other"] ??= []).push(p);
   const arcs = e.arcs.map(a => { const s = D.pages.find(p => p.type === "story" && norm(p.name) === norm(a)); return `<a class="pill" href="${s ? "#" + s.id : "#stories"}">${esc(a)}</a>`; }).join("");
@@ -926,7 +974,7 @@ function discoveredHtml() {
   if (!ps.length) return "";
   const kind = { character: "Person", place: "Place", thing: "Thing", organisation: "Society" };
   return `<h2>Just discovered</h2><p class="dimtxt" style="margin:-6px 0 8px">The newest names in your notebook, from what you've heard${AT && D.byId["amv-" + AT] ? `, up to ${esc(shortEp("amv-" + AT))}` : ""}.</p>
-    <div class="sr disc">${ps.map(p => `<a class="hit pic" href="#${p.id}"><i style="background:${typeColor(p.type)}"></i>${thumbOf(p) ? thumb(thumbOf(p), "sth") : `<span class="sth"></span>`}<span><b>${esc(p.name)}</b><span>${kind[p.type]} \u00b7 ${esc(p.summary)}</span></span></a>`).join("")}</div>`;
+    <div class="sr disc">${ps.map(p => `<a class="hit pic" href="#${p.id}"><i style="background:${typeColor(p.type)}"></i>${thumbOf(p) ? thumb(thumbOf(p), "sth") : `<span class="sth"></span>`}<span><b>${esc(p.name)}</b><span>${kind[p.type]} \u00b7 ${sumHtml(p)}</span></span></a>`).join("")}</div>`;
 }
 function thingsView(g) {
   const all = D.pages.filter(p => p.type === "thing" || p.type === "organisation");
@@ -943,7 +991,7 @@ function category(title, lede, types, keep, pre) {
     writing: "Something you haven\u2019t read or heard", roles: "A custom you haven\u2019t learned", societies: "A society you haven\u2019t met" };
   const pics = ps.some(thumbOf);   // a section with pictures gives every card a picture slot, so the text lines up
   const card = p => hidden(p) ? `<a class="card unmet${pics ? " pic" : ""}" href="#${p.id}">${pics ? `<span class="th q">?</span>` : ""}<div><b>${UNMET[gkey(p)] || "Not met yet"}</b><span>First turns up in ${esc(shortEp(p.first))}. Listen to it and it\u2019ll be filled in, or turn on spoilers.</span></div></a>`
-    : `<a class="card${pics ? " pic" : ""}" href="#${p.id}">${pics ? thumbOf(p) ? thumb(thumbOf(p), "th") : `<span class="th"></span>` : ""}<div><b>${esc(p.name)}</b><span>${esc(p.summary)}</span>${p.episodes?.length ? `<span class="dimtxt">${p.first && D.byId[p.first] ? esc(shortEp(p.first)) + " \u00b7 " : ""}${p.episodes.length} show${p.episodes.length > 1 ? "s" : ""}</span>` : ""}</div></a>`;
+    : `<a class="card${pics ? " pic" : ""}" href="#${p.id}">${pics ? thumbOf(p) ? thumb(thumbOf(p), "th") : `<span class="th"></span>` : ""}<div><b>${esc(p.name)}</b><span>${sumHtml(p)}</span>${p.episodes?.length ? `<span class="dimtxt">${p.first && D.byId[p.first] ? esc(shortEp(p.first)) + " \u00b7 " : ""}${p.episodes.length} show${p.episodes.length > 1 ? "s" : ""}</span>` : ""}</div></a>`;
   const seg = `<div class="mf-seg ord" role="group" aria-label="Order">${Object.entries(ORDERS).map(([k, v]) => `<button type="button" data-ord="${k}" class="${k === ORDER ? "on" : ""}" aria-pressed="${k === ORDER}">${v}</button>`).join("")}</div>`;
   const explore = ORDER === "recent" && !LISTENING();
   const body = (a.length ? `<div class="grid">${a.map(card).join("")}</div>` : ORDER === "recent" ? `<p class="note">${explore ? "Nothing opened yet: pages you read gather here, latest first." : "Nothing met yet: start listening and they\u2019ll gather here."}</p>` : "")
@@ -976,13 +1024,13 @@ const views = {
       ${discoveredHtml()}
       <a class="framed" href="#wander" style="display:block;text-decoration:none;color:var(--ink);margin:18px 0 0"><b style="font:1.15rem var(--type);font-weight:400;color:var(--link)">Wander: take me somewhere \u2192</b>
         <span class="explored" style="display:block;text-align:left;margin-top:4px">You've explored ${SEEN.size} of ${D.pages.length} pages</span><div class="bar" style="margin:6px 0 0;max-width:none"><span style="width:${(SEEN.size * 100 / D.pages.length).toFixed(1)}%"></span></div></a>
-      ${feat.length ? `<h2>Start here</h2><div class="grid">${feat.map(p => `<a class="card" href="#${p.id}"><b>${esc(p.name)}</b><span>${esc(p.summary)}</span></a>`).join("")}</div>` : ""}
+      ${feat.length ? `<h2>Start here</h2><div class="grid">${feat.map(p => `<a class="card" href="#${p.id}"><b>${esc(p.name)}</b><span>${sumHtml(p)}</span></a>`).join("")}</div>` : ""}
       ${marginsHtml()}
       <h2>Browse</h2><div class="grid">
         <a class="card" href="#stories"><b>Stories</b><span>The long serial of the First Account, the two-parters, the specials.</span></a>
-        <a class="card" href="#characters"><b>Characters</b><span>${nChar} people, from Branson to Mr. Grave.</span></a>
+        <a class="card" href="#characters"><b>Characters</b><span>${nChar} people${gated() ? "" : ", from Branson to Mr. Grave"}.</span></a>
         <a class="card" href="#places"><b>Places</b><span>Lemon, Marked Mountain, Westbrook and beyond.</span></a>
-        <a class="card" href="#things"><b>Things &amp; societies</b><span>The Honolican, the Can, books, roles and secret societies.</span></a>
+        <a class="card" href="#things"><b>Things &amp; societies</b><span>${gated() ? "Objects, books, roles and secret societies." : "The Honolican, the Can, books, roles and secret societies."}</span></a>
         <a class="card" href="#themes"><b>Themes</b><span>Fire, doubles, notebooks, surrender, flight.</span></a>
         <a class="card" href="#timeline"><b>Timeline</b><span>Sherwin's life, Lemon's history and the show's, in order.</span></a>
         <a class="card" href="#episodes"><b>Episode guide</b><span>Every show, with who's in it.</span></a>
@@ -1167,12 +1215,13 @@ function findAll(q) {
     else if (words.every(w => norm(p.summary).includes(w))) s = 20;
     else if (words.every(w => (p._low ??= norm(p.body)).includes(w))) s = 8;
     else if (words.length === 1 && n.length >= 5 && [name, ...aka].some(x => x.split(" ").some(t => t.length >= 5 && near(t, n)))) s = 12;
+    if (s && unmet(p) && !(s >= 40 && n.length >= 4)) continue;   // not met yet: found only by its own name, typed
     if (s) scored.push([p, s + Math.min(5, (p.episodes || []).length / 4)]);
   }
   scored.sort((a, b) => b[1] - a[1]);
   const best = {}; for (const [p, sc] of scored) best[gkey(p)] ??= sc;
   const eps = D.list.filter(e => !e.missing && words.every(w => norm(epLabel(e) + " " + e.title + " " + e.blurb).includes(w))).slice(0, 4);
-  const hits = []; for (const l of lines()) { if (words.every(w => l.low.includes(w))) { hits.push(l); if (hits.length >= 60) break; } }
+  const hits = []; for (const l of lines()) { if (APP && LISTENING() && !document.body.classList.contains("spoilers") && !HEARD.has(l.ep) && !(reached(l.ep) >= l.t)) continue; if (words.every(w => l.low.includes(w))) { hits.push(l); if (hits.length >= 60) break; } }
   return { words, pages: scored.map(x => x[0]), best, eps, lines: hits };
 }
 let FILTER = "all";
@@ -1192,7 +1241,7 @@ function resultsHtml(q, full) {
   for (const [t, label] of groups) {
     if (FILTER !== "all" && FILTER !== t && !(FILTER === "thing" && TGROUPS[t])) continue;
     const ps = r.pages.filter(p => gkey(p) === t).slice(0, full ? 30 : 4);
-    if (ps.length) h += `<h5>${label}</h5>` + ps.map(p => `<a class="hit${slot(t) ? " pic" : ""}" href="#${p.id}"><i style="background:${typeColor(p.type)}"></i>${slot(t) ? thumbOf(p) ? thumb(thumbOf(p), "sth") : `<span class="sth"></span>` : ""}<span><b>${mark(p.name, r.words)}</b><span>${esc(p.summary)}</span></span></a>`).join("");
+    if (ps.length) h += `<h5>${label}</h5>` + ps.map(p => `<a class="hit${slot(t) ? " pic" : ""}" href="#${p.id}"><i style="background:${typeColor(p.type)}"></i>${slot(t) ? thumbOf(p) ? thumb(thumbOf(p), "sth") : `<span class="sth"></span>` : ""}<span><b>${mark(p.name, r.words)}</b><span>${sumHtml(p)}</span></span></a>`).join("");
   }
   if (r.eps.length && (FILTER === "all" || FILTER === "episodes")) h += `<h5>Episodes</h5>` + r.eps.map(e => `<a class="hit pic" href="#${e.id}"><i></i>${e.art ? thumb(e.art, "sth") : `<span class="sth"></span>`}<span><b>${mark(epLabel(e) + (e.n != null ? ": " + e.title : ""), r.words)}</b><span>${esc(e.blurb)}</span></span></a>`).join("");
   if (r.lines.length && (FILTER === "all" || FILTER === "lines")) h += `<h5>Heard in the shows${r.lines.length >= 60 ? " (first 60)" : ""}</h5>` + r.lines.slice(0, full ? 60 : 6).map(l =>
@@ -1335,7 +1384,7 @@ function wanderView() {
   return `<img class="banner apponly" src="ui/banner-wander.webp" alt="Wander">
     <div class="deal anim"><div class="framed wandercard"><div class="eyebrow" style="color:${typeColor(p.type)}">${TYPES[p.type] || "Page"}</div>
       <h2>${esc(p.name)}</h2>${art}
-      <p class="sum">${q ? "Someone or something you haven't met yet. Open it if you don't mind a spoiler." : esc(p.summary)}</p>
+      <p class="sum">${q ? "Someone or something you haven't met yet. Open it if you don't mind a spoiler." : sumHtml(p)}</p>
       <div class="btnrow"><button class="btn" id="again" type="button">Wander again</button><a class="btn ghost" href="#${p.id}">Open page</a></div>
       <p class="count">You have wandered to ${got} of ${n} pages</p><div class="bar"><span style="width:${(got * 100 / n).toFixed(1)}%"></span></div>
       ${ism ? `<p class="ism">\u201c${esc(ism.name)}\u201d: ${esc(ism.meaning)}</p><p class="ism-by">A Sherwin-ism, first heard in ${esc(shortEp(ism.first))}</p>` : ""}</div></div>
@@ -1349,7 +1398,7 @@ function sayingsView() {
     <p class="lede">The words Sherwin made up, the phrases he keeps returning to, and his private names for things. Tap a time to hear it in the show.</p>
     <div class="btnrow" style="justify-content:flex-start"><button class="btn ghost" id="shuf" type="button">Shuffle</button></div>
     <div class="sayings" id="says">${all.map(s => { const q = unsaid(s);
-      return `<div class="saying"><b>${esc(s.name)}</b>${s.meaning ? `<p>${q ? `<span class="sp" tabindex="0" role="button" aria-label="Spoiler, tap to reveal">${esc(s.meaning)}</span>` : esc(s.meaning)}</p>` : ""}
+      return `<div class="saying"><b>${q ? `<span class="sp" tabindex="0" role="button" aria-label="Spoiler, tap to reveal">${esc(s.name)}</span>` : esc(s.name)}</b>${s.meaning ? `<p>${q ? `<span class="sp" tabindex="0" role="button" aria-label="Spoiler, tap to reveal">${esc(s.meaning)}</span>` : esc(s.meaning)}</p>` : ""}
         <div class="dimtxt" style="font:.7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px">${s.literal ? "Hear him say it" : "Where it comes up"}</div><div>${s.said.map(([ep, t]) => playLink(ep, t)).join("")}</div></div>`; }).join("")}</div>`;
 }
 
@@ -1791,7 +1840,7 @@ function stalwartView() {
     <div class="stalcard"><div class="sc-top">THE STALWARTS</div><div class="sc-no">No. ${esc(SECRETS.member || "?")}</div><div class="sc-rank">${rank}</div>
       <div class="sc-line">You have been noticed.</div>${HEARD.has("amv-45") ? `<div class="sc-line">The benches have been found.</div>` : ""}</div>
     <h2>Persons recorded <span class="dimtxt" style="font-size:.8rem">${people.length}</span></h2>
-    <div class="grid">${people.map(p => `<a class="card file" href="#${p.id}"><b>${esc(p.name)}</b><span>${esc(p.summary)}</span><span class="dimtxt">first recorded in ${esc(shortEp(p.first))}</span></a>`).join("")}</div>
+    <div class="grid">${people.map(p => `<a class="card file" href="#${p.id}"><b>${esc(p.name)}</b><span>${sumHtml(p)}</span><span class="dimtxt">first recorded in ${esc(shortEp(p.first))}</span></a>`).join("")}</div>
     ${rank === "Stalwart" ? `<h2>Cases closed <span class="dimtxt" style="font-size:.8rem">${cases.length}</span></h2>${cases.length ? `<div class="grid">${cases.map(a => `<div class="card file"><b>${esc(a.name.replace(/ \(a (First|Second) Account chapter\)/, ""))}</b><span class="stamp">CLOSED</span><span class="dimtxt">${a.parts.length} parts</span></div>`).join("")}</div>` : `<p class="note">No cases closed yet.</p>`}` : `<p class="note">More of the file opens to a full Stalwart.</p>`}`;
 }
 
@@ -2074,7 +2123,7 @@ function selectPlace(id, fly, ghost) {
     ${!q && !ghost && (D.placeArt || []).includes(p.id) ? `<img class="mf-pic" src="places/${esc(p.id)}.webp" alt="" loading="lazy">` : ""}
     <div class="eyebrow" style="color:${kind[1]}">${ghost ? "Or is it here?" : kind[0]}${inside ? ` · inside ${esc(short(D.pageById[inside].name))}` : ""}</div><h2>${esc(p.name)}</h2>
     ${note ? `<p class="mf-note">${esc(note)}</p>` : ""}
-    ${q ? `<p class="dimtxt">You haven't heard of this place yet. It first turns up in ${esc(shortEp(p.first))}; listen to that and it'll be filled in here.</p>` : `<p>${esc(p.summary)}</p>`}
+    ${q ? `<p class="dimtxt">You haven't heard of this place yet. It first turns up in ${esc(shortEp(p.first))}; listen to that and it'll be filled in here.</p>` : `<p>${sumHtml(p)}</p>`}
     ${(p.episodes || []).length ? `<div class="chipl">${p.episodes.slice(0, 4).map(e => `<a href="#${e}">${esc(shortEp(e))}</a>`).join("")}${p.episodes.length > 4 ? `<a href="#${p.id}">+${p.episodes.length - 4} more</a>` : ""}</div>` : ""}
     ${FOLLOW && FOLLOW.ep && APP ? ((X.follow || {})[FOLLOW.ep] || []).filter(([, w]) => w === pinId).slice(0, 3).map(([t]) => playLink(FOLLOW.ep, t, "Hear it named · " + mmss(t))).join(" ") : ""}
     <div class="btnrow" style="justify-content:flex-start"><a class="btn" href="#${p.id}">Open page</a>${others.map(o => `<a class="btn ghost" href="#map/${esc(o)}/${esc(p.id)}">On ${esc(atlasMap(o).title)}</a>`).join("")}</div>
@@ -2240,7 +2289,7 @@ function gCard(id, ghost) {
     ${!q && !ghost && (D.placeArt || []).includes(p.id) ? `<img class="mf-pic" src="places/${esc(p.id)}.webp" alt="" loading="lazy">` : ""}
     <div class="eyebrow" style="color:${ghost ? "var(--dial)" : kind[1]}">${ghost ? "Or is it here?" : kind[0]}</div><h2>${esc(p.name)}${ghost ? "?" : ""}</h2>
     ${(ghost || entry || {}).note ? `<p class="mf-note">${esc((ghost || entry).note)}</p>` : ""}
-    ${ghost ? "" : q ? `<p class="dimtxt">You haven't heard of this place yet. It first turns up in ${esc(shortEp(p.first))}; listen to that and it'll be filled in here.</p>` : `<p>${esc(p.summary)}</p>`}
+    ${ghost ? "" : q ? `<p class="dimtxt">You haven't heard of this place yet. It first turns up in ${esc(shortEp(p.first))}; listen to that and it'll be filled in here.</p>` : `<p>${sumHtml(p)}</p>`}
     ${!ghost && (p.episodes || []).length ? `<div class="chipl">${p.episodes.slice(0, 4).map(e => `<a href="#${e}">${esc(shortEp(e))}</a>`).join("")}${p.episodes.length > 4 ? `<a href="#${p.id}">+${p.episodes.length - 4} more</a>` : ""}</div>` : ""}
     <div class="btnrow" style="justify-content:flex-start"><a class="btn" href="#${p.id}">Open page</a>${others.map(o => `<a class="btn ghost" href="#map/${esc(o)}/${esc(p.id)}">On ${esc(atlasMap(o).title)}</a>`).join("")}</div>
     ${t ? `<div class="mf-tournav"><button type="button" data-gstep="-1" aria-label="Previous place">‹</button><span>Tour · ${i + 1} of ${t.order.length}</span><button type="button" data-gstep="1" aria-label="Next place">›</button></div>` : ""}`;
