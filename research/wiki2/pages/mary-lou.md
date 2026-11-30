@@ -52,7 +52,7 @@ She buries [[mary-lous-wallet|her wallet]], lets her Plymouth Valiant run out of
 
 ## Trivia
 - She names the slowed time of the station "owl time" after the wooden owl clock (34:44).
-- Carl answers one of her questions with "At you, Gail" (94:42); Gail is the name of his wife (94:13). It is probably a slip (inference).
+- Carl answers one of her questions with "At you, Gail" (94:42); Gail is the name of his wife (94:13), so he calls Mary Lou by her name; checked by ear, that is what he says.
 - Walter's phrase "There goes Swiftie", used when he hoped without acting, becomes her own (17:49-18:16).
 
 ## Open questions
