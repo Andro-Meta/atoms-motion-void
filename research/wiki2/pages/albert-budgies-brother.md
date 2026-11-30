@@ -15,3 +15,4 @@ He is not [[albert|Albert, Edna's husband]] from the First Account. The two only
 ## What is known
 - **The cabin.** After he died, Budgie walked around his place and sat in the cabin "like I was waiting for him to come home" ([[AMV 26]] 26:04-26:10). She went on collecting his mail (26:15).
 - ||{AMV 26} **The mailbox.** [[the-mailbox-in-the-woods|The mailbox in the woods]] was his. Budgie left a poem in "Al's old mailbox", [[gerald-vinner|Gerald]] the postman found it and wrote back, and at first she pretended it was her brother writing to her from heaven (25:59-26:47). Gerald now says the box is Sherwin's (25:20).||
+- **His surname (inference).** The show never gives one. Budgie signs herself "Elizabeth Budgie Halliday" ([[AMV 26]] 06:32), so if Halliday is the name she was born with he was probably **Albert Halliday**; whether she ever married is never said.

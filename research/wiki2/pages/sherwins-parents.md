@@ -42,6 +42,8 @@ Sherwin's parents are never named and never speak at length. They exist only in 
 - In [[the-old-numbers|Old Number 7]] the host makes a passing joke, "That's what my father says", when a computer keeps blinking at him ([[amv_oldnumber7|Old Number 7]] 03:32). The present tense sits oddly with the hint in [[AMV 1]] that the father is dead, but the Old Numbers are early and loose in character.
 - Not to be confused with the family of Steve King in [[story-whisper-pray-make-room|Whisper, Pray, Make Room]], which Sherwin performs. In the play, Steve says his mother was a washerwoman and his father "was gone", and he recalls her telling him his sister Maddie was in the woods, singing with the birds ([[amv_whisperpraymakeroomlive|WPMR]] 73:10-74:06). The washing echoes Sherwin's own mother at the laundry in [[AMV 45]], but these are Steve's parents, not Sherwin's.
 
+- **Their surname (inference).** Probably Sleeves: even as a small boy he is "Sherwin Sleeves, five years old" ([[AMV 44]] 17:21). The show never calls either parent by name.
+
 ## Open questions
 - Their names, their work, and when they died. The only hint at a death is the narrator's "it's too late" in [[AMV 1]] (05:09).
 - Who is Jed, of the silo in [[AMV 1]]?
