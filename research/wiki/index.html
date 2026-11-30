@@ -1010,8 +1010,9 @@ function route() {
   $("#page").innerHTML = html;
   if (h === "map") initGlobe();
   if (h === "live") liveStart(); else clearInterval(LIVE.timer);
-  const navKey = D.pageById[h] ? catOf(D.pageById[h].type) : D.byId[h] ? "episodes" : h;
-  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + (h === "the-lost-episodes" ? h : navKey) || (!h && a.getAttribute("href") === "#")));
+  const own = h && document.querySelector(`#nav a[href="#${CSS.escape(h)}"]`);   // a page with its own link (Music, Timeline...) lights that, not its category
+  const navKey = own ? h : D.pageById[h] ? catOf(D.pageById[h].type) : D.byId[h] ? "episodes" : h;
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + navKey || (!h && a.getAttribute("href") === "#")));
   if (h === "episodes") {
     drawList();
     $("#q").addEventListener("input", drawList);
