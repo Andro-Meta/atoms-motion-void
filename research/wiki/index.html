@@ -1087,6 +1087,8 @@ const unheard = first => APP && HEARD.size && first && D.byId[first] && !HEARD.h
 /* a page you haven't met yet: not in any show you've finished, and not yet named in the one you're on (its first show
    alone isn't enough: Lemon is met in any show that names it, and a page first named at 5:00 is met at 5:00, not at the end) */
 const unmet = p => !!unheard(p.first) && !(p.episodes || []).some(ep => metIn(p, ep));
+// a Sherwin-ism you haven't heard: none of the shows that use it finished, nor said yet in the one you're on
+const unsaid = s => !!unheard(s.first || s.said.map(x => x[0]).sort((a, b) => epIndex(a) - epIndex(b))[0]) && !s.said.some(([ep, t]) => HEARD.has(ep) || (!!AT && ep === "amv-" + AT && t <= POS));
 
 /* ---- pages you've opened, for Wander and the explored counter ---- */
 let SEEN = new Set(), SEEN_AT = Object.create(null);
@@ -1218,7 +1220,10 @@ function soFar(p) {   // the beats you've heard that this page is part of: a who
   const spoil = document.body.classList.contains("spoilers"), heard = eps.filter(id => HEARD.has(id));
   // the show you're part-way through counts once it has named this page, up to where you are
   const cur = APP && AT && !HEARD.has("amv-" + AT) && eps.includes("amv-" + AT) && (p.type === "story" || metIn(p, "amv-" + AT)) ? "amv-" + AT : null;
-  const mine = id => (B[id] || []).filter(b => (p.type === "story" || (b.p || []).includes(p.id)) && (id !== cur || spoil || b.t == null || b.t <= POS));   // b.p: every page the beat is about
+  // in the show you're on, a beat shows once you reach it; one with no time of its own waits for the next timed beat after
+  // it (or the show's end): shown from the first second, the untimed ones gave the show away
+  const at = (list, i) => { for (let j = i; j < list.length; j++) if (list[j].t != null) return list[j].t; return Infinity; };
+  const mine = id => (B[id] || []).filter((b, i, all) => (p.type === "story" || (b.p || []).includes(p.id)) && (id !== cur || spoil || at(all, i) <= POS));   // b.p: every page the beat is about
   const next = eps.find(id => !HEARD.has(id) && id !== cur);
   const shown = eps.filter(id => (APP ? HEARD.has(id) || id === cur || spoil : true) && mine(id).length);
   const md1 = t => md(t).replace(/^<div class="md">/, "").replace(/<\/div>$/, "").replace(/^<p>|<\/p>$/g, "");
@@ -1292,7 +1297,7 @@ function wanderView() {
   const n = D.pages.length, got = WANDERED.size, q = unmet(p);
   const art = !q && (D.placeArt || []).includes(p.id) ? `<img class="wimg" src="places/${p.id}.webp" alt="">`
     : !q && (D.portraits || []).includes(p.id) ? `<img class="wimg face" src="portraits/${p.id}.webp" alt="">` : "";
-  const isms = (X.sayings || []).filter(x => x.meaning && !unheard(x.first)), ism = isms.length ? isms[Math.floor(Math.random() * isms.length)] : null;
+  const isms = (X.sayings || []).filter(x => x.meaning && !unsaid(x)), ism = isms.length ? isms[Math.floor(Math.random() * isms.length)] : null;
   return `<img class="banner apponly" src="ui/banner-wander.webp" alt="Wander">
     <div class="deal anim"><div class="framed wandercard"><div class="eyebrow" style="color:${typeColor(p.type)}">${TYPES[p.type] || "Page"}</div>
       <h2>${esc(p.name)}</h2>${art}
@@ -1306,11 +1311,10 @@ function wanderView() {
 /* ---- 6. Sherwin-isms ---- */
 function sayingsView() {
   const all = X.sayings.slice().sort((a, b) => a.name.replace(/^the /i, "").localeCompare(b.name.replace(/^the /i, "")));
-  const firstOf = s => s.said.map(x => x[0]).sort((a, b) => epIndex(a) - epIndex(b))[0];
   return `<div class="eyebrow">${all.length} words and phrases</div><h1>Sherwin-isms</h1>
     <p class="lede">The words Sherwin made up, the phrases he keeps returning to, and his private names for things. Tap a time to hear it in the show.</p>
     <div class="btnrow" style="justify-content:flex-start"><button class="btn ghost" id="shuf" type="button">Shuffle</button></div>
-    <div class="sayings" id="says">${all.map(s => { const f = firstOf(s), q = unheard(f);
+    <div class="sayings" id="says">${all.map(s => { const q = unsaid(s);
       return `<div class="saying"><b>${esc(s.name)}</b>${s.meaning ? `<p>${q ? `<span class="sp" tabindex="0" role="button" aria-label="Spoiler, tap to reveal">${esc(s.meaning)}</span>` : esc(s.meaning)}</p>` : ""}
         <div class="dimtxt" style="font:.7rem var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px">${s.literal ? "Hear him say it" : "Where it comes up"}</div><div>${s.said.map(([ep, t]) => playLink(ep, t)).join("")}</div></div>`; }).join("")}</div>`;
 }
@@ -1747,7 +1751,7 @@ function stalwartView() {
   const r = +SECRETS.stalwart || (HEARD.has("amv-12") ? 3 : HEARD.has("amv-6") ? 2 : HEARD.has("amv-4") ? 1 : 0);   // the app's rank: the highest of AMV 4, 6, 12 you've heard
   if (!r) return `<p class="note">Nothing here. Yet.</p>`;
   const rank = ["", "Recruit", "Recorder", "Stalwart"][r];
-  const people = D.pages.filter(p => p.type === "character" && p.first && HEARD.has(p.first)).sort((a, b) => epIndex(a.first) - epIndex(b.first));
+  const people = D.pages.filter(p => p.type === "character" && p.first && lastMet(p) >= 0).sort((a, b) => epIndex(a.first) - epIndex(b.first));
   const cases = (D.arcs || []).filter(a => a.parts.length > 1 && a.parts.every(x => HEARD.has(x)));
   return `<div class="eyebrow">The Stalwarts \u00b7 restricted</div><h1>Member No. ${esc(SECRETS.member || "?")}</h1>
     <div class="stalcard"><div class="sc-top">THE STALWARTS</div><div class="sc-no">No. ${esc(SECRETS.member || "?")}</div><div class="sc-rank">${rank}</div>
