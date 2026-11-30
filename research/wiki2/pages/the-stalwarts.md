@@ -3,7 +3,7 @@ id: the-stalwarts
 type: organisation
 name: The Stalwarts
 aka: ["Stalwarts", "the Stalwart", "the stalwarts"]
-episodes: [amv_4, amv_6, amv_9, amv_12, amv_13, amv_15, amv_16, amv_17, amv_18, amv_19, amv_20, amv_22, amv_24, amv_40, amv_41, amv_42, amv_43, amv_44, amv_45]
+episodes: [amv_4, amv_6, amv_9, amv_12, amv_13, amv_15, amv_16, amv_17, amv_18, amv_19, amv_20, amv_22, amv_24, amv_40, amv_41, amv_42, amv_45]
 first: amv_4
 related: [branson, doppler, sherwin-sleeves, artur-barrel-bain, mr-cassidy, mr-bowman, errol-mccluskey, bildeberg-silka, mr-grave, streamlines-of-the-futurist, the-honolican, the-national-corps, westbrook, the-carry-corder, the-alley, the-notebooks, story-stalwarts-series]
 summary: A secret society that pays Sherwin to record people and later has him observe them.

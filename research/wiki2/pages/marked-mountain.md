@@ -3,7 +3,7 @@ id: marked-mountain
 type: place
 name: Marked Mountain
 aka: ["Market Mountain", "Markered Mountain", "Sherwin's cabin", "the cabin"]
-episodes: [amv_4, amv_8, amv_10, amv_25, amv_26, amv_27, amv_28, amv_30, amv_32, amv_33, amv_34, amv_40, amv_41, amv_42, amv_43, amv_51, amv_52, amv_53, amv_54, amv_thebellwetherdispatch7, amv_thefingerprintsofthefallendown1montminny]
+episodes: [amv_4, amv_8, amv_10, amv_25, amv_26, amv_27, amv_28, amv_30, amv_32, amv_33, amv_34, amv_40, amv_42, amv_43, amv_51, amv_52, amv_53, amv_54, amv_thebellwetherdispatch7, amv_thefingerprintsofthefallendown1montminny]
 first: amv_4
 related: [lemon, sherwin-sleeves, the-lemon-railway-club, maccaw-meadows, the-ford-galaxy, westbrook, the-notebooks, valley-transit-tunnel, story-night-stories, the-numbers-station]
 summary: The mountain above the town of Lemon where Sherwin Sleeves lives alone in a cabin with a cliff, a brook and a view of the village.

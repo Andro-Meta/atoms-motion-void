@@ -196,8 +196,14 @@ def main():
         "pinFix": json.loads(read(os.path.join(HERE, "map_pins.json")) or "{}"),   # where pins sit on the painted maps
         "mapArt": sorted(f[4:-5] for f in os.listdir(os.path.join(HERE, "..", "assets", "wiki", "maps")) if f.endswith(".webp")) if os.path.isdir(os.path.join(HERE, "..", "assets", "wiki", "maps")) else [],   # maps with a painted background   # page ids with a portrait (make_portraits.py)   # the Bellwether postcards (a hidden feature)
     }
+    # "First appears" is the earliest show a page lists, in listening order: typed by hand it drifted (19 pages named a
+    # later show while listing an earlier one, e.g. Young Sherwin "first" in AMV 43 though he is in AMV 5)
+    order = {e["id"]: i for i, e in enumerate(eps)}
+    for p in data["pages"]:
+        listed = [x for x in p["episodes"] if x in order]
+        if listed: p["first"] = min(listed, key=order.get)
     os.makedirs(os.path.join(HERE, "wiki"), exist_ok=True)
-    json.dump(data, open(os.path.join(HERE, "wiki", "data.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    with open(os.path.join(HERE, "wiki", "data.json"), "w", encoding="utf-8") as f: json.dump(data, f, ensure_ascii=False)   # closed before anything reads it
     print("wiki/data.json: %d episodes (%d summarised), %d arcs, %d KB" % (
         len(eps), sum(1 for x in eps if x["summary"]), len(A), os.path.getsize(os.path.join(HERE, "wiki", "data.json")) // 1024))
 

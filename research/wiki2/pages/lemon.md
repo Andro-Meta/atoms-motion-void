@@ -3,7 +3,7 @@ id: lemon
 type: place
 name: Lemon
 aka: ["Lemon, New Hampshire", "the town of Lemon", "Lemmon"]
-episodes: [amv_8, amv_10, amv_25, amv_26, amv_27, amv_28, amv_29, amv_30, amv_31, amv_32, amv_33, amv_34, amv_35, amv_40, amv_41, amv_46, amv_47, amv_48, amv_49, amv_50, amv_51, amv_52, amv_53, amv_54, amv_55, amv_56, amv_57, amv_58, amv_59, amv_60, amv_61, amv_thebellwetherdispatch1, amv_thebellwetherdispatch2, amv_thebellwetherdispatch3, amv_thebellwetherdispatch4, amv_thebellwetherdispatch5, amv_thebellwetherdispatch6, amv_thebellwetherdispatch7, amv_thefingerprintsofthefallendown1montminny]
+episodes: [amv_8, amv_10, amv_25, amv_26, amv_27, amv_28, amv_29, amv_30, amv_31, amv_32, amv_33, amv_34, amv_35, amv_40, amv_41, amv_46, amv_47, amv_48, amv_49, amv_52, amv_53, amv_54, amv_55, amv_56, amv_57, amv_58, amv_59, amv_60, amv_61, amv_thebellwetherdispatch1, amv_thebellwetherdispatch2, amv_thebellwetherdispatch3, amv_thebellwetherdispatch4, amv_thebellwetherdispatch5, amv_thebellwetherdispatch6, amv_thebellwetherdispatch7, amv_thefingerprintsofthefallendown1montminny]
 first: amv_8
 related: [marked-mountain, sherwin-sleeves, the-lemon-times, the-lemon-railway-club, maccaw-meadows, minishing-lake, the-ford-galaxy, story-bellwether-dispatch, story-second-account, story-later-episodes, lemon-cafe, lemon-park, lemon-library, lemon-post-office, lemon-river, the-lemon-barbershop, goose-hollow, glister-hall, the-admirals-lounge, paradox-mountain, flip-hackery, the-moxley-boxes, theme-lemon-small-town-life]
 summary: The small New Hampshire town below Marked Mountain where Sherwin Sleeves lives in his old age, the setting of most of the Second Account and of many later tall tales.

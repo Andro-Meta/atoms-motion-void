@@ -3,7 +3,7 @@ id: neve-kimble
 type: character
 name: Neve Kimble
 aka: ["Neve", "Miss Kimble"]
-episodes: [amv_36, amv_37, amv_29]
+episodes: [amv_36, amv_37]
 first: amv_36
 related: [neve, sherwin-sleeves, tommy-till, keir-lowry, kat, the-lost-episodes]
 summary: The formidable old woman who owns and lives on a private night train, and whom Sherwin meets by accident in AMV 36.

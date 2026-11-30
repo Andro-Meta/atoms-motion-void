@@ -3,7 +3,7 @@ id: sarah-bellwether
 type: character
 name: Sarah Bellwether
 aka: ["Sarah", "Miss Bellwether (the younger)"]
-episodes: [amv_thebellwetherdispatch1, amv_thebellwetherdispatch3, amv_thebellwetherdispatch4, amv_thebellwetherdispatch5, amv_thebellwetherdispatch6, amv_thebellwetherdispatch7]
+episodes: [amv_thebellwetherdispatch1, amv_thebellwetherdispatch3, amv_thebellwetherdispatch4, amv_thebellwetherdispatch6, amv_thebellwetherdispatch7]
 first: amv_thebellwetherdispatch1
 related: [story-bellwether-dispatch, mary-bellwether, ronald-vinegar, the-underground-post-office, moonfellow, the-cottis, sherwin-sleeves, anna-lee-cottis]
 summary: The present-day Lemon librarian who types the weather reports for the 2016 Bellwether Dispatch re-enactment.

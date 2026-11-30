@@ -3,7 +3,7 @@ id: sheriff-ray
 type: character
 name: Sheriff Ray
 aka: ["Ray", "the sheriff", "Sheriff"]
-episodes: [amv_47, amv_48, amv_37]
+episodes: [amv_47, amv_48]
 first: amv_47
 related: [chesskers, flashlight-jaspers, sherwin-sleeves, helen-eleanor, avis-hearne, story-fingerprints-of-the-fallen-down, lemon, tommy-till]
 summary: Lemon's one-man police force, a frail young sheriff with a deep campfire voice, and Sherwin's monthly Chesskers opponent.

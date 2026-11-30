@@ -3,7 +3,7 @@ id: arturs-notes
 type: thing
 name: Artur's notes
 aka: ["the notes", "Artur Barrel-Bain's notes", "Tristam's notes", "the riddle notes"]
-episodes: [amv_15, amv_17, amv_18, amv_19]
+episodes: [amv_15, amv_17, amv_19]
 first: amv_15
 related: [artur-barrel-bain, tristam-barrel-bain, claridge-house, streamlines-of-the-futurist, the-largest-key, the-eleven-prescribed-cigarettes, story-barrel-bain, theme-notebooks-and-writing]
 summary: The letters of instruction Artur Barrel-Bain leaves for Sherwin to find as he lives Artur's life, and the silent notes Tristam writes him afterward.

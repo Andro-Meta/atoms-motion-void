@@ -3,7 +3,7 @@ id: washington-street
 type: place
 name: Washington Street
 aka: ["57 Washington Street", "No. 57", "the blue house", "Sherwin's childhood home", "the house on Washington Street"]
-episodes: [amv_5, amv_10, amv_15, amv_44, amv_45]
+episodes: [amv_5, amv_10, amv_44, amv_45, amv_captainatomic]
 first: amv_44
 related: [young-sherwin, sherwin-sleeves, the-antioch-house, the-antioch-twins, spinny, captain-atomic, the-radio-ghost, story-stalwarts-series, story-first-account, theme-home]
 summary: The street of Sherwin's boyhood; No. 57 is the blue house with a bird feeder and a willow where he grew up.
