@@ -25,7 +25,16 @@ His offer to trade places with Sherwin drives the long middle stretch of [[story
 - **Non sequiturs.** He visits his actors' dressing rooms with odd remarks ("as cake follows stew, tasty"), and he
   likes to say "I know I'm dreadful" ([[AMV 13]] 07:19, 08:27). Sherwin comes to see the strangeness as deliberate
   rather than accidental (08:58).
-- **His age.** He is about 15 years Sherwin's junior, Sherwin reckons ([[AMV 14]] 02:30).
+- **"Aha!"** He says "Aha!" on entering Sherwin's dressing room after the show, and Sherwin copies it when he first
+  lets himself into B.B.'s flat ([[AMV 14]] 20:24).
+- **Dress and walk.** Sherwin knows him as a fine dresser who smells nicely of eau de cologne ([[AMV 14]] 21:37). He
+  pictures B.B. walking "with his hands behind his bad back like a hasidim" (12:21), and adopts that posture himself
+  on the way into Claridge House (15:31).
+- **His age.** He is about 15 years Sherwin's junior, Sherwin reckons ([[AMV 14]] 02:30). Later in the same show
+  Sherwin judges the woman in the hall to be "like Barrel-Bain himself, in her early fifties" (24:11).
+- **His home.** He lives in the penthouse suite on the tenth floor of Claridge House; the lift itself needs a key
+  ([[AMV 14]] 15:13-15:25). The suite has no bedroom at all, only "a series of reading rooms and studies, each with a
+  small closet" ([[AMV 15]] 13:25).
 - **His habits.** By his own notes he smokes [[the-eleven-prescribed-cigarettes|eleven cigarettes a day]], which arrive by post. He gets drunk on Friday
   nights at [[the-alley|the Alley]], and on Mondays starts at a restaurant on 7th Street before moving on there. He
   owns no bed, because his vertebrae are disintegrating, and sleeps at his desk or half-reclined on a sofa
@@ -35,17 +44,23 @@ His offer to trade places with Sherwin drives the long middle stretch of [[story
 ## In the story
 ### AMV 13: the offer
 Sherwin finds *Mistrigial* dismal and never finds the pearl of his performance in it ([[AMV 13]] 02:02). One night B.B.
-drops his act in Sherwin's dressing room. His play, he argues, like almost all art, is a lie that flatters what we
+drops his act in Sherwin's dressing room, where he usually sits down to chat after the show. He says he is thinking
+"of actually finally doing a play that had an ounce of truth in it" ([[AMV 13]] 10:58). As they talk he copies
+Sherwin's seated pose, leg for leg, yet seems "much less false than normal" (11:30-11:54). His play, he argues, like almost all art, is a lie that flatters what we
 prefer to believe (14:52). All problems, he says, are internal and imaginary (17:48). He proposes the swap, "just like
 the play": B.B. will play Mistrigial and live as Sherwin Sleeves, and Sherwin will become Artur Barrel-Bain (18:55-19:02).
-Then he admits he has been following Sherwin home and watching him sleep (19:35). He strips to show a tight black
-garment and mask, the [[the-honolican|Honolican]] (19:46-20:01). Asked when it would end, he says it need never (21:08).
+Sherwin is to be "given the freedom of its observation", following B.B. home each night as B.B. has been following
+him (19:05-19:20). Then he admits he has been following Sherwin home and watching him sleep (19:35). He strips to show a tight black
+garment and mask, the [[the-honolican|Honolican]] (19:46-20:01). Just as in the play, Sherwin may stay in "the Observer's Post" or they may switch back whenever he likes
+(20:56-21:02). Asked when it would end, he says it need never (21:08).
 
 Over poison-tasting grog at the Alley, a bar Sherwin takes to be full of Stalwarts, B.B. explains why. Sherwin must
 learn to divest himself of himself for his coming Stalwart work. He also knows the outcome already, he says,
 because Sherwin is the author of a book yet to be written, *[[streamlines-of-the-futurist|Streamlines of the
 Futurist]]* (25:00-25:29). He leaves his keys to [[claridge-house|Claridge House, 70 Windsor]] on the table and says
-he already has Sherwin's (25:52-26:01).
+he already has Sherwin's (25:52-26:01). The full switch is to begin at 5:30 the next night in Sherwin's dressing room
+(26:02). He leaves drawing the Honolican mask from his pocket, with a remark that is "not quite a question": "I'm sure
+you're wearing the pyjamas" (26:24-26:30).
 
 ### AMV 14-15: [[arturs-notes|the notes]]
 B.B. insists the offer is real and that he does not joke ([[AMV 14]] 04:08-04:36). Sherwin arrives at B.B.'s apartment
@@ -59,8 +74,9 @@ play and that he is under contract to write a book, which means, of course, that
 Every night Sherwin, in the Honolican, watches "Sherwin" leave the Pontiac Vindago Theatre and walk home. B.B. gets
 every detail right: the gait, the stop at a jeweller's window to sing a lullaby, the shameful peeping at 183
 Hollowing Avenue, and the dark kitchen at [[the-william-pines|the William Pines]] where he drinks and mutters that it is
-awful ([[AMV 16]] 09:41-28:16). A stranger who gives his name as [[mr-cassidy|Cassidy]] assures Sherwin the double "has
-got you to a tee" (20:39, 21:40). In [[AMV 17]] Sherwin settles into a routine of days with Tristam and nights spent
+awful ([[AMV 16]] 09:41-28:16). The lullaby unsettles Sherwin most: it is a Russian lullaby, "Ninna Nanna", that he is sure
+he never sang aloud, and he cannot see how Barrel-Bain learned of it (12:21-12:46). A stranger who gives his name as [[mr-cassidy|Cassidy]] assures Sherwin the double "has
+got you to a tee" (20:39, 21:40), and sends him after the double with "keep your distance, Mr. Barrel-Bain" (21:22). In [[AMV 17]] Sherwin settles into a routine of days with Tristam and nights spent
 watching, and slowly stops thinking of the watched man as himself.
 
 ### AMV 18-19: the end
@@ -98,6 +114,8 @@ himself did not know the lock for ([[AMV 19]] 02:48-05:57).
   accident, or accidentally great" (02:56).
 - **His phrases.** "Allied contraption", B.B.'s phrase for the constructed self called Sherwin Sleeves
   ([[AMV 14]] 04:20), becomes the title of [[AMV 16]].
+- **Top billing.** The Pontiac Vindago's marquee advertises "Artur Barrel-Bain's Mistrigial", with its star Sherwin
+  Sleeves in small, crooked letters near the bottom ([[AMV 16]] 04:27-04:38).
 - **His name.** Episode titles and notes spell it "Artur Barrel-Bain"; "Arthur" is a common variant.
 - **His age.** The twins were born in 1950 ([[AMV 5]] 02:45), when Sherwin was "twelve or so" ([[AMV 5]] 06:30). That
   would make Artur about twelve years his junior, a little less than the 15 Sherwin guesses. Sherwin's own birth year

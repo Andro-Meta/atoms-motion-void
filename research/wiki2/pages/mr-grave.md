@@ -31,6 +31,13 @@ after is [[Sherwin Sleeves]] himself.
   [[story-mr-grave]].
 - **The dungeon.** He can send Sherwin into any reality he likes, most often a freezing dungeon with a dirt floor, one
   grey bulb, and a tin of kerosene in the corner ([[AMV 21]] 27:48-28:38; [[AMV 22]] 09:53).
+- **His threat.** Sherwin cannot resist the grave versions: "If you resist, I will make it worse," Grave tells him, and
+  he would drive him into madness ([[AMV 21]] 25:33). Taking Sherwin with him when he dies is "my most excellent
+  talent" (25:50).
+- **Wearing Sherwin down.** He means to trouble Sherwin as often as he can until he becomes "very quiet", "Like a
+  beaten animal hiding in the corner of its cage" ([[AMV 22]] 11:27-11:43). He also throws Sherwin through rapid,
+  fully lived moments of the past, some of them drawn from Grave's own life (11:51-12:06). Sherwin knows the dungeon
+  is an illusion and that he is still with Grave in his comfortable room (05:53).
 
 ## In the story
 ### AMV 20: the storage unit
@@ -39,6 +46,11 @@ Bilderbergs, and that he is one too, so that he and Albert would have been broth
 learns that she lives on the fifth floor of the [[the-william-pines|William Pines]] (13:17). Above all he wants to know
 what kind of bird it was (11:45-14:45). His soldiers take her toward a compound of bunkers by Lake Regent.
 
+At the compound, hidden in the Bristol forest with barrack-like buildings in six rows, Grave props up the half-conscious
+Edna and sends two men in suits off by car on some sudden errand ([[AMV 20]] 25:31-26:01). Then, as one of his guards
+takes aim at the starling Sherwin is riding, Grave slowly puts his hands over his ears; the shot throws Sherwin out of
+the bird (26:36-26:58). The show does not say whether Grave gave the order, but he seems to expect the shot (inference).
+
 ### AMV 21: the capture
 :::spoiler {AMV 21} Grave takes Sherwin
 Bowman is shot in the Bristol woods with Sherwin inside him. Grave's soldiers come out of the trees, and Grave sends
@@ -46,7 +58,8 @@ Edna home, then reaches into the wound and draws Sherwin out ([[AMV 21]] 14:35-1
 shackle Grave's own body, taking no chances on what Sherwin can do (17:13). Once the wall between them drops, he
 explains that he is the Bildeberg Silka and Sherwin is his charge: he was designed and trained to hold him (18:28-18:40).
 He will keep Sherwin inside him until his natural death, and when he dies he takes Sherwin with him (25:50). He adds
-that the Bildeberg Silka is the keeper of the exponent of [[westbrook|Westbrook]] (24:06). In the dungeon Sherwin
+that the Bildeberg Silka is the keeper of the exponent of [[westbrook|Westbrook]] (24:06). The "car" they ride in turns
+out to be an airplane, and Grave greets Sherwin on the tarmac with "Welcome to Liechtenstein" (26:03-26:31). In the dungeon Sherwin
 vows to burn him to the ground (30:00).
 :::
 
@@ -57,6 +70,19 @@ earth's crust, and the catastrophe will come within a month or so. The universe,
 cycles, and the Bilderbergs mean to shape its last thoughts before it sleeps, as the Stalwarts also hope to
 ([[AMV 22]] 23:26-31:35). His plan is to reach [[westbrook|Westbrook]], an escape capsule, before the Stalwarts'
 representative, a woman they call the hummingbird. Asked her name, he answers "Errol McCluskey" (32:55-33:57).
+
+In the dungeon Sherwin answers Grave's torments with a line from The Merchant of Venice, which he was about to deliver
+on the Avalon stage when Grave's visions took him there, ending "Truth will out, Mr. Grave" ([[AMV 22]] 13:23-13:57).
+Later, by cultivating indifference, Sherwin finds he can slip into Grave's experience without Grave knowing (17:12).
+Through him he sees Grave's days: servants bringing messages, food, tea and laundry (18:29); Grave working over notes
+from scientific books on astronomy, physics and geology (18:59); and in the evening, in a clean tuxedo, lecturing an
+audience of fifty or sixty older men and women on the coming end of the world (19:10-19:30).
+
+In the lectures he insists "It is doomsday", for the whole universe and not just the earth (26:08), and calls the party
+"this lullaby for Liechtenstein" (26:44). He asks who can feel déjà vu and says "I have given this talk countless times";
+the point of the Bilderberg theory, he says, is to protect their future selves from those working against them
+(30:17-30:38). He is leaving the next day for Westbrook, and Sherwin resolves to take hold of his body and stop him from
+killing Errol (35:08-35:22).
 :::
 
 ### AMV 23: the journey
@@ -66,6 +92,14 @@ Exhausted, Grave sails for Franz Josef Land. At supper about a hundred young peo
 snow cruisers. Grave goes on alone to Errol's old fishing hut and phones the station (27:50). As he reaches for her
 on the balcony, Sherwin throws his body over the rail, an eighty-foot fall (29:44-30:11). Grave stands up unhurt, and
 Sherwin understands why he was brought along (31:25): Grave heals by possessing him ([[AMV 24]] 01:44).
+
+On the boat Sherwin rides along in Grave's awareness and begins to suspect it is too easy: "Perhaps he was letting me
+be" ([[AMV 23]] 05:28-05:36). While Grave sleeps, Sherwin searches his body for some way to take the reins (08:39-09:09),
+trying in vain to open his eyes and then to move his fingers (13:58-14:16). At the margin of the ice Grave leaves the
+snow cruisers and the children behind, to signal the drivers on when it is safe (23:45). He puts on a battery-heated
+snowsuit and skis the nine miles alone through the night (22:36-22:55), apparently steering by a star (24:39). When he
+phones the station he pretends to be Sherwin: "It's me, Errol... It's Sherwin" (27:50). Getting up after the fall, he
+greets her with "It's good to see you, Errol" (31:11).
 :::
 
 ### AMV 24: the second death
@@ -79,6 +113,15 @@ shoot an "enemy combatant" (19:47-20:00). Grave is shot and lies dying on the ic
 pours into his body and takes it over (26:43-27:14). Years later Grave survives "in his deep despairing well" inside
 Sherwin. Looking at the sun, he believes he is the sun, and so he burns like the sun (32:49-32:56). Sherwin cannot say
 whether he might return (33:03).
+
+In the station Grave is short-tempered with Errol: he slaps her cold hand away and slaps a cup of tea from her hand
+([[AMV 24]] 02:36, 05:56). He plans to give her five minutes, secure the rest of the painkillers, and then dispatch her
+(07:13-07:18). Meanwhile the wall between him and Sherwin has collapsed, so his thoughts are open to Sherwin (03:23).
+Asked who wrote the station's notebooks, Errol tells him "you did. You do? ... You will" (08:51-09:00). He reads out
+the title of a book hidden in the scale model, "The Technologist and the Hummingbird" (09:35), and objects that one
+person cannot both run the machines and care for the children (10:45-10:51). Errol tells him that he is to be the
+Technologist, on the outside of the station (11:47-11:54). After he is shot, she dresses his numb body in a black foam
+suit like her own (25:30).
 :::
 
 ## Relationships
@@ -91,6 +134,8 @@ whether he might return (33:03).
 
 ## Quotes
 - "My name is Mr. Grave and I would like you to come with me." ([[AMV 20]] 07:50)
+- "It is doomsday, and it is not just for us" ([[AMV 22]] 26:08)
+- "We have all been here before. I have given this talk countless times." ([[AMV 22]] 30:24)
 
 ## Trivia
 - **His songs.** Sherwin is credited with the song "Grave Versions", the title of [[AMV 21]]. The episode ends on Big
