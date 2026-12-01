@@ -11,13 +11,13 @@
 :root {
   --bg: #f4f2ee; --panel: #fffdf9; --ink: #1d1b18; --dim: #706a61; --rule: #dcd6cc; --wave: #8a8075; --word: #4f7fb0;
   --accent: #b0661e; --start: #2f8a4f; --end: #c2453a; --band: rgba(176, 102, 30, .12); --bandsel: rgba(176, 102, 30, .24);
-  --play: #2a62c9; --ok: #2f8a4f;
+  --play: #2a62c9; --ok: #2f8a4f; --voice: #23807f;
   --mono: "IBM Plex Mono", ui-monospace, monospace; --ui: "IBM Plex Sans", system-ui, sans-serif; --serif: "Source Serif 4", Georgia, serif;
 }
 @media (prefers-color-scheme: dark) { :root {
   --bg: #15140f; --panel: #1e1c17; --ink: #ece6dc; --dim: #a1988a; --rule: #37322a; --wave: #8f8577; --word: #79a8d8;
   --accent: #e8a33d; --start: #5ec27f; --end: #ef6b5f; --band: rgba(232, 163, 61, .12); --bandsel: rgba(232, 163, 61, .26);
-  --play: #6fa0ff; --ok: #5ec27f; color-scheme: dark } }
+  --play: #6fa0ff; --ok: #5ec27f; --voice: #5cc8c4; color-scheme: dark } }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--ink); font: 14px/1.45 var(--ui); display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
@@ -36,7 +36,7 @@ main { display: grid; grid-template-columns: 1fr 340px; min-height: 0; }
 #scroller { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; }
 #spacer { position: relative; }
 #cv { position: absolute; left: 0; top: 0; pointer-events: auto; }
-.para { position: absolute; left: 350px; right: 16px; font: 14px/1.45 var(--serif); padding: 1px 8px; border-left: 2px solid var(--rule); overflow: hidden; cursor: pointer; color: var(--ink); }
+.para { position: absolute; left: 370px; right: 16px; font: 14px/1.45 var(--serif); padding: 1px 8px; border-left: 2px solid var(--rule); overflow: hidden; cursor: pointer; color: var(--ink); }
 .para:not(.lyric) { cursor: grab; }
 .para.moved { border-left: 3px dashed var(--word); }
 .para.moving { cursor: grabbing; opacity: .85; outline: 1px dashed var(--word); z-index: 2; }
@@ -76,7 +76,7 @@ aside .top { position: relative; padding: 10px 12px; border-bottom: 1px solid va
 .song .warn { font-size: 12px; color: var(--end); }
 button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 kbd { font: 11px var(--mono); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--bg); }
-@media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr 40%; } aside { border-left: 0; border-top: 1px solid var(--rule); } .para { left: 350px; } }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr 40%; } aside { border-left: 0; border-top: 1px solid var(--rule); } .para { left: 370px; } }
 </style>
 </head>
 <body>
@@ -105,20 +105,21 @@ kbd { font: 11px var(--mono); border: 1px solid var(--rule); border-bottom-width
         <li><kbd>N</kbd> new song · <kbd>Del</kbd> or ✕ remove · <kbd>Enter</kbd> mark done (moves to the next song) · <kbd>T</kbd> next to do</li>
         <li><kbd>[</kbd> <kbd>]</kbd> previous / next song · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo</li>
         <li><kbd>Ctrl</kbd>+scroll zoom · drag a green (start) or red (end) line, or the blue playhead · the strip at the top is the whole episode: click to jump</li>
-        <li>Drag a spoken paragraph up or down to where he starts saying it (zoom in to be exact) · ↺ puts it back</li>
-        <li>Grey: the whole mix. Orange: the music alone, bright where the music is louder than the voice. Blue: each word spoken.</li>
+        <li>Drag a spoken paragraph near where he starts saying it: it snaps to where his voice starts (hold <kbd>Shift</kbd> to place it exactly) · ↺ puts it back</li>
+        <li><kbd>F</kbd> fit the selected song to the view</li>
+        <li>Grey: the whole mix. Orange: the music alone, bright where the music is louder than the voice. Teal: his voice alone, solid while he's talking. Blue: each word the transcript heard (less exact).</li>
         <li>"Done" is only for you: ticks a song off as finished. Everything saves by itself.</li>
       </ul></div></details></div>
     <div id="songs"></div>
   </aside>
 </main>
-<div id="toast" role="status"><span></span><button type="button" hidden>Undo</button></div>
+<div id="toast" role="status"><span></span><button type="button" hidden>Undo</button><button type="button" id="tact" hidden></button></div>
 <audio id="au" preload="auto"></audio>
 <script>
 const $ = s => document.querySelector(s);
 const au = $("#au"), cv = $("#cv"), cx = cv.getContext("2d"), scroller = $("#scroller"), spacer = $("#spacer");
-const PAD = 40, RULER = 70, MIX = 70, MUS = 150, WORDS = 44, HEAD = 20, WAVE = MIX + MUS, LEFT = RULER + WAVE + WORDS;   // canvas columns (px): ruler, whole mix, music alone, spoken words
-let SHOWS = [], loop = false, ovCache = null, toastT = 0;
+const PAD = 40, RULER = 70, MIX = 60, MUS = 120, VOI = 80, WORDS = 24, HEAD = 20, WAVE = MIX + MUS + VOI, LEFT = RULER + WAVE + WORDS;   // canvas columns (px): ruler, whole mix, music alone, voice alone, spoken words
+let venv = null, hoverC = null, SHOWS = [], loop = false, ovCache = null, toastT = 0;
 let S = null, env = null, menv = null, pps = 8, marks = [], sel = -1, edge = "start", undo = [], dirty = false, saveT = 0;
 
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -148,6 +149,7 @@ async function open(name) {
   marks = S.marks.map(m => ({ ...m })); sel = marks.length ? 0 : -1; undo = []; dirty = false; ovCache = null; setLoop(false);
   au.src = "/audio/" + name; au.playbackRate = +$("#rate").value;
   env = null; fetch("/api/env/" + name).then(r => r.arrayBuffer()).then(b => { env = new Uint8Array(b); draw(); });
+  venv = null; fetch("/api/venv/" + name).then(r => r.ok ? r.arrayBuffer() : null).then(b => { venv = b ? new Uint8Array(b) : null; draw(); });
   menv = null; fetch("/api/menv/" + name).then(r => r.ok ? r.arrayBuffer() : null).then(b => { menv = b ? new Uint8Array(b) : null; draw(); });
   await new Promise(r => { au.onloadedmetadata = r; setTimeout(r, 4000); });
   layout(); list(); scroller.scrollTop = 0; draw();
@@ -199,7 +201,7 @@ function draw() {
     for (let k = a; k < b; k++) if (arr[k] > v) v = arr[k];
     return v;
   };
-  const mixC = css("--wave"), musC = css("--accent"), mmid = RULER + MIX + MUS / 2;
+  const mixC = css("--wave"), musC = css("--accent"), voiC = css("--voice"), mmid = RULER + MIX + MUS / 2, vmid = RULER + MIX + MUS + VOI / 2;
   for (let py = 0; py < H; py++) {
     const e = peak(env, py), w = e / 255 * (MIX / 2 - 4);
     if (w > .5) { cx.fillStyle = mixC; cx.fillRect(RULER + MIX / 2 - w, py, 2 * w, 1); }
@@ -207,11 +209,16 @@ function draw() {
     const v = peak(menv, py), mw = v / 255 * (MUS / 2 - 4); if (mw <= .5) continue;
     cx.globalAlpha = !env || v >= e - 34 ? 1 : .3; cx.fillStyle = musC; cx.fillRect(mmid - mw, py, 2 * mw, 1); cx.globalAlpha = 1;
   }
-  cx.strokeStyle = css("--rule"); cx.beginPath(); cx.moveTo(RULER + MIX + .5, 0); cx.lineTo(RULER + MIX + .5, H); cx.stroke();
+  if (venv) for (let py = 0; py < H; py++) {   // the voice alone (Demucs): solid where he's talking (-32 dB and up), faint below
+    const v = peak(venv, py), vw = v / 255 * (VOI / 2 - 4); if (vw <= .5) continue;
+    cx.globalAlpha = v >= VON ? 1 : .3; cx.fillStyle = voiC; cx.fillRect(vmid - vw, py, 2 * vw, 1); cx.globalAlpha = 1;
+  }
+  else { cx.fillStyle = css("--dim"); cx.font = `11px ${css("--ui")}`; cx.fillText("voice: working", RULER + MIX + MUS + 6, HEAD + 14); }
+  cx.strokeStyle = css("--rule"); cx.beginPath(); cx.moveTo(RULER + MIX + .5, 0); cx.lineTo(RULER + MIX + .5, H); cx.moveTo(RULER + MIX + MUS + .5, 0); cx.lineTo(RULER + MIX + MUS + .5, H); cx.stroke();
   if (!menv) { cx.fillStyle = css("--dim"); cx.font = `11px ${css("--ui")}`; cx.fillText("music track still being worked out", RULER + MIX + 8, 14); }
   // spoken words (from the voice track): ticks in a narrow strip
   cx.fillStyle = css("--word");
-  for (const [a, b] of S.words) { if (b < t0 || a > t1) continue; cx.fillRect(RULER + WAVE + 10, Y(a), WORDS - 20, Math.max(1, Y(b) - Y(a))); }
+  for (const [a, b] of S.words) { if (b < t0 || a > t1) continue; cx.fillRect(RULER + WAVE + 6, Y(a), WORDS - 10, Math.max(1, Y(b) - Y(a))); }
   // ruler
   cx.fillStyle = css("--panel"); cx.fillRect(0, 0, RULER, H);
   cx.strokeStyle = css("--rule"); cx.beginPath(); cx.moveTo(RULER - .5, 0); cx.lineTo(RULER - .5, H); cx.stroke();
@@ -232,10 +239,14 @@ function draw() {
   });
   // playhead
   const ph = Y(au.currentTime || 0); cx.strokeStyle = css("--play"); cx.lineWidth = 2; cx.beginPath(); cx.moveTo(0, ph); cx.lineTo(W, ph); cx.stroke(); cx.lineWidth = 1;
+  if (hoverC != null) {   // the time under the mouse
+    const hy = Math.round(hoverC - top) + .5, s = fmt(tAt(hoverC)); cx.strokeStyle = css("--dim"); cx.setLineDash([3, 3]); cx.beginPath(); cx.moveTo(RULER, hy); cx.lineTo(W, hy); cx.stroke(); cx.setLineDash([]);
+    cx.font = `600 11px ${css("--mono")}`; cx.textBaseline = "middle"; cx.fillStyle = css("--ink"); cx.fillRect(0, hy - 9, RULER - 2, 18); cx.fillStyle = css("--panel"); cx.fillText(s, 4, hy);
+  }
   // column names, pinned to the top
   cx.fillStyle = css("--panel"); cx.globalAlpha = .92; cx.fillRect(0, 0, W, HEAD); cx.globalAlpha = 1;
   cx.fillStyle = css("--dim"); cx.font = `600 11px ${css("--ui")}`; cx.textBaseline = "middle"; cx.textAlign = "center";
-  [["Time", RULER / 2], ["Full mix", RULER + MIX / 2], ["Music only", RULER + MIX + MUS / 2], ["Words", RULER + WAVE + WORDS / 2]].forEach(([s, x]) => cx.fillText(s, x, HEAD / 2));
+  [["Time", RULER / 2], ["Full mix", RULER + MIX / 2], ["Music only", RULER + MIX + MUS / 2], ["Voice", RULER + MIX + MUS + VOI / 2], ["Wd", RULER + WAVE + WORDS / 2]].forEach(([s, x]) => cx.fillText(s, x, HEAD / 2));
   cx.textAlign = "left";
   $("#clock").textContent = fmt(au.currentTime || 0);
   drawOv();
@@ -261,7 +272,7 @@ function list() {
     <input type="text" class="tm e" data-f="end" value="${fmt(m.end)}" aria-label="End" title="End"><button type="button" data-go="end" title="Play from 2 s before the end">▶</button></div>
     ${i > 0 && marks[i - 1].end > m.start ? `<div class="warn">Overlaps the song before it</div>` : ""}
     ${what}
-    ${i === sel ? `<div class="row tools">Editing the <b class="${edge}">${edge}</b> line <button type="button" data-loop class="${loop ? "on" : ""}" title="Replay 2 s either side of this line until you stop it (L)">${loop ? "■ Stop loop" : "⟲ Loop it"}</button><button type="button" data-snap title="Move this line to the nearest place the music turns ${edge === "start" ? "on" : "off"} (M)">Snap to music</button></div>` : ""}</div>`;
+    ${i === sel ? `<div class="row tools">Editing the <b class="${edge}">${edge}</b> line <button type="button" data-loop class="${loop ? "on" : ""}" title="Replay 2 s either side of this line until you stop it (L)">${loop ? "■ Stop loop" : "⟲ Loop it"}</button><button type="button" data-fit title="Zoom so this whole song fills the view (F)">Fit song</button><button type="button" data-snap title="Move this line to the nearest place the music turns ${edge === "start" ? "on" : "off"} (M)">Snap to music</button></div>` : ""}</div>`;
   }).join("");
   markLinked();
 }
@@ -288,6 +299,7 @@ $("#songs").addEventListener("click", ev => {
   if (ev.target.closest("[data-del]")) { del(i); return; }
   if (ev.target.closest("[data-loop]")) { setLoop(!loop); return; }
   if (ev.target.closest("[data-snap]")) { snap(); return; }
+  if (ev.target.closest("[data-fit]")) { fit(marks[i]); return; }
   if (g) { const t = marks[i][g.dataset.go]; au.currentTime = Math.max(0, t - 2); play(); select(i, g.dataset.go); reveal(t); draw(); return; }   // ▶ plays from 2 s before that edge (it only moved the playhead)
   if (sel !== i && ev.target.tagName !== "INPUT") { select(i); reveal(marks[i].start); }
 });
@@ -326,6 +338,7 @@ addEventListener("mousemove", ev => {
   const r = cv.getBoundingClientRect(), c = ev.clientY - r.top + scroller.scrollTop;
   if (drag && drag.scrub) { au.currentTime = Math.max(0, Math.min(dur(), tAt(c))); draw(); return; }
   if (drag) { marks[drag.i][drag.k] = Math.max(0, Math.round(tAt(c) * 1000) / 1000); draw(); return; }
+  const hv = (drag || scroller.contains(ev.target) && onWave(ev)) ? c : null; if (hv !== hoverC) { hoverC = hv; requestAnimationFrame(draw); }
   if (scroller.contains(ev.target)) scroller.style.cursor = onWave(ev) ? (hit(c) || Math.abs(y(au.currentTime || 0) - c) <= 12 ? "ns-resize" : "crosshair") : "";
 });
 addEventListener("mouseup", () => { if (drag && !drag.scrub) { changed(); list(); } drag = null; });
@@ -342,11 +355,14 @@ addEventListener("mousemove", ev => {
   pdrag.to = Math.max(0, Math.round((pdrag.a0 + dy / pps) * 1000) / 1000);
   pdrag.d.style.top = y(pdrag.to) + "px"; pdrag.d.querySelector(".t").textContent = fmt(pdrag.to);
 });
-addEventListener("mouseup", () => {
+addEventListener("mouseup", ev => {
   if (!pdrag) return; const { p, moving, to, d } = pdrag; pdrag = null;
   if (!moving) { au.currentTime = +d.dataset.t; draw(); return; }   // a click: play from here
-  p.moved = to; layout(); changed(); au.currentTime = to; draw();
-  toast(`Paragraph now starts at ${fmt(to)}`, true);
+  const v = ev.shiftKey ? null : voiceOnset(to);   // dropped near his voice: start exactly where it starts (Shift: exactly where dropped)
+  p.moved = v ?? to; layout(); changed(); au.currentTime = p.moved; draw();
+  if (v != null && Math.abs(v - to) > .005) toast(`Snapped to where his voice starts: ${fmt(v)} (${(v - to >= 0 ? "+" : "") + (v - to).toFixed(2)} s)`, true,
+    { label: "Keep where I dropped it", fn: () => { p.moved = to; layout(); changed(); au.currentTime = to; draw(); } });
+  else toast(`Paragraph now starts at ${fmt(p.moved)}`, true);
 });
 spacer.addEventListener("click", ev => {
   if (!ev.target.closest(".reset")) return; const p = S.paras[+ev.target.closest(".para").dataset.i];
@@ -381,11 +397,25 @@ $("#todo").onclick = () => nextTodo();
 
 /* ---------- quality of life: undo toast, loop, snap, next to do, overview ---------- */
 function doUndo() { const u = undo.pop(); if (!u) return; const o = JSON.parse(u); marks = o.marks; sel = o.sel; if (o.moved) { S.paras.forEach((p, i) => { if (o.moved[i] == null) delete p.moved; else p.moved = o.moved[i]; }); layout(); } changed(); list(); toast("Undone"); }
-function toast(msg, canUndo) {
+let toastAct = null;
+$("#tact").onclick = () => { if (toastAct) toastAct(); $("#toast").classList.remove("on"); };
+function toast(msg, canUndo, act) {
   const t = $("#toast"); t.querySelector("span").textContent = msg; t.querySelector("button").hidden = !canUndo;
-  t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), canUndo ? 8000 : 3000);
+  toastAct = act ? act.fn : null; $("#tact").hidden = !act; if (act) $("#tact").textContent = act.label;
+  t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), act ? 12000 : canUndo ? 8000 : 3000);
 }
 $("#toast button").onclick = () => { doUndo(); };
+// where his voice starts: the voice alone at -32 dB or more for most of the next 0.15 s, after 0.3 s mostly below it
+const VON = 120;
+function voiceOnset(t, R = 3) {
+  if (!venv) return null; const bin = S.bin, on = Math.round(.15 / bin), off = Math.round(.3 / bin), at = Math.round(t / bin), st = Math.round(.01 / bin);
+  const frac = (a, b) => { let c = 0, n = 0; for (let j = Math.max(0, a); j < b && j < venv.length; j++) { n++; if (venv[j] >= VON) c++; } return n ? c / n : 0; };
+  for (let d = 0; d <= R / bin; d += st) for (const i of [at - d, at + d]) if (i >= 0 && frac(i, i + on) > .6 && frac(i - off, i) < .2) {
+    let j = i; while (j > 0 && venv[j - 1] >= VON) j--; return Math.round(j * bin * 1000) / 1000;   // back to the first loud 2 ms
+  }
+  return null;
+}
+function fit(m) { pps = Math.min(4000, Math.max(.5, (scroller.clientHeight - 80) / (m.end - m.start + 4))); layout(); scroller.scrollTop = y(m.start - 2) - 40; draw(); }
 function del(i) {   // removes only the mark (the audio is never touched)
   const name = marks[i].label || "Song"; snapshot(); marks.splice(i, 1); sel = Math.min(sel, marks.length - 1); changed(); list();
   toast(`Deleted "${name.slice(0, 40)}"`, true);
@@ -458,6 +488,7 @@ addEventListener("keydown", ev => {
   else if (k === "n" || k === "N") newSong();
   else if ((k === "l" || k === "L") && m) setLoop(!loop);
   else if ((k === "m" || k === "M") && m) snap();
+  else if ((k === "f" || k === "F") && m) fit(m);
   else if (k === "t" || k === "T") nextTodo();
   else if ((k === "s" || k === "S") && m) { snapshot(); m.start = Math.round(t * 1000) / 1000; edge = "start"; changed(); list(); }
   else if ((k === "s" || k === "S") && !m) newSong();

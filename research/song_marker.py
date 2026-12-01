@@ -109,9 +109,9 @@ class H(BaseHTTPRequestHandler):
         m = re.match(r"^/api/env/(\w+)$", path)
         if m and SAFE.match(m.group(1)) and audio_for(FOLDER, m.group(1)):
             return self.send(200, envelope(m.group(1)), "application/octet-stream")
-        m = re.match(r"^/api/menv/(\w+)$", path)   # the music on its own (music_env.py), when it's been worked out
-        if m and SAFE.match(m.group(1)):
-            p = os.path.join(OUT, "env", m.group(1) + ".music.bin")
+        m = re.match(r"^/api/(menv|venv)/(\w+)$", path)   # the music / the voice on its own (music_env.py), when worked out
+        if m and SAFE.match(m.group(2)):
+            p = os.path.join(OUT, "env", m.group(2) + (".music.bin" if m.group(1) == "menv" else ".voice.bin"))
             return self.send(200, open(p, "rb").read(), "application/octet-stream") if os.path.exists(p) else self.send(404, b"not yet", "text/plain")
         m = re.match(r"^/audio/(\w+)$", path)
         if m and SAFE.match(m.group(1)) and audio_for(FOLDER, m.group(1)):
