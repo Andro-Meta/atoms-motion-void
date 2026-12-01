@@ -229,7 +229,8 @@ function list() {
          <textarea data-f="lyric" rows="2" placeholder="♪ The words, lines split with /" aria-label="Song ${i + 1} words">${esc(m.lyric)}</textarea>`;
     return `<div class="song${i === sel ? " sel" : ""}${m.checked ? " checked" : ""}" data-i="${i}">
     <div class="row"><input type="text" data-f="label" value="${esc(m.label)}" placeholder="Song name" aria-label="Song ${i + 1} name">
-    <label title="Only for you: tick a song off as finished"><input type="checkbox" data-f="checked"${m.checked ? " checked" : ""}> ✓ done</label></div>
+    <label title="Only for you: tick a song off as finished"><input type="checkbox" data-f="checked"${m.checked ? " checked" : ""}> ✓ done</label>
+    <button type="button" data-del title="Delete this song mark (Ctrl+Z brings it back)" aria-label="Delete song ${i + 1}">✕</button></div>
     <div class="row"><input type="text" class="tm s" data-f="start" value="${fmt(m.start)}" aria-label="Start" title="Start"><button type="button" data-go="start" title="Play from 2 s before the start">▶</button>
     <input type="text" class="tm e" data-f="end" value="${fmt(m.end)}" aria-label="End" title="End"><button type="button" data-go="end" title="Play from 2 s before the end">▶</button></div>
     ${what}</div>`;
@@ -250,6 +251,7 @@ async function save() {
 
 $("#songs").addEventListener("click", ev => {
   const card = ev.target.closest(".song"); if (!card) return; const i = +card.dataset.i, g = ev.target.closest("[data-go]");
+  if (ev.target.closest("[data-del]")) { snapshot(); marks.splice(i, 1); sel = Math.min(sel, marks.length - 1); changed(); list(); return; }
   if (g) { const t = marks[i][g.dataset.go]; au.currentTime = Math.max(0, t - 2); play(); select(i, g.dataset.go); reveal(t); draw(); return; }   // ▶ plays from 2 s before that edge (it only moved the playhead)
   if (sel !== i && ev.target.tagName !== "INPUT") { select(i); reveal(marks[i].start); }
 });
@@ -269,7 +271,10 @@ function hit(cyContent) {   // the edge under the pointer, within 6 px
   marks.forEach((m, i) => ["start", "end"].forEach(k => { const d = Math.abs(y(m[k]) - cyContent); if (d <= 6 && (!best || d < best.d)) best = { i, k, d }; }));
   return best;
 }
-cv.addEventListener("mousedown", ev => {
+// the scroller lies on top of the canvas, so canvas clicks arrive here (paragraphs and the scrollbar keep theirs)
+const onWave = ev => !ev.target.closest(".para") && ev.clientX - scroller.getBoundingClientRect().left < scroller.clientWidth;
+scroller.addEventListener("mousedown", ev => {
+  if (ev.button !== 0 || !onWave(ev)) return; ev.preventDefault();
   const r = cv.getBoundingClientRect(), c = ev.clientY - r.top + scroller.scrollTop, h = hit(c);
   if (h) { snapshot(); drag = h; select(h.i, h.k); return; }
   const t = Math.max(0, tAt(c)); au.currentTime = t;
@@ -278,7 +283,7 @@ cv.addEventListener("mousedown", ev => {
 addEventListener("mousemove", ev => {
   const r = cv.getBoundingClientRect(), c = ev.clientY - r.top + scroller.scrollTop;
   if (drag) { marks[drag.i][drag.k] = Math.max(0, Math.round(tAt(c) * 1000) / 1000); draw(); return; }
-  if (ev.target === cv) cv.style.cursor = hit(c) ? "ns-resize" : "crosshair";
+  if (scroller.contains(ev.target)) scroller.style.cursor = onWave(ev) ? (hit(c) ? "ns-resize" : "crosshair") : "";
 });
 addEventListener("mouseup", () => { if (drag) { drag = null; changed(); list(); } });
 spacer.addEventListener("click", ev => { const p = ev.target.closest(".para"); if (p) { au.currentTime = +p.dataset.t; draw(); } });
