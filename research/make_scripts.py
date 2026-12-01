@@ -172,6 +172,16 @@ def songs(paras, psp, blocks):
     return out
 
 
+def marked(paras, psp, marks):
+    """A lyric paragraph inside a song marked by ear runs exactly from that song's start to its end."""
+    out = [list(sp) if sp else None for sp in psp]
+    for i, p in enumerate(paras):
+        if not p.startswith("♪") or not out[i]: continue
+        m = next((m for m in marks if m["start"] - 20 <= out[i][0] <= m["end"]), None)
+        if m: out[i] = [m["start"], m["end"]]
+    return out
+
+
 def name_for(fname):
     m = re.match(r"AMV(\d+)\.txt$", fname)  # the first batch was named AMV09.txt
     return "amv_%d" % int(m.group(1)) if m else fname[:-4]
@@ -207,6 +217,8 @@ def main():
             psp = spans([p for _, p in paras], W, [t for t, _ in paras])
             mf = os.path.join(HERE, "music2", f[:-4] + ".json")   # where the singing starts and stops, heard on the voice track
             psp = songs([p for _, p in paras], psp, json.load(open(mf, encoding="utf-8")) if os.path.exists(mf) else [])
+            sm = os.path.join(HERE, "songs", f[:-4] + ".json")   # Michael's marks (song_marker.py) win over everything found
+            psp = marked([p for _, p in paras], psp, json.load(open(sm, encoding="utf-8"))["marks"] if os.path.exists(sm) else [])
             with open(sync, "w", encoding="utf-8", newline="\n") as o:
                 for sp in psp: o.write("%d\t%d\n" % ((round(sp[0] * 1000), round(sp[1] * 1000)) if sp else (-1, -1)))
         elif os.path.exists(sync): os.remove(sync)
@@ -252,6 +264,8 @@ def test():
     s = songs(["Said.", "♪ How long", "Then."], [[0, 10], [1100.3, 1130], [1140, 1150]], [{"lyrics_start": 1092.3, "lyrics_end": 1133}])
     assert s == [[0, 10], [1092.3, 1133], [1140, 1150]], s   # a song starts where the singing does, not at its first recognised word
     assert songs(["♪ A"], [[50, 60]], [{"lyrics_start": 5}]) == [[50, 60]]   # 45 s away: another song, left alone
+    m = marked(["Said.", "♪ Song"], [[0, 10], [101.2, 130]], [{"start": 100.25, "end": 133.9}])
+    assert m == [[0, 10], [100.25, 133.9]], m   # marked by ear: exact
     assert name_for("AMV09.txt") =="amv_9" and name_for("amv_thebellwetherdispatch1.txt") == "amv_thebellwetherdispatch1"
     print("ok")
 

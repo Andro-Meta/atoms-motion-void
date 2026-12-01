@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Song Marker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: a tape deck laid on its side. Time runs down the page: ruler and waveform on the left, the script beside
+   them, the songs list on the right. Song regions are bands across the waveform with a start (green) and end (red) line. */
+:root {
+  --bg: #f4f2ee; --panel: #fffdf9; --ink: #1d1b18; --dim: #706a61; --rule: #dcd6cc; --wave: #8a8075; --word: #4f7fb0;
+  --accent: #b0661e; --start: #2f8a4f; --end: #c2453a; --band: rgba(176, 102, 30, .12); --bandsel: rgba(176, 102, 30, .24);
+  --play: #2a62c9; --ok: #2f8a4f;
+  --mono: "IBM Plex Mono", ui-monospace, monospace; --ui: "IBM Plex Sans", system-ui, sans-serif; --serif: "Source Serif 4", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #15140f; --panel: #1e1c17; --ink: #ece6dc; --dim: #a1988a; --rule: #37322a; --wave: #8f8577; --word: #79a8d8;
+  --accent: #e8a33d; --start: #5ec27f; --end: #ef6b5f; --band: rgba(232, 163, 61, .12); --bandsel: rgba(232, 163, 61, .26);
+  --play: #6fa0ff; --ok: #5ec27f; color-scheme: dark } }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 14px/1.45 var(--ui); display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 16px; border-bottom: 1px solid var(--rule); background: var(--panel); }
+header h1 { font: 600 15px var(--ui); margin: 0; letter-spacing: .02em; }
+select, input, button { font: inherit; color: var(--ink); }
+select, input[type=text] { background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 8px; }
+button { background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.clock { font: 600 15px var(--mono); font-variant-numeric: tabular-nums; min-width: 9.5ch; }
+.muted { color: var(--dim); }
+#save { font-size: 12px; color: var(--dim); }
+main { display: grid; grid-template-columns: 1fr 340px; min-height: 0; }
+#stage { position: relative; min-height: 0; }
+#scroller { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; }
+#spacer { position: relative; }
+#cv { position: absolute; left: 0; top: 0; pointer-events: auto; }
+.para { position: absolute; left: 330px; right: 16px; font: 14px/1.45 var(--serif); padding: 1px 8px; border-left: 2px solid var(--rule); overflow: hidden; cursor: pointer; color: var(--ink); }
+.para.song { font-style: italic; color: var(--accent); border-left-color: var(--accent); }
+.para:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.para .t { font: 11px var(--mono); color: var(--dim); margin-right: 6px; font-style: normal; }
+aside { border-left: 1px solid var(--rule); background: var(--panel); display: grid; grid-template-rows: auto 1fr auto; min-height: 0; }
+aside .top { padding: 10px 12px; border-bottom: 1px solid var(--rule); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+#songs { overflow-y: auto; padding: 6px; display: grid; gap: 6px; align-content: start; }
+.song { border: 1px solid var(--rule); border-radius: 8px; padding: 7px 8px; display: grid; gap: 5px; background: var(--bg); }
+.song.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.song.checked { border-left: 4px solid var(--ok); }
+.song input[type=text] { width: 100%; padding: 3px 6px; }
+.song .row { display: flex; gap: 6px; align-items: center; }
+.song .tm { font: 12px var(--mono); width: 11ch; padding: 2px 5px; }
+.song .tm.s { border-color: var(--start); } .song .tm.e { border-color: var(--end); }
+.song .row button { padding: 2px 7px; font-size: 12px; }
+.song label { font-size: 12px; display: flex; gap: 4px; align-items: center; margin-left: auto; }
+.keys { font-size: 12px; color: var(--dim); padding: 8px 12px; border-top: 1px solid var(--rule); line-height: 1.6; }
+kbd { font: 11px var(--mono); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--bg); }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr 40%; } aside { border-left: 0; border-top: 1px solid var(--rule); } .para { left: 320px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Song Marker</h1>
+  <select id="show" aria-label="Show"></select>
+  <button id="play" class="primary" type="button" aria-label="Play or pause">▶ Play</button>
+  <span class="clock" id="clock">0:00.000</span>
+  <select id="rate" aria-label="Speed"><option value="1">1×</option><option value="0.75">0.75×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select>
+  <button id="zin" type="button" aria-label="Zoom in">＋</button><button id="zout" type="button" aria-label="Zoom out">－</button>
+  <span class="muted" id="zoom"></span>
+  <label class="muted"><input type="checkbox" id="follow" checked> follow</label>
+  <span id="save">Loading…</span>
+</header>
+<main>
+  <div id="stage"><canvas id="cv"></canvas><div id="scroller"><div id="spacer"></div></div></div>
+  <aside>
+    <div class="top"><b id="count">Songs</b><button id="add" type="button">Add song at playhead</button></div>
+    <div id="songs"></div>
+    <div class="keys"><kbd>Space</kbd> play · <kbd>S</kbd>/<kbd>E</kbd> set start/end at playhead · <kbd>N</kbd> new song · <kbd>↑</kbd><kbd>↓</kbd> nudge 10 ms (<kbd>Shift</kbd> 100 ms, <kbd>Alt</kbd> 1 ms) · <kbd>P</kbd> play just before the edge · <kbd>Enter</kbd> checked · <kbd>[</kbd><kbd>]</kbd> prev/next · <kbd>Del</kbd> remove · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo · <kbd>Ctrl</kbd>+scroll zoom · drag a green/red line to move it</div>
+  </aside>
+</main>
+<audio id="au" preload="auto"></audio>
+<script>
+const $ = s => document.querySelector(s);
+const au = $("#au"), cv = $("#cv"), cx = cv.getContext("2d"), scroller = $("#scroller"), spacer = $("#spacer");
+const PAD = 40, RULER = 70, MIX = 70, MUS = 150, WORDS = 14, WAVE = MIX + MUS, LEFT = RULER + WAVE + WORDS;   // canvas columns (px): ruler, whole mix, music alone, spoken words
+let S = null, env = null, menv = null, pps = 8, marks = [], sel = -1, edge = "start", undo = [], dirty = false, saveT = 0;
+
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt = (t, ms = true) => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${(ms ? s.toFixed(3) : Math.floor(s).toString()).padStart(ms ? 6 : 2, "0")}`; };
+const parse = s => { const m = String(s).trim().match(/^(?:(\d+):)?(\d+(?:\.\d+)?)$/); return m ? (+(m[1] || 0)) * 60 + +m[2] : null; };
+const dur = () => au.duration || (S && S.dur) || 600;
+const y = t => PAD + t * pps;   // content y of a time
+const tAt = cy => (cy - PAD) / pps;
+const view = () => ({ top: scroller.scrollTop, h: scroller.clientHeight });
+
+/* ---------- loading ---------- */
+async function loadShows() {
+  const rows = await fetch("/api/shows").then(r => r.json());
+  $("#show").innerHTML = rows.map(r => `<option value="${r.name}">${r.title.replace(/</g, "&lt;")}${r.songs != null ? ` (${r.checked}/${r.songs} checked)` : ""}</option>`).join("");
+  let last = null; try { last = localStorage.getItem("songmarker.show"); } catch (e) {}
+  if (last && rows.some(r => r.name === last)) $("#show").value = last;
+  await open($("#show").value);
+}
+async function open(name) {
+  if (dirty) await save();
+  try { localStorage.setItem("songmarker.show", name); } catch (e) {}
+  $("#save").textContent = "Loading…";
+  S = await fetch("/api/show/" + name).then(r => r.json());
+  marks = S.marks.map(m => ({ ...m })); sel = marks.length ? 0 : -1; undo = []; dirty = false;
+  au.src = "/audio/" + name; au.playbackRate = +$("#rate").value;
+  env = null; fetch("/api/env/" + name).then(r => r.arrayBuffer()).then(b => { env = new Uint8Array(b); draw(); });
+  menv = null; fetch("/api/menv/" + name).then(r => r.ok ? r.arrayBuffer() : null).then(b => { menv = b ? new Uint8Array(b) : null; draw(); });
+  await new Promise(r => { au.onloadedmetadata = r; setTimeout(r, 4000); });
+  layout(); list(); scroller.scrollTop = 0; draw();
+  $("#save").textContent = S.saved ? "Your marks" : "Found songs (not yet saved)";
+}
+
+/* ---------- layout & drawing ---------- */
+function layout() {
+  spacer.style.height = (y(dur()) + PAD) + "px";
+  spacer.querySelectorAll(".para").forEach(n => n.remove());
+  const frag = document.createDocumentFragment();
+  S.paras.forEach((p, i) => {
+    const a = p.start != null ? p.start : p.t, z = p.end != null ? p.end : (S.paras[i + 1] ? (S.paras[i + 1].start ?? S.paras[i + 1].t) : a + 10);
+    const d = document.createElement("div"); d.className = "para" + (p.song ? " song" : ""); d.dataset.t = a;
+    d.style.top = y(a) + "px"; d.style.height = Math.max(20, (z - a) * pps) + "px";
+    d.innerHTML = `<span class="t">${fmt(a, false)}</span>`; d.appendChild(document.createTextNode(p.text));
+    frag.appendChild(d);
+  });
+  spacer.appendChild(frag);
+  $("#zoom").textContent = pps >= 100 ? `${(1000 / pps).toFixed(pps >= 1000 ? 2 : 1)} ms/px` : `${pps.toFixed(pps < 2 ? 2 : 0)} px/s`;
+}
+function step() {   // ruler tick spacing: labels at least ~46 px apart
+  const opts = [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600];
+  return opts.find(s => s * pps >= 46) || 600;
+}
+function draw() {
+  if (!S) return;
+  const dpr = devicePixelRatio || 1, W = LEFT, H = scroller.clientHeight;
+  if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; }
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
+  cx.fillStyle = css("--panel"); cx.fillRect(0, 0, W, H);
+  const top = scroller.scrollTop, t0 = tAt(top), t1 = tAt(top + H), Y = t => y(t) - top;
+  // song regions
+  marks.forEach((m, i) => { if (m.end < t0 || m.start > t1) return; cx.fillStyle = css(i === sel ? "--bandsel" : "--band"); cx.fillRect(0, Y(m.start), W, Y(m.end) - Y(m.start)); });
+  // waveforms: the loudest 2 ms in each pixel row; the whole mix (narrow, grey), then the music alone (wide, in the accent)
+  const wave = (arr, x0, w0, col) => {
+    if (!arr) return; cx.fillStyle = css(col); const bin = S.bin, mid = x0 + w0 / 2;
+    for (let py = 0; py < H; py++) {
+      const ta = tAt(top + py), tb = tAt(top + py + 1); if (tb < 0) continue;
+      let a = Math.max(0, Math.floor(ta / bin)), b = Math.min(arr.length, Math.max(a + 1, Math.ceil(tb / bin))), v = 0;
+      for (let k = a; k < b; k++) if (arr[k] > v) v = arr[k];
+      const w = v / 255 * (w0 / 2 - 4); if (w > .5) cx.fillRect(mid - w, py, 2 * w, 1);
+    }
+  };
+  wave(env, RULER, MIX, "--wave"); wave(menv, RULER + MIX, MUS, "--accent");
+  cx.strokeStyle = css("--rule"); cx.beginPath(); cx.moveTo(RULER + MIX + .5, 0); cx.lineTo(RULER + MIX + .5, H); cx.stroke();
+  if (!menv) { cx.fillStyle = css("--dim"); cx.font = `11px ${css("--ui")}`; cx.fillText("music track still being worked out", RULER + MIX + 8, 14); }
+  // spoken words (from the voice track): ticks in a narrow strip
+  cx.fillStyle = css("--word");
+  for (const [a, b] of S.words) { if (b < t0 || a > t1) continue; cx.fillRect(RULER + WAVE + 3, Y(a), WORDS - 6, Math.max(1, Y(b) - Y(a))); }
+  // ruler
+  cx.fillStyle = css("--panel"); cx.fillRect(0, 0, RULER, H);
+  cx.strokeStyle = css("--rule"); cx.beginPath(); cx.moveTo(RULER - .5, 0); cx.lineTo(RULER - .5, H); cx.stroke();
+  const st = step(), minor = st / 5; cx.fillStyle = css("--dim"); cx.font = `11px ${css("--mono")}`; cx.textBaseline = "middle";
+  for (let t = Math.floor(t0 / minor) * minor; t <= t1; t += minor) {
+    if (t < 0) continue; const yy = Math.round(Y(t)) + .5, major = Math.abs(t / st - Math.round(t / st)) < 1e-6;
+    cx.fillRect(major ? RULER - 14 : RULER - 6, yy, major ? 14 : 6, 1);
+    if (major) cx.fillText(st < 1 ? fmt(t) : fmt(t, false), 4, yy);   // seconds, or m:ss.mmm when zoomed in
+  }
+  // song edges
+  marks.forEach((m, i) => {
+    [["start", "--start"], ["end", "--end"]].forEach(([k, c]) => {
+      const t = m[k]; if (t < t0 - 1 || t > t1 + 1) return; const yy = Math.round(Y(t)) + .5;
+      cx.strokeStyle = css(c); cx.lineWidth = i === sel && edge === k ? 3 : 1.5; cx.beginPath(); cx.moveTo(0, yy); cx.lineTo(W, yy); cx.stroke(); cx.lineWidth = 1;
+      cx.fillStyle = css(c); cx.fillRect(W - 12, yy - 5, 10, 10);
+    });
+    if (m.start >= t0 - 1 && m.start <= t1) { cx.fillStyle = css("--ink"); cx.font = `600 11px ${css("--ui")}`; cx.fillText((m.checked ? "✓ " : "") + (m.label || "Song").slice(0, 26), RULER + 6, Y(m.start) + 9); }
+  });
+  // playhead
+  const ph = Y(au.currentTime || 0); cx.strokeStyle = css("--play"); cx.lineWidth = 2; cx.beginPath(); cx.moveTo(0, ph); cx.lineTo(W, ph); cx.stroke(); cx.lineWidth = 1;
+  $("#clock").textContent = fmt(au.currentTime || 0);
+}
+
+/* ---------- songs list ---------- */
+function list() {
+  $("#count").textContent = `Songs: ${marks.length} · ${marks.filter(m => m.checked).length} checked`;
+  $("#songs").innerHTML = marks.map((m, i) => `<div class="song${i === sel ? " sel" : ""}${m.checked ? " checked" : ""}" data-i="${i}">
+    <input type="text" data-f="label" value="${(m.label || "").replace(/"/g, "&quot;")}" placeholder="Song name" aria-label="Song ${i + 1} name">
+    <div class="row"><input type="text" class="tm s" data-f="start" value="${fmt(m.start)}" aria-label="Start"><button type="button" data-go="start" title="Go to start">▶</button>
+    <input type="text" class="tm e" data-f="end" value="${fmt(m.end)}" aria-label="End"><button type="button" data-go="end" title="Go to end">▶</button>
+    <label><input type="checkbox" data-f="checked"${m.checked ? " checked" : ""}> checked</label></div></div>`).join("");
+}
+function select(i, k) { sel = i; if (k) edge = k; list(); draw(); }
+function reveal(t) { const top = y(t) - scroller.clientHeight / 3; if (y(t) < scroller.scrollTop + 20 || y(t) > scroller.scrollTop + scroller.clientHeight - 20) scroller.scrollTop = top; }
+function snapshot() { undo.push(JSON.stringify({ marks, sel })); if (undo.length > 100) undo.shift(); }
+function changed() { dirty = true; marks.forEach(m => { if (m.end < m.start) [m.start, m.end] = [m.end, m.start]; }); $("#save").textContent = "Saving…"; clearTimeout(saveT); saveT = setTimeout(save, 700); draw(); }
+async function save() {
+  clearTimeout(saveT); if (!S) return;
+  try {
+    const r = await fetch("/api/marks/" + S.name, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ marks }) });
+    if (!r.ok) throw new Error(r.status); dirty = false; $("#save").textContent = "Saved " + new Date().toLocaleTimeString();
+  } catch (e) { $("#save").textContent = "Not saved (is song_marker.py running?)"; }
+}
+
+$("#songs").addEventListener("click", ev => {
+  const card = ev.target.closest(".song"); if (!card) return; const i = +card.dataset.i, g = ev.target.closest("[data-go]");
+  if (g) { const t = marks[i][g.dataset.go]; au.currentTime = Math.max(0, t - (g.dataset.go === "start" ? 2 : 0)); select(i, g.dataset.go); reveal(t); draw(); return; }
+  if (sel !== i && ev.target.tagName !== "INPUT") { select(i); reveal(marks[i].start); }
+});
+$("#songs").addEventListener("change", ev => {
+  const card = ev.target.closest(".song"); if (!card) return; const i = +card.dataset.i, f = ev.target.dataset.f; snapshot();
+  if (f === "label") marks[i].label = ev.target.value;
+  else if (f === "checked") marks[i].checked = ev.target.checked;
+  else { const v = parse(ev.target.value); if (v == null) { ev.target.value = fmt(marks[i][f]); return; } marks[i][f] = v; edge = f; }
+  sel = i; changed(); list();
+});
+
+/* ---------- canvas: seek, select, drag ---------- */
+let drag = null;
+function hit(cyContent) {   // the edge under the pointer, within 6 px
+  let best = null;
+  marks.forEach((m, i) => ["start", "end"].forEach(k => { const d = Math.abs(y(m[k]) - cyContent); if (d <= 6 && (!best || d < best.d)) best = { i, k, d }; }));
+  return best;
+}
+cv.addEventListener("mousedown", ev => {
+  const r = cv.getBoundingClientRect(), c = ev.clientY - r.top + scroller.scrollTop, h = hit(c);
+  if (h) { snapshot(); drag = h; select(h.i, h.k); return; }
+  const t = Math.max(0, tAt(c)); au.currentTime = t;
+  const inside = marks.findIndex(m => t >= m.start && t <= m.end); if (inside >= 0) select(inside); else draw();
+});
+addEventListener("mousemove", ev => {
+  const r = cv.getBoundingClientRect(), c = ev.clientY - r.top + scroller.scrollTop;
+  if (drag) { marks[drag.i][drag.k] = Math.max(0, Math.round(tAt(c) * 1000) / 1000); draw(); return; }
+  if (ev.target === cv) cv.style.cursor = hit(c) ? "ns-resize" : "crosshair";
+});
+addEventListener("mouseup", () => { if (drag) { drag = null; changed(); list(); } });
+spacer.addEventListener("click", ev => { const p = ev.target.closest(".para"); if (p) { au.currentTime = +p.dataset.t; draw(); } });
+
+/* ---------- zoom (Ctrl + scroll), scrolling the canvas ---------- */
+function zoom(f, anchorY) {
+  const ay = anchorY ?? scroller.clientHeight / 2, t = tAt(scroller.scrollTop + ay);
+  pps = Math.min(4000, Math.max(0.5, pps * f)); layout(); scroller.scrollTop = y(t) - ay; draw();
+}
+$("#stage").addEventListener("wheel", ev => {
+  if (ev.ctrlKey || ev.metaKey) { ev.preventDefault(); const r = scroller.getBoundingClientRect(); zoom(Math.exp(-ev.deltaY / 300), ev.clientY - r.top); }
+  else if (ev.target === cv) { scroller.scrollTop += ev.deltaY; }
+}, { passive: false });
+$("#zin").onclick = () => zoom(2); $("#zout").onclick = () => zoom(.5);
+scroller.addEventListener("scroll", () => requestAnimationFrame(draw));
+addEventListener("resize", () => draw());
+
+/* ---------- playback ---------- */
+$("#play").onclick = () => au.paused ? au.play() : au.pause();
+au.onplay = () => { $("#play").textContent = "❚❚ Pause"; tick(); }; au.onpause = () => { $("#play").textContent = "▶ Play"; draw(); };
+$("#rate").onchange = () => { au.playbackRate = +$("#rate").value; };
+function tick() { if (au.paused) return; if ($("#follow").checked) { const yy = y(au.currentTime); if (yy < scroller.scrollTop + 40 || yy > scroller.scrollTop + scroller.clientHeight * .7) scroller.scrollTop = yy - scroller.clientHeight * .3; } draw(); requestAnimationFrame(tick); }
+$("#show").onchange = ev => open(ev.target.value);
+$("#add").onclick = () => newSong();
+function newSong() { snapshot(); const t = au.currentTime || 0; marks.push({ start: t, end: t + 20, label: "", checked: false }); marks.sort((a, b) => a.start - b.start); sel = marks.findIndex(m => m.start === t); edge = "start"; changed(); list(); }
+
+/* ---------- keys ---------- */
+addEventListener("keydown", ev => {
+  if (ev.target.tagName === "INPUT" && ev.target.type === "text") { if (ev.key === "Enter") ev.target.blur(); return; }
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") { ev.preventDefault(); const u = undo.pop(); if (u) { const o = JSON.parse(u); marks = o.marks; sel = o.sel; changed(); list(); } return; }
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") { ev.preventDefault(); save(); return; }
+  if (ev.ctrlKey || ev.metaKey) return;
+  const k = ev.key, m = marks[sel], t = au.currentTime || 0;
+  if (k === " ") { ev.preventDefault(); au.paused ? au.play() : au.pause(); }
+  else if (k === "n" || k === "N") newSong();
+  else if ((k === "s" || k === "S") && m) { snapshot(); m.start = Math.round(t * 1000) / 1000; edge = "start"; changed(); list(); }
+  else if ((k === "s" || k === "S") && !m) newSong();
+  else if ((k === "e" || k === "E") && m) { snapshot(); m.end = Math.round(t * 1000) / 1000; edge = "end"; changed(); list(); }
+  else if ((k === "ArrowUp" || k === "ArrowDown") && m) { ev.preventDefault(); snapshot(); const d = (ev.altKey ? .001 : ev.shiftKey ? .1 : .01) * (k === "ArrowUp" ? -1 : 1); m[edge] = Math.max(0, Math.round((m[edge] + d) * 1000) / 1000); changed(); list(); reveal(m[edge]); }
+  else if ((k === "p" || k === "P") && m) { au.currentTime = Math.max(0, m[edge] - 2); au.play(); }
+  else if (k === "Enter" && m) { snapshot(); m.checked = !m.checked; changed(); list(); }
+  else if ((k === "Delete" || k === "Backspace") && m) { ev.preventDefault(); snapshot(); marks.splice(sel, 1); sel = Math.min(sel, marks.length - 1); changed(); list(); }
+  else if (k === "]" || k === "[") { if (!marks.length) return; const i = k === "]" ? (marks.findIndex(x => x.start > t + .05)) : marks.map(x => x.start < t - .05).lastIndexOf(true); const j = i < 0 ? (k === "]" ? marks.length - 1 : 0) : i; select(j, "start"); au.currentTime = Math.max(0, marks[j].start - 2); reveal(marks[j].start); }
+});
+addEventListener("beforeunload", () => { if (dirty) navigator.sendBeacon && navigator.sendBeacon("/api/marks/" + S.name, new Blob([JSON.stringify({ marks })], { type: "application/json" })); });
+
+loadShows().catch(e => { $("#save").textContent = "Couldn't reach the marker server: run python research/song_marker.py"; });
+</script>
+</body>
+</html>
