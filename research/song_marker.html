@@ -62,6 +62,15 @@ aside .top { position: relative; padding: 10px 12px; border-bottom: 1px solid va
 .song .row button { padding: 2px 7px; font-size: 12px; }
 .song label { font-size: 12px; display: flex; gap: 4px; align-items: center; white-space: nowrap; }
 .keys { font-size: 12px; color: var(--dim); padding: 8px 12px; line-height: 1.7; }
+#left { display: grid; grid-template-rows: auto 1fr; min-height: 0; }
+#ov { display: block; width: 100%; height: 28px; cursor: pointer; border-bottom: 1px solid var(--rule); background: var(--panel); }
+#toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 8px; display: none; gap: 12px; align-items: center; z-index: 9; box-shadow: 0 6px 24px rgba(0,0,0,.3); }
+#toast.on { display: flex; }
+#toast button { background: transparent; color: var(--bg); border-color: currentColor; padding: 2px 10px; }
+.song .tools { font-size: 12px; color: var(--dim); flex-wrap: wrap; }
+.song .tools b.start { color: var(--start); } .song .tools b.end { color: var(--end); }
+.song .warn { font-size: 12px; color: var(--end); }
+button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 kbd { font: 11px var(--mono); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--bg); }
 @media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr 40%; } aside { border-left: 0; border-top: 1px solid var(--rule); } .para { left: 350px; } }
 </style>
@@ -79,28 +88,32 @@ kbd { font: 11px var(--mono); border: 1px solid var(--rule); border-bottom-width
   <span id="save">Loading…</span>
 </header>
 <main>
-  <div id="stage"><canvas id="cv"></canvas><div id="scroller"><div id="spacer"></div></div></div>
+  <div id="left"><canvas id="ov" title="The whole episode: click to jump. Bands are your songs (green when done), faint orange is music, the box is what you see"></canvas>
+  <div id="stage"><canvas id="cv"></canvas><div id="scroller"><div id="spacer"></div></div></div></div>
   <aside>
-    <div class="top"><b id="count">Songs</b><button id="add" type="button">Add song at playhead</button>
+    <div class="top"><b id="count">Songs</b><button id="add" type="button">Add song at playhead</button><button id="todo" type="button" title="Jump to the next song not ticked done (T)">Next to do</button>
       <details class="help"><summary title="Keys and help">?</summary><div class="keys"><ul>
         <li><kbd>Space</kbd> play / pause</li>
         <li><kbd>S</kbd> / <kbd>E</kbd> set the selected song's start / end at the playhead</li>
         <li><kbd>↑</kbd><kbd>↓</kbd> nudge that edge 10 ms (<kbd>Shift</kbd> 100 ms, <kbd>Alt</kbd> 1 ms)</li>
         <li><kbd>P</kbd> play from 2 s before that edge</li>
-        <li><kbd>N</kbd> new song · <kbd>Del</kbd> remove · <kbd>Enter</kbd> mark done</li>
+        <li><kbd>L</kbd> loop that edge (2 s each side) · <kbd>M</kbd> snap it to the music</li>
+        <li><kbd>N</kbd> new song · <kbd>Del</kbd> or ✕ remove · <kbd>Enter</kbd> mark done · <kbd>T</kbd> next to do</li>
         <li><kbd>[</kbd> <kbd>]</kbd> previous / next song · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo</li>
-        <li><kbd>Ctrl</kbd>+scroll zoom · drag a green (start) or red (end) line</li>
+        <li><kbd>Ctrl</kbd>+scroll zoom · drag a green (start) or red (end) line · the strip at the top is the whole episode: click to jump</li>
         <li>Grey: the whole mix. Orange: the music alone, bright where the music is louder than the voice. Blue: each word spoken.</li>
         <li>"Done" is only for you: ticks a song off as finished. Everything saves by itself.</li>
       </ul></div></details></div>
     <div id="songs"></div>
   </aside>
 </main>
+<div id="toast" role="status"><span></span><button type="button" hidden>Undo</button></div>
 <audio id="au" preload="auto"></audio>
 <script>
 const $ = s => document.querySelector(s);
 const au = $("#au"), cv = $("#cv"), cx = cv.getContext("2d"), scroller = $("#scroller"), spacer = $("#spacer");
 const PAD = 40, RULER = 70, MIX = 70, MUS = 150, WORDS = 44, HEAD = 20, WAVE = MIX + MUS, LEFT = RULER + WAVE + WORDS;   // canvas columns (px): ruler, whole mix, music alone, spoken words
+let SHOWS = [], loop = false, ovCache = null, toastT = 0;
 let S = null, env = null, menv = null, pps = 8, marks = [], sel = -1, edge = "start", undo = [], dirty = false, saveT = 0;
 
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -112,9 +125,12 @@ const tAt = cy => (cy - PAD) / pps;
 const view = () => ({ top: scroller.scrollTop, h: scroller.clientHeight });
 
 /* ---------- loading ---------- */
+const allDone = r => r.songs != null && r.checked === r.songs;
+const optText = r => (allDone(r) ? "✓ " : "") + r.title + (r.songs != null ? ` (${r.checked}/${r.songs} done)` : "");
 async function loadShows() {
-  const rows = await fetch("/api/shows").then(r => r.json());
-  $("#show").innerHTML = rows.map(r => `<option value="${r.name}">${r.title.replace(/</g, "&lt;")}${r.songs != null ? ` (${r.checked}/${r.songs} done)` : ""}</option>`).join("");
+  const rows = SHOWS = await fetch("/api/shows").then(r => r.json());
+  $("#show").innerHTML = rows.map(r => `<option value="${r.name}"></option>`).join("");
+  [...$("#show").options].forEach((o, i) => o.textContent = optText(rows[i]));
   let last = null; try { last = localStorage.getItem("songmarker.show"); } catch (e) {}
   if (last && rows.some(r => r.name === last)) $("#show").value = last;
   await open($("#show").value);
@@ -124,7 +140,7 @@ async function open(name) {
   try { localStorage.setItem("songmarker.show", name); } catch (e) {}
   $("#save").textContent = "Loading…";
   S = await fetch("/api/show/" + name).then(r => r.json());
-  marks = S.marks.map(m => ({ ...m })); sel = marks.length ? 0 : -1; undo = []; dirty = false;
+  marks = S.marks.map(m => ({ ...m })); sel = marks.length ? 0 : -1; undo = []; dirty = false; ovCache = null; setLoop(false);
   au.src = "/audio/" + name; au.playbackRate = +$("#rate").value;
   env = null; fetch("/api/env/" + name).then(r => r.arrayBuffer()).then(b => { env = new Uint8Array(b); draw(); });
   menv = null; fetch("/api/menv/" + name).then(r => r.ok ? r.arrayBuffer() : null).then(b => { menv = b ? new Uint8Array(b) : null; draw(); });
@@ -215,11 +231,14 @@ function draw() {
   [["Time", RULER / 2], ["Full mix", RULER + MIX / 2], ["Music only", RULER + MIX + MUS / 2], ["Words", RULER + WAVE + WORDS / 2]].forEach(([s, x]) => cx.fillText(s, x, HEAD / 2));
   cx.textAlign = "left";
   $("#clock").textContent = fmt(au.currentTime || 0);
+  drawOv();
 }
 
 /* ---------- songs list ---------- */
 function list() {
   $("#count").textContent = `${marks.length} songs · ${marks.filter(m => m.checked).length} done`;
+  const row = SHOWS.find(r => r.name === S.name);
+  if (row && (S.saved || dirty)) { row.songs = marks.length; row.checked = marks.filter(m => m.checked).length; $("#show").selectedOptions[0].textContent = optText(row); }
   const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
   $("#songs").innerHTML = marks.map((m, i) => {
     const L = lyricsOf(m);
@@ -233,7 +252,9 @@ function list() {
     <button type="button" data-del title="Delete this song mark (Ctrl+Z brings it back)" aria-label="Delete song ${i + 1}">✕</button></div>
     <div class="row"><input type="text" class="tm s" data-f="start" value="${fmt(m.start)}" aria-label="Start" title="Start"><button type="button" data-go="start" title="Play from 2 s before the start">▶</button>
     <input type="text" class="tm e" data-f="end" value="${fmt(m.end)}" aria-label="End" title="End"><button type="button" data-go="end" title="Play from 2 s before the end">▶</button></div>
-    ${what}</div>`;
+    ${i > 0 && marks[i - 1].end > m.start ? `<div class="warn">Overlaps the song before it</div>` : ""}
+    ${what}
+    ${i === sel ? `<div class="row tools">Editing the <b class="${edge}">${edge}</b> line <button type="button" data-loop class="${loop ? "on" : ""}" title="Replay 2 s either side of this line until you stop it (L)">${loop ? "■ Stop loop" : "⟲ Loop it"}</button><button type="button" data-snap title="Move this line to the nearest place the music turns ${edge === "start" ? "on" : "off"} (M)">Snap to music</button></div>` : ""}</div>`;
   }).join("");
   markLinked();
 }
@@ -251,9 +272,15 @@ async function save() {
 
 $("#songs").addEventListener("click", ev => {
   const card = ev.target.closest(".song"); if (!card) return; const i = +card.dataset.i, g = ev.target.closest("[data-go]");
-  if (ev.target.closest("[data-del]")) { snapshot(); marks.splice(i, 1); sel = Math.min(sel, marks.length - 1); changed(); list(); return; }
+  if (ev.target.closest("[data-del]")) { del(i); return; }
+  if (ev.target.closest("[data-loop]")) { setLoop(!loop); return; }
+  if (ev.target.closest("[data-snap]")) { snap(); return; }
   if (g) { const t = marks[i][g.dataset.go]; au.currentTime = Math.max(0, t - 2); play(); select(i, g.dataset.go); reveal(t); draw(); return; }   // ▶ plays from 2 s before that edge (it only moved the playhead)
   if (sel !== i && ev.target.tagName !== "INPUT") { select(i); reveal(marks[i].start); }
+});
+$("#songs").addEventListener("focusin", ev => {   // clicking into a start/end box makes that the edge being edited
+  const f = ev.target.dataset.f, card = ev.target.closest(".song"); if (!card || (f !== "start" && f !== "end")) return;
+  const i = +card.dataset.i; if (i !== sel) return; edge = f; const b = card.querySelector(".tools b"); if (b) { b.className = f; b.textContent = f; } draw();
 });
 $("#songs").addEventListener("change", ev => {
   const card = ev.target.closest(".song"); if (!card) return; const i = +card.dataset.i, f = ev.target.dataset.f; snapshot();
@@ -266,9 +293,9 @@ $("#songs").addEventListener("change", ev => {
 
 /* ---------- canvas: seek, select, drag ---------- */
 let drag = null;
-function hit(cyContent) {   // the edge under the pointer, within 6 px
+function hit(cyContent) {   // the edge under the pointer, within 12 px
   let best = null;
-  marks.forEach((m, i) => ["start", "end"].forEach(k => { const d = Math.abs(y(m[k]) - cyContent); if (d <= 6 && (!best || d < best.d)) best = { i, k, d }; }));
+  marks.forEach((m, i) => ["start", "end"].forEach(k => { const d = Math.abs(y(m[k]) - cyContent); if (d <= 12 && (!best || d < best.d)) best = { i, k, d }; }));
   return best;
 }
 // the scroller lies on top of the canvas, so canvas clicks arrive here (paragraphs and the scrollbar keep theirs)
@@ -308,28 +335,94 @@ au.onerror = () => { $("#save").textContent = "Audio didn't load (is song_marker
 $("#play").onclick = () => au.paused ? play() : au.pause();
 au.onplay = () => { $("#play").textContent = "❚❚ Pause"; tick(); }; au.onpause = () => { $("#play").textContent = "▶ Play"; draw(); };
 $("#rate").onchange = () => { au.playbackRate = +$("#rate").value; };
-function tick() { if (au.paused) return; if ($("#follow").checked) { const yy = y(au.currentTime); if (yy < scroller.scrollTop + 40 || yy > scroller.scrollTop + scroller.clientHeight * .7) scroller.scrollTop = yy - scroller.clientHeight * .3; } draw(); requestAnimationFrame(tick); }
+function tick() { if (au.paused) return;
+  if (loop && marks[sel]) { const e = marks[sel][edge]; if (au.currentTime > e + 2 || au.currentTime < e - 2.5) au.currentTime = Math.max(0, e - 2); } if ($("#follow").checked) { const yy = y(au.currentTime); if (yy < scroller.scrollTop + 40 || yy > scroller.scrollTop + scroller.clientHeight * .7) scroller.scrollTop = yy - scroller.clientHeight * .3; } draw(); requestAnimationFrame(tick); }
 $("#show").onchange = ev => open(ev.target.value);
 $("#add").onclick = () => newSong();
+$("#todo").onclick = () => nextTodo();
+
+/* ---------- quality of life: undo toast, loop, snap, next to do, overview ---------- */
+function doUndo() { const u = undo.pop(); if (!u) return; const o = JSON.parse(u); marks = o.marks; sel = o.sel; changed(); list(); toast("Undone"); }
+function toast(msg, canUndo) {
+  const t = $("#toast"); t.querySelector("span").textContent = msg; t.querySelector("button").hidden = !canUndo;
+  t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), canUndo ? 8000 : 3000);
+}
+$("#toast button").onclick = () => { doUndo(); };
+function del(i) {   // removes only the mark (the audio is never touched)
+  const name = marks[i].label || "Song"; snapshot(); marks.splice(i, 1); sel = Math.min(sel, marks.length - 1); changed(); list();
+  toast(`Deleted "${name.slice(0, 40)}"`, true);
+}
+function setLoop(on) {
+  loop = on && sel >= 0 && !!marks[sel]; if (S) list();
+  if (loop) { au.currentTime = Math.max(0, marks[sel][edge] - 2); play(); }
+}
+// where the music leads (bright orange): music at least -40 dB and within 8 dB of the whole mix, in most of a 0.2 s window
+function brightAt(i, w) { let c = 0; for (let j = Math.max(0, i); j < i + w && j < menv.length; j++) if (menv[j] >= 85 && menv[j] >= env[j] - 34) c++; return c / w > .5; }
+function musicEdge(t, k) {   // nearest place within 10 s where the music turns on (start) or off (end), in 20 ms steps
+  const bin = S.bin, w = Math.round(.2 / bin), at = Math.round(t / bin), R = Math.round(10 / bin), st = Math.max(1, Math.round(.02 / bin)), n = Math.min(env.length, menv.length);
+  for (let d = 0; d <= R; d += st) for (const i of [at - d, at + d]) {
+    if (i < 0 || i >= n) continue;
+    const before = i - w >= 0 && brightAt(i - w, w), after = brightAt(i, w);
+    if (k === "start" ? !before && after : before && !after) return Math.round(i * bin * 1000) / 1000;
+  }
+  return null;
+}
+function snap() {
+  const m = marks[sel]; if (!m) return; if (!env || !menv) { toast("The music track isn't loaded for this episode"); return; }
+  const t = musicEdge(m[edge], edge); if (t == null) { toast("No place the music turns " + (edge === "start" ? "on" : "off") + " within 10 s"); return; }
+  const was = m[edge]; snapshot(); m[edge] = t; changed(); list(); reveal(t);
+  toast(`Moved the ${edge} ${(t - was >= 0 ? "+" : "") + (t - was).toFixed(2)} s to where the music turns ${edge === "start" ? "on" : "off"}`, true);
+}
+function goSong(j) { select(j, "start"); au.currentTime = Math.max(0, marks[j].start - 2); reveal(marks[j].start); draw(); }
+async function nextTodo() {
+  for (let k = 1; k <= marks.length; k++) { const j = (Math.max(sel, 0) + k) % marks.length; if (!marks[j].checked) { goSong(j); return; } }
+  const at = SHOWS.findIndex(r => r.name === S.name);
+  for (let k = 1; k < SHOWS.length; k++) { const r = SHOWS[(at + k) % SHOWS.length]; if (!allDone(r)) { $("#show").value = r.name; await open(r.name); toast("This episode is done: on to " + r.title); return; } }
+  toast("Every song in every episode is done");
+}
+const ov = $("#ov"), ox = ov.getContext("2d");
+function drawOv() {
+  const dpr = devicePixelRatio || 1, w = ov.clientWidth, h = ov.clientHeight, D = dur(); if (!w) return;
+  if (ov.width !== w * dpr || ov.height !== h * dpr) { ov.width = w * dpr; ov.height = h * dpr; }
+  ox.setTransform(dpr, 0, 0, dpr, 0, 0); ox.clearRect(0, 0, w, h);
+  if (env && menv && (!ovCache || ovCache.w !== w)) {   // share of each column where the music leads (cached per width)
+    const bin = S.bin, cols = new Float32Array(w);
+    for (let x = 0; x < w; x++) { const a = Math.floor(x / w * D / bin), b = Math.min(menv.length, Math.floor((x + 1) / w * D / bin)); let c = 0, n = 0;
+      for (let j = a; j < b; j += 5) { n++; if (menv[j] >= 85 && menv[j] >= env[j] - 34) c++; } cols[x] = n ? c / n : 0; }
+    ovCache = { w, cols };
+  }
+  if (ovCache) { ox.fillStyle = css("--accent"); ovCache.cols.forEach((v, x) => { if (v > .1) { ox.globalAlpha = .15 + .35 * v; ox.fillRect(x, h - 9, 1, 7); } }); ox.globalAlpha = 1; }
+  const X = t => t / D * w;
+  marks.forEach((m, i) => { ox.fillStyle = css(m.checked ? "--ok" : "--accent"); ox.globalAlpha = i === sel ? 1 : .6; ox.fillRect(X(m.start), 3, Math.max(2, X(m.end) - X(m.start)), h - 14); });
+  ox.globalAlpha = 1;
+  const top = scroller.scrollTop, a = tAt(top), b = tAt(top + scroller.clientHeight);
+  ox.strokeStyle = css("--ink"); ox.strokeRect(Math.max(.5, X(a)), .5, Math.max(3, X(b) - X(a)), h - 1);
+  ox.fillStyle = css("--play"); ox.fillRect(X(au.currentTime || 0) - 1, 0, 2, h);
+}
+function ovJump(ev) { const r = ov.getBoundingClientRect(), t = Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * dur(); au.currentTime = t; scroller.scrollTop = y(t) - scroller.clientHeight / 3; draw(); }
+ov.addEventListener("mousedown", ev => { ovJump(ev); const mv = e => ovJump(e), up = () => { removeEventListener("mousemove", mv); removeEventListener("mouseup", up); }; addEventListener("mousemove", mv); addEventListener("mouseup", up); });
 function newSong() { snapshot(); const t = au.currentTime || 0; marks.push({ start: t, end: t + 20, label: "", checked: false }); marks.sort((a, b) => a.start - b.start); sel = marks.findIndex(m => m.start === t); edge = "start"; changed(); list(); }
 
 /* ---------- keys ---------- */
 addEventListener("keydown", ev => {
   if (ev.target.tagName === "TEXTAREA") return;
   if (ev.target.tagName === "INPUT" && ev.target.type === "text") { if (ev.key === "Enter") ev.target.blur(); return; }
-  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") { ev.preventDefault(); const u = undo.pop(); if (u) { const o = JSON.parse(u); marks = o.marks; sel = o.sel; changed(); list(); } return; }
+  if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") { ev.preventDefault(); doUndo(); return; }
   if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") { ev.preventDefault(); save(); return; }
   if (ev.ctrlKey || ev.metaKey) return;
   const k = ev.key, m = marks[sel], t = au.currentTime || 0;
   if (k === " ") { ev.preventDefault(); au.paused ? play() : au.pause(); }
   else if (k === "n" || k === "N") newSong();
+  else if ((k === "l" || k === "L") && m) setLoop(!loop);
+  else if ((k === "m" || k === "M") && m) snap();
+  else if (k === "t" || k === "T") nextTodo();
   else if ((k === "s" || k === "S") && m) { snapshot(); m.start = Math.round(t * 1000) / 1000; edge = "start"; changed(); list(); }
   else if ((k === "s" || k === "S") && !m) newSong();
   else if ((k === "e" || k === "E") && m) { snapshot(); m.end = Math.round(t * 1000) / 1000; edge = "end"; changed(); list(); }
   else if ((k === "ArrowUp" || k === "ArrowDown") && m) { ev.preventDefault(); snapshot(); const d = (ev.altKey ? .001 : ev.shiftKey ? .1 : .01) * (k === "ArrowUp" ? -1 : 1); m[edge] = Math.max(0, Math.round((m[edge] + d) * 1000) / 1000); changed(); list(); reveal(m[edge]); }
   else if ((k === "p" || k === "P") && m) { au.currentTime = Math.max(0, m[edge] - 2); play(); }
   else if (k === "Enter" && m) { snapshot(); m.checked = !m.checked; changed(); list(); }
-  else if ((k === "Delete" || k === "Backspace") && m) { ev.preventDefault(); snapshot(); marks.splice(sel, 1); sel = Math.min(sel, marks.length - 1); changed(); list(); }
+  else if ((k === "Delete" || k === "Backspace") && m) { ev.preventDefault(); del(sel); }
   else if (k === "]" || k === "[") { if (!marks.length) return; const i = k === "]" ? (marks.findIndex(x => x.start > t + .05)) : marks.map(x => x.start < t - .05).lastIndexOf(true); const j = i < 0 ? (k === "]" ? marks.length - 1 : 0) : i; select(j, "start"); au.currentTime = Math.max(0, marks[j].start - 2); reveal(marks[j].start); }
 });
 // the help popup closes on Escape or a click anywhere else
