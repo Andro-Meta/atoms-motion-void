@@ -324,6 +324,9 @@ addEventListener("keydown", ev => {
   else if ((k === "Delete" || k === "Backspace") && m) { ev.preventDefault(); snapshot(); marks.splice(sel, 1); sel = Math.min(sel, marks.length - 1); changed(); list(); }
   else if (k === "]" || k === "[") { if (!marks.length) return; const i = k === "]" ? (marks.findIndex(x => x.start > t + .05)) : marks.map(x => x.start < t - .05).lastIndexOf(true); const j = i < 0 ? (k === "]" ? marks.length - 1 : 0) : i; select(j, "start"); au.currentTime = Math.max(0, marks[j].start - 2); reveal(marks[j].start); }
 });
+// the help popup closes on Escape or a click anywhere else
+addEventListener("keydown", ev => { if (ev.key === "Escape") $(".help").open = false; });
+addEventListener("mousedown", ev => { if (!ev.target.closest(".help")) $(".help").open = false; });
 addEventListener("beforeunload", () => { if (dirty) navigator.sendBeacon && navigator.sendBeacon("/api/marks/" + S.name, new Blob([JSON.stringify({ marks })], { type: "application/json" })); });
 
 loadShows().catch(e => { $("#save").textContent = "Couldn't reach the marker server: run python research/song_marker.py"; });
