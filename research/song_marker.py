@@ -60,11 +60,14 @@ def show_data(t):
     paras = []
     for i, (sec, text) in enumerate(txt):
         a, z = (sync[i] if i < len(sync) and sync[i][0] >= 0 else (None, None))
-        paras.append({"t": int(sec), "start": a / 1000 if a is not None else None, "end": z / 1000 if z is not None else None, "text": text, "song": text.startswith("♪")})
+        paras.append({"t": int(sec), "start": a / 1000 if a is not None else None, "end": z / 1000 if z is not None else None, "text": text, "song": text.startswith("♪"), "key": text[:40]})
     wf = os.path.join(HERE, "words", t + ".json")
     words = [[w[0], w[1]] for w in json.load(open(wf, encoding="utf-8"))] if os.path.exists(wf) else []
     mp = os.path.join(OUT, t + ".json")
     saved = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else None
+    for fx in (saved or {}).get("paras", []):   # spoken paragraphs Michael dragged to where they're said (make_scripts.py moved(): same match)
+        ix = [i for i, p in enumerate(paras) if p["key"] == fx["key"] and not p["song"]]
+        if ix: paras[min(ix, key=lambda i: abs((paras[i]["start"] if paras[i]["start"] is not None else paras[i]["t"]) - fx["start"]))]["moved"] = fx["start"]
     return {"name": t, "title": ("AMV %s: " % ep["n"] if ep.get("n") is not None else "") + ep.get("title", t), "dur": ep.get("dur"),
             "paras": paras, "words": words, "marks": saved["marks"] if saved else auto_marks(t, name, paras), "saved": bool(saved), "bin": BIN}
 
@@ -126,8 +129,9 @@ class H(BaseHTTPRequestHandler):
         marks = [{"start": round(float(x["start"]), 3), "end": round(float(x["end"]), 3), "label": str(x.get("label", ""))[:80], "checked": bool(x.get("checked")),
                   **({"lyric": str(x["lyric"]).strip()[:4000]} if str(x.get("lyric") or "").strip() else {})}
                  for x in d.get("marks", []) if float(x["end"]) > float(x["start"])]
+        paras = [{"key": str(x["key"])[:40], "start": round(max(0.0, float(x["start"])), 3)} for x in d.get("paras", [])[:2000]]
         tmp = os.path.join(OUT, m.group(1) + ".json.tmp")
-        with open(tmp, "w", encoding="utf-8") as f: json.dump({"marks": sorted(marks, key=lambda x: x["start"])}, f, ensure_ascii=False, indent=1)
+        with open(tmp, "w", encoding="utf-8") as f: json.dump({"marks": sorted(marks, key=lambda x: x["start"]), **({"paras": paras} if paras else {})}, f, ensure_ascii=False, indent=1)
         os.replace(tmp, os.path.join(OUT, m.group(1) + ".json"))   # never a half-written file
         self.send(200, json.dumps({"ok": True, "n": len(marks)}).encode(), "application/json")
 

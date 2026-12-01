@@ -37,6 +37,10 @@ main { display: grid; grid-template-columns: 1fr 340px; min-height: 0; }
 #spacer { position: relative; }
 #cv { position: absolute; left: 0; top: 0; pointer-events: auto; }
 .para { position: absolute; left: 350px; right: 16px; font: 14px/1.45 var(--serif); padding: 1px 8px; border-left: 2px solid var(--rule); overflow: hidden; cursor: pointer; color: var(--ink); }
+.para:not(.lyric) { cursor: grab; }
+.para.moved { border-left: 3px dashed var(--word); }
+.para.moving { cursor: grabbing; opacity: .85; outline: 1px dashed var(--word); z-index: 2; }
+.para .reset { font: 11px var(--ui); color: var(--word); cursor: pointer; margin-right: 6px; font-style: normal; }
 .para.lyric { font-style: italic; color: var(--accent); border-left-color: var(--accent); }
 .para:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
 .para.linked { background: var(--bandsel); border-left-width: 4px; }
@@ -101,6 +105,7 @@ kbd { font: 11px var(--mono); border: 1px solid var(--rule); border-bottom-width
         <li><kbd>N</kbd> new song · <kbd>Del</kbd> or ✕ remove · <kbd>Enter</kbd> mark done (moves to the next song) · <kbd>T</kbd> next to do</li>
         <li><kbd>[</kbd> <kbd>]</kbd> previous / next song · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo</li>
         <li><kbd>Ctrl</kbd>+scroll zoom · drag a green (start) or red (end) line, or the blue playhead · the strip at the top is the whole episode: click to jump</li>
+        <li>Drag a spoken paragraph up or down to where he starts saying it (zoom in to be exact) · ↺ puts it back</li>
         <li>Grey: the whole mix. Orange: the music alone, bright where the music is louder than the voice. Blue: each word spoken.</li>
         <li>"Done" is only for you: ticks a song off as finished. Everything saves by itself.</li>
       </ul></div></details></div>
@@ -149,6 +154,7 @@ async function open(name) {
   $("#save").textContent = S.saved ? "Your marks (saved)" : "Suggested marks: they save as soon as you change one";
 }
 // the script's lyric paragraphs a song lights in the read-along (make_scripts.py marked(): same rule)
+const pStart = p => p.moved ?? p.start ?? p.t;   // a spoken paragraph Michael dragged starts where he put it
 const lyricsOf = m => S.paras.map((p, i) => i).filter(i => S.paras[i].song && m.start - 20 <= (S.paras[i].start ?? S.paras[i].t) && (S.paras[i].start ?? S.paras[i].t) <= m.end);
 function markLinked() {
   const on = new Set(sel >= 0 && marks[sel] ? lyricsOf(marks[sel]) : []);
@@ -161,10 +167,11 @@ function layout() {
   spacer.querySelectorAll(".para").forEach(n => n.remove());
   const frag = document.createDocumentFragment();
   S.paras.forEach((p, i) => {
-    const a = p.start != null ? p.start : p.t, z = p.end != null ? p.end : (S.paras[i + 1] ? (S.paras[i + 1].start ?? S.paras[i + 1].t) : a + 10);
-    const d = document.createElement("div"); d.className = "para" + (p.song ? " lyric" : ""); d.dataset.t = a; d.dataset.i = i;
+    const a = pStart(p), z0 = p.end != null ? p.end : (S.paras[i + 1] ? (S.paras[i + 1].start ?? S.paras[i + 1].t) : a + 10), z = Math.max(z0, a + 2);
+    const d = document.createElement("div"); d.className = "para" + (p.song ? " lyric" : "") + (p.moved != null ? " moved" : ""); d.dataset.t = a; d.dataset.i = i;
+    d.title = p.song ? "Click to play from here (a song's lines follow its song mark)" : "Drag up or down to where he starts saying this · click to play from here";
     d.style.top = y(a) + "px"; d.style.height = Math.max(20, (z - a) * pps) + "px";
-    d.innerHTML = `<span class="t">${fmt(a, false)}</span>`; d.appendChild(document.createTextNode(p.text));
+    d.innerHTML = `<span class="t">${fmt(a, pps >= 40)}</span>${p.moved != null ? `<span class="reset" title="Put this paragraph back where it was found">↺ put back</span>` : ""}`; d.appendChild(document.createTextNode(p.text));
     frag.appendChild(d);
   });
   spacer.appendChild(frag); markLinked();
@@ -258,14 +265,20 @@ function list() {
   }).join("");
   markLinked();
 }
+// leaving a time box by clicking its ▶ fires "change" between mouse down and up: rebuilding the card then lost the click
+let mouseIsDown = false, relistLater = false;
+addEventListener("mousedown", () => { mouseIsDown = true; }, true);
+addEventListener("mouseup", () => { mouseIsDown = false; if (relistLater) { relistLater = false; setTimeout(list, 0); } }, true);
+function relist() { if (mouseIsDown) relistLater = true; else list(); }
 function select(i, k) { sel = i; if (k) edge = k; list(); draw(); }
 function reveal(t) { const top = y(t) - scroller.clientHeight / 3; if (y(t) < scroller.scrollTop + 20 || y(t) > scroller.scrollTop + scroller.clientHeight - 20) scroller.scrollTop = top; }
-function snapshot() { undo.push(JSON.stringify({ marks, sel })); if (undo.length > 100) undo.shift(); }
+function snapshot() { undo.push(JSON.stringify({ marks, sel, moved: S.paras.map(p => p.moved ?? null) })); if (undo.length > 100) undo.shift(); }
 function changed() { dirty = true; marks.forEach(m => { if (m.end < m.start) [m.start, m.end] = [m.end, m.start]; }); $("#save").textContent = "Saving…"; clearTimeout(saveT); saveT = setTimeout(save, 700); draw(); }
+const payload = () => ({ marks, paras: S.paras.filter(p => p.moved != null).map(p => ({ key: p.key, start: p.moved })) });
 async function save() {
   clearTimeout(saveT); if (!S) return;
   try {
-    const r = await fetch("/api/marks/" + S.name, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ marks }) });
+    const r = await fetch("/api/marks/" + S.name, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload()) });
     if (!r.ok) throw new Error(r.status); dirty = false; $("#save").textContent = "Saved " + new Date().toLocaleTimeString();
   } catch (e) { $("#save").textContent = "Not saved (is song_marker.py running?)"; }
 }
@@ -288,7 +301,7 @@ $("#songs").addEventListener("change", ev => {
   else if (f === "lyric") marks[i].lyric = ev.target.value.trim();
   else if (f === "checked") marks[i].checked = ev.target.checked;
   else { const v = parse(ev.target.value); if (v == null) { ev.target.value = fmt(marks[i][f]); return; } marks[i][f] = v; edge = f; }
-  sel = i; changed(); list(); if (f === "checked" && marks[i].checked) afterDone();
+  sel = i; changed(); relist(); if (f === "checked" && marks[i].checked) afterDone();
 });
 
 /* ---------- canvas: seek, select, drag ---------- */
@@ -316,7 +329,29 @@ addEventListener("mousemove", ev => {
   if (scroller.contains(ev.target)) scroller.style.cursor = onWave(ev) ? (hit(c) || Math.abs(y(au.currentTime || 0) - c) <= 12 ? "ns-resize" : "crosshair") : "";
 });
 addEventListener("mouseup", () => { if (drag && !drag.scrub) { changed(); list(); } drag = null; });
-spacer.addEventListener("click", ev => { const p = ev.target.closest(".para"); if (p) { au.currentTime = +p.dataset.t; draw(); } });
+let pdrag = null;   // a spoken paragraph being dragged to where it's said
+spacer.addEventListener("mousedown", ev => {
+  const d = ev.target.closest(".para"); if (!d || ev.button !== 0 || ev.target.closest(".reset")) return;
+  const p = S.paras[+d.dataset.i]; if (p.song) return; ev.preventDefault();
+  pdrag = { d, p, y0: ev.clientY, a0: pStart(p), moving: false, to: pStart(p) };
+});
+addEventListener("mousemove", ev => {
+  if (!pdrag) return; const dy = ev.clientY - pdrag.y0;
+  if (!pdrag.moving && Math.abs(dy) < 4) return;
+  if (!pdrag.moving) { pdrag.moving = true; snapshot(); pdrag.d.classList.add("moving"); }
+  pdrag.to = Math.max(0, Math.round((pdrag.a0 + dy / pps) * 1000) / 1000);
+  pdrag.d.style.top = y(pdrag.to) + "px"; pdrag.d.querySelector(".t").textContent = fmt(pdrag.to);
+});
+addEventListener("mouseup", () => {
+  if (!pdrag) return; const { p, moving, to, d } = pdrag; pdrag = null;
+  if (!moving) { au.currentTime = +d.dataset.t; draw(); return; }   // a click: play from here
+  p.moved = to; layout(); changed(); au.currentTime = to; draw();
+  toast(`Paragraph now starts at ${fmt(to)}`, true);
+});
+spacer.addEventListener("click", ev => {
+  if (!ev.target.closest(".reset")) return; const p = S.paras[+ev.target.closest(".para").dataset.i];
+  snapshot(); delete p.moved; layout(); changed(); toast("Paragraph put back", true);
+});
 
 /* ---------- zoom (Ctrl + scroll), scrolling the canvas ---------- */
 function zoom(f, anchorY) {
@@ -345,7 +380,7 @@ $("#add").onclick = () => newSong();
 $("#todo").onclick = () => nextTodo();
 
 /* ---------- quality of life: undo toast, loop, snap, next to do, overview ---------- */
-function doUndo() { const u = undo.pop(); if (!u) return; const o = JSON.parse(u); marks = o.marks; sel = o.sel; changed(); list(); toast("Undone"); }
+function doUndo() { const u = undo.pop(); if (!u) return; const o = JSON.parse(u); marks = o.marks; sel = o.sel; if (o.moved) { S.paras.forEach((p, i) => { if (o.moved[i] == null) delete p.moved; else p.moved = o.moved[i]; }); layout(); } changed(); list(); toast("Undone"); }
 function toast(msg, canUndo) {
   const t = $("#toast"); t.querySelector("span").textContent = msg; t.querySelector("button").hidden = !canUndo;
   t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), canUndo ? 8000 : 3000);
@@ -436,7 +471,7 @@ addEventListener("keydown", ev => {
 // the help popup closes on Escape or a click anywhere else
 addEventListener("keydown", ev => { if (ev.key === "Escape") $(".help").open = false; });
 addEventListener("mousedown", ev => { if (!ev.target.closest(".help")) $(".help").open = false; });
-addEventListener("beforeunload", () => { if (dirty) navigator.sendBeacon && navigator.sendBeacon("/api/marks/" + S.name, new Blob([JSON.stringify({ marks })], { type: "application/json" })); });
+addEventListener("beforeunload", () => { if (dirty) navigator.sendBeacon && navigator.sendBeacon("/api/marks/" + S.name, new Blob([JSON.stringify(payload())], { type: "application/json" })); });
 
 loadShows().catch(e => { $("#save").textContent = "Couldn't reach the marker server: run python research/song_marker.py"; });
 </script>

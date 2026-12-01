@@ -188,6 +188,19 @@ def marked(paras, psp, marks, est):
     return out
 
 
+def moved(paras, psp, est, fixes):
+    """Spoken paragraphs Michael dragged to where they're said ({key: first 40 characters, start}): the nearest paragraph
+    with that opening starts there; the one before it ends by then."""
+    out = [list(sp) if sp else None for sp in psp]
+    for fx in fixes:
+        ix = [i for i, p in enumerate(paras) if p[:40] == fx["key"] and not p.startswith("♪")]
+        if not ix: continue
+        i = min(ix, key=lambda i: abs((out[i][0] if out[i] else est[i]) - fx["start"])); s = fx["start"]
+        out[i] = [s, out[i][1] if out[i] and out[i][1] > s else s + max(1.0, len(paras[i].split()) / WPS)]
+        if i and out[i - 1] and out[i - 1][1] > s: out[i - 1][1] = max(out[i - 1][0], s)
+    return out
+
+
 def add_lyrics(paras, marks):
     """A song marked by ear with its words typed in ("lyric") but no lyric paragraph in the script gets one, at its start."""
     for m in marks:
@@ -214,7 +227,8 @@ def main():
         paras = retime(lines, turns(paragraphs(lines, quote_hold=hold)))
         names.RULES = keep
         sm = os.path.join(HERE, "songs", f[:-4] + ".json")   # Michael's marks (song_marker.py) win over everything found
-        marks = json.load(open(sm, encoding="utf-8"))["marks"] if os.path.exists(sm) else []
+        sj = json.load(open(sm, encoding="utf-8")) if os.path.exists(sm) else {}
+        marks, fixes = sj.get("marks", []), sj.get("paras", [])
         paras = add_lyrics(paras, marks)
         with open(os.path.join(DST, name_for(f) + ".txt"), "w", encoding="utf-8", newline="\n") as o:
             for t, p in paras: o.write("%d\t%s\n" % (t, p))
@@ -235,6 +249,7 @@ def main():
             mf = os.path.join(HERE, "music2", f[:-4] + ".json")   # where the singing starts and stops, heard on the voice track
             psp = songs([p for _, p in paras], psp, json.load(open(mf, encoding="utf-8")) if os.path.exists(mf) else [])
             psp = marked([p for _, p in paras], psp, marks, [t for t, _ in paras])
+            psp = moved([p for _, p in paras], psp, [t for t, _ in paras], fixes)
             with open(sync, "w", encoding="utf-8", newline="\n") as o:
                 for sp in psp: o.write("%d\t%d\n" % ((round(sp[0] * 1000), round(sp[1] * 1000)) if sp else (-1, -1)))
         elif os.path.exists(sync): os.remove(sync)
@@ -287,6 +302,10 @@ def test():
     m = marked(["Said.", "♪ Unheard"], [[0, 10], None], [{"start": 100, "end": 130}], [0, 105])
     assert m == [[0, 10], [100, 130]], m   # a lyric paragraph never heard still gets the marked song (was left dark)
     assert marked(["Said."], [[0, 10]], [{"start": 1, "end": 5}], [0]) == [[0, 10]]   # instrumental: changes nothing
+    m = moved(["Intro.", "You're listening.", "You're listening."], [[0, 56], [54, 60], [900, 905]], [0, 54, 900], [{"key": "You're listening.", "start": 56.6}])
+    assert m == [[0, 56], [56.6, 60], [900, 905]], m   # the nearer of two same openings moves; the one before already ends in time
+    m = moved(["Intro.", "Said here."], [[0, 70], None], [0, 54], [{"key": "Said here.", "start": 56.6}])
+    assert m[0] == [0, 56.6] and m[1][0] == 56.6 and m[1][1] > 56.6, m   # unheard paragraph gets a span; the one before stops for it
     p = add_lyrics([(0, "Said."), (200, "Later.")], [{"start": 100.4, "end": 130, "lyric": "La la / la"}, {"start": 150, "end": 160}])
     assert p == [(0, "Said."), (100, "♪ La la / la"), (200, "Later.")], p   # a song missing from the script gets its words
     assert add_lyrics([(100, "♪ Song")], [{"start": 99, "end": 130, "lyric": "Song"}]) == [(100, "♪ Song")]   # already there: not doubled
