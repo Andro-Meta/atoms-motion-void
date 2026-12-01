@@ -98,7 +98,7 @@ kbd { font: 11px var(--mono); border: 1px solid var(--rule); border-bottom-width
         <li><kbd>↑</kbd><kbd>↓</kbd> nudge that edge 10 ms (<kbd>Shift</kbd> 100 ms, <kbd>Alt</kbd> 1 ms)</li>
         <li><kbd>P</kbd> play from 2 s before that edge</li>
         <li><kbd>L</kbd> loop that edge (2 s each side) · <kbd>M</kbd> snap it to the music</li>
-        <li><kbd>N</kbd> new song · <kbd>Del</kbd> or ✕ remove · <kbd>Enter</kbd> mark done · <kbd>T</kbd> next to do</li>
+        <li><kbd>N</kbd> new song · <kbd>Del</kbd> or ✕ remove · <kbd>Enter</kbd> mark done (moves to the next song) · <kbd>T</kbd> next to do</li>
         <li><kbd>[</kbd> <kbd>]</kbd> previous / next song · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo</li>
         <li><kbd>Ctrl</kbd>+scroll zoom · drag a green (start) or red (end) line · the strip at the top is the whole episode: click to jump</li>
         <li>Grey: the whole mix. Orange: the music alone, bright where the music is louder than the voice. Blue: each word spoken.</li>
@@ -288,7 +288,7 @@ $("#songs").addEventListener("change", ev => {
   else if (f === "lyric") marks[i].lyric = ev.target.value.trim();
   else if (f === "checked") marks[i].checked = ev.target.checked;
   else { const v = parse(ev.target.value); if (v == null) { ev.target.value = fmt(marks[i][f]); return; } marks[i][f] = v; edge = f; }
-  sel = i; changed(); list();
+  sel = i; changed(); list(); if (f === "checked" && marks[i].checked) afterDone();
 });
 
 /* ---------- canvas: seek, select, drag ---------- */
@@ -374,6 +374,11 @@ function snap() {
   toast(`Moved the ${edge} ${(t - was >= 0 ? "+" : "") + (t - was).toFixed(2)} s to where the music turns ${edge === "start" ? "on" : "off"}`, true);
 }
 function goSong(j) { select(j, "start"); au.currentTime = Math.max(0, marks[j].start - 2); reveal(marks[j].start); draw(); }
+function afterDone() {   // ticking a song done moves on to the next unticked song in this episode (never to another episode)
+  const j = marks.findIndex((m, k) => !m.checked && k > sel), any = j >= 0 ? j : marks.findIndex(m => !m.checked);
+  if (any >= 0) { setLoop(false); goSong(any); toast("Done ✓ On to the next song", true); }
+  else toast("Every song in this episode is done ✓ Next to do (T) opens the next episode", true);
+}
 async function nextTodo() {
   for (let k = 1; k <= marks.length; k++) { const j = (Math.max(sel, 0) + k) % marks.length; if (!marks[j].checked) { goSong(j); return; } }
   const at = SHOWS.findIndex(r => r.name === S.name);
@@ -421,7 +426,7 @@ addEventListener("keydown", ev => {
   else if ((k === "e" || k === "E") && m) { snapshot(); m.end = Math.round(t * 1000) / 1000; edge = "end"; changed(); list(); }
   else if ((k === "ArrowUp" || k === "ArrowDown") && m) { ev.preventDefault(); snapshot(); const d = (ev.altKey ? .001 : ev.shiftKey ? .1 : .01) * (k === "ArrowUp" ? -1 : 1); m[edge] = Math.max(0, Math.round((m[edge] + d) * 1000) / 1000); changed(); list(); reveal(m[edge]); }
   else if ((k === "p" || k === "P") && m) { au.currentTime = Math.max(0, m[edge] - 2); play(); }
-  else if (k === "Enter" && m) { snapshot(); m.checked = !m.checked; changed(); list(); }
+  else if (k === "Enter" && m) { snapshot(); m.checked = !m.checked; changed(); list(); if (m.checked) afterDone(); }
   else if ((k === "Delete" || k === "Backspace") && m) { ev.preventDefault(); del(sel); }
   else if (k === "]" || k === "[") { if (!marks.length) return; const i = k === "]" ? (marks.findIndex(x => x.start > t + .05)) : marks.map(x => x.start < t - .05).lastIndexOf(true); const j = i < 0 ? (k === "]" ? marks.length - 1 : 0) : i; select(j, "start"); au.currentTime = Math.max(0, marks[j].start - 2); reveal(marks[j].start); }
 });
