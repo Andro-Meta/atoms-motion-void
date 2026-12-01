@@ -100,7 +100,7 @@ kbd { font: 11px var(--mono); border: 1px solid var(--rule); border-bottom-width
         <li><kbd>L</kbd> loop that edge (2 s each side) · <kbd>M</kbd> snap it to the music</li>
         <li><kbd>N</kbd> new song · <kbd>Del</kbd> or ✕ remove · <kbd>Enter</kbd> mark done (moves to the next song) · <kbd>T</kbd> next to do</li>
         <li><kbd>[</kbd> <kbd>]</kbd> previous / next song · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo</li>
-        <li><kbd>Ctrl</kbd>+scroll zoom · drag a green (start) or red (end) line · the strip at the top is the whole episode: click to jump</li>
+        <li><kbd>Ctrl</kbd>+scroll zoom · drag a green (start) or red (end) line, or the blue playhead · the strip at the top is the whole episode: click to jump</li>
         <li>Grey: the whole mix. Orange: the music alone, bright where the music is louder than the voice. Blue: each word spoken.</li>
         <li>"Done" is only for you: ticks a song off as finished. Everything saves by itself.</li>
       </ul></div></details></div>
@@ -303,16 +303,19 @@ const onWave = ev => !ev.target.closest(".para") && ev.clientX - scroller.getBou
 scroller.addEventListener("mousedown", ev => {
   if (ev.button !== 0 || !onWave(ev)) return; ev.preventDefault();
   const r = cv.getBoundingClientRect(), c = ev.clientY - r.top + scroller.scrollTop, h = hit(c);
-  if (h) { snapshot(); drag = h; select(h.i, h.k); return; }
+  const ph = Math.abs(y(au.currentTime || 0) - c);   // the blue playhead wins when it's nearer than a song line
+  if (h && !(ph <= 12 && ph < h.d)) { snapshot(); drag = h; select(h.i, h.k); return; }
+  drag = { scrub: true };   // click or drag anywhere else moves the playhead
   const t = Math.max(0, tAt(c)); au.currentTime = t;
   const inside = marks.findIndex(m => t >= m.start && t <= m.end); if (inside >= 0) select(inside); else draw();
 });
 addEventListener("mousemove", ev => {
   const r = cv.getBoundingClientRect(), c = ev.clientY - r.top + scroller.scrollTop;
+  if (drag && drag.scrub) { au.currentTime = Math.max(0, Math.min(dur(), tAt(c))); draw(); return; }
   if (drag) { marks[drag.i][drag.k] = Math.max(0, Math.round(tAt(c) * 1000) / 1000); draw(); return; }
-  if (scroller.contains(ev.target)) scroller.style.cursor = onWave(ev) ? (hit(c) ? "ns-resize" : "crosshair") : "";
+  if (scroller.contains(ev.target)) scroller.style.cursor = onWave(ev) ? (hit(c) || Math.abs(y(au.currentTime || 0) - c) <= 12 ? "ns-resize" : "crosshair") : "";
 });
-addEventListener("mouseup", () => { if (drag) { drag = null; changed(); list(); } });
+addEventListener("mouseup", () => { if (drag && !drag.scrub) { changed(); list(); } drag = null; });
 spacer.addEventListener("click", ev => { const p = ev.target.closest(".para"); if (p) { au.currentTime = +p.dataset.t; draw(); } });
 
 /* ---------- zoom (Ctrl + scroll), scrolling the canvas ---------- */
