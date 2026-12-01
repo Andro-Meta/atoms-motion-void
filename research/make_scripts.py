@@ -172,14 +172,28 @@ def songs(paras, psp, blocks):
     return out
 
 
-def marked(paras, psp, marks):
-    """A lyric paragraph inside a song marked by ear runs exactly from that song's start to its end."""
+def marked(paras, psp, marks, est):
+    """The lyric paragraphs inside a song marked by ear run exactly from that song's start to its end: the first from
+    its start, the last to its end, any between keeping their own heard times. A lyric paragraph never heard (no span)
+    is placed by its estimated time est[i]. Marks with no lyric paragraph (instrumentals) change nothing."""
     out = [list(sp) if sp else None for sp in psp]
-    for i, p in enumerate(paras):
-        if not p.startswith("♪") or not out[i]: continue
-        m = next((m for m in marks if m["start"] - 20 <= out[i][0] <= m["end"]), None)
-        if m: out[i] = [m["start"], m["end"]]
+    for m in marks:
+        a, z = m["start"], m["end"]
+        ix = [i for i, p in enumerate(paras) if p.startswith("♪") and a - 20 <= (out[i][0] if out[i] else est[i]) <= z]
+        if not ix: continue
+        for i in ix:
+            s, e = out[i] if out[i] else (est[i], est[i])
+            out[i] = [min(max(s, a), z), min(max(e, a), z)]
+        out[ix[0]][0] = a; out[ix[-1]][1] = z
     return out
+
+
+def add_lyrics(paras, marks):
+    """A song marked by ear with its words typed in ("lyric") but no lyric paragraph in the script gets one, at its start."""
+    for m in marks:
+        if m.get("lyric", "").strip() and not any(p.startswith("♪") and m["start"] - 20 <= t <= m["end"] for t, p in paras):
+            paras = paras + [(int(m["start"]), "♪ " + m["lyric"].strip().lstrip("♪").strip())]
+    return sorted(paras, key=lambda x: x[0])
 
 
 def name_for(fname):
@@ -199,6 +213,9 @@ def main():
         lines = clean(parse(open(src, encoding="utf-8").read()))
         paras = retime(lines, turns(paragraphs(lines, quote_hold=hold)))
         names.RULES = keep
+        sm = os.path.join(HERE, "songs", f[:-4] + ".json")   # Michael's marks (song_marker.py) win over everything found
+        marks = json.load(open(sm, encoding="utf-8"))["marks"] if os.path.exists(sm) else []
+        paras = add_lyrics(paras, marks)
         with open(os.path.join(DST, name_for(f) + ".txt"), "w", encoding="utf-8", newline="\n") as o:
             for t, p in paras: o.write("%d\t%s\n" % (t, p))
         # the read-along card's anchors: each transcript line's second and first three words, so the highlight is placed
@@ -217,8 +234,7 @@ def main():
             psp = spans([p for _, p in paras], W, [t for t, _ in paras])
             mf = os.path.join(HERE, "music2", f[:-4] + ".json")   # where the singing starts and stops, heard on the voice track
             psp = songs([p for _, p in paras], psp, json.load(open(mf, encoding="utf-8")) if os.path.exists(mf) else [])
-            sm = os.path.join(HERE, "songs", f[:-4] + ".json")   # Michael's marks (song_marker.py) win over everything found
-            psp = marked([p for _, p in paras], psp, json.load(open(sm, encoding="utf-8"))["marks"] if os.path.exists(sm) else [])
+            psp = marked([p for _, p in paras], psp, marks, [t for t, _ in paras])
             with open(sync, "w", encoding="utf-8", newline="\n") as o:
                 for sp in psp: o.write("%d\t%d\n" % ((round(sp[0] * 1000), round(sp[1] * 1000)) if sp else (-1, -1)))
         elif os.path.exists(sync): os.remove(sync)
@@ -264,8 +280,16 @@ def test():
     s = songs(["Said.", "♪ How long", "Then."], [[0, 10], [1100.3, 1130], [1140, 1150]], [{"lyrics_start": 1092.3, "lyrics_end": 1133}])
     assert s == [[0, 10], [1092.3, 1133], [1140, 1150]], s   # a song starts where the singing does, not at its first recognised word
     assert songs(["♪ A"], [[50, 60]], [{"lyrics_start": 5}]) == [[50, 60]]   # 45 s away: another song, left alone
-    m = marked(["Said.", "♪ Song"], [[0, 10], [101.2, 130]], [{"start": 100.25, "end": 133.9}])
+    m = marked(["Said.", "♪ Song"], [[0, 10], [101.2, 130]], [{"start": 100.25, "end": 133.9}], [0, 100])
     assert m == [[0, 10], [100.25, 133.9]], m   # marked by ear: exact
+    m = marked(["♪ Verse", "♪ Chorus"], [[101, 110], [115, 125]], [{"start": 100, "end": 130}], [100, 115])
+    assert m == [[100, 110], [115, 130]], m   # two verses in one song: no overlap (was both [100, 130])
+    m = marked(["Said.", "♪ Unheard"], [[0, 10], None], [{"start": 100, "end": 130}], [0, 105])
+    assert m == [[0, 10], [100, 130]], m   # a lyric paragraph never heard still gets the marked song (was left dark)
+    assert marked(["Said."], [[0, 10]], [{"start": 1, "end": 5}], [0]) == [[0, 10]]   # instrumental: changes nothing
+    p = add_lyrics([(0, "Said."), (200, "Later.")], [{"start": 100.4, "end": 130, "lyric": "La la / la"}, {"start": 150, "end": 160}])
+    assert p == [(0, "Said."), (100, "♪ La la / la"), (200, "Later.")], p   # a song missing from the script gets its words
+    assert add_lyrics([(100, "♪ Song")], [{"start": 99, "end": 130, "lyric": "Song"}]) == [(100, "♪ Song")]   # already there: not doubled
     assert name_for("AMV09.txt") =="amv_9" and name_for("amv_thebellwetherdispatch1.txt") == "amv_thebellwetherdispatch1"
     print("ok")
 

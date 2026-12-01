@@ -36,25 +36,34 @@ main { display: grid; grid-template-columns: 1fr 340px; min-height: 0; }
 #scroller { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; }
 #spacer { position: relative; }
 #cv { position: absolute; left: 0; top: 0; pointer-events: auto; }
-.para { position: absolute; left: 330px; right: 16px; font: 14px/1.45 var(--serif); padding: 1px 8px; border-left: 2px solid var(--rule); overflow: hidden; cursor: pointer; color: var(--ink); }
-.para.song { font-style: italic; color: var(--accent); border-left-color: var(--accent); }
+.para { position: absolute; left: 350px; right: 16px; font: 14px/1.45 var(--serif); padding: 1px 8px; border-left: 2px solid var(--rule); overflow: hidden; cursor: pointer; color: var(--ink); }
+.para.lyric { font-style: italic; color: var(--accent); border-left-color: var(--accent); }
 .para:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.para.linked { background: var(--bandsel); border-left-width: 4px; }
 .para .t { font: 11px var(--mono); color: var(--dim); margin-right: 6px; font-style: normal; }
-aside { border-left: 1px solid var(--rule); background: var(--panel); display: grid; grid-template-rows: auto 1fr auto; min-height: 0; }
-aside .top { padding: 10px 12px; border-bottom: 1px solid var(--rule); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+aside { border-left: 1px solid var(--rule); background: var(--panel); display: grid; grid-template-rows: auto 1fr; min-height: 0; }
+aside .top { position: relative; padding: 10px 12px; border-bottom: 1px solid var(--rule); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.help { margin-left: auto; }
+.help summary { list-style: none; cursor: pointer; width: 26px; height: 26px; border: 1px solid var(--rule); border-radius: 50%; display: grid; place-items: center; font-weight: 600; background: var(--bg); }
+.help summary::-webkit-details-marker { display: none; }
+.help[open] .keys { position: absolute; right: 8px; top: 46px; width: 320px; z-index: 5; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.keys ul { margin: 0; padding-left: 16px; }
+.song .what { font-size: 12px; color: var(--dim); }
+.song .what.lit { color: var(--accent); }
+.song textarea { width: 100%; font: 12px var(--serif); background: var(--panel); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 6px; resize: vertical; min-height: 2.6em; }
 #songs { overflow-y: auto; padding: 6px; display: grid; gap: 6px; align-content: start; }
 .song { border: 1px solid var(--rule); border-radius: 8px; padding: 7px 8px; display: grid; gap: 5px; background: var(--bg); }
 .song.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .song.checked { border-left: 4px solid var(--ok); }
 .song input[type=text] { width: 100%; padding: 3px 6px; }
 .song .row { display: flex; gap: 6px; align-items: center; }
-.song .tm { font: 12px var(--mono); width: 11ch; padding: 2px 5px; }
+.song .tm { font: 12px var(--mono); width: 13ch; padding: 2px 5px; }
 .song .tm.s { border-color: var(--start); } .song .tm.e { border-color: var(--end); }
 .song .row button { padding: 2px 7px; font-size: 12px; }
-.song label { font-size: 12px; display: flex; gap: 4px; align-items: center; margin-left: auto; }
-.keys { font-size: 12px; color: var(--dim); padding: 8px 12px; border-top: 1px solid var(--rule); line-height: 1.6; }
+.song label { font-size: 12px; display: flex; gap: 4px; align-items: center; white-space: nowrap; }
+.keys { font-size: 12px; color: var(--dim); padding: 8px 12px; line-height: 1.7; }
 kbd { font: 11px var(--mono); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--bg); }
-@media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr 40%; } aside { border-left: 0; border-top: 1px solid var(--rule); } .para { left: 320px; } }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr 40%; } aside { border-left: 0; border-top: 1px solid var(--rule); } .para { left: 350px; } }
 </style>
 </head>
 <body>
@@ -64,7 +73,7 @@ kbd { font: 11px var(--mono); border: 1px solid var(--rule); border-bottom-width
   <button id="play" class="primary" type="button" aria-label="Play or pause">▶ Play</button>
   <span class="clock" id="clock">0:00.000</span>
   <select id="rate" aria-label="Speed"><option value="1">1×</option><option value="0.75">0.75×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select>
-  <button id="zin" type="button" aria-label="Zoom in">＋</button><button id="zout" type="button" aria-label="Zoom out">－</button>
+  <button id="zin" type="button" title="Zoom in (Ctrl + scroll)">Zoom ＋</button><button id="zout" type="button" title="Zoom out (Ctrl + scroll)">Zoom －</button>
   <span class="muted" id="zoom"></span>
   <label class="muted"><input type="checkbox" id="follow" checked> follow</label>
   <span id="save">Loading…</span>
@@ -72,16 +81,26 @@ kbd { font: 11px var(--mono); border: 1px solid var(--rule); border-bottom-width
 <main>
   <div id="stage"><canvas id="cv"></canvas><div id="scroller"><div id="spacer"></div></div></div>
   <aside>
-    <div class="top"><b id="count">Songs</b><button id="add" type="button">Add song at playhead</button></div>
+    <div class="top"><b id="count">Songs</b><button id="add" type="button">Add song at playhead</button>
+      <details class="help"><summary title="Keys and help">?</summary><div class="keys"><ul>
+        <li><kbd>Space</kbd> play / pause</li>
+        <li><kbd>S</kbd> / <kbd>E</kbd> set the selected song's start / end at the playhead</li>
+        <li><kbd>↑</kbd><kbd>↓</kbd> nudge that edge 10 ms (<kbd>Shift</kbd> 100 ms, <kbd>Alt</kbd> 1 ms)</li>
+        <li><kbd>P</kbd> play from 2 s before that edge</li>
+        <li><kbd>N</kbd> new song · <kbd>Del</kbd> remove · <kbd>Enter</kbd> mark done</li>
+        <li><kbd>[</kbd> <kbd>]</kbd> previous / next song · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo</li>
+        <li><kbd>Ctrl</kbd>+scroll zoom · drag a green (start) or red (end) line</li>
+        <li>Grey: the whole mix. Orange: the music alone, bright where the music is louder than the voice. Blue: each word spoken.</li>
+        <li>"Done" is only for you: ticks a song off as finished. Everything saves by itself.</li>
+      </ul></div></details></div>
     <div id="songs"></div>
-    <div class="keys"><kbd>Space</kbd> play · <kbd>S</kbd>/<kbd>E</kbd> set start/end at playhead · <kbd>N</kbd> new song · <kbd>↑</kbd><kbd>↓</kbd> nudge 10 ms (<kbd>Shift</kbd> 100 ms, <kbd>Alt</kbd> 1 ms) · <kbd>P</kbd> play just before the edge · <kbd>Enter</kbd> checked · <kbd>[</kbd><kbd>]</kbd> prev/next · <kbd>Del</kbd> remove · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo · <kbd>Ctrl</kbd>+scroll zoom · drag a green/red line to move it</div>
   </aside>
 </main>
 <audio id="au" preload="auto"></audio>
 <script>
 const $ = s => document.querySelector(s);
 const au = $("#au"), cv = $("#cv"), cx = cv.getContext("2d"), scroller = $("#scroller"), spacer = $("#spacer");
-const PAD = 40, RULER = 70, MIX = 70, MUS = 150, WORDS = 14, WAVE = MIX + MUS, LEFT = RULER + WAVE + WORDS;   // canvas columns (px): ruler, whole mix, music alone, spoken words
+const PAD = 40, RULER = 70, MIX = 70, MUS = 150, WORDS = 44, HEAD = 20, WAVE = MIX + MUS, LEFT = RULER + WAVE + WORDS;   // canvas columns (px): ruler, whole mix, music alone, spoken words
 let S = null, env = null, menv = null, pps = 8, marks = [], sel = -1, edge = "start", undo = [], dirty = false, saveT = 0;
 
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -95,7 +114,7 @@ const view = () => ({ top: scroller.scrollTop, h: scroller.clientHeight });
 /* ---------- loading ---------- */
 async function loadShows() {
   const rows = await fetch("/api/shows").then(r => r.json());
-  $("#show").innerHTML = rows.map(r => `<option value="${r.name}">${r.title.replace(/</g, "&lt;")}${r.songs != null ? ` (${r.checked}/${r.songs} checked)` : ""}</option>`).join("");
+  $("#show").innerHTML = rows.map(r => `<option value="${r.name}">${r.title.replace(/</g, "&lt;")}${r.songs != null ? ` (${r.checked}/${r.songs} done)` : ""}</option>`).join("");
   let last = null; try { last = localStorage.getItem("songmarker.show"); } catch (e) {}
   if (last && rows.some(r => r.name === last)) $("#show").value = last;
   await open($("#show").value);
@@ -111,7 +130,13 @@ async function open(name) {
   menv = null; fetch("/api/menv/" + name).then(r => r.ok ? r.arrayBuffer() : null).then(b => { menv = b ? new Uint8Array(b) : null; draw(); });
   await new Promise(r => { au.onloadedmetadata = r; setTimeout(r, 4000); });
   layout(); list(); scroller.scrollTop = 0; draw();
-  $("#save").textContent = S.saved ? "Your marks" : "Found songs (not yet saved)";
+  $("#save").textContent = S.saved ? "Your marks (saved)" : "Suggested marks: they save as soon as you change one";
+}
+// the script's lyric paragraphs a song lights in the read-along (make_scripts.py marked(): same rule)
+const lyricsOf = m => S.paras.map((p, i) => i).filter(i => S.paras[i].song && m.start - 20 <= (S.paras[i].start ?? S.paras[i].t) && (S.paras[i].start ?? S.paras[i].t) <= m.end);
+function markLinked() {
+  const on = new Set(sel >= 0 && marks[sel] ? lyricsOf(marks[sel]) : []);
+  spacer.querySelectorAll(".para").forEach(n => n.classList.toggle("linked", on.has(+n.dataset.i)));
 }
 
 /* ---------- layout & drawing ---------- */
@@ -121,12 +146,12 @@ function layout() {
   const frag = document.createDocumentFragment();
   S.paras.forEach((p, i) => {
     const a = p.start != null ? p.start : p.t, z = p.end != null ? p.end : (S.paras[i + 1] ? (S.paras[i + 1].start ?? S.paras[i + 1].t) : a + 10);
-    const d = document.createElement("div"); d.className = "para" + (p.song ? " song" : ""); d.dataset.t = a;
+    const d = document.createElement("div"); d.className = "para" + (p.song ? " lyric" : ""); d.dataset.t = a; d.dataset.i = i;
     d.style.top = y(a) + "px"; d.style.height = Math.max(20, (z - a) * pps) + "px";
     d.innerHTML = `<span class="t">${fmt(a, false)}</span>`; d.appendChild(document.createTextNode(p.text));
     frag.appendChild(d);
   });
-  spacer.appendChild(frag);
+  spacer.appendChild(frag); markLinked();
   $("#zoom").textContent = pps >= 100 ? `${(1000 / pps).toFixed(pps >= 1000 ? 2 : 1)} ms/px` : `${pps.toFixed(pps < 2 ? 2 : 0)} px/s`;
 }
 function step() {   // ruler tick spacing: labels at least ~46 px apart
@@ -142,22 +167,28 @@ function draw() {
   const top = scroller.scrollTop, t0 = tAt(top), t1 = tAt(top + H), Y = t => y(t) - top;
   // song regions
   marks.forEach((m, i) => { if (m.end < t0 || m.start > t1) return; cx.fillStyle = css(i === sel ? "--bandsel" : "--band"); cx.fillRect(0, Y(m.start), W, Y(m.end) - Y(m.start)); });
-  // waveforms: the loudest 2 ms in each pixel row; the whole mix (narrow, grey), then the music alone (wide, in the accent)
-  const wave = (arr, x0, w0, col) => {
-    if (!arr) return; cx.fillStyle = css(col); const bin = S.bin, mid = x0 + w0 / 2;
-    for (let py = 0; py < H; py++) {
-      const ta = tAt(top + py), tb = tAt(top + py + 1); if (tb < 0) continue;
-      let a = Math.max(0, Math.floor(ta / bin)), b = Math.min(arr.length, Math.max(a + 1, Math.ceil(tb / bin))), v = 0;
-      for (let k = a; k < b; k++) if (arr[k] > v) v = arr[k];
-      const w = v / 255 * (w0 / 2 - 4); if (w > .5) cx.fillRect(mid - w, py, 2 * w, 1);
-    }
+  // waveforms: the loudest 2 ms in each pixel row; the whole mix (narrow, grey), then the music alone (wide, in the accent:
+  // bright where the music is within 8 dB of the whole mix, i.e. it leads; faint where it's only a bed under the voice.
+  // Measured over all 80 shows: 73% of song time is bright, 4% of narration)
+  const peak = (arr, py) => {
+    const bin = S.bin, ta = tAt(top + py), tb = tAt(top + py + 1); if (tb < 0 || !arr) return 0;
+    let a = Math.max(0, Math.floor(ta / bin)), b = Math.min(arr.length, Math.max(a + 1, Math.ceil(tb / bin))), v = 0;
+    for (let k = a; k < b; k++) if (arr[k] > v) v = arr[k];
+    return v;
   };
-  wave(env, RULER, MIX, "--wave"); wave(menv, RULER + MIX, MUS, "--accent");
+  const mixC = css("--wave"), musC = css("--accent"), mmid = RULER + MIX + MUS / 2;
+  for (let py = 0; py < H; py++) {
+    const e = peak(env, py), w = e / 255 * (MIX / 2 - 4);
+    if (w > .5) { cx.fillStyle = mixC; cx.fillRect(RULER + MIX / 2 - w, py, 2 * w, 1); }
+    if (!menv) continue;
+    const v = peak(menv, py), mw = v / 255 * (MUS / 2 - 4); if (mw <= .5) continue;
+    cx.globalAlpha = !env || v >= e - 34 ? 1 : .3; cx.fillStyle = musC; cx.fillRect(mmid - mw, py, 2 * mw, 1); cx.globalAlpha = 1;
+  }
   cx.strokeStyle = css("--rule"); cx.beginPath(); cx.moveTo(RULER + MIX + .5, 0); cx.lineTo(RULER + MIX + .5, H); cx.stroke();
   if (!menv) { cx.fillStyle = css("--dim"); cx.font = `11px ${css("--ui")}`; cx.fillText("music track still being worked out", RULER + MIX + 8, 14); }
   // spoken words (from the voice track): ticks in a narrow strip
   cx.fillStyle = css("--word");
-  for (const [a, b] of S.words) { if (b < t0 || a > t1) continue; cx.fillRect(RULER + WAVE + 3, Y(a), WORDS - 6, Math.max(1, Y(b) - Y(a))); }
+  for (const [a, b] of S.words) { if (b < t0 || a > t1) continue; cx.fillRect(RULER + WAVE + 10, Y(a), WORDS - 20, Math.max(1, Y(b) - Y(a))); }
   // ruler
   cx.fillStyle = css("--panel"); cx.fillRect(0, 0, RULER, H);
   cx.strokeStyle = css("--rule"); cx.beginPath(); cx.moveTo(RULER - .5, 0); cx.lineTo(RULER - .5, H); cx.stroke();
@@ -178,17 +209,32 @@ function draw() {
   });
   // playhead
   const ph = Y(au.currentTime || 0); cx.strokeStyle = css("--play"); cx.lineWidth = 2; cx.beginPath(); cx.moveTo(0, ph); cx.lineTo(W, ph); cx.stroke(); cx.lineWidth = 1;
+  // column names, pinned to the top
+  cx.fillStyle = css("--panel"); cx.globalAlpha = .92; cx.fillRect(0, 0, W, HEAD); cx.globalAlpha = 1;
+  cx.fillStyle = css("--dim"); cx.font = `600 11px ${css("--ui")}`; cx.textBaseline = "middle"; cx.textAlign = "center";
+  [["Time", RULER / 2], ["Full mix", RULER + MIX / 2], ["Music only", RULER + MIX + MUS / 2], ["Words", RULER + WAVE + WORDS / 2]].forEach(([s, x]) => cx.fillText(s, x, HEAD / 2));
+  cx.textAlign = "left";
   $("#clock").textContent = fmt(au.currentTime || 0);
 }
 
 /* ---------- songs list ---------- */
 function list() {
-  $("#count").textContent = `Songs: ${marks.length} · ${marks.filter(m => m.checked).length} checked`;
-  $("#songs").innerHTML = marks.map((m, i) => `<div class="song${i === sel ? " sel" : ""}${m.checked ? " checked" : ""}" data-i="${i}">
-    <input type="text" data-f="label" value="${(m.label || "").replace(/"/g, "&quot;")}" placeholder="Song name" aria-label="Song ${i + 1} name">
-    <div class="row"><input type="text" class="tm s" data-f="start" value="${fmt(m.start)}" aria-label="Start"><button type="button" data-go="start" title="Go to start">▶</button>
-    <input type="text" class="tm e" data-f="end" value="${fmt(m.end)}" aria-label="End"><button type="button" data-go="end" title="Go to end">▶</button>
-    <label><input type="checkbox" data-f="checked"${m.checked ? " checked" : ""}> checked</label></div></div>`).join("");
+  $("#count").textContent = `${marks.length} songs · ${marks.filter(m => m.checked).length} done`;
+  const esc = s => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  $("#songs").innerHTML = marks.map((m, i) => {
+    const L = lyricsOf(m);
+    const what = L.length ? `<div class="what lit">Lights ${L.length > 1 ? L.length + " lines: " : ""}${esc(S.paras[L[0]].text.slice(0, 70))}…</div>`
+      : i !== sel && !m.lyric ? `<div class="what">No script line: the read-along stays dark here.</div>`
+      : `<div class="what">No script line: the read-along stays dark here. If it's sung, type the words to add them to the script:</div>
+         <textarea data-f="lyric" rows="2" placeholder="♪ The words, lines split with /" aria-label="Song ${i + 1} words">${esc(m.lyric)}</textarea>`;
+    return `<div class="song${i === sel ? " sel" : ""}${m.checked ? " checked" : ""}" data-i="${i}">
+    <div class="row"><input type="text" data-f="label" value="${esc(m.label)}" placeholder="Song name" aria-label="Song ${i + 1} name">
+    <label title="Only for you: tick a song off as finished"><input type="checkbox" data-f="checked"${m.checked ? " checked" : ""}> ✓ done</label></div>
+    <div class="row"><input type="text" class="tm s" data-f="start" value="${fmt(m.start)}" aria-label="Start" title="Start"><button type="button" data-go="start" title="Play from 2 s before the start">▶</button>
+    <input type="text" class="tm e" data-f="end" value="${fmt(m.end)}" aria-label="End" title="End"><button type="button" data-go="end" title="Play from 2 s before the end">▶</button></div>
+    ${what}</div>`;
+  }).join("");
+  markLinked();
 }
 function select(i, k) { sel = i; if (k) edge = k; list(); draw(); }
 function reveal(t) { const top = y(t) - scroller.clientHeight / 3; if (y(t) < scroller.scrollTop + 20 || y(t) > scroller.scrollTop + scroller.clientHeight - 20) scroller.scrollTop = top; }
@@ -210,6 +256,7 @@ $("#songs").addEventListener("click", ev => {
 $("#songs").addEventListener("change", ev => {
   const card = ev.target.closest(".song"); if (!card) return; const i = +card.dataset.i, f = ev.target.dataset.f; snapshot();
   if (f === "label") marks[i].label = ev.target.value;
+  else if (f === "lyric") marks[i].lyric = ev.target.value.trim();
   else if (f === "checked") marks[i].checked = ev.target.checked;
   else { const v = parse(ev.target.value); if (v == null) { ev.target.value = fmt(marks[i][f]); return; } marks[i][f] = v; edge = f; }
   sel = i; changed(); list();
@@ -260,6 +307,7 @@ function newSong() { snapshot(); const t = au.currentTime || 0; marks.push({ sta
 
 /* ---------- keys ---------- */
 addEventListener("keydown", ev => {
+  if (ev.target.tagName === "TEXTAREA") return;
   if (ev.target.tagName === "INPUT" && ev.target.type === "text") { if (ev.key === "Enter") ev.target.blur(); return; }
   if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") { ev.preventDefault(); const u = undo.pop(); if (u) { const o = JSON.parse(u); marks = o.marks; sel = o.sel; changed(); list(); } return; }
   if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") { ev.preventDefault(); save(); return; }

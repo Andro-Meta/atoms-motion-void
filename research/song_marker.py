@@ -39,7 +39,7 @@ def auto_marks(t, s, paras):
         if a is None or z is None or z - a < 3: continue
         lp = next((p for p in paras if p["song"] and p["start"] is not None and a - 20 <= p["start"] <= z + 5), None)
         if lp: a, z = min(a, lp["start"]), max(z, lp["end"] or z)   # the music and its sung words, whichever reaches further
-        marks.append({"start": round(a, 3), "end": round(z, 3), "label": (lp["text"][:60] if lp else "Music"), "checked": False})
+        marks.append({"start": round(a, 3), "end": round(z, 3), "label": (lp["text"][:60] if lp else "Instrumental"), "checked": False})
     for p in paras:
         if p["song"] and p["start"] is not None and not any(m["start"] - 5 <= p["start"] <= m["end"] + 5 for m in marks):
             marks.append({"start": p["start"], "end": p["end"], "label": p["text"][:60], "checked": False})
@@ -123,7 +123,8 @@ class H(BaseHTTPRequestHandler):
         m = re.match(r"^/api/marks/(\w+)$", self.path)
         if not (m and SAFE.match(m.group(1)) and audio_for(FOLDER, m.group(1))): return self.send(404, b"not found", "text/plain")
         d = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
-        marks = [{"start": round(float(x["start"]), 3), "end": round(float(x["end"]), 3), "label": str(x.get("label", ""))[:80], "checked": bool(x.get("checked"))}
+        marks = [{"start": round(float(x["start"]), 3), "end": round(float(x["end"]), 3), "label": str(x.get("label", ""))[:80], "checked": bool(x.get("checked")),
+                  **({"lyric": str(x["lyric"]).strip()[:4000]} if str(x.get("lyric") or "").strip() else {})}
                  for x in d.get("marks", []) if float(x["end"]) > float(x["start"])]
         tmp = os.path.join(OUT, m.group(1) + ".json.tmp")
         with open(tmp, "w", encoding="utf-8") as f: json.dump({"marks": sorted(marks, key=lambda x: x["start"])}, f, ensure_ascii=False, indent=1)
