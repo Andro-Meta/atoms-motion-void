@@ -250,7 +250,7 @@ async function save() {
 
 $("#songs").addEventListener("click", ev => {
   const card = ev.target.closest(".song"); if (!card) return; const i = +card.dataset.i, g = ev.target.closest("[data-go]");
-  if (g) { const t = marks[i][g.dataset.go]; au.currentTime = Math.max(0, t - (g.dataset.go === "start" ? 2 : 0)); select(i, g.dataset.go); reveal(t); draw(); return; }
+  if (g) { const t = marks[i][g.dataset.go]; au.currentTime = Math.max(0, t - 2); play(); select(i, g.dataset.go); reveal(t); draw(); return; }   // ▶ plays from 2 s before that edge (it only moved the playhead)
   if (sel !== i && ev.target.tagName !== "INPUT") { select(i); reveal(marks[i].start); }
 });
 $("#songs").addEventListener("change", ev => {
@@ -297,7 +297,10 @@ scroller.addEventListener("scroll", () => requestAnimationFrame(draw));
 addEventListener("resize", () => draw());
 
 /* ---------- playback ---------- */
-$("#play").onclick = () => au.paused ? au.play() : au.pause();
+// every play goes through here, so a failure shows up instead of silence
+function play() { au.play().catch(e => { $("#save").textContent = "Can't play: " + (e.message || e) + " (is song_marker.py running?)"; }); }
+au.onerror = () => { $("#save").textContent = "Audio didn't load (is song_marker.py still running? Start it with song_marker.bat)"; };
+$("#play").onclick = () => au.paused ? play() : au.pause();
 au.onplay = () => { $("#play").textContent = "❚❚ Pause"; tick(); }; au.onpause = () => { $("#play").textContent = "▶ Play"; draw(); };
 $("#rate").onchange = () => { au.playbackRate = +$("#rate").value; };
 function tick() { if (au.paused) return; if ($("#follow").checked) { const yy = y(au.currentTime); if (yy < scroller.scrollTop + 40 || yy > scroller.scrollTop + scroller.clientHeight * .7) scroller.scrollTop = yy - scroller.clientHeight * .3; } draw(); requestAnimationFrame(tick); }
@@ -313,13 +316,13 @@ addEventListener("keydown", ev => {
   if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "s") { ev.preventDefault(); save(); return; }
   if (ev.ctrlKey || ev.metaKey) return;
   const k = ev.key, m = marks[sel], t = au.currentTime || 0;
-  if (k === " ") { ev.preventDefault(); au.paused ? au.play() : au.pause(); }
+  if (k === " ") { ev.preventDefault(); au.paused ? play() : au.pause(); }
   else if (k === "n" || k === "N") newSong();
   else if ((k === "s" || k === "S") && m) { snapshot(); m.start = Math.round(t * 1000) / 1000; edge = "start"; changed(); list(); }
   else if ((k === "s" || k === "S") && !m) newSong();
   else if ((k === "e" || k === "E") && m) { snapshot(); m.end = Math.round(t * 1000) / 1000; edge = "end"; changed(); list(); }
   else if ((k === "ArrowUp" || k === "ArrowDown") && m) { ev.preventDefault(); snapshot(); const d = (ev.altKey ? .001 : ev.shiftKey ? .1 : .01) * (k === "ArrowUp" ? -1 : 1); m[edge] = Math.max(0, Math.round((m[edge] + d) * 1000) / 1000); changed(); list(); reveal(m[edge]); }
-  else if ((k === "p" || k === "P") && m) { au.currentTime = Math.max(0, m[edge] - 2); au.play(); }
+  else if ((k === "p" || k === "P") && m) { au.currentTime = Math.max(0, m[edge] - 2); play(); }
   else if (k === "Enter" && m) { snapshot(); m.checked = !m.checked; changed(); list(); }
   else if ((k === "Delete" || k === "Backspace") && m) { ev.preventDefault(); snapshot(); marks.splice(sel, 1); sel = Math.min(sel, marks.length - 1); changed(); list(); }
   else if (k === "]" || k === "[") { if (!marks.length) return; const i = k === "]" ? (marks.findIndex(x => x.start > t + .05)) : marks.map(x => x.start < t - .05).lastIndexOf(true); const j = i < 0 ? (k === "]" ? marks.length - 1 : 0) : i; select(j, "start"); au.currentTime = Math.max(0, marks[j].start - 2); reveal(marks[j].start); }
