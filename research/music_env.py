@@ -21,7 +21,8 @@ def main(folder, only):
         if os.path.exists(p) and os.path.exists(v) or not mp3 or (only and t not in only): continue
         raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "quiet", "-i", mp3, "-ac", "2", "-ar", "44100", "-f", "f32le", "-"], capture_output=True).stdout
         mix = torch.from_numpy(np.frombuffer(raw, np.float32).copy().reshape(-1, 2).T)
-        with torch.no_grad(): src = apply_model(sep, mix[None], device="cuda", split=True, overlap=0.25, progress=False)[0]
+        seg = 44100 * 300   # 5 minutes at a time: a whole long show needed 14 GB of RAM at once
+        with torch.no_grad(): src = torch.cat([apply_model(sep, mix[None, :, i:i + seg], device="cuda", split=True, overlap=0.25, progress=False)[0] for i in range(0, mix.shape[1], seg)], -1)
         n = int(44100 * BIN)
         for f, x in ((p, (src.sum(0) - src[VOC]).mean(0).numpy()), (v, src[VOC].mean(0).numpy())):
             k = len(x) // n; db = 20 * np.log10(np.abs(x[:k * n]).reshape(k, n).max(1) + 1e-6)
