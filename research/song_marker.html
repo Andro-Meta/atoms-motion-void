@@ -45,6 +45,8 @@ main { display: grid; grid-template-columns: 1fr 340px; min-height: 0; }
 .para:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
 .para.linked { background: var(--bandsel); border-left-width: 4px; }
 .para .t { font: 11px var(--mono); color: var(--dim); margin-right: 6px; font-style: normal; }
+.para.untimed { border-left-style: dotted; }
+.para.untimed .t { color: var(--warn, #c77); }
 aside { border-left: 1px solid var(--rule); background: var(--panel); display: grid; grid-template-rows: auto 1fr; min-height: 0; }
 aside .top { position: relative; padding: 10px 12px; border-bottom: 1px solid var(--rule); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .help { margin-left: auto; }
@@ -169,11 +171,12 @@ function layout() {
   spacer.querySelectorAll(".para").forEach(n => n.remove());
   const frag = document.createDocumentFragment();
   S.paras.forEach((p, i) => {
-    const a = pStart(p), z0 = p.end != null ? p.end : (S.paras[i + 1] ? (S.paras[i + 1].start ?? S.paras[i + 1].t) : a + 10), z = Math.max(z0, a + 2);
-    const d = document.createElement("div"); d.className = "para" + (p.song ? " lyric" : "") + (p.moved != null ? " moved" : ""); d.dataset.t = a; d.dataset.i = i;
+    const a = pStart(p), timed = p.moved != null || p.start != null, nx = S.paras[i + 1] ? pStart(S.paras[i + 1]) : a + 10;
+    const z0 = p.end != null && p.moved == null ? p.end : Math.min(nx, a + Math.max(2, p.text.split(/\s+/).length / 2.6)), z = Math.max(z0, a + 2);   // untimed: its own length at Sherwin's pace, not up to the next paragraph
+    const d = document.createElement("div"); d.className = "para" + (p.song ? " lyric" : "") + (p.moved != null ? " moved" : "") + (timed ? "" : " untimed"); d.dataset.t = a; d.dataset.i = i;
     d.title = p.song ? "Click to play from here (a song's lines follow its song mark)" : "Drag up or down to where he starts saying this · click to play from here";
     d.style.top = y(a) + "px"; d.style.height = Math.max(20, (z - a) * pps) + "px";
-    d.innerHTML = `<span class="t">${fmt(a, pps >= 40)}</span>${p.moved != null ? `<span class="reset" title="Put this paragraph back where it was found">↺ put back</span>` : ""}`; d.appendChild(document.createTextNode(p.text));
+    d.innerHTML = `<span class="t" title="${timed ? "Starts here: where his voice begins" : "Not timed: the words weren't heard under the music, so this is the script's rough time. Drag it to where he says it."}">${timed ? (pps >= 40 ? fmt(a) : fmt(a).slice(0, -2)) : "≈" + fmt(a, false) + " not timed"}</span>${p.moved != null ? `<span class="reset" title="Put this paragraph back where it was found">↺ put back</span>` : ""}`; d.appendChild(document.createTextNode(p.text));
     frag.appendChild(d);
   });
   spacer.appendChild(frag); markLinked();
