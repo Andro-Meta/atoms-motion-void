@@ -2161,7 +2161,8 @@ public final class MainActivity extends Activity {
         };
         sList.setAdapter(sAdapter);
         c.addView(sList, new LinearLayout.LayoutParams(-1, 0, 1));
-        sList.setOnItemClickListener((p, v, i, id) -> { if (i < sAt.size() && reading != null) { listenFrom(reading, sAt.get(i)); return; } if (i < sAt.size()) { int ms = Math.max(0, pStart(i) - 250 - lagMs); svc(s -> { s.seekTo(ms); if (!s.playing()) s.toggle(); }); } });
+        // a tapped line plays from a second before it: jumping in on the first syllable swallows it (AMV 9 "You're listening")
+        sList.setOnItemClickListener((p, v, i, id) -> { if (i < sAt.size() && reading != null) { listenFrom(reading, sAt.get(i)); return; } if (i < sAt.size()) { int ms = Math.max(0, pStart(i) - 1000 - lagMs); svc(s -> { s.seekTo(ms); if (!s.playing()) s.toggle(); }); } });
         sList.setOnTouchListener((v, ev) -> { sTouched = System.currentTimeMillis(); return false; });
         script.setVisibility(View.GONE);
         script.setElevation(dp(16));

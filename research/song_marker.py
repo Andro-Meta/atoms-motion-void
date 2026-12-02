@@ -68,7 +68,9 @@ def show_data(t):
     for fx in (saved or {}).get("paras", []):   # spoken paragraphs Michael dragged to where they're said (make_scripts.py moved(): same match)
         ix = [i for i, p in enumerate(paras) if p["key"] == fx["key"] and not p["song"]]
         if ix: paras[min(ix, key=lambda i: abs((paras[i]["start"] if paras[i]["start"] is not None else paras[i]["t"]) - fx["start"]))]["moved"] = fx["start"]
-    return {"name": t, "title": ("AMV %s: " % ep["n"] if ep.get("n") is not None else "") + ep.get("title", t), "dur": ep.get("dur"),
+    mu = os.path.join(APP, "assets", "music.json")   # Sean's credits for the episode ("Music by: ..."), offered when naming a song's artist
+    artists = [a for a, _ in json.load(open(mu, encoding="utf-8")).get(name.replace("amv_", "amv:", 1), [])] if os.path.exists(mu) else []
+    return {"name": t, "title": ("AMV %s: " % ep["n"] if ep.get("n") is not None else "") + ep.get("title", t), "dur": ep.get("dur"), "artists": artists,
             "paras": paras, "words": words, "marks": saved["marks"] if saved else auto_marks(t, name, paras), "saved": bool(saved), "bin": BIN}
 
 
@@ -127,6 +129,8 @@ class H(BaseHTTPRequestHandler):
         if not (m and SAFE.match(m.group(1)) and audio_for(FOLDER, m.group(1))): return self.send(404, b"not found", "text/plain")
         d = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         marks = [{"start": round(float(x["start"]), 3), "end": round(float(x["end"]), 3), "label": str(x.get("label", ""))[:80], "checked": bool(x.get("checked")),
+                  **({"kind": x["kind"]} if x.get("kind") in ("song", "instrumental", "clip", "ad") else {}),
+                  **({"artist": str(x["artist"]).strip()[:120]} if str(x.get("artist") or "").strip() else {}),
                   **({"lyric": str(x["lyric"]).strip()[:4000]} if str(x.get("lyric") or "").strip() else {})}
                  for x in d.get("marks", []) if float(x["end"]) > float(x["start"])]
         paras = [{"key": str(x["key"])[:40], "start": round(max(0.0, float(x["start"])), 3)} for x in d.get("paras", [])[:2000]]

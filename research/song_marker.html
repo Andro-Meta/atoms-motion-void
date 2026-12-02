@@ -112,7 +112,7 @@ kbd { font: 11px var(--mono); border: 1px solid var(--rule); border-bottom-width
         <li>Grey: the whole mix. Orange: the music alone, bright where the music is louder than the voice. Teal: his voice alone, solid while he's talking. Blue: each word the transcript heard (less exact).</li>
         <li>"Done" is only for you: ticks a song off as finished. Everything saves by itself.</li>
       </ul></div></details></div>
-    <div id="songs"></div>
+    <div id="songs"></div><datalist id="artists"></datalist>
   </aside>
 </main>
 <div id="toast" role="status"><span></span><button type="button" hidden>Undo</button><button type="button" id="tact" hidden></button></div>
@@ -148,6 +148,7 @@ async function open(name) {
   try { localStorage.setItem("songmarker.show", name); } catch (e) {}
   $("#save").textContent = "Loading…";
   S = await fetch("/api/show/" + name).then(r => r.json());
+  $("#artists").innerHTML = (S.artists || []).map(a => `<option value="${a.replace(/"/g, "&quot;")}">`).join("") + `<option value="Sherwin">`;   // this episode's credited artists
   marks = S.marks.map(m => ({ ...m })); sel = marks.length ? 0 : -1; undo = []; dirty = false; ovCache = null; setLoop(false);
   au.src = "/audio/" + name; au.playbackRate = +$("#rate").value;
   env = null; fetch("/api/env/" + name).then(r => r.arrayBuffer()).then(b => { env = new Uint8Array(b); draw(); });
@@ -238,7 +239,7 @@ function draw() {
       cx.strokeStyle = css(c); cx.lineWidth = i === sel && edge === k ? 3 : 1.5; cx.beginPath(); cx.moveTo(0, yy); cx.lineTo(W, yy); cx.stroke(); cx.lineWidth = 1;
       cx.fillStyle = css(c); cx.fillRect(W - 12, yy - 5, 10, 10);
     });
-    if (m.start >= t0 - 1 && m.start <= t1) { cx.fillStyle = css("--ink"); cx.font = `600 11px ${css("--ui")}`; cx.fillText((m.checked ? "✓ " : "") + (m.label || "Song").slice(0, 26), RULER + 6, Y(m.start) + 9); }
+    if (m.start >= t0 - 1 && m.start <= t1) { cx.fillStyle = css("--ink"); cx.font = `600 11px ${css("--ui")}`; cx.fillText((m.checked ? "✓ " : "") + KINDS.find(k => k[0] === kindOf(m))[1].split(" ")[0] + " " + ([m.artist, m.label].filter(Boolean).join(" – ") || "Song").slice(0, 30), RULER + 6, Y(m.start) + 9); }
   });
   // playhead
   const ph = Y(au.currentTime || 0); cx.strokeStyle = css("--play"); cx.lineWidth = 2; cx.beginPath(); cx.moveTo(0, ph); cx.lineTo(W, ph); cx.stroke(); cx.lineWidth = 1;
@@ -256,6 +257,8 @@ function draw() {
 }
 
 /* ---------- songs list ---------- */
+const KINDS = [["song", "♪ Sung song"], ["instrumental", "♫ Instrumental"], ["clip", "🗣 Speech clip"], ["ad", "📻 Ad"]];
+const kindOf = m => m.kind || (m.lyric || lyricsOf(m).length ? "song" : /instrumental/i.test(m.label || "") ? "instrumental" : "song");
 function list() {
   $("#count").textContent = `${marks.length} songs · ${marks.filter(m => m.checked).length} done`;
   const row = SHOWS.find(r => r.name === S.name);
@@ -267,8 +270,11 @@ function list() {
       : i !== sel && !m.lyric ? `<div class="what">No script line: the read-along stays dark here.</div>`
       : `<div class="what">No script line: the read-along stays dark here. If it's sung, type the words to add them to the script:</div>
          <textarea data-f="lyric" rows="2" placeholder="♪ The words, lines split with /" aria-label="Song ${i + 1} words">${esc(m.lyric)}</textarea>`;
+    const note = L.map(j => /^♪\s*\[([^,\]]+),\s*"([^"\]]+)"\]/.exec(S.paras[j].text)).find(x => x), k = kindOf(m);   // the script's own [Artist, "Title"] note, as a suggestion
     return `<div class="song${i === sel ? " sel" : ""}${m.checked ? " checked" : ""}" data-i="${i}">
-    <div class="row"><input type="text" data-f="label" value="${esc(m.label)}" placeholder="Song name" aria-label="Song ${i + 1} name">
+    <div class="row"><select data-f="kind" aria-label="Song ${i + 1} type" title="What this stretch is">${KINDS.map(([v, t]) => `<option value="${v}"${v === k ? " selected" : ""}>${t}</option>`).join("")}</select>
+    <input type="text" data-f="artist" list="artists" value="${esc(m.artist)}" placeholder="${esc(note ? note[1] : k === "clip" ? "Who's speaking (if known)" : "Artist")}" aria-label="Song ${i + 1} artist"></div>
+    <div class="row"><input type="text" data-f="label" value="${esc(m.label)}" placeholder="${esc(note ? note[2] : k === "clip" ? "What it is (e.g. Stalin speech)" : "Title")}" aria-label="Song ${i + 1} title">
     <label title="Only for you: tick a song off as finished"><input type="checkbox" data-f="checked"${m.checked ? " checked" : ""}> ✓ done</label>
     <button type="button" data-del title="Delete this song mark (Ctrl+Z brings it back)" aria-label="Delete song ${i + 1}">✕</button></div>
     <div class="row"><input type="text" class="tm s" data-f="start" value="${fmt(m.start)}" aria-label="Start" title="Start"><button type="button" data-go="start" title="Play from 2 s before the start">▶</button>
@@ -312,7 +318,8 @@ $("#songs").addEventListener("focusin", ev => {   // clicking into a start/end b
 });
 $("#songs").addEventListener("change", ev => {
   const card = ev.target.closest(".song"); if (!card) return; const i = +card.dataset.i, f = ev.target.dataset.f; snapshot();
-  if (f === "label") marks[i].label = ev.target.value;
+  if (f === "label" || f === "artist") marks[i][f] = ev.target.value.trim();
+  else if (f === "kind") marks[i].kind = ev.target.value;
   else if (f === "lyric") marks[i].lyric = ev.target.value.trim();
   else if (f === "checked") marks[i].checked = ev.target.checked;
   else { const v = parse(ev.target.value); if (v == null) { ev.target.value = fmt(marks[i][f]); return; } marks[i][f] = v; edge = f; }
@@ -360,7 +367,7 @@ addEventListener("mousemove", ev => {
 });
 addEventListener("mouseup", ev => {
   if (!pdrag) return; const { p, moving, to, d } = pdrag; pdrag = null;
-  if (!moving) { au.currentTime = +d.dataset.t; draw(); return; }   // a click: play from here
+  if (!moving) { au.currentTime = Math.max(0, +d.dataset.t - 1); draw(); return; }   // a click: play from 1 s before, so the first word isn't swallowed (AMV 9 "You're listening")
   const v = ev.shiftKey ? null : voiceOnset(to);   // dropped near his voice: start exactly where it starts (Shift: exactly where dropped)
   p.moved = v ?? to; layout(); changed(); au.currentTime = p.moved; draw();
   if (v != null && Math.abs(v - to) > .005) toast(`Snapped to where his voice starts: ${fmt(v)} (${(v - to >= 0 ? "+" : "") + (v - to).toFixed(2)} s)`, true,

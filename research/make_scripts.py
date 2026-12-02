@@ -214,7 +214,8 @@ def marked(paras, psp, marks, est):
     out = [list(sp) if sp else None for sp in psp]
     for m in marks:
         a, z = m["start"], m["end"]
-        ix = [i for i, p in enumerate(paras) if p.startswith("♪") and a - 20 <= (out[i][0] if out[i] else est[i]) <= z]
+        clip = m.get("kind") == "clip"   # a speech clip in the music (AMV 9's Stalin speech): its spoken lines follow the mark, as sung ones do a song's
+        ix = [i for i, p in enumerate(paras) if p.startswith("♪") != clip and (a - 3 if clip else a - 20) <= (out[i][0] if out[i] else est[i]) <= z]
         if not ix: continue
         for i in ix:
             s, e = out[i] if out[i] else (est[i], est[i])
@@ -348,6 +349,8 @@ def test():
     m = marked(["Said.", "♪ Unheard"], [[0, 10], None], [{"start": 100, "end": 130}], [0, 105])
     assert m == [[0, 10], [100, 130]], m   # a lyric paragraph never heard still gets the marked song (was left dark)
     assert marked(["Said."], [[0, 10]], [{"start": 1, "end": 5}], [0]) == [[0, 10]]   # instrumental: changes nothing
+    m = marked(["The Stalwarts", "Comrade Stalin...", "You're listening."], [None, None, [56.5, 63]], [{"start": 8, "end": 17, "kind": "clip"}], [0, 7, 56])
+    assert m == [None, [8, 17], [56.5, 63]], m   # a speech clip times the unheard line in it, and nothing else
     m = moved(["Intro.", "You're listening.", "You're listening."], [[0, 56], [54, 60], [900, 905]], [0, 54, 900], [{"key": "You're listening.", "start": 56.6}])
     assert m == [[0, 56], [56.6, 60], [900, 905]], m   # the nearer of two same openings moves; the one before already ends in time
     m = moved(["Intro.", "Said here."], [[0, 70], None], [0, 54], [{"key": "Said here.", "start": 56.6}])
