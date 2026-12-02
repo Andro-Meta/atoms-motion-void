@@ -172,6 +172,23 @@ def songs(paras, psp, blocks):
     return out
 
 
+def voiced(paras, psp, v, bin=0.002, quiet=90, loud=120):
+    """Whisper smears a paragraph's first words back over the music before them (AMV 9: lit at 54.4 s, said at 56.5 s,
+    which Michael heard by ear). v is the voice track alone (music_env.py .voice.bin, 0-255 per 2 ms): where it is still
+    truly quiet at a paragraph's start, the paragraph starts where the voice does, if real speech (over 60% of 0.15 s
+    loud) follows within 0.3 s and comes before the paragraph's end. Spoken only: singing on old records sits too quietly
+    in the voice track to trust (AMV 19's Eddie Cantor song jumped 47 s), and songs are marked by ear instead."""
+    out = [list(sp) if sp else None for sp in psp]
+    for p, sp in zip(paras, out):
+        if not sp or p.startswith("♪"): continue
+        a, z = int(sp[0] / bin), min(int(sp[1] / bin), len(v))
+        if any(b >= quiet for b in v[a:a + 100]): continue   # voice already there (or within 0.2 s): leave it
+        speech = lambda j: any(sum(b >= loud for b in v[k:k + 75]) > 45 for k in range(j, min(j + 150, z)))
+        j = next((j for j in range(a, z) if v[j] >= quiet and speech(j)), None)   # skips a lone breath or blip
+        if j is not None: sp[0] = round(j * bin, 3)
+    return out
+
+
 def marked(paras, psp, marks, est):
     """The lyric paragraphs inside a song marked by ear run exactly from that song's start to its end: the first from
     its start, the last to its end, any between keeping their own heard times. A lyric paragraph never heard (no span)
@@ -248,6 +265,8 @@ def main():
             psp = spans([p for _, p in paras], W, [t for t, _ in paras])
             mf = os.path.join(HERE, "music2", f[:-4] + ".json")   # where the singing starts and stops, heard on the voice track
             psp = songs([p for _, p in paras], psp, json.load(open(mf, encoding="utf-8")) if os.path.exists(mf) else [])
+            vf = os.path.join(HERE, "songs", "env", f[:-4] + ".voice.bin")   # the voice alone (music_env.py; gitignored, built on this PC)
+            if os.path.exists(vf): psp = voiced([p for _, p in paras], psp, open(vf, "rb").read())
             psp = marked([p for _, p in paras], psp, marks, [t for t, _ in paras])
             psp = moved([p for _, p in paras], psp, [t for t, _ in paras], fixes)
             with open(sync, "w", encoding="utf-8", newline="\n") as o:
@@ -295,6 +314,8 @@ def test():
     s = songs(["Said.", "♪ How long", "Then."], [[0, 10], [1100.3, 1130], [1140, 1150]], [{"lyrics_start": 1092.3, "lyrics_end": 1133}])
     assert s == [[0, 10], [1092.3, 1133], [1140, 1150]], s   # a song starts where the singing does, not at its first recognised word
     assert songs(["♪ A"], [[50, 60]], [{"lyrics_start": 5}]) == [[50, 60]]   # 45 s away: another song, left alone
+    v = bytes([0] * 1000 + [200] * 500 + [0] * 500 + [100] * 30 + [0] * 300 + [200] * 400)   # silent 2 s, voice 1 s, silent, blip at 4.0, voice at 4.66 s
+    assert voiced(["A", "B", "C", "D", "E", "♪ F"], [[0.4, 3.0], [3.1, 5.0], [2.05, 3.5], [3.1, 3.9], None, [0.4, 3.0]], v) == [[2.0, 3.0], [4.66, 5.0], [2.05, 3.5], [3.1, 3.9], None, [0.4, 3.0]]   # starts move to the voice, past a lone blip; never past the end; already talking, or never heard, or sung: left alone
     m = marked(["Said.", "♪ Song"], [[0, 10], [101.2, 130]], [{"start": 100.25, "end": 133.9}], [0, 100])
     assert m == [[0, 10], [100.25, 133.9]], m   # marked by ear: exact
     m = marked(["♪ Verse", "♪ Chorus"], [[101, 110], [115, 125]], [{"start": 100, "end": 130}], [100, 115])
