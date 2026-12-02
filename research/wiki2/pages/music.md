@@ -7,14 +7,14 @@ related: [sherwin-sleeves, a-z-works]
 summary: Every song heard in the shows, who made it, where it plays, and where to find it.
 ---
 
-Every song heard in the shows, by who made it, with the episode and minute where it plays (in the app, a minute plays the show from there). A minute is given where the script marks the song; otherwise the song is credited to that episode. Lyrics are as they're heard in the show, so a word may be misheard. Other artists' songs show their first line; the rest is in the episode's script at that minute. The listening links search each service, since not every song is on every one.
+Every song heard in the shows, by who made it, with the episode and minute where it plays (in the app, a minute plays the show from there). A minute is given where the script marks the song; otherwise the song is credited to that episode. Lyrics are as they're heard in the show, so a word may be misheard. Other artists' songs show their first line; "read along" opens the episode's script at that minute for the rest. The listening links search each service, since not every song is on every one.
 
 
 ## Sherwin's own songs
 
 ### Another One Here
 
-**Where you hear it:** [[AMV 42]] [06:49](amv://play?ep=amv:42&t=409); [[AMV 46]] [22:44](amv://play?ep=amv:46&t=1364)  
+**Where you hear it:** [[AMV 42]] [06:49](amv://play?ep=amv:42&t=409) ([read along](#script/amv-42@409)); [[AMV 46]] [22:44](amv://play?ep=amv:46&t=1364) ([read along](#script/amv-46@1364))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20Another%20One%20Here) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20Another%20One%20Here) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20Another%20One%20Here) · [about the song](https://radioghost.com/?p=1686)
 
 <details><summary>Lyrics, as heard</summary>
@@ -41,7 +41,7 @@ Here.
 
 ### the Arctic song
 
-**Where you hear it:** [[amv_oldnumber9|Old Number 9]] [18:24](amv://play?ep=amv:oldnumber9&t=1104)  
+**Where you hear it:** [[amv_oldnumber9|Old Number 9]] [18:24](amv://play?ep=amv:oldnumber9&t=1104) ([read along](#script/amv-oldnumber9@1104))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20the%20Arctic%20song) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20the%20Arctic%20song) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20the%20Arctic%20song)
 
 <details><summary>Lyrics, as heard</summary>
@@ -55,7 +55,7 @@ Wandering around.
 
 ### Ask For You
 
-**Where you hear it:** [[AMV 46]] [34:31](amv://play?ep=amv:46&t=2071)  
+**Where you hear it:** [[AMV 46]] [34:31](amv://play?ep=amv:46&t=2071) ([read along](#script/amv-46@2071))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20Ask%20For%20You) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20Ask%20For%20You) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20Ask%20For%20You) · [about the song](https://radioghost.com/?p=1856)
 
 <details><summary>Lyrics, as heard</summary>
@@ -88,7 +88,7 @@ Instead of looking for a fire.
 
 ### The Fingerprints of the Fallen Down
 
-**Where you hear it:** [[amv_thefingerprintsofthefallendown1montminny|The Fingerprints of the Fallen Down #1:  Montminny]] [02:40](amv://play?ep=amv:thefingerprintsofthefallendown1montminny&t=160)  
+**Where you hear it:** [[amv_thefingerprintsofthefallendown1montminny|The Fingerprints of the Fallen Down #1:  Montminny]] [02:40](amv://play?ep=amv:thefingerprintsofthefallendown1montminny&t=160) ([read along](#script/amv-thefingerprintsofthefallendown1montminny@160))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20The%20Fingerprints%20of%20the%20Fallen%20Down) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20The%20Fingerprints%20of%20the%20Fallen%20Down) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20The%20Fingerprints%20of%20the%20Fallen%20Down) · [about the song](https://radioghost.com/?p=1851)
 
 <details><summary>Lyrics, as heard</summary>
@@ -114,7 +114,7 @@ Glory of mine, I'm starting to see the sky.
 
 ### The Fireman's Waiting
 
-**Where you hear it:** [[AMV 12]] [15:54](amv://play?ep=amv:12&t=954)  
+**Where you hear it:** [[AMV 12]] [15:54](amv://play?ep=amv:12&t=954) ([read along](#script/amv-12@954))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20The%20Fireman%27s%20Waiting) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20The%20Fireman%27s%20Waiting) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20The%20Fireman%27s%20Waiting) · [about the song](https://radioghost.com/?p=1343)
 
 <details><summary>Lyrics, as heard</summary>
@@ -130,7 +130,7 @@ I wish you could make of it more in the making. I wish you could make it more an
 
 ### From Once Upon a Time Until the End
 
-**Where you hear it:** [[AMV 7]] [34:03](amv://play?ep=amv:7&t=2043)  
+**Where you hear it:** [[AMV 7]] [34:03](amv://play?ep=amv:7&t=2043) ([read along](#script/amv-7@2043))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20From%20Once%20Upon%20a%20Time%20Until%20the%20End) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20From%20Once%20Upon%20a%20Time%20Until%20the%20End) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20From%20Once%20Upon%20a%20Time%20Until%20the%20End) · [about the song](https://radioghost.com/?p=1686)
 
 <details><summary>Lyrics, as heard</summary>
@@ -141,7 +141,7 @@ From once upon a time until the end.
 
 ### The Girl in the Sack Cloth
 
-**Where you hear it:** [[AMV 51]] [19:56](amv://play?ep=amv:51&t=1196); [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] [46:11](amv://play?ep=amv:whisperpraymakeroomlive&t=2771)  
+**Where you hear it:** [[AMV 51]] [19:56](amv://play?ep=amv:51&t=1196) ([read along](#script/amv-51@1196)); [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] [46:11](amv://play?ep=amv:whisperpraymakeroomlive&t=2771) ([read along](#script/amv-whisperpraymakeroomlive@2771))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20The%20Girl%20in%20the%20Sack%20Cloth) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20The%20Girl%20in%20the%20Sack%20Cloth) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20The%20Girl%20in%20the%20Sack%20Cloth) · [about the song](https://radioghost.com/?p=440)
 
 <details><summary>Lyrics, as heard</summary>
@@ -170,7 +170,7 @@ Everything I love is blown away.
 
 ### Grave Versions
 
-**Where you hear it:** [[AMV 21]] [00:30](amv://play?ep=amv:21&t=30)  
+**Where you hear it:** [[AMV 21]] [00:30](amv://play?ep=amv:21&t=30) ([read along](#script/amv-21@30))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20Grave%20Versions) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20Grave%20Versions) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20Grave%20Versions) · [about the song](http://www.atomsmotion.com/amvshows.htm)
 
 <details><summary>Lyrics, as heard</summary>
@@ -190,7 +190,7 @@ Grave versions, starling sky.
 
 ### Hence I Lied
 
-**Where you hear it:** [[AMV 33]] [55:23](amv://play?ep=amv:33&t=3323); [[AMV 59]] [12:29](amv://play?ep=amv:59&t=749); [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] [60:14](amv://play?ep=amv:whisperpraymakeroomlive&t=3614)  
+**Where you hear it:** [[AMV 33]] [55:23](amv://play?ep=amv:33&t=3323) ([read along](#script/amv-33@3323)); [[AMV 59]] [12:29](amv://play?ep=amv:59&t=749) ([read along](#script/amv-59@749)); [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] [60:14](amv://play?ep=amv:whisperpraymakeroomlive&t=3614) ([read along](#script/amv-whisperpraymakeroomlive@3614))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20Hence%20I%20Lied) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20Hence%20I%20Lied) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20Hence%20I%20Lied) · [about the song](http://www.atomsmotion.com/uploads/henceilied.mp3)
 
 <details><summary>Lyrics, as heard</summary>
@@ -210,7 +210,7 @@ Seventy-seven is forty-eight is to forty-four.
 
 ### House in Eden
 
-**Where you hear it:** [[AMV 33]] [00:38](amv://play?ep=amv:33&t=38); [[AMV 34]] [00:38](amv://play?ep=amv:34&t=38); [[AMV 36]] [00:30](amv://play?ep=amv:36&t=30); [[AMV 37]] [00:30](amv://play?ep=amv:37&t=30); [[AMV 47]] [10:42](amv://play?ep=amv:47&t=642)  
+**Where you hear it:** [[AMV 33]] [00:38](amv://play?ep=amv:33&t=38) ([read along](#script/amv-33@38)); [[AMV 34]] [00:38](amv://play?ep=amv:34&t=38) ([read along](#script/amv-34@38)); [[AMV 36]] [00:30](amv://play?ep=amv:36&t=30) ([read along](#script/amv-36@30)); [[AMV 37]] [00:30](amv://play?ep=amv:37&t=30) ([read along](#script/amv-37@30)); [[AMV 47]] [10:42](amv://play?ep=amv:47&t=642) ([read along](#script/amv-47@642))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20House%20in%20Eden) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20House%20in%20Eden) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20House%20in%20Eden) · [about the song](http://www.atomsmotion.com/uploads/houseineden.mp3)
 
 <details><summary>Lyrics, as heard</summary>
@@ -222,7 +222,7 @@ And I'll be there shortly, this is just a brief delay.
 
 ### I Am the Ocean
 
-**Where you hear it:** [[AMV 7]] [31:56](amv://play?ep=amv:7&t=1916); [[AMV 45]] [36:06](amv://play?ep=amv:45&t=2166); [[AMV 50]] [16:36](amv://play?ep=amv:50&t=996)  
+**Where you hear it:** [[AMV 7]] [31:56](amv://play?ep=amv:7&t=1916) ([read along](#script/amv-7@1916)); [[AMV 45]] [36:06](amv://play?ep=amv:45&t=2166) ([read along](#script/amv-45@2166)); [[AMV 50]] [16:36](amv://play?ep=amv:50&t=996) ([read along](#script/amv-50@996))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20I%20Am%20the%20Ocean) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20I%20Am%20the%20Ocean) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20I%20Am%20the%20Ocean) · [about the song](https://radioghost.com/?p=1352)
 
 <details><summary>Lyrics, as heard</summary>
@@ -243,7 +243,7 @@ What can I do?
 
 ### I Christmas Thee
 
-**Where you hear it:** [[AMV 30]] [10:58](amv://play?ep=amv:30&t=658)  
+**Where you hear it:** [[AMV 30]] [10:58](amv://play?ep=amv:30&t=658) ([read along](#script/amv-30@658))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20I%20Christmas%20Thee) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20I%20Christmas%20Thee) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20I%20Christmas%20Thee) · [about the song](https://radioghost.com/?p=672)
 
 <details><summary>Lyrics, as heard</summary>
@@ -260,7 +260,7 @@ Doctors and dentists, those lost in a dream, Fish'em in ferrim and crossing the 
 
 ### Little Round Faces
 
-**Where you hear it:** [[AMV 49]] [01:27](amv://play?ep=amv:49&t=87)  
+**Where you hear it:** [[AMV 49]] [01:27](amv://play?ep=amv:49&t=87) ([read along](#script/amv-49@87))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20Little%20Round%20Faces) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20Little%20Round%20Faces) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20Little%20Round%20Faces) · [about the song](https://radioghost.com/?p=2495)
 
 <details><summary>Lyrics, as heard</summary>
@@ -286,7 +286,7 @@ That's it!
 
 ### Lost & Found
 
-**Where you hear it:** [[AMV 30]] [19:41](amv://play?ep=amv:30&t=1181); [[AMV 47]] [23:26](amv://play?ep=amv:47&t=1406); [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] [75:45](amv://play?ep=amv:whisperpraymakeroomlive&t=4545)  
+**Where you hear it:** [[AMV 30]] [19:41](amv://play?ep=amv:30&t=1181) ([read along](#script/amv-30@1181)); [[AMV 47]] [23:26](amv://play?ep=amv:47&t=1406) ([read along](#script/amv-47@1406)); [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] [75:45](amv://play?ep=amv:whisperpraymakeroomlive&t=4545) ([read along](#script/amv-whisperpraymakeroomlive@4545))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20Lost%20%26%20Found) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20Lost%20%26%20Found) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20Lost%20%26%20Found) · [about the song](https://radioghost.com/?p=457)
 
 <details><summary>Lyrics, as heard</summary>
@@ -301,7 +301,7 @@ My sister's gone to lay out in the fields We always lay down on the ground Looki
 
 ### Lullaby for Liechtenstein
 
-**Where you hear it:** [[AMV 22]] [28:40](amv://play?ep=amv:22&t=1720)  
+**Where you hear it:** [[AMV 22]] [28:40](amv://play?ep=amv:22&t=1720) ([read along](#script/amv-22@1720))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20Lullaby%20for%20Liechtenstein) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20Lullaby%20for%20Liechtenstein) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20Lullaby%20for%20Liechtenstein) · [about the song](http://www.atomsmotion.com/amvshows.htm)
 
 <details><summary>Lyrics, as heard</summary>
@@ -319,7 +319,7 @@ Liechtenstein
 
 ### Moonlight of a Sin
 
-**Where you hear it:** [[AMV 7]] [33:45](amv://play?ep=amv:7&t=2025)  
+**Where you hear it:** [[AMV 7]] [33:45](amv://play?ep=amv:7&t=2025) ([read along](#script/amv-7@2025))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20Moonlight%20of%20a%20Sin) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20Moonlight%20of%20a%20Sin) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20Moonlight%20of%20a%20Sin) · [about the song](https://radioghost.com/?p=2022)
 
 <details><summary>Lyrics, as heard</summary>
@@ -333,7 +333,7 @@ From once upon a time until the end.
 
 ### On the Winning of a Wild Bed
 
-**Where you hear it:** [[AMV 41]] [26:25](amv://play?ep=amv:41&t=1585)  
+**Where you hear it:** [[AMV 41]] [26:25](amv://play?ep=amv:41&t=1585) ([read along](#script/amv-41@1585))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20On%20the%20Winning%20of%20a%20Wild%20Bed) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20On%20the%20Winning%20of%20a%20Wild%20Bed) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20On%20the%20Winning%20of%20a%20Wild%20Bed) · [about the song](https://radioghost.com/?p=1686)
 
 <details><summary>Lyrics, as heard</summary>
@@ -348,7 +348,7 @@ Fall down with the falling rain, hear the owl call thy name, hear the owl call t
 
 ### Run Jane Run
 
-**Where you hear it:** [[AMV 54]] [25:58](amv://play?ep=amv:54&t=1558)  
+**Where you hear it:** [[AMV 54]] [25:58](amv://play?ep=amv:54&t=1558) ([read along](#script/amv-54@1558))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20Run%20Jane%20Run) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20Run%20Jane%20Run) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20Run%20Jane%20Run) · [about the song](https://radioghost.com/?p=2878)
 
 <details><summary>Lyrics, as heard</summary>
@@ -363,7 +363,7 @@ I don't need words or to know all the notes but I'd like it if everything rhymed
 
 ### song for the Blowhard
 
-**Where you hear it:** [[amv_oldnumber8|Old Number 8]] [16:46](amv://play?ep=amv:oldnumber8&t=1006)  
+**Where you hear it:** [[amv_oldnumber8|Old Number 8]] [16:46](amv://play?ep=amv:oldnumber8&t=1006) ([read along](#script/amv-oldnumber8@1006))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20song%20for%20the%20Blowhard) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20song%20for%20the%20Blowhard) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20song%20for%20the%20Blowhard)
 
 <details><summary>Lyrics, as heard</summary>
@@ -379,7 +379,7 @@ And John Waters
 
 ### song for David
 
-**Where you hear it:** [[amv_oldnumber8|Old Number 8]] [12:27](amv://play?ep=amv:oldnumber8&t=747)  
+**Where you hear it:** [[amv_oldnumber8|Old Number 8]] [12:27](amv://play?ep=amv:oldnumber8&t=747) ([read along](#script/amv-oldnumber8@747))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20song%20for%20David) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20song%20for%20David) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20song%20for%20David)
 
 <details><summary>Lyrics, as heard</summary>
@@ -396,7 +396,7 @@ And I'm still here
 
 ### Whisper, Pray, Make Room
 
-**Where you hear it:** [[AMV 25]] [10:37](amv://play?ep=amv:25&t=637); [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] [25:07](amv://play?ep=amv:whisperpraymakeroomlive&t=1507)  
+**Where you hear it:** [[AMV 25]] [10:37](amv://play?ep=amv:25&t=637) ([read along](#script/amv-25@637)); [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]] [25:07](amv://play?ep=amv:whisperpraymakeroomlive&t=1507) ([read along](#script/amv-whisperpraymakeroomlive@1507))  
 **Listen:** [Spotify](https://open.spotify.com/search/Sherwin%20Sleeves%20Whisper%2C%20Pray%2C%20Make%20Room) · [YouTube Music](https://music.youtube.com/search?q=Sherwin%20Sleeves%20Whisper%2C%20Pray%2C%20Make%20Room) · [Bandcamp](https://bandcamp.com/search?q=Sherwin%20Sleeves%20Whisper%2C%20Pray%2C%20Make%20Room) · [about the song](http://www.atomsmotion.com/music.htm)
 
 <details><summary>Lyrics, as heard</summary>
@@ -443,7 +443,7 @@ Fall strangely through the sea.
 
 ### Beck
 
-- **"Nobody's Fault But My Own"**: [[AMV 16]] [30:02](amv://play?ep=amv:16&t=1802)  
+- **"Nobody's Fault But My Own"**: [[AMV 16]] [30:02](amv://play?ep=amv:16&t=1802) ([read along](#script/amv-16@1802))  
   First line: “I'm so grateful for the things you do. It's such a selfish…”  
   **Listen:** [Spotify](https://open.spotify.com/search/Beck%20Nobody%27s%20Fault%20But%20My%20Own) · [YouTube Music](https://music.youtube.com/search?q=Beck%20Nobody%27s%20Fault%20But%20My%20Own) · [Bandcamp](https://bandcamp.com/search?q=Beck%20Nobody%27s%20Fault%20But%20My%20Own)
 
@@ -454,13 +454,13 @@ Fall strangely through the sea.
 
 ### Belle & Sebastian
 
-- **"Fox in the Snow"**: [[AMV 11]] [16:31](amv://play?ep=amv:11&t=991)  
+- **"Fox in the Snow"**: [[AMV 11]] [16:31](amv://play?ep=amv:11&t=991) ([read along](#script/amv-11@991))  
   First line: “Gold Fox in the snow”  
   **Listen:** [Spotify](https://open.spotify.com/search/Belle%20%26%20Sebastian%20Fox%20in%20the%20Snow) · [YouTube Music](https://music.youtube.com/search?q=Belle%20%26%20Sebastian%20Fox%20in%20the%20Snow) · [Bandcamp](https://bandcamp.com/search?q=Belle%20%26%20Sebastian%20Fox%20in%20the%20Snow)
 
 ### Big Black
 
-- **"Kerosene"**: [[AMV 21]] [31:04](amv://play?ep=amv:21&t=1864)  
+- **"Kerosene"**: [[AMV 21]] [31:04](amv://play?ep=amv:21&t=1864) ([read along](#script/amv-21@1864))  
   First line: “I was born in this town.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Big%20Black%20Kerosene) · [YouTube Music](https://music.youtube.com/search?q=Big%20Black%20Kerosene) · [Bandcamp](https://bandcamp.com/search?q=Big%20Black%20Kerosene)
 
@@ -505,7 +505,7 @@ Fall strangely through the sea.
 
 ### The Corries
 
-- **"The Bricklayer's Song"**: [[AMV 11]] [25:02](amv://play?ep=amv:11&t=1502)  
+- **"The Bricklayer's Song"**: [[AMV 11]] [25:02](amv://play?ep=amv:11&t=1502) ([read along](#script/amv-11@1502))  
   First line: “Dear sir, I write this note to you, to tell you of…”  
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Corries%20The%20Bricklayer%27s%20Song) · [YouTube Music](https://music.youtube.com/search?q=The%20Corries%20The%20Bricklayer%27s%20Song) · [Bandcamp](https://bandcamp.com/search?q=The%20Corries%20The%20Bricklayer%27s%20Song)
 
@@ -516,19 +516,19 @@ Fall strangely through the sea.
 
 ### Danny Kaye
 
-- **"Accentuate the Positive"**: [[AMV 7]]; [[AMV 19]] [00:00](amv://play?ep=amv:19&t=0)  
+- **"Accentuate the Positive"**: [[AMV 7]]; [[AMV 19]] [00:00](amv://play?ep=amv:19&t=0) ([read along](#script/amv-19@0))  
   First line: “There's no mistake here, fellas.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Danny%20Kaye%20Accentuate%20the%20Positive) · [YouTube Music](https://music.youtube.com/search?q=Danny%20Kaye%20Accentuate%20the%20Positive) · [Bandcamp](https://bandcamp.com/search?q=Danny%20Kaye%20Accentuate%20the%20Positive)
-- **"I've Got a Lovely Bunch of Cocoanuts"**: [[AMV 19]] [25:52](amv://play?ep=amv:19&t=1552)  
+- **"I've Got a Lovely Bunch of Cocoanuts"**: [[AMV 19]] [25:52](amv://play?ep=amv:19&t=1552) ([read along](#script/amv-19@1552))  
   First line: “Big one, small one.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Danny%20Kaye%20I%27ve%20Got%20a%20Lovely%20Bunch%20of%20Cocoanuts) · [YouTube Music](https://music.youtube.com/search?q=Danny%20Kaye%20I%27ve%20Got%20a%20Lovely%20Bunch%20of%20Cocoanuts) · [Bandcamp](https://bandcamp.com/search?q=Danny%20Kaye%20I%27ve%20Got%20a%20Lovely%20Bunch%20of%20Cocoanuts)
 
 ### David Byrne
 
-- **"Glass, Concrete & Stone"**: [[AMV 34]] [26:03](amv://play?ep=amv:34&t=1563)  
+- **"Glass, Concrete & Stone"**: [[AMV 34]] [26:03](amv://play?ep=amv:34&t=1563) ([read along](#script/amv-34@1563))  
   First line: “Now, I'm waking at the crack of dawn, to send a little…”  
   **Listen:** [Spotify](https://open.spotify.com/search/David%20Byrne%20Glass%2C%20Concrete%20%26%20Stone) · [YouTube Music](https://music.youtube.com/search?q=David%20Byrne%20Glass%2C%20Concrete%20%26%20Stone) · [Bandcamp](https://bandcamp.com/search?q=David%20Byrne%20Glass%2C%20Concrete%20%26%20Stone)
-- **"The Other Side of Life"**: [[AMV 15]] [24:49](amv://play?ep=amv:15&t=1489); [[AMV 34]]  
+- **"The Other Side of Life"**: [[AMV 15]] [24:49](amv://play?ep=amv:15&t=1489) ([read along](#script/amv-15@1489)); [[AMV 34]]  
   First line: “I don't have any more problems. All of my worries are gone.”  
   **Listen:** [Spotify](https://open.spotify.com/search/David%20Byrne%20The%20Other%20Side%20of%20Life) · [YouTube Music](https://music.youtube.com/search?q=David%20Byrne%20The%20Other%20Side%20of%20Life) · [Bandcamp](https://bandcamp.com/search?q=David%20Byrne%20The%20Other%20Side%20of%20Life)
 
@@ -549,7 +549,7 @@ Fall strangely through the sea.
 
 ### Dr. Know
 
-- **Song not named**: [[amv_oldnumber7|Old Number 7]] [32:13](amv://play?ep=amv:oldnumber7&t=1933)  
+- **Song not named**: [[amv_oldnumber7|Old Number 7]] [32:13](amv://play?ep=amv:oldnumber7&t=1933) ([read along](#script/amv-oldnumber7@1933))  
   First line: “\[unclear\]”  
   **Listen:** [Spotify](https://open.spotify.com/search/Dr.%20Know) · [YouTube Music](https://music.youtube.com/search?q=Dr.%20Know) · [Bandcamp](https://bandcamp.com/search?q=Dr.%20Know)
 
@@ -560,19 +560,19 @@ Fall strangely through the sea.
 
 ### The Dubliners
 
-- **"Seven Drunken Nights"**: [[AMV 8]] [00:00](amv://play?ep=amv:8&t=0)  
+- **"Seven Drunken Nights"**: [[AMV 8]] [00:00](amv://play?ep=amv:8&t=0) ([read along](#script/amv-8@0))  
   First line: “Oh, as I went home on Monday night, As drunk as drunk…”  
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Dubliners%20Seven%20Drunken%20Nights) · [YouTube Music](https://music.youtube.com/search?q=The%20Dubliners%20Seven%20Drunken%20Nights) · [Bandcamp](https://bandcamp.com/search?q=The%20Dubliners%20Seven%20Drunken%20Nights)
 
 ### Eddie Cantor
 
-- **"Laff it Off!"**: [[AMV 6]]; [[AMV 12]]; [[AMV 19]] [11:25](amv://play?ep=amv:19&t=685)  
+- **"Laff it Off!"**: [[AMV 6]]; [[AMV 12]]; [[AMV 19]] [11:25](amv://play?ep=amv:19&t=685) ([read along](#script/amv-19@685))  
   First line: “It doesn't pay to worry, it doesn't pay to fret.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Eddie%20Cantor%20Laff%20it%20Off%21) · [YouTube Music](https://music.youtube.com/search?q=Eddie%20Cantor%20Laff%20it%20Off%21) · [Bandcamp](https://bandcamp.com/search?q=Eddie%20Cantor%20Laff%20it%20Off%21)
 
 ### Edith Piaf
 
-- **"Hymn to Love"**: [[AMV 20]] [00:00](amv://play?ep=amv:20&t=0), [10:09](amv://play?ep=amv:20&t=609)  
+- **"Hymn to Love"**: [[AMV 20]] [00:00](amv://play?ep=amv:20&t=0) ([read along](#script/amv-20@0)), [10:09](amv://play?ep=amv:20&t=609) ([read along](#script/amv-20@609))  
   First line: “If the sky should fall into the sea, And the stars fade…”  
   **Listen:** [Spotify](https://open.spotify.com/search/Edith%20Piaf%20Hymn%20to%20Love) · [YouTube Music](https://music.youtube.com/search?q=Edith%20Piaf%20Hymn%20to%20Love) · [Bandcamp](https://bandcamp.com/search?q=Edith%20Piaf%20Hymn%20to%20Love)
 
@@ -583,7 +583,7 @@ Fall strangely through the sea.
 
 ### Elizabeth Cotten
 
-- **"Freight Train"**: [[AMV 34]] [55:18](amv://play?ep=amv:34&t=3318)  
+- **"Freight Train"**: [[AMV 34]] [55:18](amv://play?ep=amv:34&t=3318) ([read along](#script/amv-34@3318))  
   First line: “Freight train, freight train, runs so fast. Freight train, freight train, runs…”  
   **Listen:** [Spotify](https://open.spotify.com/search/Elizabeth%20Cotten%20Freight%20Train) · [YouTube Music](https://music.youtube.com/search?q=Elizabeth%20Cotten%20Freight%20Train) · [Bandcamp](https://bandcamp.com/search?q=Elizabeth%20Cotten%20Freight%20Train)
 
@@ -609,7 +609,7 @@ Fall strangely through the sea.
 
 ### Feist
 
-- **"Tout Doucement"**: [[AMV 14]] [16:39](amv://play?ep=amv:14&t=999)  
+- **"Tout Doucement"**: [[AMV 14]] [16:39](amv://play?ep=amv:14&t=999) ([read along](#script/amv-14@999))  
   First line: “La vie, je la comprends.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Feist%20Tout%20Doucement) · [YouTube Music](https://music.youtube.com/search?q=Feist%20Tout%20Doucement) · [Bandcamp](https://bandcamp.com/search?q=Feist%20Tout%20Doucement)
 
@@ -620,25 +620,25 @@ Fall strangely through the sea.
 
 ### Fez Paul
 
-- **"Ocean Dance"**: [[amv_oldnumber7|Old Number 7]] [38:04](amv://play?ep=amv:oldnumber7&t=2284)  
+- **"Ocean Dance"**: [[amv_oldnumber7|Old Number 7]] [38:04](amv://play?ep=amv:oldnumber7&t=2284) ([read along](#script/amv-oldnumber7@2284))  
   First line: “The beast surrounded by the sea”  
   **Listen:** [Spotify](https://open.spotify.com/search/Fez%20Paul%20Ocean%20Dance) · [YouTube Music](https://music.youtube.com/search?q=Fez%20Paul%20Ocean%20Dance) · [Bandcamp](https://bandcamp.com/search?q=Fez%20Paul%20Ocean%20Dance)
 
 ### The Folk Implosion
 
-- **"Natural One"**: [[amv_oldnumber7|Old Number 7]] [00:00](amv://play?ep=amv:oldnumber7&t=0)  
+- **"Natural One"**: [[amv_oldnumber7|Old Number 7]] [00:00](amv://play?ep=amv:oldnumber7&t=0) ([read along](#script/amv-oldnumber7@0))  
   First line: “I'm the one natural one,”  
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Folk%20Implosion%20Natural%20One) · [YouTube Music](https://music.youtube.com/search?q=The%20Folk%20Implosion%20Natural%20One) · [Bandcamp](https://bandcamp.com/search?q=The%20Folk%20Implosion%20Natural%20One)
 
 ### Francis Lai
 
-- **"Ninna Nonna"**: [[AMV 16]] [15:00](amv://play?ep=amv:16&t=900)  
+- **"Ninna Nonna"**: [[AMV 16]] [15:00](amv://play?ep=amv:16&t=900) ([read along](#script/amv-16@900))  
   First line: “Nina oh”  
   **Listen:** [Spotify](https://open.spotify.com/search/Francis%20Lai%20Ninna%20Nonna) · [YouTube Music](https://music.youtube.com/search?q=Francis%20Lai%20Ninna%20Nonna) · [Bandcamp](https://bandcamp.com/search?q=Francis%20Lai%20Ninna%20Nonna)
 
 ### Gilbert & Sullivan
 
-- **"Modern Major General"**: [[AMV 11]] [05:08](amv://play?ep=amv:11&t=308)  
+- **"Modern Major General"**: [[AMV 11]] [05:08](amv://play?ep=amv:11&t=308) ([read along](#script/amv-11@308))  
   First line: “I know the kings of England, I can quote the fights historical,…”  
   **Listen:** [Spotify](https://open.spotify.com/search/Gilbert%20%26%20Sullivan%20Modern%20Major%20General) · [YouTube Music](https://music.youtube.com/search?q=Gilbert%20%26%20Sullivan%20Modern%20Major%20General) · [Bandcamp](https://bandcamp.com/search?q=Gilbert%20%26%20Sullivan%20Modern%20Major%20General)
 
@@ -669,7 +669,7 @@ Fall strangely through the sea.
 
 ### Harry Nilsson
 
-- **"Best Friend"**: [[amv_oldnumber7|Old Number 7]] [30:03](amv://play?ep=amv:oldnumber7&t=1803)  
+- **"Best Friend"**: [[amv_oldnumber7|Old Number 7]] [30:03](amv://play?ep=amv:oldnumber7&t=1803) ([read along](#script/amv-oldnumber7@1803))  
   First line: “People let me tell you about my best friend.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Harry%20Nilsson%20Best%20Friend) · [YouTube Music](https://music.youtube.com/search?q=Harry%20Nilsson%20Best%20Friend) · [Bandcamp](https://bandcamp.com/search?q=Harry%20Nilsson%20Best%20Friend)
 
@@ -680,16 +680,16 @@ Fall strangely through the sea.
 
 ### The Ink Spots
 
-- **"My Echo, My Shadow and Me"**: [[AMV 34]] [07:21](amv://play?ep=amv:34&t=441)  
+- **"My Echo, My Shadow and Me"**: [[AMV 34]] [07:21](amv://play?ep=amv:34&t=441) ([read along](#script/amv-34@441))  
   First line: “We three, we're all alone, living in a memory, my echo, my…”  
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Ink%20Spots%20My%20Echo%2C%20My%20Shadow%20and%20Me) · [YouTube Music](https://music.youtube.com/search?q=The%20Ink%20Spots%20My%20Echo%2C%20My%20Shadow%20and%20Me) · [Bandcamp](https://bandcamp.com/search?q=The%20Ink%20Spots%20My%20Echo%2C%20My%20Shadow%20and%20Me)
-- **"Someone's Rocking My Dreamboat"**: [[AMV 22]] [00:00](amv://play?ep=amv:22&t=0); [[AMV 34]]  
+- **"Someone's Rocking My Dreamboat"**: [[AMV 22]] [00:00](amv://play?ep=amv:22&t=0) ([read along](#script/amv-22@0)); [[AMV 34]]  
   First line: “Someone's rocking my dreamboat, Someone's invading my dream.”  
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Ink%20Spots%20Someone%27s%20Rocking%20My%20Dreamboat) · [YouTube Music](https://music.youtube.com/search?q=The%20Ink%20Spots%20Someone%27s%20Rocking%20My%20Dreamboat) · [Bandcamp](https://bandcamp.com/search?q=The%20Ink%20Spots%20Someone%27s%20Rocking%20My%20Dreamboat)
 
 ### James Cagney
 
-- **"Yankee Doodle Dandy"**: [[AMV 32]] [00:00](amv://play?ep=amv:32&t=0)  
+- **"Yankee Doodle Dandy"**: [[AMV 32]] [00:00](amv://play?ep=amv:32&t=0) ([read along](#script/amv-32@0))  
   First line: “I'm the kid that's all the handy, I'm a Yankee Doodle dandy,…”  
   **Listen:** [Spotify](https://open.spotify.com/search/James%20Cagney%20Yankee%20Doodle%20Dandy) · [YouTube Music](https://music.youtube.com/search?q=James%20Cagney%20Yankee%20Doodle%20Dandy) · [Bandcamp](https://bandcamp.com/search?q=James%20Cagney%20Yankee%20Doodle%20Dandy)
 
@@ -700,7 +700,7 @@ Fall strangely through the sea.
 
 ### Joanna Newsom
 
-- **"Emily"**: [[AMV 17]] [00:00](amv://play?ep=amv:17&t=0); [[AMV 32]]  
+- **"Emily"**: [[AMV 17]] [00:00](amv://play?ep=amv:17&t=0) ([read along](#script/amv-17@0)); [[AMV 32]]  
   First line: “The meadowlark and the chimchurri and the sparrow”  
   **Listen:** [Spotify](https://open.spotify.com/search/Joanna%20Newsom%20Emily) · [YouTube Music](https://music.youtube.com/search?q=Joanna%20Newsom%20Emily) · [Bandcamp](https://bandcamp.com/search?q=Joanna%20Newsom%20Emily)
 
@@ -736,7 +736,7 @@ Fall strangely through the sea.
 
 ### Kenny Baker
 
-- **"Wait & See"**: [[AMV 9]]; [[AMV 15]] [00:30](amv://play?ep=amv:15&t=30)  
+- **"Wait & See"**: [[AMV 9]]; [[AMV 15]] [00:30](amv://play?ep=amv:15&t=30) ([read along](#script/amv-15@30))  
   First line: “But if you don't believe, wait and see.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Kenny%20Baker%20Wait%20%26%20See) · [YouTube Music](https://music.youtube.com/search?q=Kenny%20Baker%20Wait%20%26%20See) · [Bandcamp](https://bandcamp.com/search?q=Kenny%20Baker%20Wait%20%26%20See)
 
@@ -757,7 +757,7 @@ Fall strangely through the sea.
 
 ### Lisa Germano
 
-- **"Too Much Space"**: [[AMV 15]] [10:16](amv://play?ep=amv:15&t=616)  
+- **"Too Much Space"**: [[AMV 15]] [10:16](amv://play?ep=amv:15&t=616) ([read along](#script/amv-15@616))  
   First line: “In the morning without a sound,”  
   **Listen:** [Spotify](https://open.spotify.com/search/Lisa%20Germano%20Too%20Much%20Space) · [YouTube Music](https://music.youtube.com/search?q=Lisa%20Germano%20Too%20Much%20Space) · [Bandcamp](https://bandcamp.com/search?q=Lisa%20Germano%20Too%20Much%20Space)
 
@@ -783,13 +783,13 @@ Fall strangely through the sea.
 
 ### Mum
 
-- **"Green Grass of Tunnel"**: [[AMV 11]] [34:10](amv://play?ep=amv:11&t=2050)  
+- **"Green Grass of Tunnel"**: [[AMV 11]] [34:10](amv://play?ep=amv:11&t=2050) ([read along](#script/amv-11@2050))  
   First line: “The sea drips great noise. It drips on my intro, a hole…”  
   **Listen:** [Spotify](https://open.spotify.com/search/Mum%20Green%20Grass%20of%20Tunnel) · [YouTube Music](https://music.youtube.com/search?q=Mum%20Green%20Grass%20of%20Tunnel) · [Bandcamp](https://bandcamp.com/search?q=Mum%20Green%20Grass%20of%20Tunnel)
 
 ### My Brightest Diamond
 
-- **"Disappear"**: [[AMV 10]]; [[AMV 18]] [09:42](amv://play?ep=amv:18&t=582)  
+- **"Disappear"**: [[AMV 10]]; [[AMV 18]] [09:42](amv://play?ep=amv:18&t=582) ([read along](#script/amv-18@582))  
   First line: “Noisy alarms and phone bells”  
   **Listen:** [Spotify](https://open.spotify.com/search/My%20Brightest%20Diamond%20Disappear) · [YouTube Music](https://music.youtube.com/search?q=My%20Brightest%20Diamond%20Disappear) · [Bandcamp](https://bandcamp.com/search?q=My%20Brightest%20Diamond%20Disappear)
 
@@ -815,7 +815,7 @@ Fall strangely through the sea.
 
 ### Pete Seeger
 
-- **"Little Boxes"**: [[AMV 6]] [00:00](amv://play?ep=amv:6&t=0)  
+- **"Little Boxes"**: [[AMV 6]] [00:00](amv://play?ep=amv:6&t=0) ([read along](#script/amv-6@0))  
   First line: “Little boxes on the hillside, little boxes made of ticky-tacky, little boxes,…”  
   **Listen:** [Spotify](https://open.spotify.com/search/Pete%20Seeger%20Little%20Boxes) · [YouTube Music](https://music.youtube.com/search?q=Pete%20Seeger%20Little%20Boxes) · [Bandcamp](https://bandcamp.com/search?q=Pete%20Seeger%20Little%20Boxes)
 
@@ -846,7 +846,7 @@ Fall strangely through the sea.
 
 ### The Pixies
 
-- **"Where is My Mind"**: [[AMV 22]] [35:43](amv://play?ep=amv:22&t=2143)  
+- **"Where is My Mind"**: [[AMV 22]] [35:43](amv://play?ep=amv:22&t=2143) ([read along](#script/amv-22@2143))  
   First line: “With your feet on the air, your head on the ground.”  
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Pixies%20Where%20is%20My%20Mind) · [YouTube Music](https://music.youtube.com/search?q=The%20Pixies%20Where%20is%20My%20Mind) · [Bandcamp](https://bandcamp.com/search?q=The%20Pixies%20Where%20is%20My%20Mind)
 
@@ -857,13 +857,13 @@ Fall strangely through the sea.
 
 ### The Raconteurs
 
-- **"Intimate Secretary"**: [[AMV 22]] [14:27](amv://play?ep=amv:22&t=867)  
+- **"Intimate Secretary"**: [[AMV 22]] [14:27](amv://play?ep=amv:22&t=867) ([read along](#script/amv-22@867))  
   First line: “I've got a rabbit that likes to hop.”  
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Raconteurs%20Intimate%20Secretary) · [YouTube Music](https://music.youtube.com/search?q=The%20Raconteurs%20Intimate%20Secretary) · [Bandcamp](https://bandcamp.com/search?q=The%20Raconteurs%20Intimate%20Secretary)
 
 ### Radiohead
 
-- **"How to Disappear Completely"**: [[AMV 20]] [15:26](amv://play?ep=amv:20&t=926); [[AMV 32]]  
+- **"How to Disappear Completely"**: [[AMV 20]] [15:26](amv://play?ep=amv:20&t=926) ([read along](#script/amv-20@926)); [[AMV 32]]  
   First line: “It's not me”  
   **Listen:** [Spotify](https://open.spotify.com/search/Radiohead%20How%20to%20Disappear%20Completely) · [YouTube Music](https://music.youtube.com/search?q=Radiohead%20How%20to%20Disappear%20Completely) · [Bandcamp](https://bandcamp.com/search?q=Radiohead%20How%20to%20Disappear%20Completely)
 
@@ -871,7 +871,7 @@ Fall strangely through the sea.
 
 - **"Reise Reise"**: [[AMV 23]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Rammstein%20Reise%20Reise) · [YouTube Music](https://music.youtube.com/search?q=Rammstein%20Reise%20Reise) · [Bandcamp](https://bandcamp.com/search?q=Rammstein%20Reise%20Reise)
-- **"Rosenrot"**: [[AMV 22]] [19:48](amv://play?ep=amv:22&t=1188)  
+- **"Rosenrot"**: [[AMV 22]] [19:48](amv://play?ep=amv:22&t=1188) ([read along](#script/amv-22@1188))  
   First line: “So she spoke to her beloved, whether he could get up there.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Rammstein%20Rosenrot) · [YouTube Music](https://music.youtube.com/search?q=Rammstein%20Rosenrot) · [Bandcamp](https://bandcamp.com/search?q=Rammstein%20Rosenrot)
 
@@ -882,7 +882,7 @@ Fall strangely through the sea.
 
 ### Richard Thompson
 
-- **"Remember O Thou Man"**: [[AMV 16]] [21:55](amv://play?ep=amv:16&t=1315)  
+- **"Remember O Thou Man"**: [[AMV 16]] [21:55](amv://play?ep=amv:16&t=1315) ([read along](#script/amv-16@1315))  
   First line: “Remember, O Thou man, O Thou man, O Thou man, Remember, O…”  
   **Listen:** [Spotify](https://open.spotify.com/search/Richard%20Thompson%20Remember%20O%20Thou%20Man) · [YouTube Music](https://music.youtube.com/search?q=Richard%20Thompson%20Remember%20O%20Thou%20Man) · [Bandcamp](https://bandcamp.com/search?q=Richard%20Thompson%20Remember%20O%20Thou%20Man)
 
@@ -913,7 +913,7 @@ Fall strangely through the sea.
 
 ### Sinead O'Connor
 
-- **"Thank You for Hearing Me"**: [[AMV 13]]; [[AMV 17]] [22:17](amv://play?ep=amv:17&t=1337)  
+- **"Thank You for Hearing Me"**: [[AMV 13]]; [[AMV 17]] [22:17](amv://play?ep=amv:17&t=1337) ([read along](#script/amv-17@1337))  
   First line: “Thank you for seeing me. Thank you for seeing me.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Sinead%20O%27Connor%20Thank%20You%20for%20Hearing%20Me) · [YouTube Music](https://music.youtube.com/search?q=Sinead%20O%27Connor%20Thank%20You%20for%20Hearing%20Me) · [Bandcamp](https://bandcamp.com/search?q=Sinead%20O%27Connor%20Thank%20You%20for%20Hearing%20Me)
 
@@ -929,7 +929,7 @@ Fall strangely through the sea.
 
 ### Soul Coughing
 
-- **Song not named**: [[AMV 8]] [13:24](amv://play?ep=amv:8&t=804)  
+- **Song not named**: [[AMV 8]] [13:24](amv://play?ep=amv:8&t=804) ([read along](#script/amv-8@804))  
   First line: “Get onto the bus that's gonna take you back to Beelzebub.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Soul%20Coughing) · [YouTube Music](https://music.youtube.com/search?q=Soul%20Coughing) · [Bandcamp](https://bandcamp.com/search?q=Soul%20Coughing)
 

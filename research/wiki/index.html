@@ -304,7 +304,7 @@ h2.feat { border:0; margin-bottom:6px; }
 .mf-follow i { width:9px; height:9px; border-radius:50%; background:var(--red); flex:none; animation:nowpulse 1.8s infinite; }
 .mf-follow em { font-style:normal; color:var(--dim); flex:none; }
 .script { max-width:68ch; margin:18px 0; } .sc-row { margin:0 0 16px; } .sc-t { display:block; font:600 .72rem var(--mono); color:var(--dim); margin-bottom:2px; } .sc-t a.play { font:inherit; padding:0; border:0; background:none; color:var(--dial); }
-.sc-row p { margin:0; font-size:1.05rem; line-height:1.65; } .sc-row p.sc-song { font-style:italic; color:var(--dim); }
+.sc-row p { margin:0; font-size:1.05rem; line-height:1.65; } .sc-row.here { border-left:3px solid var(--dial); padding-left:10px; margin-left:-13px; } .sc-row p.sc-song { font-style:italic; color:var(--dim); }
 .listen .btn { margin-left:8px; }
 .listen { margin:10px 0 0; } .listen a.play { font:600 .85rem var(--mono); padding:10px 18px 10px 14px; background:var(--dial); color:var(--bg); border-color:var(--dial); }
 /* story so far */
@@ -927,7 +927,7 @@ function scriptView(e) {
   const rows = X.scripts[e.id] || [];
   return `<div class="eyebrow">Script · ${esc(e.group)}</div><h1>${e.n != null ? `AMV ${e.n}: ` : ""}${esc(e.title)}</h1>
     <p class="note">Transcribed from the audio, so a few words may be off. Songs are in italics.${APP ? "" : " Each time is where it is in the show."} <a href="#${e.id}">About this episode</a></p>
-    <div class="script">${rows.map(([t, text]) => `<div class="sc-row"><span class="sc-t">${APP ? playLink(e.id, t, mmss(t)) : mmss(t)}</span><p${/^♪/.test(text) ? ' class="sc-song"' : ""}>${esc(text)}</p></div>`).join("")}</div>`;
+    <div class="script">${rows.map(([t, text]) => `<div class="sc-row" data-t="${t}"><span class="sc-t">${APP ? playLink(e.id, t, mmss(t)) : mmss(t)}</span><p${/^♪/.test(text) ? ' class="sc-song"' : ""}>${esc(text)}</p></div>`).join("")}</div>`;
 }
 function episodePage(e) {
   const i = D.list.indexOf(e), prev = D.list[i - 1], next = D.list[i + 1];
@@ -1091,8 +1091,9 @@ function route() {
   if (mp && atlasMap(mp[1])) { if (!$("#page .atlas")) $("#page").innerHTML = views.map(); openViewer(mp[1], mp[2]); markTabs("map"); closeSheet(); return; }
   closeViewer();
   if (h !== "map") GL.from = null;
+  const sid = h.startsWith("script/") ? h.slice(7).split("@")[0] : null, at = h.match(/@(\d+)$/);   // #script/amv-20@609: open the script at 10:09
   if (h.startsWith("search-")) html = searchPage(h.slice(7).replace(/-/g, " "));
-  else if (h.startsWith("script/") && D.byId[h.slice(7)] && (X.scripts || {})[h.slice(7)]) html = scriptView(D.byId[h.slice(7)]);
+  else if (sid && D.byId[sid] && (X.scripts || {})[sid]) html = scriptView(D.byId[sid]);
   else if (h === "live") html = liveView();
   else if (h.startsWith("book/") && (D.books || {})[h.slice(5)]) html = bookView(h.slice(5));
   else if (h === "form-287-b/fill") html = formView();
@@ -1116,6 +1117,8 @@ function route() {
   markTabs(["wander", "map", "browse"].includes(h) ? h : !h ? "" : D.pageById[h] || D.byId[h] || isView(h) ? "browse" : "");
   $("#sr").innerHTML = ""; closeSheet();
   window.scrollTo(0, 0);
+  const row = at && [...document.querySelectorAll(".sc-row")].filter(r => +r.dataset.t <= +at[1]).pop();
+  if (row) { row.classList.add("here"); row.scrollIntoView({ block: "center" }); }
   const t = $("#page h1"); document.title = (t && h ? t.textContent + " · " : "") + "The Sherwin Sleeves Notebooks";
 }
 

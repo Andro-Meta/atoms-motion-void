@@ -41,7 +41,8 @@ def links(artist, song):
 def plays_md(plays, titles):
     """Each episode with its minutes; a minute plays from there in the app."""
     order = lambda k: (0, int(k[4:])) if k[4:].isdigit() else (1, k)
-    return "; ".join((link(k, titles) + " " + ", ".join("[%s](amv://play?ep=%s&t=%d)" % (t, k, secs(t)) for t in sorted(set(ts))[:3])).strip()
+    return "; ".join((link(k, titles) + " " + ", ".join("[%s](amv://play?ep=%s&t=%d) ([read along](#script/amv-%s@%d))" % (t, k, secs(t), k[4:], secs(t))
+                                                         for t in sorted(set(ts))[:3])).strip()
                      for k, ts in sorted(plays.items(), key=lambda x: order(x[0])))
 
 def link(key, titles):
@@ -102,7 +103,7 @@ def main():
            "Every song heard in the shows, by who made it, with the episode and minute where it plays (in the app, a minute "
            "plays the show from there). A minute is given where the script marks the song; otherwise the song is credited to "
            "that episode. Lyrics are as they're heard in the show, so a word may be misheard. Other artists' songs show their "
-           "first line; the rest is in the episode's script at that minute. The listening links search each service, since not "
+           "first line; \"read along\" opens the episode's script at that minute for the rest. The listening links search each service, since not "
            "every song is on every one.\n",
            "\n## Sherwin's own songs\n"]
     by_ep = {}   # episode -> [(time, line)]
