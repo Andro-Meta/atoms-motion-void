@@ -237,6 +237,30 @@ def moved(paras, psp, est, fixes):
     return out
 
 
+def edited(paras, psp, edits, adds):
+    """Michael's script fixes from the song marker. edits: [{key: first 40 characters as found, at: its second, text}],
+    the nearest paragraph with that opening gets the new text, keeping its timing ("" deletes it: AMV 9's "The Stalwarts",
+    a mishearing of the Russian singing). adds: [{start, text}], a new paragraph from start, for as long as its words take.
+    psp None: no timing to carry. Returns (paras, psp), in time order."""
+    paras, psp = list(paras), (list(psp) if psp is not None else None)
+    gone, used = set(), set()
+    for e in edits:
+        ix = [i for i, (t, p) in enumerate(paras) if p[:40] == e["key"] and i not in used]
+        if not ix: continue
+        i = min(ix, key=lambda i: abs(paras[i][0] - e.get("at", paras[i][0]))); used.add(i)
+        if e.get("text", "").strip(): paras[i] = (paras[i][0], e["text"].strip())
+        else: gone.add(i)
+    keep = [i for i in range(len(paras)) if i not in gone]
+    paras = [paras[i] for i in keep]; psp = [psp[i] for i in keep] if psp is not None else None
+    for a in adds:   # slotted in before the first paragraph that starts after it (never reorders the script's own)
+        s, txt = float(a["start"]), a["text"].strip()
+        if not txt: continue
+        k = next((i for i in range(len(paras)) if (psp[i][0] if psp is not None and psp[i] else paras[i][0]) > s), len(paras))
+        paras.insert(k, (int(s), txt))
+        if psp is not None: psp.insert(k, [round(s, 3), round(s + max(1.0, len(txt.split()) / WPS), 3)])
+    return paras, psp
+
+
 def add_lyrics(paras, marks):
     """A song marked by ear with its words typed in ("lyric") but no lyric paragraph in the script gets one, at its start."""
     for m in marks:
@@ -266,8 +290,6 @@ def main():
         sj = json.load(open(sm, encoding="utf-8")) if os.path.exists(sm) else {}
         marks, fixes = sj.get("marks", []), sj.get("paras", [])
         paras = add_lyrics(paras, marks)
-        with open(os.path.join(DST, name_for(f) + ".txt"), "w", encoding="utf-8", newline="\n") as o:
-            for t, p in paras: o.write("%d\t%s\n" % (t, p))
         # the read-along card's anchors: each transcript line's second and first three words, so the highlight is placed
         # between them instead of spread evenly over a paragraph (measured: typical lag 0.9 s -> 0.4 s, worst tenth 8.6 s -> 2.6 s)
         wf = os.path.join(HERE, "words", f[:-4] + ".json")   # heard words (align_words.py): exact times
@@ -288,6 +310,10 @@ def main():
             if os.path.exists(vf): psp = voiced([p for _, p in paras], psp, open(vf, "rb").read())
             psp = marked([p for _, p in paras], psp, marks, [t for t, _ in paras])
             psp = moved([p for _, p in paras], psp, [t for t, _ in paras], fixes)
+        paras, psp = edited(paras, psp if W else None, sj.get("edits", []), sj.get("adds", []))   # Michael's script fixes in the song marker
+        with open(os.path.join(DST, name_for(f) + ".txt"), "w", encoding="utf-8", newline="\n") as o:
+            for t, p in paras: o.write("%d\t%s\n" % (t, p))
+        if W:
             for a, b in zip(psp, psp[1:]):   # a song's tail running into the next spoken line ends when he speaks (AMV 37: 7 s both lit)
                 if a and b and a[1] > b[0]: a[1] = max(a[0], b[0])
             with open(sync, "w", encoding="utf-8", newline="\n") as o:
@@ -355,6 +381,10 @@ def test():
     assert m == [[0, 56], [56.6, 60], [900, 905]], m   # the nearer of two same openings moves; the one before already ends in time
     m = moved(["Intro.", "Said here."], [[0, 70], None], [0, 54], [{"key": "Said here.", "start": 56.6}])
     assert m[0] == [0, 56.6] and m[1][0] == 56.6 and m[1][1] > 56.6, m   # unheard paragraph gets a span; the one before stops for it
+    P, Q = edited([(0, "The Stalwarts"), (7, "Comrade."), (56, "You're lisening."), (70, "Later.")], [None, [8, 9], [56.5, 63], [70, 80]],
+                  [{"key": "The Stalwarts", "at": 0, "text": ""}, {"key": "You're lisening.", "at": 56, "text": "You're listening."}], [{"start": 65.0, "text": "Added here."}])
+    assert P == [(7, "Comrade."), (56, "You're listening."), (65, "Added here."), (70, "Later.")] and Q == [[8, 9], [56.5, 63], [65.0, 66.0], [70, 80]], (P, Q)   # delete, fix (keeps timing), add in order
+    assert edited([(0, "A.")], None, [{"key": "A.", "at": 0, "text": ""}], [])[0] == []   # no timing: text only
     p = add_lyrics([(0, "Said."), (200, "Later.")], [{"start": 100.4, "end": 130, "lyric": "La la / la"}, {"start": 150, "end": 160}])
     assert p == [(0, "Said."), (100, "♪ La la / la"), (200, "Later.")], p   # a song missing from the script gets its words
     assert add_lyrics([(100, "♪ Song")], [{"start": 99, "end": 130, "lyric": "Song"}]) == [(100, "♪ Song")]   # already there: not doubled

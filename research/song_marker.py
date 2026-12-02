@@ -68,6 +68,18 @@ def show_data(t):
     for fx in (saved or {}).get("paras", []):   # spoken paragraphs Michael dragged to where they're said (make_scripts.py moved(): same match)
         ix = [i for i, p in enumerate(paras) if p["key"] == fx["key"] and not p["song"]]
         if ix: paras[min(ix, key=lambda i: abs((paras[i]["start"] if paras[i]["start"] is not None else paras[i]["t"]) - fx["start"]))]["moved"] = fx["start"]
+    for p in paras: p["orig"] = p["text"]
+    used = set()
+    for e in (saved or {}).get("edits", []):   # Michael's script fixes (make_scripts.py edited(): same match)
+        ix = [i for i, p in enumerate(paras) if p["key"] == e["key"] and i not in used]
+        if not ix: continue
+        i = min(ix, key=lambda i: abs(paras[i]["t"] - e.get("at", paras[i]["t"]))); used.add(i)
+        if e.get("text"): paras[i]["text"] = e["text"]
+        else: paras[i]["deleted"] = True
+    for a in (saved or {}).get("adds", []):   # slotted in by time; the script's own keep their order
+        at = lambda p: p.get("moved") if p.get("moved") is not None else (p["start"] if p["start"] is not None else p["t"])
+        k = next((i for i, p in enumerate(paras) if at(p) > a["start"]), len(paras))
+        paras.insert(k, {"t": int(a["start"]), "start": None, "end": None, "moved": a["start"], "text": a["text"], "orig": "", "song": a["text"].startswith("♪"), "key": a["text"][:40], "added": True})
     mu = os.path.join(APP, "assets", "music.json")   # Sean's credits for the episode ("Music by: ..."), offered when naming a song's artist
     artists = [a for a, _ in json.load(open(mu, encoding="utf-8")).get(name.replace("amv_", "amv:", 1), [])] if os.path.exists(mu) else []
     return {"name": t, "title": ("AMV %s: " % ep["n"] if ep.get("n") is not None else "") + ep.get("title", t), "dur": ep.get("dur"), "artists": artists,
@@ -134,8 +146,11 @@ class H(BaseHTTPRequestHandler):
                   **({"lyric": str(x["lyric"]).strip()[:4000]} if str(x.get("lyric") or "").strip() else {})}
                  for x in d.get("marks", []) if float(x["end"]) > float(x["start"])]
         paras = [{"key": str(x["key"])[:40], "start": round(max(0.0, float(x["start"])), 3)} for x in d.get("paras", [])[:2000]]
+        edits = [{"key": str(x["key"])[:40], "at": int(x.get("at", 0)), "text": str(x.get("text") or "").strip()[:4000]} for x in d.get("edits", [])[:2000]]
+        adds = [{"start": round(max(0.0, float(x["start"])), 3), "text": str(x["text"]).strip()[:4000]} for x in d.get("adds", [])[:500] if str(x.get("text") or "").strip()]
         tmp = os.path.join(OUT, m.group(1) + ".json.tmp")
-        with open(tmp, "w", encoding="utf-8") as f: json.dump({"marks": sorted(marks, key=lambda x: x["start"]), **({"paras": paras} if paras else {})}, f, ensure_ascii=False, indent=1)
+        with open(tmp, "w", encoding="utf-8") as f: json.dump({"marks": sorted(marks, key=lambda x: x["start"]), **({"paras": paras} if paras else {}),
+                                                              **({"edits": edits} if edits else {}), **({"adds": adds} if adds else {})}, f, ensure_ascii=False, indent=1)
         os.replace(tmp, os.path.join(OUT, m.group(1) + ".json"))   # never a half-written file
         self.send(200, json.dumps({"ok": True, "n": len(marks)}).encode(), "application/json")
 

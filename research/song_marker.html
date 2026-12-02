@@ -41,6 +41,13 @@ main { display: grid; grid-template-columns: 1fr 340px; min-height: 0; }
 .para.moved { border-left: 3px dashed var(--word); }
 .para.moving { cursor: grabbing; opacity: .85; outline: 1px dashed var(--word); z-index: 2; }
 .para .reset { font: 11px var(--ui); color: var(--word); cursor: pointer; margin-right: 6px; font-style: normal; }
+.para .ptools { position: absolute; right: 4px; top: 1px; display: none; gap: 2px; font-style: normal; }
+.para:hover .ptools, .para.editing .ptools { display: flex; }
+.para .ptools button { font: 12px var(--ui); padding: 0 6px; cursor: pointer; }
+.para.deleted { opacity: .45; text-decoration: line-through; }
+.para.edited { border-left-color: var(--word); }
+.para .tag { font: 11px var(--ui); color: var(--word); margin-right: 6px; font-style: normal; text-decoration: none; display: inline-block; }
+.para textarea.pedit { width: 100%; font: inherit; color: var(--ink); background: var(--bg, transparent); border: 1px solid var(--word); padding: 2px 4px; resize: vertical; box-sizing: border-box; }
 .para.lyric { font-style: italic; color: var(--accent); border-left-color: var(--accent); }
 .para:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
 .para.linked { background: var(--bandsel); border-left-width: 4px; }
@@ -97,7 +104,7 @@ kbd { font: 11px var(--mono); border: 1px solid var(--rule); border-bottom-width
   <div id="left"><canvas id="ov" title="The whole episode: click to jump. Bands are your songs (green when done), faint orange is music, the box is what you see"></canvas>
   <div id="stage"><canvas id="cv"></canvas><div id="scroller"><div id="spacer"></div></div></div></div>
   <aside>
-    <div class="top"><b id="count">Songs</b><button id="add" type="button">Add song at playhead</button><button id="todo" type="button" title="Jump to the next song not ticked done (T)">Next to do</button>
+    <div class="top"><b id="count">Songs</b><button id="add" type="button">Add song at playhead</button><button id="addline" type="button" title="Add a script line at the playhead (A)">+ Line at playhead</button><button id="todo" type="button" title="Jump to the next song not ticked done (T)">Next to do</button>
       <details class="help"><summary title="Keys and help">?</summary><div class="keys"><ul>
         <li><kbd>Space</kbd> play / pause</li>
         <li><kbd>S</kbd> / <kbd>E</kbd> set the selected song's start / end at the playhead</li>
@@ -105,6 +112,7 @@ kbd { font: 11px var(--mono); border: 1px solid var(--rule); border-bottom-width
         <li><kbd>P</kbd> play from 2 s before that edge</li>
         <li><kbd>L</kbd> loop that edge (2 s each side) · <kbd>M</kbd> snap it to the music</li>
         <li><kbd>N</kbd> new song · <kbd>Del</kbd> or ✕ remove · <kbd>Enter</kbd> mark done (moves to the next song) · <kbd>T</kbd> next to do</li>
+        <li>Script: hover a line for ✎ Edit (Enter saves, Esc cancels) or ✕ take it out; <kbd>A</kbd> adds a line at the playhead. Out-taken lines stay crossed out with ↺ Restore.</li>
         <li><kbd>[</kbd> <kbd>]</kbd> previous / next song · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo</li>
         <li><kbd>Ctrl</kbd>+scroll zoom · drag a green (start) or red (end) line, or the blue playhead · the strip at the top is the whole episode: click to jump</li>
         <li>Drag a spoken paragraph near where he starts saying it: it snaps to where his voice starts (hold <kbd>Shift</kbd> to place it exactly) · ↺ puts it back</li>
@@ -174,10 +182,14 @@ function layout() {
   S.paras.forEach((p, i) => {
     const a = pStart(p), timed = p.moved != null || p.start != null, nx = S.paras[i + 1] ? pStart(S.paras[i + 1]) : a + 10;
     const z0 = p.end != null && p.moved == null ? p.end : Math.min(nx, a + Math.max(2, p.text.split(/\s+/).length / 2.6)), z = Math.max(z0, a + 2);   // untimed: its own length at Sherwin's pace, not up to the next paragraph
-    const d = document.createElement("div"); d.className = "para" + (p.song ? " lyric" : "") + (p.moved != null ? " moved" : "") + (timed ? "" : " untimed"); d.dataset.t = a; d.dataset.i = i;
+    const d = document.createElement("div"); d.className = "para" + (p.song ? " lyric" : "") + (p.moved != null ? " moved" : "") + (timed ? "" : " untimed") + (p.deleted ? " deleted" : "") + (p.text !== p.orig && !p.added ? " edited" : ""); d.dataset.t = a; d.dataset.i = i;
     d.title = p.song ? "Click to play from here (a song's lines follow its song mark)" : "Drag up or down to where he starts saying this · click to play from here";
     d.style.top = y(a) + "px"; d.style.height = Math.max(20, (z - a) * pps) + "px";
-    d.innerHTML = `<span class="t" title="${timed ? "Starts here: where his voice begins" : "Not timed: the words weren't heard under the music, so this is the script's rough time. Drag it to where he says it."}">${timed ? (pps >= 40 ? fmt(a) : fmt(a).slice(0, -2)) : "≈" + fmt(a, false) + " not timed"}</span>${p.moved != null ? `<span class="reset" title="Put this paragraph back where it was found">↺ put back</span>` : ""}`; d.appendChild(document.createTextNode(p.text));
+    d.innerHTML = `<span class="t" title="${timed ? "Starts here: where his voice begins" : "Not timed: the words weren't heard under the music, so this is the script's rough time. Drag it to where he says it."}">${timed ? (pps >= 40 ? fmt(a) : fmt(a).slice(0, -2)) : "≈" + fmt(a, false) + " not timed"}</span>${p.moved != null && !p.added ? `<span class="reset" title="Put this paragraph back where it was found">↺ put back</span>` : ""}`; if (p.added) d.insertAdjacentHTML("beforeend", `<span class="tag">added</span>`);
+    else if (p.deleted) d.insertAdjacentHTML("beforeend", `<span class="tag">deleted</span>`);
+    else if (p.text !== p.orig) { d.insertAdjacentHTML("beforeend", `<span class="tag">edited</span>`); d.lastChild.title = "Was: " + p.orig; }
+    d.appendChild(document.createTextNode(p.text));
+    d.insertAdjacentHTML("beforeend", `<span class="ptools">${p.deleted ? `<button type="button" data-prestore title="Bring this line back">↺ Restore</button>` : `<button type="button" data-pedit title="Edit the words">✎ Edit</button><button type="button" data-pdel title="Take this line out of the script (it never says it)">✕</button>`}${p.text !== p.orig && !p.added && !p.deleted ? `<button type="button" data-porig title="Back to the words as found">↺ Original</button>` : ""}</span>`);
     frag.appendChild(d);
   });
   spacer.appendChild(frag); markLinked();
@@ -292,9 +304,11 @@ addEventListener("mouseup", () => { mouseIsDown = false; if (relistLater) { reli
 function relist() { if (mouseIsDown) relistLater = true; else list(); }
 function select(i, k) { sel = i; if (k) edge = k; list(); draw(); }
 function reveal(t) { const top = y(t) - scroller.clientHeight / 3; if (y(t) < scroller.scrollTop + 20 || y(t) > scroller.scrollTop + scroller.clientHeight - 20) scroller.scrollTop = top; }
-function snapshot() { undo.push(JSON.stringify({ marks, sel, moved: S.paras.map(p => p.moved ?? null) })); if (undo.length > 100) undo.shift(); }
+function snapshot() { undo.push(JSON.stringify({ marks, sel, paras: S.paras })); if (undo.length > 100) undo.shift(); }
 function changed() { dirty = true; marks.forEach(m => { if (m.end < m.start) [m.start, m.end] = [m.end, m.start]; }); $("#save").textContent = "Saving…"; clearTimeout(saveT); saveT = setTimeout(save, 700); draw(); }
-const payload = () => ({ marks, paras: S.paras.filter(p => p.moved != null).map(p => ({ key: p.key, start: p.moved })) });
+const payload = () => ({ marks, paras: S.paras.filter(p => p.moved != null && !p.added).map(p => ({ key: p.key, start: p.moved })),
+  edits: S.paras.filter(p => !p.added && (p.deleted || p.text !== p.orig)).map(p => ({ key: p.key, at: p.t, text: p.deleted ? "" : p.text })),
+  adds: S.paras.filter(p => p.added && p.text).map(p => ({ start: pStart(p), text: p.text })) });
 async function save() {
   clearTimeout(saveT); if (!S) return;
   try {
@@ -354,8 +368,8 @@ addEventListener("mousemove", ev => {
 addEventListener("mouseup", () => { if (drag && !drag.scrub) { changed(); list(); } drag = null; });
 let pdrag = null;   // a spoken paragraph being dragged to where it's said
 spacer.addEventListener("mousedown", ev => {
-  const d = ev.target.closest(".para"); if (!d || ev.button !== 0 || ev.target.closest(".reset")) return;
-  const p = S.paras[+d.dataset.i]; if (p.song) return; ev.preventDefault();
+  const d = ev.target.closest(".para"); if (!d || ev.button !== 0 || ev.target.closest(".reset, .ptools, textarea")) return;
+  const p = S.paras[+d.dataset.i]; if (p.song || p.deleted) return; ev.preventDefault();
   pdrag = { d, p, y0: ev.clientY, a0: pStart(p), moving: false, to: pStart(p) };
 });
 addEventListener("mousemove", ev => {
@@ -374,6 +388,34 @@ addEventListener("mouseup", ev => {
     { label: "Keep where I dropped it", fn: () => { p.moved = to; layout(); changed(); au.currentTime = to; draw(); } });
   else toast(`Paragraph now starts at ${fmt(p.moved)}`, true);
 });
+spacer.addEventListener("click", ev => {   // script edits: ✎ edit, ✕ delete, ↺ restore / original
+  const b = ev.target.closest("[data-pedit],[data-pdel],[data-prestore],[data-porig]"); if (!b) return;
+  const i = +b.closest(".para").dataset.i, p = S.paras[i];
+  if (b.dataset.pedit != null) return editPara(i);
+  snapshot();
+  if (b.dataset.pdel != null) { if (p.added) S.paras.splice(i, 1); else p.deleted = true; toast(p.added ? "Added line removed" : "Line taken out of the script", true); }
+  else if (b.dataset.prestore != null) { delete p.deleted; toast("Line back in the script", true); }
+  else { p.text = p.orig; toast("Back to the words as found", true); }
+  layout(); changed();
+}, true);
+function editPara(i) {
+  const p = S.paras[i], d = spacer.querySelector(`.para[data-i="${i}"]`); if (!d) return;
+  d.classList.add("editing"); d.style.height = "auto"; d.style.zIndex = 3;
+  const ta = document.createElement("textarea"); ta.className = "pedit"; ta.value = p.text; ta.rows = Math.max(2, Math.ceil(p.text.length / 90));
+  [...d.childNodes].forEach(n => { if (n.nodeType === 3) n.remove(); }); d.querySelector(".ptools").before(ta); ta.focus(); ta.select();
+  let done = false;
+  const finish = keep => { if (done) return; done = true; const v = ta.value.replace(/\s+/g, " ").trim();
+    if (keep && v !== p.text) { snapshot(); if (!v && p.added) S.paras.splice(i, 1); else if (!v) p.deleted = true; else p.text = v; changed(); toast(v ? "Line changed" : "Line taken out of the script", true); }
+    else if (p.added && !p.text) S.paras.splice(i, 1);
+    layout(); };
+  ta.addEventListener("keydown", ev => { ev.stopPropagation(); if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); finish(true); } if (ev.key === "Escape") finish(false); });
+  ta.addEventListener("blur", () => finish(true));
+}
+function addLine() {
+  const t = Math.round((au.currentTime || 0) * 1000) / 1000;
+  const k = S.paras.findIndex(p => pStart(p) > t), p = { t: Math.floor(t), start: null, end: null, moved: t, text: "", orig: "", song: false, key: "", added: true };
+  S.paras.splice(k < 0 ? S.paras.length : k, 0, p); layout(); editPara(S.paras.indexOf(p));
+}
 spacer.addEventListener("click", ev => {
   if (!ev.target.closest(".reset")) return; const p = S.paras[+ev.target.closest(".para").dataset.i];
   snapshot(); delete p.moved; layout(); changed(); toast("Paragraph put back", true);
@@ -404,9 +446,10 @@ function tick() { if (au.paused) return;
 $("#show").onchange = ev => open(ev.target.value);
 $("#add").onclick = () => newSong();
 $("#todo").onclick = () => nextTodo();
+$("#addline").onclick = () => addLine();
 
 /* ---------- quality of life: undo toast, loop, snap, next to do, overview ---------- */
-function doUndo() { const u = undo.pop(); if (!u) return; const o = JSON.parse(u); marks = o.marks; sel = o.sel; if (o.moved) { S.paras.forEach((p, i) => { if (o.moved[i] == null) delete p.moved; else p.moved = o.moved[i]; }); layout(); } changed(); list(); toast("Undone"); }
+function doUndo() { const u = undo.pop(); if (!u) return; const o = JSON.parse(u); marks = o.marks; sel = o.sel; if (o.paras) { S.paras = o.paras; layout(); } changed(); list(); toast("Undone"); }
 let toastAct = null;
 $("#tact").onclick = () => { if (toastAct) toastAct(); $("#toast").classList.remove("on"); };
 function toast(msg, canUndo, act) {
@@ -500,6 +543,7 @@ addEventListener("keydown", ev => {
   else if ((k === "m" || k === "M") && m) snap();
   else if ((k === "f" || k === "F") && m) fit(m);
   else if (k === "t" || k === "T") nextTodo();
+  else if (k === "a" || k === "A") { ev.preventDefault(); addLine(); }
   else if ((k === "s" || k === "S") && m) { snapshot(); m.start = Math.round(t * 1000) / 1000; edge = "start"; changed(); list(); }
   else if ((k === "s" || k === "S") && !m) newSong();
   else if ((k === "e" || k === "E") && m) { snapshot(); m.end = Math.round(t * 1000) / 1000; edge = "end"; changed(); list(); }
