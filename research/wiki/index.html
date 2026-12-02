@@ -784,6 +784,7 @@ function md(text) {
     const w = document.createElement("div"); w.className = "tw"; t.replaceWith(w); w.appendChild(t);
   });
   box.querySelectorAll('a[href^="http"]').forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+  if (!APP) box.querySelectorAll('a[href^="amv://"]').forEach(a => a.replaceWith(a.textContent));   // "play from this minute" works only inside the app
   linkEpisodes(box);
   return box.outerHTML;
 }

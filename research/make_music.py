@@ -1,28 +1,51 @@
 """The wiki's music page: every song credited to or heard in the shows, and where it plays.
 Sources: research/music.json (credits from the show pages and posts) and the ♪ [Artist, "Song"] labels and lyric
 lines in research/fixed. Run after make_az.py:  python research/make_music.py  -> research/wiki2/pages/music.md"""
-import glob, json, os, re
+import glob, json, os, re, urllib.parse
 from make_az import ep_link, PAGES, HERE
 
 LINE = re.compile(r"^\[(\d+:\d\d)\]\s?(.*)$")
 norm = lambda s: re.sub(r"[^a-z0-9]+", " ", (s or "").lower().replace("&", "and")).strip()
 
+def ep_key(name):
+    """'AMV09' -> 'amv:9', 'amv_oldnumber9' -> 'amv:oldnumber9' (a transcript's file name -> the key in music.json)."""
+    m = re.match(r"AMV0?(\d+)$", name)
+    return "amv:%d" % int(m.group(1)) if m else "amv:" + name[4:]
+
 def scripts():
     """{episode key: [(time, text)]} from the master transcripts; key as in music.json ('amv:11')."""
     out = {}
     for f in glob.glob(os.path.join(HERE, "fixed", "*.txt")):
-        n = os.path.basename(f)[:-4]; m = re.match(r"AMV0?(\d+)$", n)
-        key = "amv:%d" % int(m.group(1)) if m else "amv:" + n[4:]
-        out[key] = [(m2.group(1), m2.group(2)) for l in open(f, encoding="utf-8").read().split("\n") for m2 in [LINE.match(l)] if m2]
+        out[ep_key(os.path.basename(f)[:-4])] = [(m2.group(1), m2.group(2)) for l in open(f, encoding="utf-8").read().split("\n") for m2 in [LINE.match(l)] if m2]
     return out
+
+secs = lambda t: int(t.split(":")[0]) * 60 + int(t.split(":")[1])
+q = lambda *xs: urllib.parse.quote(" ".join(x for x in xs if x))
+
+def lyric(L, t, n):
+    """Up to n sung lines from minute t on, as the script has them (the ♪ and [Artist, "Song"] note taken off)."""
+    i = next((i for i, (tt, x) in enumerate(L) if tt == t), None)
+    out = []
+    for tt, x in L[i:] if i is not None else []:
+        if not x.startswith("♪") or len(out) >= n: break
+        x = re.sub(r"^♪\s*(\[[^\]]*\]\s*)?", "", x).strip()
+        if x: out.append(x)
+    return out
+
+def links(artist, song):
+    """Where to hear it: search links, since exact pages would need each service's API (and some songs aren't there)."""
+    k = q(artist, song)
+    return ("[Spotify](https://open.spotify.com/search/%s) · [YouTube Music](https://music.youtube.com/search?q=%s) · "
+            "[Bandcamp](https://bandcamp.com/search?q=%s) · [lyrics on Genius](https://genius.com/search?q=%s)" % (k, k, k, k))
+
+def plays_md(plays, titles):
+    """Each episode with its minutes; a minute plays from there in the app."""
+    order = lambda k: (0, int(k[4:])) if k[4:].isdigit() else (1, k)
+    return "; ".join((link(k, titles) + " " + ", ".join("[%s](amv://play?ep=%s&t=%d)" % (t, k, secs(t)) for t in sorted(set(ts))[:3])).strip()
+                     for k, ts in sorted(plays.items(), key=lambda x: order(x[0])))
 
 def link(key, titles):
     return ep_link("amv_" + key[4:], titles)
-
-def where(plays, titles):
-    """'[[AMV 20]] 00:00, 10:09; [[AMV 22]]' from {episode key: [times]}."""
-    order = lambda k: (0, int(k[4:])) if k[4:].isdigit() else (1, k)
-    return "; ".join((link(k, titles) + " " + ", ".join(sorted(set(ts))[:3])).strip() for k, ts in sorted(plays.items(), key=lambda x: order(x[0])))
 
 def build():
     m = json.load(open(os.path.join(HERE, "music.json"), encoding="utf-8"))
@@ -59,30 +82,59 @@ def build():
             for ep, L in S.items():
                 hits = [t for t, x in L if x.startswith("♪") and norm(title) in norm(x)]
                 if hits: own.setdefault(key, {}).setdefault(ep, []).extend(hits[:1])
-    return songs, {k: v for k, v in own.items() if v}, titles
+    for f in glob.glob(os.path.join(HERE, "songs", "*.json")):   # Michael's song marks, once he names the artist
+        ep = ep_key(os.path.basename(f)[:-5])
+        for mk in json.load(open(f, encoding="utf-8")).get("marks", []):
+            if not mk.get("artist") or mk.get("kind") == "ad": continue
+            t = "%02d:%02d" % divmod(int(mk["start"]), 60)
+            title = mk.get("label") if mk.get("label") and not re.match(r"♪|instrumental", mk["label"], re.I) else None
+            if re.match(r"sherwin|sleeves", mk["artist"], re.I): own.setdefault(title or "Untitled song", {}).setdefault(ep, []).append(t)
+            else: add(mk["artist"], title, ep, t)
+    about = {s["title"]: s.get("url") for s in m["sherwinSongs"]}
+    return songs, {k: v for k, v in own.items() if v}, titles, S, about
 
 def main():
-    songs, own, titles = build()
+    songs, own, titles, S, about = build()
+    esc = lambda x: re.sub(r"([\\*_\[\]<>|])", r"\\\1", x)
+    first = lambda plays: next(((k, t) for k in sorted(plays) for t in sorted(plays[k])), (None, None))
     out = ["---\nid: music\ntype: topic\nname: Music in the shows\nepisodes: []\nrelated: [sherwin-sleeves, a-z-works]\n"
-           "summary: Every song heard in the shows, who made it, and where it plays.\n---\n",
-           "Every song heard in the shows, by who made it, with the episode and minute where it plays. "
-           "A minute is given where the script marks the song; otherwise the song is credited to that episode.\n",
+           "summary: Every song heard in the shows, who made it, where it plays, and where to find it.\n---\n",
+           "Every song heard in the shows, by who made it, with the episode and minute where it plays (in the app, a minute "
+           "plays the show from there). A minute is given where the script marks the song; otherwise the song is credited to "
+           "that episode. Lyrics are as they're heard in the show, so a word may be misheard. Other artists' songs show only "
+           "their first line; the full words are a tap away on Genius. The listening links search each service, since not "
+           "every song is on every one.\n",
            "\n## Sherwin's own songs\n"]
+    by_ep = {}   # episode -> [(time, line)]
     for title in sorted(own, key=lambda x: norm(x).replace("the ", "", 1)):
-        out.append("- **%s**: %s" % (title, where(own[title], titles)))
-    out.append("\n## Other artists\n")
+        out += ["### %s" % title, "", "**Where you hear it:** %s  " % plays_md(own[title], titles),
+                "**Listen:** %s" % links("Sherwin Sleeves", title).rsplit(" · ", 1)[0] + (" · [about the song](%s)" % about[title] if about.get(title) else "")]
+        ep, t = first(own[title]); words = lyric(S.get(ep, []), t, 40) if t else []
+        if words: out += ["", "<details><summary>Lyrics, as heard</summary>", "", "  \n".join(esc(w) for w in words), "", "</details>"]
+        out.append("")
+        for k, ts in own[title].items(): by_ep.setdefault(k, []).append((min(ts) if ts else "", "Sherwin Sleeves, \"%s\"" % title))
+    out.append("## Other artists\n")
     by = {}
     for (a, s), plays in songs.items(): by.setdefault(a, []).append((s, plays))
     for a in sorted(by, key=lambda x: norm(re.sub(r"^the ", "", x, flags=re.I))):
-        items = sorted(by[a], key=lambda x: norm(x[0]))
-        if len(items) == 1:
-            s, p = items[0]; out.append("- **%s**%s: %s" % (a, ', "%s"' % s if s else "", where(p, titles)))
-        else:
-            out.append("- **%s**" % a)
-            out += ['  - %s: %s' % ('"%s"' % s if s else "(song not named)", where(p, titles)) for s, p in items]
+        out += ["### %s" % a, ""]
+        for s, p in sorted(by[a], key=lambda x: norm(x[0])):
+            ep, t = first(p); line = (lyric(S.get(ep, []), t, 1) or [""])[0] if t else ""
+            line = " ".join(line.split()[:12]) + ("…" if len(line.split()) > 12 else "")
+            out += ["- **%s**: %s  " % ('"%s"' % s if s else "Song not named", plays_md(p, titles)),
+                    "  " + ("First line: “%s”  \n  " % esc(line) if line else "") + "**Listen:** " + links(a, s)]
+            for k, ts in p.items(): by_ep.setdefault(k, []).append((min(ts) if ts else "", a + (', "%s"' % s if s else "")))
+        out.append("")
+    out.append("## By episode\n")
+    order = lambda k: (0, int(k[4:])) if k[4:].isdigit() else (1, k)
+    for k in sorted(by_ep, key=order):
+        out.append("- %s: %s" % (link(k, titles), "; ".join("%s%s" % (x, " (%s)" % t if t else "") for t, x in sorted(set(by_ep[k])))))
     open(os.path.join(PAGES, "music.md"), "w", encoding="utf-8").write("\n".join(out) + "\n")
-    print("music page: %d of Sherwin's songs, %d other artists, %d songs" % (len(own), len(by), len(songs)))
+    print("music page: %d of Sherwin's songs, %d other artists, %d songs, %d episodes" % (len(own), len(by), len(songs), len(by_ep)))
 
 if __name__ == "__main__":
     assert norm("Modern Major-General") == norm("Modern Major General") and norm("Belle & Sebastian") == "belle and sebastian"
+    L = [("00:00", '♪ [Edith Piaf, "Hymn to Love"] If the sky'), ("00:28", "♪ Of the stars"), ("00:40", "Spoken."), ("00:50", "♪ later")]
+    assert lyric(L, "00:00", 9) == ["If the sky", "Of the stars"] and lyric(L, "00:28", 1) == ["Of the stars"] and lyric(L, "09:99", 3) == []
+    assert ep_key("AMV09") == "amv:9" and ep_key("amv_oldnumber9") == "amv:oldnumber9" and secs("10:09") == 609
     main()
