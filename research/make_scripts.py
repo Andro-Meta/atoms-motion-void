@@ -275,6 +275,8 @@ def main():
             if os.path.exists(vf): psp = voiced([p for _, p in paras], psp, open(vf, "rb").read())
             psp = marked([p for _, p in paras], psp, marks, [t for t, _ in paras])
             psp = moved([p for _, p in paras], psp, [t for t, _ in paras], fixes)
+            for a, b in zip(psp, psp[1:]):   # a song's tail running into the next spoken line ends when he speaks (AMV 37: 7 s both lit)
+                if a and b and a[1] > b[0]: a[1] = max(a[0], b[0])
             with open(sync, "w", encoding="utf-8", newline="\n") as o:
                 for sp in psp: o.write("%d\t%d\n" % ((round(sp[0] * 1000), round(sp[1] * 1000)) if sp else (-1, -1)))
         elif os.path.exists(sync): os.remove(sync)
