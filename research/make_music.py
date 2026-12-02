@@ -36,7 +36,7 @@ def links(artist, song):
     """Where to hear it: search links, since exact pages would need each service's API (and some songs aren't there)."""
     k = q(artist, song)
     return ("[Spotify](https://open.spotify.com/search/%s) · [YouTube Music](https://music.youtube.com/search?q=%s) · "
-            "[Bandcamp](https://bandcamp.com/search?q=%s) · [lyrics on Genius](https://genius.com/search?q=%s)" % (k, k, k, k))
+            "[Bandcamp](https://bandcamp.com/search?q=%s)" % (k, k, k))
 
 def plays_md(plays, titles):
     """Each episode with its minutes; a minute plays from there in the app."""
@@ -101,14 +101,14 @@ def main():
            "summary: Every song heard in the shows, who made it, where it plays, and where to find it.\n---\n",
            "Every song heard in the shows, by who made it, with the episode and minute where it plays (in the app, a minute "
            "plays the show from there). A minute is given where the script marks the song; otherwise the song is credited to "
-           "that episode. Lyrics are as they're heard in the show, so a word may be misheard. Other artists' songs show only "
-           "their first line; the full words are a tap away on Genius. The listening links search each service, since not "
+           "that episode. Lyrics are as they're heard in the show, so a word may be misheard. Other artists' songs show their "
+           "first line; the rest is in the episode's script at that minute. The listening links search each service, since not "
            "every song is on every one.\n",
            "\n## Sherwin's own songs\n"]
     by_ep = {}   # episode -> [(time, line)]
     for title in sorted(own, key=lambda x: norm(x).replace("the ", "", 1)):
         out += ["### %s" % title, "", "**Where you hear it:** %s  " % plays_md(own[title], titles),
-                "**Listen:** %s" % links("Sherwin Sleeves", title).rsplit(" · ", 1)[0] + (" · [about the song](%s)" % about[title] if about.get(title) else "")]
+                "**Listen:** %s" % links("Sherwin Sleeves", title) + (" · [about the song](%s)" % about[title] if about.get(title) else "")]
         ep, t = first(own[title]); words = lyric(S.get(ep, []), t, 40) if t else []
         if words: out += ["", "<details><summary>Lyrics, as heard</summary>", "", "  \n".join(esc(w) for w in words), "", "</details>"]
         out.append("")
