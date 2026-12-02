@@ -1,0 +1,58 @@
+{
+ "marks": [
+  {
+   "start": 0.0,
+   "end": 56.474,
+   "label": "Instrumental Intro",
+   "checked": true
+  },
+  {
+   "start": 63.24,
+   "end": 69.83,
+   "label": "Instrumental",
+   "checked": false
+  },
+  {
+   "start": 642.1,
+   "end": 695.0,
+   "label": "Instrumental",
+   "checked": false
+  },
+  {
+   "start": 700.08,
+   "end": 707.0,
+   "label": "Instrumental",
+   "checked": false
+  },
+  {
+   "start": 734.54,
+   "end": 745.0,
+   "label": "Instrumental",
+   "checked": false
+  },
+  {
+   "start": 752.15,
+   "end": 773.0,
+   "label": "Instrumental",
+   "checked": false
+  },
+  {
+   "start": 1091.76,
+   "end": 1210.0,
+   "label": "♪ How long you build your heart? How long you build your hea",
+   "checked": false
+  },
+  {
+   "start": 1527.46,
+   "end": 1593.0,
+   "label": "Instrumental",
+   "checked": false
+  },
+  {
+   "start": 2051.42,
+   "end": 2150.16,
+   "label": "♪ I shall be loving you / through all eternity. / But if you",
+   "checked": false
+  }
+ ]
+}
