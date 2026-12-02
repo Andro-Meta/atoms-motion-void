@@ -177,15 +177,21 @@ def voiced(paras, psp, v, bin=0.002, quiet=90, loud=120):
     which Michael heard by ear). v is the voice track alone (music_env.py .voice.bin, 0-255 per 2 ms): where it is still
     truly quiet at a paragraph's start, the paragraph starts where the voice does, if real speech (over 60% of 0.15 s
     loud) follows within 0.3 s and comes before the paragraph's end. Spoken only: singing on old records sits too quietly
-    in the voice track to trust (AMV 19's Eddie Cantor song jumped 47 s), and songs are marked by ear instead."""
+    in the voice track to trust (AMV 19's Eddie Cantor song jumped 47 s), and songs are marked by ear instead.
+    A paragraph lit wholly while the voice is silent (AMV 42's closing "You've been listening", 5 s early over the outro
+    music) moves whole to the voice that follows within 10 s, never past the next paragraph's start."""
     out = [list(sp) if sp else None for sp in psp]
-    for p, sp in zip(paras, out):
+    for i, (p, sp) in enumerate(zip(paras, out)):
         if not sp or p.startswith("♪"): continue
         a, z = int(sp[0] / bin), min(int(sp[1] / bin), len(v))
         if any(b >= quiet for b in v[a:a + 100]): continue   # voice already there (or within 0.2 s): leave it
-        speech = lambda j: any(sum(b >= loud for b in v[k:k + 75]) > 45 for k in range(j, min(j + 150, z)))
-        j = next((j for j in range(a, z) if v[j] >= quiet and speech(j)), None)   # skips a lone breath or blip
-        if j is not None: sp[0] = round(j * bin, 3)
+        nxt = next((o[0] for o in out[i + 1:] if o), None)
+        lim = z if any(b >= quiet for b in v[a:z]) else min(z + 5000, len(v), int(nxt / bin) if nxt is not None else len(v))
+        speech = lambda j: any(sum(b >= loud for b in v[k:k + 75]) > 45 for k in range(j, min(j + 150, lim)))
+        j = next((j for j in range(a, lim) if v[j] >= quiet and speech(j)), None)   # skips a lone breath or blip
+        if j is None: continue
+        if j >= z: sp[1] = round(min(j * bin + sp[1] - sp[0], nxt if nxt is not None else 1e9), 3)   # wholly early: keep its length
+        sp[0] = round(j * bin, 3)
     return out
 
 
@@ -316,6 +322,8 @@ def test():
     assert songs(["♪ A"], [[50, 60]], [{"lyrics_start": 5}]) == [[50, 60]]   # 45 s away: another song, left alone
     v = bytes([0] * 1000 + [200] * 500 + [0] * 500 + [100] * 30 + [0] * 300 + [200] * 400)   # silent 2 s, voice 1 s, silent, blip at 4.0, voice at 4.66 s
     assert voiced(["A", "B", "C", "D", "E", "♪ F"], [[0.4, 3.0], [3.1, 5.0], [2.05, 3.5], [3.1, 3.9], None, [0.4, 3.0]], v) == [[2.0, 3.0], [4.66, 5.0], [2.05, 3.5], [3.1, 3.9], None, [0.4, 3.0]]   # starts move to the voice, past a lone blip; never past the end; already talking, or never heard, or sung: left alone
+    assert voiced(["A", "B"], [[0.4, 1.0], [2.9, 3.0]], v) == [[2.0, 2.6], [2.9, 3.0]]   # lit wholly before the voice: moves whole to it
+    assert voiced(["A", "B"], [[0.4, 1.0], [1.5, 2.9]], v) == [[0.4, 1.0], [2.0, 2.9]]   # but never past the next paragraph's start
     m = marked(["Said.", "♪ Song"], [[0, 10], [101.2, 130]], [{"start": 100.25, "end": 133.9}], [0, 100])
     assert m == [[0, 10], [100.25, 133.9]], m   # marked by ear: exact
     m = marked(["♪ Verse", "♪ Chorus"], [[101, 110], [115, 125]], [{"start": 100, "end": 130}], [100, 115])
