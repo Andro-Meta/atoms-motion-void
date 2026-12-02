@@ -172,24 +172,36 @@ def songs(paras, psp, blocks):
     return out
 
 
-def voiced(paras, psp, v, bin=0.002, quiet=90, loud=120):
+def voiced(paras, psp, v, bin=0.002, quiet=90, loud=90):   # loud=120 skipped quietly said words (AMV 34: 3.4 s of "As I crossed the bridge")
     """Whisper smears a paragraph's first words back over the music before them (AMV 9: lit at 54.4 s, said at 56.5 s,
     which Michael heard by ear). v is the voice track alone (music_env.py .voice.bin, 0-255 per 2 ms): where it is still
     truly quiet at a paragraph's start, the paragraph starts where the voice does, if real speech (over 60% of 0.15 s
     loud) follows within 0.3 s and comes before the paragraph's end. Spoken only: singing on old records sits too quietly
     in the voice track to trust (AMV 19's Eddie Cantor song jumped 47 s), and songs are marked by ear instead.
     A paragraph lit wholly while the voice is silent (AMV 42's closing "You've been listening", 5 s early over the outro
-    music) moves whole to the voice that follows within 10 s, never past the next paragraph's start."""
+    music) moves whole to the voice that follows within 10 s, never past the next paragraph's start.
+    Lit late works the same way back: where the voice is already going at the start, and it began after a real pause
+    (0.3 s quiet) within the 3 s before, after the paragraph before ended, the paragraph starts there (AMV 32: "Someone
+    was sleeping" said at 528.6, lit at 529.2). A start never jumps over more than 0.1 s of sound in either direction.
+    Only spoken paragraphs; never before the paragraph before ends."""
     out = [list(sp) if sp else None for sp in psp]
+    speech = lambda j, lim: any(sum(b >= loud for b in v[k:k + 75]) > 45 for k in range(j, min(j + 150, lim)))
     for i, (p, sp) in enumerate(zip(paras, out)):
         if not sp or p.startswith("♪"): continue
         a, z = int(sp[0] / bin), min(int(sp[1] / bin), len(v))
-        if any(b >= quiet for b in v[a:a + 100]): continue   # voice already there (or within 0.2 s): leave it
+        if any(b >= quiet for b in v[a:a + 100]):   # voice already there (or within 0.2 s): did it start earlier, after a pause?
+            prev = next((o[1] for o in reversed(out[:i]) if o), 0)
+            lo, j, run = max(int(prev / bin), a - 1500, 0), a, 0
+            while j > lo and run < 150:
+                j -= 1; run = run + 1 if v[j] < quiet else 0
+            if run < 150: continue   # no pause found: one run of speech, leave it
+            j = next((k for k in range(j + run, a + 100) if v[k] >= quiet and speech(k, z)), None)
+            if j is not None and j < a and sum(b >= quiet for b in v[j:a]) > 0: sp[0] = round(j * bin, 3)
+            continue
         nxt = next((o[0] for o in out[i + 1:] if o), None)
         lim = z if any(b >= quiet for b in v[a:z]) else min(z + 5000, len(v), int(nxt / bin) if nxt is not None else len(v))
-        speech = lambda j: any(sum(b >= loud for b in v[k:k + 75]) > 45 for k in range(j, min(j + 150, lim)))
-        j = next((j for j in range(a, lim) if v[j] >= quiet and speech(j)), None)   # skips a lone breath or blip
-        if j is None: continue
+        j = next((j for j in range(a, lim) if v[j] >= quiet and speech(j, lim)), None)   # skips a lone breath or blip
+        if j is None or sum(b >= quiet for b in v[a:j]) > 50: continue   # never past real (quiet) words: AMV 18, Old Number 12
         if j >= z: sp[1] = round(min(j * bin + sp[1] - sp[0], nxt if nxt is not None else 1e9), 3)   # wholly early: keep its length
         sp[0] = round(j * bin, 3)
     return out
@@ -326,6 +338,9 @@ def test():
     assert voiced(["A", "B", "C", "D", "E", "♪ F"], [[0.4, 3.0], [3.1, 5.0], [2.05, 3.5], [3.1, 3.9], None, [0.4, 3.0]], v) == [[2.0, 3.0], [4.66, 5.0], [2.05, 3.5], [3.1, 3.9], None, [0.4, 3.0]]   # starts move to the voice, past a lone blip; never past the end; already talking, or never heard, or sung: left alone
     assert voiced(["A", "B"], [[0.4, 1.0], [2.9, 3.0]], v) == [[2.0, 2.6], [2.9, 3.0]]   # lit wholly before the voice: moves whole to it
     assert voiced(["A", "B"], [[0.4, 1.0], [1.5, 2.9]], v) == [[0.4, 1.0], [2.0, 2.9]]   # but never past the next paragraph's start
+    assert voiced(["A"], [[2.4, 3.0]], v) == [[2.0, 3.0]]   # lit late: back to where the voice began after the pause
+    assert voiced(["A", "B"], [[0.5, 2.2], [2.4, 3.0]], v) == [[2.0, 2.2], [2.4, 3.0]]   # mid-speech, no pause since the one before: left
+    assert voiced(["A"], [[0.4, 3.0]], bytes([0] * 200 + [95, 40] * 150 + [0] * 500 + [200] * 500)) == [[0.4, 3.0]]   # quiet words before the loud ones: not jumped over
     m = marked(["Said.", "♪ Song"], [[0, 10], [101.2, 130]], [{"start": 100.25, "end": 133.9}], [0, 100])
     assert m == [[0, 10], [100.25, 133.9]], m   # marked by ear: exact
     m = marked(["♪ Verse", "♪ Chorus"], [[101, 110], [115, 125]], [{"start": 100, "end": 130}], [100, 115])
