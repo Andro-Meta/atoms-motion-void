@@ -272,6 +272,7 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
 
     void follow() {
         double t = mp.getCurrentPosition() / 1000.0, prev = lastSec; lastSec = t;
+        if (now() != null && !java.util.Arrays.equals(songAt(now(), t), sentSong)) metadata(now());   // a song began or ended: tell the car
         float base = baseVolume(), target = base;
         if (fading > 0) {                                   // fading out (1 s), then jump, then fade back in
             if (--fading == 0) { mp.seekTo((int) (jumpTo * 1000)); lastSec = jumpTo; vol = 0f; settle = System.currentTimeMillis() + 1500; }
@@ -302,11 +303,31 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
     // What a car stereo, the lock screen and a watch show (over Bluetooth AVRCP: title, artist, album, genre, track number;
     // newer cars also take the picture). The episode's art loads once in the background, then the metadata is sent again with it.
     Images images; android.graphics.Bitmap art; String artFor = ""; int shows;
+    org.json.JSONObject music; String[] sentSong;
+    /** [artist, song] if a named song from music.json plays at t: its minute lies in one of sound.json's music stretches
+     *  (128 of 129 timed songs do), and t is inside that stretch. Else null. */
+    String[] songAt(Episode e, double t) {
+        try {
+            if (music == null) try (java.io.InputStream in = getAssets().open("music.json")) { music = new org.json.JSONObject(new String(Episode.read(in), "UTF-8")); }
+            if (sound == null) soundFor(e);
+            org.json.JSONArray l = music.optJSONArray(e.id), st = sound.optJSONObject(e.id) == null ? null : sound.optJSONObject(e.id).optJSONArray("m");
+            for (int i = 0; l != null && st != null && i < l.length(); i++) {
+                org.json.JSONArray s = l.getJSONArray(i);
+                if (s.isNull(1) || s.isNull(2)) continue;
+                String[] mm = s.getString(2).split(":"); int x = Integer.parseInt(mm[0]) * 60 + Integer.parseInt(mm[1]);
+                for (int j = 0; j < st.length(); j++) { org.json.JSONArray r = st.getJSONArray(j);
+                    if (r.getDouble(0) - 5 <= x && x < r.getDouble(1) && t >= r.getDouble(0) && t < r.getDouble(1)) return new String[]{s.getString(0), s.getString(1)}; }
+            }
+        } catch (Exception x) { music = new org.json.JSONObject(); }
+        return null;
+    }
+
     void metadata(Episode e) {
+        String[] song = sentSong = songAt(e, pos() / 1000.0);   // while a named song plays the car shows it; the album still says which show
         android.media.MediaMetadata.Builder m = new android.media.MediaMetadata.Builder()
-                .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, e.title)   // the number goes in the track number
-                .putString(android.media.MediaMetadata.METADATA_KEY_DISPLAY_TITLE, e.title)
-                .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, "Sherwin Sleeves")
+                .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, song != null ? song[1] : e.title)   // the number goes in the track number
+                .putString(android.media.MediaMetadata.METADATA_KEY_DISPLAY_TITLE, song != null ? song[1] : e.title)
+                .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, song != null ? song[0] : "Sherwin Sleeves")
                 .putString(android.media.MediaMetadata.METADATA_KEY_ALBUM, "Atoms, Motion & the Void")
                 .putString(android.media.MediaMetadata.METADATA_KEY_ALBUM_ARTIST, "Sean Hurley")
                 .putString(android.media.MediaMetadata.METADATA_KEY_GENRE, "Radio Show")
