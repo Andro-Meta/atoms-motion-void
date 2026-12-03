@@ -63,6 +63,7 @@ aside .top { position: relative; padding: 10px 12px; border-bottom: 1px solid va
 .keys ul { margin: 0; padding-left: 16px; }
 .song .what { font-size: 12px; color: var(--dim); }
 .song .what.lit { color: var(--accent); }
+.song .what.shz b { color: var(--ink); }
 .song textarea { width: 100%; font: 12px var(--serif); background: var(--panel); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; padding: 4px 6px; resize: vertical; min-height: 2.6em; }
 #songs { overflow-y: auto; padding: 6px; display: grid; gap: 6px; align-content: start; }
 .song { border: 1px solid var(--rule); border-radius: 8px; padding: 7px 8px; display: grid; gap: 5px; background: var(--bg); }
@@ -282,6 +283,7 @@ function list() {
       : i !== sel && !m.lyric ? `<div class="what">No script line: the read-along stays dark here.</div>`
       : `<div class="what">No script line: the read-along stays dark here. If it's sung, type the words to add them to the script:</div>
          <textarea data-f="lyric" rows="2" placeholder="♪ The words, lines split with /" aria-label="Song ${i + 1} words">${esc(m.lyric)}</textarea>`;
+    const shz = (S.ids || []).find(r => r.start < m.end && r.end > m.start);   // the guess for the stretch overlapping this song
     const note = L.map(j => /^♪\s*\[([^,\]]+),\s*"([^"\]]+)"\]/.exec(S.paras[j].text)).find(x => x), k = kindOf(m);   // the script's own [Artist, "Title"] note, as a suggestion
     return `<div class="song${i === sel ? " sel" : ""}${m.checked ? " checked" : ""}" data-i="${i}">
     <div class="row"><select data-f="kind" aria-label="Song ${i + 1} type" title="What this stretch is">${KINDS.map(([v, t]) => `<option value="${v}"${v === k ? " selected" : ""}>${t}</option>`).join("")}</select>
@@ -291,6 +293,7 @@ function list() {
     <button type="button" data-del title="Delete this song mark (Ctrl+Z brings it back)" aria-label="Delete song ${i + 1}">✕</button></div>
     <div class="row"><input type="text" class="tm s" data-f="start" value="${fmt(m.start)}" aria-label="Start" title="Start"><button type="button" data-go="start" title="Play from 2 s before the start">▶</button>
     <input type="text" class="tm e" data-f="end" value="${fmt(m.end)}" aria-label="End" title="End"><button type="button" data-go="end" title="Play from 2 s before the end">▶</button></div>
+    ${shz && !m.artist ? `<div class="what shz">Shazam heard <b>${esc(shz.artist)} – ${esc(shz.title)}</b> (${shz.pieces} of ${shz.tried} clips) <button type="button" data-shz title="Fill in this artist and title">Use</button></div>` : ""}
     ${i > 0 && marks[i - 1].end > m.start ? `<div class="warn">Overlaps the song before it</div>` : ""}
     ${what}
     ${i === sel ? `<div class="row tools">Editing the <b class="${edge}">${edge}</b> line <button type="button" data-loop class="${loop ? "on" : ""}" title="Replay 2 s either side of this line until you stop it (L)">${loop ? "■ Stop loop" : "⟲ Loop it"}</button><button type="button" data-fit title="Zoom so this whole song fills the view (F)">Fit song</button><button type="button" data-snap title="Move this line to the nearest place the music turns ${edge === "start" ? "on" : "off"} (M)">Snap to music</button></div>` : ""}</div>`;
@@ -320,6 +323,7 @@ async function save() {
 $("#songs").addEventListener("click", ev => {
   const card = ev.target.closest(".song"); if (!card) return; const i = +card.dataset.i, g = ev.target.closest("[data-go]");
   if (ev.target.closest("[data-del]")) { del(i); return; }
+  if (ev.target.closest("[data-shz]")) { const r = S.ids.find(r => r.start < marks[i].end && r.end > marks[i].start); snapshot(); marks[i].artist = r.artist; marks[i].label = r.title; changed(); relist(); return; }
   if (ev.target.closest("[data-loop]")) { setLoop(!loop); return; }
   if (ev.target.closest("[data-snap]")) { snap(); return; }
   if (ev.target.closest("[data-fit]")) { fit(marks[i]); return; }

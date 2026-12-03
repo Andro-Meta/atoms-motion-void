@@ -82,7 +82,10 @@ def show_data(t):
         paras.insert(k, {"t": int(a["start"]), "start": None, "end": None, "moved": a["start"], "text": a["text"], "orig": "", "song": a["text"].startswith("♪"), "key": a["text"][:40], "added": True})
     mu = os.path.join(APP, "assets", "music.json")   # Sean's credits for the episode ("Music by: ..."), offered when naming a song's artist
     artists = [a for a, _ in json.load(open(mu, encoding="utf-8")).get(name.replace("amv_", "amv:", 1), [])] if os.path.exists(mu) else []
-    return {"name": t, "title": ("AMV %s: " % ep["n"] if ep.get("n") is not None else "") + ep.get("title", t), "dur": ep.get("dur"), "artists": artists,
+    ip = os.path.join(OUT, "ids", t + ".json")   # Shazam's guesses (identify_songs.py), offered on a song with no artist yet
+    ids = [{"start": r["start"], "end": r["end"], "tried": r["tried"], **{k: r["suggest"][0][k] for k in ("artist", "title", "pieces")}}
+           for r in json.load(open(ip, encoding="utf-8")) if r["suggest"]] if os.path.exists(ip) else []
+    return {"name": t, "ids": ids, "title": ("AMV %s: " % ep["n"] if ep.get("n") is not None else "") + ep.get("title", t), "dur": ep.get("dur"), "artists": artists,
             "paras": paras, "words": words, "marks": saved["marks"] if saved else auto_marks(t, name, paras), "saved": bool(saved), "bin": BIN}
 
 
