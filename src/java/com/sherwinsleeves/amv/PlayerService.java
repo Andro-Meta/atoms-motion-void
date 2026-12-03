@@ -66,7 +66,8 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
             }
         });
         // play from the car after Android has closed the player: the key goes to MediaButton, which starts us again
-        session.setMediaButtonReceiver(PendingIntent.getBroadcast(this, 0, new Intent(this, MediaButton.class), PendingIntent.FLAG_IMMUTABLE));
+        // mutable: Android fills the key in (immutable, the key arrived as null and play did nothing: 3.17.3)
+        session.setMediaButtonReceiver(PendingIntent.getBroadcast(this, 0, new Intent(Intent.ACTION_MEDIA_BUTTON).setClass(this, MediaButton.class), android.os.Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0));
         session.setActive(true);
         registerReceiver(noisy, new android.content.IntentFilter(android.media.AudioManager.ACTION_AUDIO_BECOMING_NOISY));
         ui.post(tick);

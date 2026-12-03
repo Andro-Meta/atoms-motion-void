@@ -1,4 +1,3 @@
-**What's new in 3.17.3**
+**What's new in 3.17.4**
 
-- Bluetooth reconnect: when the car connects and sends Play, AMV carries on with your last show from where it stopped, even if Android had closed the app in the background. No need to open the app and press play.
-- From 3.17.2: car genre "RadioGhost.com", album "Atoms, Motion, and the Void".
+- Bluetooth reconnect, fixed: in 3.17.3 the car's Play reached AMV after Android had closed it, but arrived without the key, so nothing played. Now AMV starts again and carries on from where it stopped. Play AMV once after updating so Android knows to send Play to it.
