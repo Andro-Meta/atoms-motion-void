@@ -23,7 +23,7 @@ import java.util.List;
  * one, the next in the same list (episodes / specials) starts.
  */
 public final class PlayerService extends Service implements MediaPlayer.OnPreparedListener, MediaPlayer.OnCompletionListener, MediaPlayer.OnErrorListener {
-    static final String TOGGLE = "toggle", BACK = "back", FWD = "fwd", PREV = "prev", NEXT = "next";
+    static final String TOGGLE = "toggle", BACK = "back", FWD = "fwd", PREV = "prev", NEXT = "next", RESUME = "resume";   // RESUME: play pressed in the car while the player was stopped
     static PlayerService current;          // the activity talks to this directly (same process)
     static Runnable onChange;              // the activity's redraw, run on the main thread when anything changes
 
@@ -65,6 +65,8 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
                 return true;
             }
         });
+        // play from the car after Android has closed the player: the key goes to MediaButton, which starts us again
+        session.setMediaButtonReceiver(PendingIntent.getBroadcast(this, 0, new Intent(this, MediaButton.class), PendingIntent.FLAG_IMMUTABLE));
         session.setActive(true);
         registerReceiver(noisy, new android.content.IntentFilter(android.media.AudioManager.ACTION_AUDIO_BECOMING_NOISY));
         ui.post(tick);
@@ -77,6 +79,7 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
         foreground();
         String a = i == null ? null : i.getAction();
         if (TOGGLE.equals(a)) toggle();
+        else if (RESUME.equals(a)) resume();
         else if (BACK.equals(a)) seekBy(-15);
         else if (FWD.equals(a)) seekBy(30);
         else if (PREV.equals(a)) skip(-1);
@@ -157,6 +160,16 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
         ui.post(() -> android.widget.Toast.makeText(this, now() == null || Downloads.local(this, now()) == null ? "Couldn't play this show - check the internet connection, or download it for offline listening." : "Couldn't play the downloaded copy.", android.widget.Toast.LENGTH_LONG).show());
         changed();
         return true;
+    }
+
+    /** Carry on with the last show from where it stopped (nothing loaded yet: load it first). */
+    void resume() {
+        if (now() == null) {
+            List<Episode> all = Episode.load(this); String last = prefs.getString("last", "");
+            for (int i = 0; i < all.size(); i++) if (all.get(i).id.equals(last)) { play(all, i); return; }
+            return;
+        }
+        if (!playing()) toggle();
     }
 
     void toggle() {

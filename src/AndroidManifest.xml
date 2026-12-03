@@ -22,6 +22,9 @@
         </activity>
         <provider android:name=".Continue" android:authorities="com.sherwinsleeves.amv.continue" android:exported="true" />
         <service android:name=".PlayerService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+        <receiver android:name=".MediaButton" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MEDIA_BUTTON" /></intent-filter>
+        </receiver>
         <service android:name=".FeedCheck" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <service android:name=".Downloads" android:exported="false" android:foregroundServiceType="dataSync" />
     </application>
