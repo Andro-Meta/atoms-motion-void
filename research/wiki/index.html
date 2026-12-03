@@ -304,7 +304,8 @@ h2.feat { border:0; margin-bottom:6px; }
 .mf-follow i { width:9px; height:9px; border-radius:50%; background:var(--red); flex:none; animation:nowpulse 1.8s infinite; }
 .mf-follow em { font-style:normal; color:var(--dim); flex:none; }
 .script { max-width:68ch; margin:18px 0; } .sc-row { margin:0 0 16px; } .sc-t { display:block; font:600 .72rem var(--mono); color:var(--dim); margin-bottom:2px; } .sc-t a.play { font:inherit; padding:0; border:0; background:none; color:var(--dial); }
-.sc-row p { margin:0; font-size:1.05rem; line-height:1.65; } .sc-row.here { border-left:3px solid var(--dial); padding-left:10px; margin-left:-13px; } .sc-row p.sc-song { font-style:italic; color:var(--dim); }
+.sc-row p { margin:0; font-size:1.05rem; line-height:1.65; } #page h2.here, #page h3.here, #page li.here { border-left:3px solid var(--dial); padding-left:10px; margin-left:-13px; }
+.sc-row.here { border-left:3px solid var(--dial); padding-left:10px; margin-left:-13px; } .sc-row p.sc-song { font-style:italic; color:var(--dim); }
 .listen .btn { margin-left:8px; }
 .listen { margin:10px 0 0; } .listen a.play { font:600 .85rem var(--mono); padding:10px 18px 10px 14px; background:var(--dial); color:var(--bg); border-color:var(--dial); }
 /* story so far */
@@ -1084,7 +1085,8 @@ function drawList() {
 function markTabs(t) { document.querySelectorAll(".tabbar [data-tab]").forEach(a => a.classList.toggle("on", a.dataset.tab === t)); }
 function route() {
   if (!D) return;
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h = decodeURIComponent(location.hash.slice(1)), song = null;
+  if (h.startsWith("music/")) { song = h.slice(6).toLowerCase().replace(/["“”]/g, ""); h = "music"; }   // #music/Hold Still: the music page at that song
   let html;
   const mp = h.match(/^map\/([a-z]+)(?:\/(.+))?$/);
   if (mp && mp[1] === "world" && !GL.broken) { closeViewer(); $("#page").innerHTML = views.map(); initGlobe(mp[2]); markTabs("map"); closeSheet(); window.scrollTo(0, 0); return; }
@@ -1119,6 +1121,8 @@ function route() {
   window.scrollTo(0, 0);
   const row = at && [...document.querySelectorAll(".sc-row")].filter(r => +r.dataset.t <= +at[1]).pop();
   if (row) { row.classList.add("here"); row.scrollIntoView({ block: "center" }); }
+  const hit = song && [...document.querySelectorAll("#page h2, #page h3, #page li")].find(x => (x.matches("h2, h3") ? x : x.querySelector("strong") || x).textContent.toLowerCase().replace(/["“”]/g, "").trim() === song);
+  if (hit) { hit.classList.add("here"); hit.scrollIntoView({ block: "center" }); }
   const t = $("#page h1"); document.title = (t && h ? t.textContent + " · " : "") + "The Sherwin Sleeves Notebooks";
 }
 

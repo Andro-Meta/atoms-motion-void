@@ -617,10 +617,8 @@ Fall strangely through the sea.
 
 ### Charles Mingus
 
-- **"Meditation on Inner Peace"**: [[AMV 15]]  
+- **"Meditation on Inner Peace"**: [[AMV 15]] [17:09](amv://play?ep=amv:15&t=1029) ([read along](#script/amv-15@1029))  
   **Listen:** [Spotify](https://open.spotify.com/search/Charles%20Mingus%20Meditation%20on%20Inner%20Peace) · [YouTube Music](https://music.youtube.com/search?q=Charles%20Mingus%20Meditation%20on%20Inner%20Peace) · [Bandcamp](https://bandcamp.com/search?q=Charles%20Mingus%20Meditation%20on%20Inner%20Peace)
-- **"Meditation On Inner Peace (Live)"**: [[AMV 15]] [17:09](amv://play?ep=amv:15&t=1029) ([read along](#script/amv-15@1029))  
-  **Listen:** [Spotify](https://open.spotify.com/search/Charles%20Mingus%20Meditation%20On%20Inner%20Peace%20%28Live%29) · [YouTube Music](https://music.youtube.com/search?q=Charles%20Mingus%20Meditation%20On%20Inner%20Peace%20%28Live%29) · [Bandcamp](https://bandcamp.com/search?q=Charles%20Mingus%20Meditation%20On%20Inner%20Peace%20%28Live%29)
 
 ### The Corries
 
@@ -630,9 +628,7 @@ Fall strangely through the sea.
 
 ### Corrina Repp
 
-- **"Afloat"**: [[AMV 32]] [00:36](amv://play?ep=amv:32&t=36) ([read along](#script/amv-32@36))  
-  **Listen:** [Spotify](https://open.spotify.com/search/Corrina%20Repp%20Afloat) · [YouTube Music](https://music.youtube.com/search?q=Corrina%20Repp%20Afloat) · [Bandcamp](https://bandcamp.com/search?q=Corrina%20Repp%20Afloat)
-- **"Song for the Cardinals"**: [[AMV 13]] [21:21](amv://play?ep=amv:13&t=1281) ([read along](#script/amv-13@1281)); [[AMV 32]]  
+- **"Song for the Cardinals"**: [[AMV 13]] [21:21](amv://play?ep=amv:13&t=1281) ([read along](#script/amv-13@1281)); [[AMV 32]] [00:36](amv://play?ep=amv:32&t=36) ([read along](#script/amv-32@36))  
   **Listen:** [Spotify](https://open.spotify.com/search/Corrina%20Repp%20Song%20for%20the%20Cardinals) · [YouTube Music](https://music.youtube.com/search?q=Corrina%20Repp%20Song%20for%20the%20Cardinals) · [Bandcamp](https://bandcamp.com/search?q=Corrina%20Repp%20Song%20for%20the%20Cardinals)
 
 ### Danny Kaye
@@ -652,8 +648,6 @@ Fall strangely through the sea.
 - **"The Other Side of Life"**: [[AMV 15]] [24:49](amv://play?ep=amv:15&t=1489) ([read along](#script/amv-15@1489)); [[AMV 34]]  
   First line: “I don't have any more problems. All of my worries are gone.”  
   **Listen:** [Spotify](https://open.spotify.com/search/David%20Byrne%20The%20Other%20Side%20of%20Life) · [YouTube Music](https://music.youtube.com/search?q=David%20Byrne%20The%20Other%20Side%20of%20Life) · [Bandcamp](https://bandcamp.com/search?q=David%20Byrne%20The%20Other%20Side%20of%20Life)
-- **"The Other Side of This Life"**: [[AMV 15]] [25:03](amv://play?ep=amv:15&t=1503) ([read along](#script/amv-15@1503))  
-  **Listen:** [Spotify](https://open.spotify.com/search/David%20Byrne%20The%20Other%20Side%20of%20This%20Life) · [YouTube Music](https://music.youtube.com/search?q=David%20Byrne%20The%20Other%20Side%20of%20This%20Life) · [Bandcamp](https://bandcamp.com/search?q=David%20Byrne%20The%20Other%20Side%20of%20This%20Life)
 
 ### Dianogah
 
@@ -667,10 +661,8 @@ Fall strangely through the sea.
 
 ### Dino Pacifici
 
-- **"The Currents of Space"**: [[AMV 24]]  
+- **"The Currents of Space"**: [[AMV 24]] [00:33](amv://play?ep=amv:24&t=33) ([read along](#script/amv-24@33))  
   **Listen:** [Spotify](https://open.spotify.com/search/Dino%20Pacifici%20The%20Currents%20of%20Space) · [YouTube Music](https://music.youtube.com/search?q=Dino%20Pacifici%20The%20Currents%20of%20Space) · [Bandcamp](https://bandcamp.com/search?q=Dino%20Pacifici%20The%20Currents%20of%20Space)
-- **"The Currents of Space Pt. 1"**: [[AMV 24]] [00:33](amv://play?ep=amv:24&t=33) ([read along](#script/amv-24@33))  
-  **Listen:** [Spotify](https://open.spotify.com/search/Dino%20Pacifici%20The%20Currents%20of%20Space%20Pt.%201) · [YouTube Music](https://music.youtube.com/search?q=Dino%20Pacifici%20The%20Currents%20of%20Space%20Pt.%201) · [Bandcamp](https://bandcamp.com/search?q=Dino%20Pacifici%20The%20Currents%20of%20Space%20Pt.%201)
 
 ### Dr. Know
 
@@ -680,9 +672,7 @@ Fall strangely through the sea.
 
 ### Drowsy
 
-- **"Bed of Pyre and Stone"**: [[AMV 14]] [06:30](amv://play?ep=amv:14&t=390) ([read along](#script/amv-14@390))  
-  **Listen:** [Spotify](https://open.spotify.com/search/Drowsy%20Bed%20of%20Pyre%20and%20Stone) · [YouTube Music](https://music.youtube.com/search?q=Drowsy%20Bed%20of%20Pyre%20and%20Stone) · [Bandcamp](https://bandcamp.com/search?q=Drowsy%20Bed%20of%20Pyre%20and%20Stone)
-- **"Bed of Pyre and Wood"**: [[AMV 7]]; [[AMV 14]]  
+- **"Bed of Pyre and Wood"**: [[AMV 7]]; [[AMV 14]] [06:30](amv://play?ep=amv:14&t=390) ([read along](#script/amv-14@390))  
   **Listen:** [Spotify](https://open.spotify.com/search/Drowsy%20Bed%20of%20Pyre%20and%20Wood) · [YouTube Music](https://music.youtube.com/search?q=Drowsy%20Bed%20of%20Pyre%20and%20Wood) · [Bandcamp](https://bandcamp.com/search?q=Drowsy%20Bed%20of%20Pyre%20and%20Wood)
 
 ### The Dubliners
@@ -693,11 +683,9 @@ Fall strangely through the sea.
 
 ### Eddie Cantor
 
-- **"Laff it Off!"**: [[AMV 6]]; [[AMV 12]]; [[AMV 19]] [11:25](amv://play?ep=amv:19&t=685) ([read along](#script/amv-19@685))  
+- **"Laff it Off!"**: [[AMV 6]] [12:16](amv://play?ep=amv:6&t=736) ([read along](#script/amv-6@736)); [[AMV 12]]; [[AMV 19]] [11:25](amv://play?ep=amv:19&t=685) ([read along](#script/amv-19@685))  
   First line: “It doesn't pay to worry, it doesn't pay to fret.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Eddie%20Cantor%20Laff%20it%20Off%21) · [YouTube Music](https://music.youtube.com/search?q=Eddie%20Cantor%20Laff%20it%20Off%21) · [Bandcamp](https://bandcamp.com/search?q=Eddie%20Cantor%20Laff%20it%20Off%21)
-- **"Okay, Toots!"**: [[AMV 6]] [12:16](amv://play?ep=amv:6&t=736) ([read along](#script/amv-6@736))  
-  **Listen:** [Spotify](https://open.spotify.com/search/Eddie%20Cantor%20Okay%2C%20Toots%21) · [YouTube Music](https://music.youtube.com/search?q=Eddie%20Cantor%20Okay%2C%20Toots%21) · [Bandcamp](https://bandcamp.com/search?q=Eddie%20Cantor%20Okay%2C%20Toots%21)
 
 ### Edith Piaf
 
@@ -761,9 +749,7 @@ Fall strangely through the sea.
 
 ### Francis Lai
 
-- **"Ninna Nanna"**: [[AMV 16]] [14:16](amv://play?ep=amv:16&t=856) ([read along](#script/amv-16@856))  
-  **Listen:** [Spotify](https://open.spotify.com/search/Francis%20Lai%20Ninna%20Nanna) · [YouTube Music](https://music.youtube.com/search?q=Francis%20Lai%20Ninna%20Nanna) · [Bandcamp](https://bandcamp.com/search?q=Francis%20Lai%20Ninna%20Nanna)
-- **"Ninna Nonna"**: [[AMV 16]] [15:00](amv://play?ep=amv:16&t=900) ([read along](#script/amv-16@900))  
+- **"Ninna Nonna"**: [[AMV 16]] [14:16](amv://play?ep=amv:16&t=856) ([read along](#script/amv-16@856))  
   First line: “Nina oh”  
   **Listen:** [Spotify](https://open.spotify.com/search/Francis%20Lai%20Ninna%20Nonna) · [YouTube Music](https://music.youtube.com/search?q=Francis%20Lai%20Ninna%20Nonna) · [Bandcamp](https://bandcamp.com/search?q=Francis%20Lai%20Ninna%20Nonna)
 
@@ -814,8 +800,6 @@ Fall strangely through the sea.
 - **"My Echo, My Shadow and Me"**: [[AMV 34]] [07:21](amv://play?ep=amv:34&t=441) ([read along](#script/amv-34@441))  
   First line: “We three, we're all alone, living in a memory, my echo, my…”  
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Ink%20Spots%20My%20Echo%2C%20My%20Shadow%20and%20Me) · [YouTube Music](https://music.youtube.com/search?q=The%20Ink%20Spots%20My%20Echo%2C%20My%20Shadow%20and%20Me) · [Bandcamp](https://bandcamp.com/search?q=The%20Ink%20Spots%20My%20Echo%2C%20My%20Shadow%20and%20Me)
-- **"Someone's Rockin My Dreamboat"**: [[AMV 22]] [00:08](amv://play?ep=amv:22&t=8) ([read along](#script/amv-22@8))  
-  **Listen:** [Spotify](https://open.spotify.com/search/The%20Ink%20Spots%20Someone%27s%20Rockin%20My%20Dreamboat) · [YouTube Music](https://music.youtube.com/search?q=The%20Ink%20Spots%20Someone%27s%20Rockin%20My%20Dreamboat) · [Bandcamp](https://bandcamp.com/search?q=The%20Ink%20Spots%20Someone%27s%20Rockin%20My%20Dreamboat)
 - **"Someone's Rocking My Dreamboat"**: [[AMV 22]] [00:00](amv://play?ep=amv:22&t=0) ([read along](#script/amv-22@0)); [[AMV 34]]  
   First line: “Someone's rocking my dreamboat, Someone's invading my dream.”  
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Ink%20Spots%20Someone%27s%20Rocking%20My%20Dreamboat) · [YouTube Music](https://music.youtube.com/search?q=The%20Ink%20Spots%20Someone%27s%20Rocking%20My%20Dreamboat) · [Bandcamp](https://bandcamp.com/search?q=The%20Ink%20Spots%20Someone%27s%20Rocking%20My%20Dreamboat)
@@ -924,11 +908,9 @@ Fall strangely through the sea.
 
 ### My Brightest Diamond
 
-- **"Disappear"**: [[AMV 10]]; [[AMV 18]] [09:38](amv://play?ep=amv:18&t=578) ([read along](#script/amv-18@578))  
+- **"Disappear"**: [[AMV 10]] [33:08](amv://play?ep=amv:10&t=1988) ([read along](#script/amv-10@1988)); [[AMV 18]] [09:38](amv://play?ep=amv:18&t=578) ([read along](#script/amv-18@578))  
   First line: “Noisy alarms and phone bells”  
   **Listen:** [Spotify](https://open.spotify.com/search/My%20Brightest%20Diamond%20Disappear) · [YouTube Music](https://music.youtube.com/search?q=My%20Brightest%20Diamond%20Disappear) · [Bandcamp](https://bandcamp.com/search?q=My%20Brightest%20Diamond%20Disappear)
-- **"Gone Away"**: [[AMV 10]] [33:08](amv://play?ep=amv:10&t=1988) ([read along](#script/amv-10@1988))  
-  **Listen:** [Spotify](https://open.spotify.com/search/My%20Brightest%20Diamond%20Gone%20Away) · [YouTube Music](https://music.youtube.com/search?q=My%20Brightest%20Diamond%20Gone%20Away) · [Bandcamp](https://bandcamp.com/search?q=My%20Brightest%20Diamond%20Gone%20Away)
 
 ### Napoli 23
 
@@ -968,10 +950,8 @@ Fall strangely through the sea.
 
 ### Piano Magic
 
-- **"Son De Mar"**: [[AMV 11]]; [[AMV 21]]  
+- **"Son De Mar"**: [[AMV 11]] [05:43](amv://play?ep=amv:11&t=343) ([read along](#script/amv-11@343)); [[AMV 21]] [18:58](amv://play?ep=amv:21&t=1138) ([read along](#script/amv-21@1138))  
   **Listen:** [Spotify](https://open.spotify.com/search/Piano%20Magic%20Son%20De%20Mar) · [YouTube Music](https://music.youtube.com/search?q=Piano%20Magic%20Son%20De%20Mar) · [Bandcamp](https://bandcamp.com/search?q=Piano%20Magic%20Son%20De%20Mar)
-- **"Son de Mar: Part IV"**: [[AMV 11]] [05:43](amv://play?ep=amv:11&t=343) ([read along](#script/amv-11@343)); [[AMV 21]] [18:58](amv://play?ep=amv:21&t=1138) ([read along](#script/amv-21@1138))  
-  **Listen:** [Spotify](https://open.spotify.com/search/Piano%20Magic%20Son%20de%20Mar%3A%20Part%20IV) · [YouTube Music](https://music.youtube.com/search?q=Piano%20Magic%20Son%20de%20Mar%3A%20Part%20IV) · [Bandcamp](https://bandcamp.com/search?q=Piano%20Magic%20Son%20de%20Mar%3A%20Part%20IV)
 
 ### Pink Floyd
 
@@ -1002,9 +982,7 @@ Fall strangely through the sea.
 
 ### Radiohead
 
-- **"Exit Music (For a Film)"**: [[AMV 32]] [28:33](amv://play?ep=amv:32&t=1713) ([read along](#script/amv-32@1713))  
-  **Listen:** [Spotify](https://open.spotify.com/search/Radiohead%20Exit%20Music%20%28For%20a%20Film%29) · [YouTube Music](https://music.youtube.com/search?q=Radiohead%20Exit%20Music%20%28For%20a%20Film%29) · [Bandcamp](https://bandcamp.com/search?q=Radiohead%20Exit%20Music%20%28For%20a%20Film%29)
-- **"How to Disappear Completely"**: [[AMV 20]] [15:26](amv://play?ep=amv:20&t=926) ([read along](#script/amv-20@926)); [[AMV 32]]  
+- **"How to Disappear Completely"**: [[AMV 20]] [15:26](amv://play?ep=amv:20&t=926) ([read along](#script/amv-20@926)); [[AMV 32]] [28:33](amv://play?ep=amv:32&t=1713) ([read along](#script/amv-32@1713))  
   First line: “It's not me”  
   **Listen:** [Spotify](https://open.spotify.com/search/Radiohead%20How%20to%20Disappear%20Completely) · [YouTube Music](https://music.youtube.com/search?q=Radiohead%20How%20to%20Disappear%20Completely) · [Bandcamp](https://bandcamp.com/search?q=Radiohead%20How%20to%20Disappear%20Completely)
 
@@ -1039,16 +1017,12 @@ Fall strangely through the sea.
 
 ### Sam Amidon
 
-- **"Fall On My Knees"**: [[AMV 32]] [38:29](amv://play?ep=amv:32&t=2309) ([read along](#script/amv-32@2309))  
-  **Listen:** [Spotify](https://open.spotify.com/search/Sam%20Amidon%20Fall%20On%20My%20Knees) · [YouTube Music](https://music.youtube.com/search?q=Sam%20Amidon%20Fall%20On%20My%20Knees) · [Bandcamp](https://bandcamp.com/search?q=Sam%20Amidon%20Fall%20On%20My%20Knees)
-- **"Saro"**: [[AMV 32]] [18:23](amv://play?ep=amv:32&t=1103) ([read along](#script/amv-32@1103))  
+- **"Saro"**: [[AMV 32]] [18:23](amv://play?ep=amv:32&t=1103) ([read along](#script/amv-32@1103)), [38:29](amv://play?ep=amv:32&t=2309) ([read along](#script/amv-32@2309))  
   **Listen:** [Spotify](https://open.spotify.com/search/Sam%20Amidon%20Saro) · [YouTube Music](https://music.youtube.com/search?q=Sam%20Amidon%20Saro) · [Bandcamp](https://bandcamp.com/search?q=Sam%20Amidon%20Saro)
 
 ### Sergey Cheremisinov
 
-- **"By the Winds"**: [[AMV 55]] [16:57](amv://play?ep=amv:55&t=1017) ([read along](#script/amv-55@1017))  
-  **Listen:** [Spotify](https://open.spotify.com/search/Sergey%20Cheremisinov%20By%20the%20Winds) · [YouTube Music](https://music.youtube.com/search?q=Sergey%20Cheremisinov%20By%20the%20Winds) · [Bandcamp](https://bandcamp.com/search?q=Sergey%20Cheremisinov%20By%20the%20Winds)
-- **"Northern Lullaby"**: [[AMV 55]] [05:17](amv://play?ep=amv:55&t=317) ([read along](#script/amv-55@317))  
+- **"Northern Lullaby"**: [[AMV 55]] [05:17](amv://play?ep=amv:55&t=317) ([read along](#script/amv-55@317)), [16:57](amv://play?ep=amv:55&t=1017) ([read along](#script/amv-55@1017))  
   **Listen:** [Spotify](https://open.spotify.com/search/Sergey%20Cheremisinov%20Northern%20Lullaby) · [YouTube Music](https://music.youtube.com/search?q=Sergey%20Cheremisinov%20Northern%20Lullaby) · [Bandcamp](https://bandcamp.com/search?q=Sergey%20Cheremisinov%20Northern%20Lullaby)
 
 ### Sigur Ros
@@ -1064,12 +1038,8 @@ Fall strangely through the sea.
 
 ### Skip Gorman
 
-- **"Night Herding Song"**: [[AMV 37]] [09:12](amv://play?ep=amv:37&t=552) ([read along](#script/amv-37@552))  
+- **"Night Herding Song"**: [[AMV 37]] [09:12](amv://play?ep=amv:37&t=552) ([read along](#script/amv-37@552)), [18:45](amv://play?ep=amv:37&t=1125) ([read along](#script/amv-37@1125)), [39:01](amv://play?ep=amv:37&t=2341) ([read along](#script/amv-37@2341))  
   **Listen:** [Spotify](https://open.spotify.com/search/Skip%20Gorman%20Night%20Herding%20Song) · [YouTube Music](https://music.youtube.com/search?q=Skip%20Gorman%20Night%20Herding%20Song) · [Bandcamp](https://bandcamp.com/search?q=Skip%20Gorman%20Night%20Herding%20Song)
-- **"Prisoner For Life"**: [[AMV 37]] [39:01](amv://play?ep=amv:37&t=2341) ([read along](#script/amv-37@2341))  
-  **Listen:** [Spotify](https://open.spotify.com/search/Skip%20Gorman%20Prisoner%20For%20Life) · [YouTube Music](https://music.youtube.com/search?q=Skip%20Gorman%20Prisoner%20For%20Life) · [Bandcamp](https://bandcamp.com/search?q=Skip%20Gorman%20Prisoner%20For%20Life)
-- **"Song Of A Cowboy"**: [[AMV 37]] [18:45](amv://play?ep=amv:37&t=1125) ([read along](#script/amv-37@1125))  
-  **Listen:** [Spotify](https://open.spotify.com/search/Skip%20Gorman%20Song%20Of%20A%20Cowboy) · [YouTube Music](https://music.youtube.com/search?q=Skip%20Gorman%20Song%20Of%20A%20Cowboy) · [Bandcamp](https://bandcamp.com/search?q=Skip%20Gorman%20Song%20Of%20A%20Cowboy)
 
 ### Somei Sato
 
@@ -1104,14 +1074,10 @@ Fall strangely through the sea.
 
 ### Tim Hecker
 
-- **"Chimeras"**: [[AMV 21]] [10:26](amv://play?ep=amv:21&t=626) ([read along](#script/amv-21@626))  
-  **Listen:** [Spotify](https://open.spotify.com/search/Tim%20Hecker%20Chimeras) · [YouTube Music](https://music.youtube.com/search?q=Tim%20Hecker%20Chimeras) · [Bandcamp](https://bandcamp.com/search?q=Tim%20Hecker%20Chimeras)
-- **"Harmony in Blue, Chimera"**: [[AMV 21]]  
+- **"Harmony in Blue, Chimera"**: [[AMV 21]] [10:26](amv://play?ep=amv:21&t=626) ([read along](#script/amv-21@626))  
   **Listen:** [Spotify](https://open.spotify.com/search/Tim%20Hecker%20Harmony%20in%20Blue%2C%20Chimera) · [YouTube Music](https://music.youtube.com/search?q=Tim%20Hecker%20Harmony%20in%20Blue%2C%20Chimera) · [Bandcamp](https://bandcamp.com/search?q=Tim%20Hecker%20Harmony%20in%20Blue%2C%20Chimera)
-- **"Stags, Aircraft, Kings"**: [[AMV 22]]  
+- **"Stags, Aircraft, Kings"**: [[AMV 22]] [01:44](amv://play?ep=amv:22&t=104) ([read along](#script/amv-22@104))  
   **Listen:** [Spotify](https://open.spotify.com/search/Tim%20Hecker%20Stags%2C%20Aircraft%2C%20Kings) · [YouTube Music](https://music.youtube.com/search?q=Tim%20Hecker%20Stags%2C%20Aircraft%2C%20Kings) · [Bandcamp](https://bandcamp.com/search?q=Tim%20Hecker%20Stags%2C%20Aircraft%2C%20Kings)
-- **"Stags, Aircraft, Kings and Secrataries"**: [[AMV 22]] [01:44](amv://play?ep=amv:22&t=104) ([read along](#script/amv-22@104))  
-  **Listen:** [Spotify](https://open.spotify.com/search/Tim%20Hecker%20Stags%2C%20Aircraft%2C%20Kings%20and%20Secrataries) · [YouTube Music](https://music.youtube.com/search?q=Tim%20Hecker%20Stags%2C%20Aircraft%2C%20Kings%20and%20Secrataries) · [Bandcamp](https://bandcamp.com/search?q=Tim%20Hecker%20Stags%2C%20Aircraft%2C%20Kings%20and%20Secrataries)
 
 ### Tom Waits
 
@@ -1120,9 +1086,7 @@ Fall strangely through the sea.
 
 ### UNKLE
 
-- **"Glow"**: [[AMV 18]] [20:46](amv://play?ep=amv:18&t=1246) ([read along](#script/amv-18@1246))  
-  **Listen:** [Spotify](https://open.spotify.com/search/UNKLE%20Glow) · [YouTube Music](https://music.youtube.com/search?q=UNKLE%20Glow) · [Bandcamp](https://bandcamp.com/search?q=UNKLE%20Glow)
-- **"Never Never Land"**: [[AMV 18]]  
+- **"Never Never Land"**: [[AMV 18]] [20:46](amv://play?ep=amv:18&t=1246) ([read along](#script/amv-18@1246))  
   **Listen:** [Spotify](https://open.spotify.com/search/UNKLE%20Never%20Never%20Land) · [YouTube Music](https://music.youtube.com/search?q=UNKLE%20Never%20Never%20Land) · [Bandcamp](https://bandcamp.com/search?q=UNKLE%20Never%20Never%20Land)
 
 ### Velvet Underground
@@ -1154,49 +1118,50 @@ Fall strangely through the sea.
 
 - [[AMV 3]]: Sherwin Sleeves, "Of Thee I Sing" (15:22); Sherwin Sleeves, "Welcome to Wonderland" (33:47)
 - [[AMV 4]]: Sherwin Sleeves, "Play It as It Lays" (09:00)
-- [[AMV 6]]: Eddie Cantor, "Laff it Off!"; Labradford; Low; Stars of the Lid; Pete Seeger, "Little Boxes" (00:00); Godspeed You! Black Emperor, "Rockets Fall On Rocket Falls" (02:07); Eddie Cantor, "Okay, Toots!" (12:16); Tom Waits, "Soldier's Things" (22:38)
-- [[AMV 7]]: Danny Kaye, "Accentuate the Positive"; Drowsy, "Bed of Pyre and Wood"; Enya; Godspeed You! Black Emperor, "Rockets Fall On Rocket Falls"; The Waterboys; Vienna Teng; Sherwin Sleeves, "The Sparrow Song" (21:18); Sherwin Sleeves, "I Am the Ocean" (31:17); Sherwin Sleeves, "Moonlight of a Sin" (33:45); Sherwin Sleeves, "From Once Upon a Time Until the End" (34:03)
-- [[AMV 8]]: Harold Budd & Brian Eno, "Still Return"; Philip Glass & Sigur Ros; The Dubliners, "Seven Drunken Nights" (00:00); Soul Coughing, "Bus To Beelzebub" (13:13)
-- [[AMV 9]]: A Produce, "Rhyolite"; Feodor Chaliapin; June Tabor; Keiji Haino; Kenny Baker, "Wait & See"; Polyphonic Spree; Sherwin Sleeves, "Alone You Build Your Heart" (18:22)
-- [[AMV 10]]: Anton Karas; My Brightest Diamond, "Disappear"; Stars of the Lid; Dick Haymes, "The Old Master Painter" (00:53); The Mills Brothers, "The Jones Boy" (10:04); John Williams, "Prologue" (23:47); My Brightest Diamond, "Gone Away" (33:08)
-- [[AMV 11]]: Piano Magic, "Son De Mar"; Lid Emba, "Tubby's Tabloid" (00:31); Gilbert & Sullivan, "Modern Major General" (05:08); Piano Magic, "Son de Mar: Part IV" (05:43); Belle & Sebastian, "Fox in the Snow" (16:30); The Corries, "The Bricklayer's Song" (25:02); Mum, "Green Grass of Tunnel" (34:10)
-- [[AMV 12]]: Dianogah; Eddie Cantor, "Laff it Off!"; Glenn Gray; O Yuki Conjugate, "Dirty Roads"; Perry Como; Sufjan Stevens; Velvet Underground; Sherwin Sleeves, "The Fireman's Waiting" (15:28); Sherwin Sleeves, "Hold Still" (19:38)
-- [[AMV 13]]: Carly Comando; Olivier Messiaen; Sinead O'Connor, "Thank You for Hearing Me"; Corrina Repp, "Song for the Cardinals" (21:21); Sherwin Sleeves, "Beat & Breathe" (28:20)
-- [[AMV 14]]: Drowsy, "Bed of Pyre and Wood"; Erik Satie, "Gnossienne No. 4"; Drowsy, "Bed of Pyre and Stone" (06:30); Feist, "Tout Doucement" (16:21); Yo La Tengo, "Everyday" (24:20)
-- [[AMV 15]]: Biosphere, "Rotation"; Charles Mingus, "Meditation on Inner Peace"; Kenny Baker, "Wait & See" (00:30); Lisa Germano, "Too Much Space" (10:16); Charles Mingus, "Meditation On Inner Peace (Live)" (17:09); David Byrne, "The Other Side of Life" (24:49); David Byrne, "The Other Side of This Life" (25:03); O Yuki Conjugate, "Dirty Roads" (31:54)
-- [[AMV 16]]: Biosphere, "Inverse"; Kraftwerk, "Franz Schubert" (00:35); Francis Lai, "Ninna Nanna" (14:16); Francis Lai, "Ninna Nonna" (15:00); Richard Thompson, "Remember O Thou Man" (21:55); Beck, "Nobody's Fault But My Own" (29:44)
-- [[AMV 17]]: Harold Budd & Brian Eno, "Still Return"; O Yuki Conjugate, "Dirty Roads"; Philip Glass, "Pruit Igoe"; Stan Richardson; Joanna Newsom, "Emily" (00:00); Sinead O'Connor, "Thank You for Hearing Me" (22:17)
-- [[AMV 18]]: John Cage, "Imaginary Landscape #1"; Sigur Ros, "Haffsol"; UNKLE, "Never Never Land"; Napoli 23, "Weeping Rock" (00:52); My Brightest Diamond, "Disappear" (09:38); UNKLE, "Glow" (20:46)
-- [[AMV 19]]: Biosphere, "Disparu"; William Basinski & Richard Chartier, "Untitled 2"; Danny Kaye, "Accentuate the Positive" (00:00); Eddie Cantor, "Laff it Off!" (11:25); Danny Kaye, "I've Got a Lovely Bunch of Cocoanuts" (25:52)
-- [[AMV 20]]: A Produce, "Rhyolite"; Amina, "Fjarskanistan"; Robert Rich, "Beyond Part 1"; Edith Piaf, "Hymn to Love" (00:00); Radiohead, "How to Disappear Completely" (15:26); Pink Floyd, "One of these Days" (32:55)
-- [[AMV 21]]: Piano Magic, "Son De Mar"; Tim Hecker, "Harmony in Blue, Chimera"; Sherwin Sleeves, "Grave Versions" (00:30); Tim Hecker, "Chimeras" (10:26); Piano Magic, "Son de Mar: Part IV" (18:58); Big Black, "Kerosene" (30:09)
-- [[AMV 22]]: Beethoven, "String Quartet, No. 9"; Tim Hecker, "Stags, Aircraft, Kings"; The Ink Spots, "Someone's Rocking My Dreamboat" (00:00); The Ink Spots, "Someone's Rockin My Dreamboat" (00:08); Tim Hecker, "Stags, Aircraft, Kings and Secrataries" (01:44); The Raconteurs, "Intimate Secretary" (14:22); Rammstein, "Rosenrot" (19:48); Sherwin Sleeves, "Lullaby for Liechtenstein" (28:40); The Pixies, "Where is My Mind" (35:43)
-- [[AMV 23]]: John Adams, "Light Over Water"; Ingram Marshall, "Fog Tropes" (00:53); Grey Area, "Amphibia" (19:42); Rammstein, "Reise Reise" (31:49)
-- [[AMV 24]]: Arvo Part, "Spiegel Im Spiegel, Fur Alina"; Burial, "Night Bus"; Dino Pacifici, "The Currents of Space"; Somei Sato, "Birds in Warped Time"; Dino Pacifici, "The Currents of Space Pt. 1" (00:33)
+- [[AMV 6]]: Pete Seeger, "Little Boxes" (00:00); Godspeed You! Black Emperor, "Rockets Fall On Rocket Falls" (02:07); Eddie Cantor, "Laff it Off!" (12:16); Tom Waits, "Soldier's Things" (22:38); Labradford; Low; Stars of the Lid
+- [[AMV 7]]: Sherwin Sleeves, "The Sparrow Song" (21:18); Sherwin Sleeves, "I Am the Ocean" (31:17); Sherwin Sleeves, "Moonlight of a Sin" (33:45); Sherwin Sleeves, "From Once Upon a Time Until the End" (34:03); Danny Kaye, "Accentuate the Positive"; Drowsy, "Bed of Pyre and Wood"; Enya; Godspeed You! Black Emperor, "Rockets Fall On Rocket Falls"; The Waterboys; Vienna Teng
+- [[AMV 8]]: The Dubliners, "Seven Drunken Nights" (00:00); Soul Coughing, "Bus To Beelzebub" (13:13); Harold Budd & Brian Eno, "Still Return"; Philip Glass & Sigur Ros
+- [[AMV 9]]: Sherwin Sleeves, "Alone You Build Your Heart" (18:22); A Produce, "Rhyolite"; Feodor Chaliapin; June Tabor; Keiji Haino; Kenny Baker, "Wait & See"; Polyphonic Spree
+- [[AMV 10]]: Dick Haymes, "The Old Master Painter" (00:53); The Mills Brothers, "The Jones Boy" (10:04); John Williams, "Prologue" (23:47); My Brightest Diamond, "Disappear" (33:08); Anton Karas; Stars of the Lid
+- [[AMV 11]]: Lid Emba, "Tubby's Tabloid" (00:31); Gilbert & Sullivan, "Modern Major General" (05:08); Piano Magic, "Son De Mar" (05:43); Belle & Sebastian, "Fox in the Snow" (16:30); The Corries, "The Bricklayer's Song" (25:02); Mum, "Green Grass of Tunnel" (34:10)
+- [[AMV 12]]: Sherwin Sleeves, "The Fireman's Waiting" (15:28); Sherwin Sleeves, "Hold Still" (19:38); Dianogah; Eddie Cantor, "Laff it Off!"; Glenn Gray; O Yuki Conjugate, "Dirty Roads"; Perry Como; Sufjan Stevens; Velvet Underground
+- [[AMV 13]]: Corrina Repp, "Song for the Cardinals" (21:21); Sherwin Sleeves, "Beat & Breathe" (28:20); Carly Comando; Olivier Messiaen; Sinead O'Connor, "Thank You for Hearing Me"
+- [[AMV 14]]: Drowsy, "Bed of Pyre and Wood" (06:30); Feist, "Tout Doucement" (16:21); Yo La Tengo, "Everyday" (24:20); Erik Satie, "Gnossienne No. 4"
+- [[AMV 15]]: Kenny Baker, "Wait & See" (00:30); Lisa Germano, "Too Much Space" (10:16); Charles Mingus, "Meditation on Inner Peace" (17:09); David Byrne, "The Other Side of Life" (24:49); O Yuki Conjugate, "Dirty Roads" (31:54); Biosphere, "Rotation"
+- [[AMV 16]]: Kraftwerk, "Franz Schubert" (00:35); Francis Lai, "Ninna Nonna" (14:16); Richard Thompson, "Remember O Thou Man" (21:55); Beck, "Nobody's Fault But My Own" (29:44); Biosphere, "Inverse"
+- [[AMV 17]]: Joanna Newsom, "Emily" (00:00); Sinead O'Connor, "Thank You for Hearing Me" (22:17); Harold Budd & Brian Eno, "Still Return"; O Yuki Conjugate, "Dirty Roads"; Philip Glass, "Pruit Igoe"; Stan Richardson
+- [[AMV 18]]: Napoli 23, "Weeping Rock" (00:52); My Brightest Diamond, "Disappear" (09:38); UNKLE, "Never Never Land" (20:46); John Cage, "Imaginary Landscape #1"; Sigur Ros, "Haffsol"
+- [[AMV 19]]: Danny Kaye, "Accentuate the Positive" (00:00); Eddie Cantor, "Laff it Off!" (11:25); Danny Kaye, "I've Got a Lovely Bunch of Cocoanuts" (25:52); Biosphere, "Disparu"; William Basinski & Richard Chartier, "Untitled 2"
+- [[AMV 20]]: Edith Piaf, "Hymn to Love" (00:00); Radiohead, "How to Disappear Completely" (15:26); Pink Floyd, "One of these Days" (32:55); A Produce, "Rhyolite"; Amina, "Fjarskanistan"; Robert Rich, "Beyond Part 1"
+- [[AMV 21]]: Sherwin Sleeves, "Grave Versions" (00:30); Tim Hecker, "Harmony in Blue, Chimera" (10:26); Piano Magic, "Son De Mar" (18:58); Big Black, "Kerosene" (30:09)
+- [[AMV 22]]: The Ink Spots, "Someone's Rocking My Dreamboat" (00:00); Tim Hecker, "Stags, Aircraft, Kings" (01:44); The Raconteurs, "Intimate Secretary" (14:22); Rammstein, "Rosenrot" (19:48); Sherwin Sleeves, "Lullaby for Liechtenstein" (28:40); The Pixies, "Where is My Mind" (35:43); Beethoven, "String Quartet, No. 9"
+- [[AMV 23]]: Ingram Marshall, "Fog Tropes" (00:53); Grey Area, "Amphibia" (19:42); Rammstein, "Reise Reise" (31:49); John Adams, "Light Over Water"
+- [[AMV 24]]: Dino Pacifici, "The Currents of Space" (00:33); Arvo Part, "Spiegel Im Spiegel, Fur Alina"; Burial, "Night Bus"; Somei Sato, "Birds in Warped Time"
 - [[AMV 25]]: Sherwin Sleeves, "Whisper, Pray, Make Room" (10:37)
 - [[AMV 29]]: Teddybears feat. Iggy Pop, "Punkrocker"
-- [[AMV 30]]: Sherwin Sleeves, "The Christmas Skater Theme Song"; Sherwin Sleeves, "Welcome to Wonderland" (00:26); Sherwin Sleeves, "I Christmas Thee" (10:18); Sherwin Sleeves, "Lost & Found" (19:25); Sherwin Sleeves, "The Christmas La La Song" (37:57); Sherwin Sleeves, "The Christmas Skater" (42:59)
-- [[AMV 32]]: Bing Crosby; Biosphere, "Rotation"; Corrina Repp, "Song for the Cardinals"; Joan as Policewoman; Max Richter; Piotr Ilyich Tchaikovsky; Radiohead, "How to Disappear Completely"; James Cagney, "Yankee Doodle Dandy" (00:00); Corrina Repp, "Afloat" (00:36); Joanna Newsom, "Emily" (09:11); Sam Amidon, "Saro" (18:23); Radiohead, "Exit Music (For a Film)" (28:33); Sam Amidon, "Fall On My Knees" (38:29); Breathe Owl Breathe, "Drop and Roll" (52:53)
-- [[AMV 33]]: Eluvium & Drowsy; Philip Glass, "Pruit Igoe"; Sherwin Sleeves, "House in Eden" (00:06); Azure Ray, "A Thousand Years" (15:03); Faun Fables, "Live Old" (34:46); Sherwin Sleeves, "Hence I Lied" (55:05)
-- [[AMV 34]]: British Sea Power; David Byrne, "The Other Side of Life"; Johann Johannsson; Mark Kozelek & Elizabeth Cotten; The Eels; The Ink Spots, "Someone's Rocking My Dreamboat"; Sherwin Sleeves, "House in Eden" (00:08); The Ink Spots, "My Echo, My Shadow and Me" (07:21); The Ink Spots, "We Three" (07:29); David Byrne, "Glass, Concrete & Stone" (26:03); Elizabeth Cotten, "Freight Train" (55:18)
-- [[AMV 35]]: Redwing Blackbird
+- [[AMV 30]]: Sherwin Sleeves, "Welcome to Wonderland" (00:26); Sherwin Sleeves, "I Christmas Thee" (10:18); Sherwin Sleeves, "Lost & Found" (19:25); Sherwin Sleeves, "The Christmas La La Song" (37:57); Sherwin Sleeves, "The Christmas Skater" (42:59); Sherwin Sleeves, "The Christmas Skater Theme Song"
+- [[AMV 32]]: James Cagney, "Yankee Doodle Dandy" (00:00); Corrina Repp, "Song for the Cardinals" (00:36); Joanna Newsom, "Emily" (09:11); Sam Amidon, "Saro" (18:23); Radiohead, "How to Disappear Completely" (28:33); Breathe Owl Breathe, "Drop and Roll" (52:53); Bing Crosby; Biosphere, "Rotation"; Joan as Policewoman; Max Richter; Piotr Ilyich Tchaikovsky
+- [[AMV 33]]: Sherwin Sleeves, "House in Eden" (00:06); Azure Ray, "A Thousand Years" (15:03); Faun Fables, "Live Old" (34:46); Sherwin Sleeves, "Hence I Lied" (55:05); Eluvium & Drowsy; Philip Glass, "Pruit Igoe"
+- [[AMV 34]]: Sherwin Sleeves, "House in Eden" (00:08); The Ink Spots, "My Echo, My Shadow and Me" (07:21); The Ink Spots, "We Three" (07:29); David Byrne, "Glass, Concrete & Stone" (26:03); Elizabeth Cotten, "Freight Train" (55:18); British Sea Power; David Byrne, "The Other Side of Life"; Johann Johannsson; Mark Kozelek & Elizabeth Cotten; The Eels; The Ink Spots, "Someone's Rocking My Dreamboat"
+- [[AMV 35]]: Redwing Blackbird; Sherwin Sleeves
 - [[AMV 36]]: Sherwin Sleeves, "House in Eden" (00:09)
-- [[AMV 37]]: Sherwin Sleeves, "House in Eden" (00:09); Skip Gorman, "Night Herding Song" (09:12); Skip Gorman, "Song Of A Cowboy" (18:45); Skip Gorman, "Prisoner For Life" (39:01)
-- [[AMV 40]]: Sherwin Sleeves, "Little Sparrow"; Sherwin Sleeves, "The Bench Song" (11:56); Sherwin Sleeves, "The Sparrow Song" (22:40)
+- [[AMV 37]]: Sherwin Sleeves, "House in Eden" (00:09); Skip Gorman, "Night Herding Song" (09:12)
+- [[AMV 40]]: Sherwin Sleeves, "The Bench Song" (11:56); Sherwin Sleeves, "The Sparrow Song" (22:40); Sherwin Sleeves, "Little Sparrow"
 - [[AMV 41]]: Sherwin Sleeves, "The Owl Song" (08:25); Sherwin Sleeves, "The George Plimpton Song" (15:33); Sherwin Sleeves, "On the Winning of a Wild Bed" (25:12)
 - [[AMV 42]]: Sherwin Sleeves, "Another One Here" (06:47); Sherwin Sleeves, "Alone You Build Your Heart" (31:50)
 - [[AMV 43]]: Sherwin Sleeves, "The Fireman's Waiting" (21:05)
 - [[AMV 44]]: Sherwin Sleeves, "Lightning in the Cave" (06:38); Sherwin Sleeves, "The Spinny Song" (19:09); Sherwin Sleeves, "Of Thee I Sing" (35:53); Sherwin Sleeves, "Welcome to Wonderland" (43:16)
 - [[AMV 45]]: Sherwin Sleeves, "Holy Daydream" (07:49); Sherwin Sleeves, "I Am the Ocean" (36:06)
-- [[AMV 46]]: Harold Budd; Roy Harter; Sherwin Sleeves, "Another One Here" (22:35); Sherwin Sleeves, "Ask For You" (34:31)
+- [[AMV 46]]: Sherwin Sleeves, "Another One Here" (22:35); Sherwin Sleeves, "Ask For You" (34:31); Harold Budd; Roy Harter
 - [[AMV 47]]: Sherwin Sleeves, "House in Eden" (10:28); Sherwin Sleeves, "Lost & Found" (22:57)
+- [[AMV 48]]: Sherwin Sleeves
 - [[AMV 49]]: Sherwin Sleeves, "Little Round Faces" (01:27)
 - [[AMV 50]]: Sherwin Sleeves, "I Am the Ocean" (15:06)
 - [[AMV 51]]: Sherwin Sleeves, "Only Lou" (14:16); Sherwin Sleeves, "The Girl in the Sack Cloth" (19:36)
 - [[AMV 52]]: Sherwin Sleeves, "The Sparrow Song" (11:29)
-- [[AMV 53]]: Sherwin Sleeves, "The Life of Riley"; Sherwin Sleeves, "The Last Song for Ron & Fez" (27:00)
+- [[AMV 53]]: Sherwin Sleeves, "The Last Song for Ron & Fez" (27:00); Sherwin Sleeves, "The Life of Riley"
 - [[AMV 54]]: Sherwin Sleeves, "Run Jane Run" (25:58)
-- [[AMV 55]]: Sergey Cheremisinov, "Northern Lullaby" (05:17); Sergey Cheremisinov, "By the Winds" (16:57)
+- [[AMV 55]]: Sergey Cheremisinov, "Northern Lullaby" (05:17)
 - [[AMV 59]]: Sherwin Sleeves, "Hence I Lied" (12:05)
 - [[amv_oldnumber7|Old Number 7]]: The Folk Implosion, "Natural One" (00:00); Harry Nilsson, "Best Friend" (30:03); Dr. Know (32:13); Fez Paul, "Ocean Dance" (38:04)
 - [[amv_oldnumber8|Old Number 8]]: Sherwin Sleeves, "song for David" (12:27); Sherwin Sleeves, "song for the Blowhard" (16:46)

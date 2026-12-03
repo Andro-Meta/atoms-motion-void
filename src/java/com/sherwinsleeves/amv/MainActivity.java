@@ -121,7 +121,7 @@ public final class MainActivity extends Activity {
     LinearLayout whereCard; TextView whereText, whereAt, whereWho; String whereFor = "";   // the show the player is showing: its buttons act on this even if the playback service has been stopped
     FrameLayout wiki;
     android.webkit.WebView wikiView;
-    java.util.Map<String, List<String[]>> music;   // episode id -> [artist, song] (song may be null)
+    java.util.Map<String, List<String[]>> music;   // episode id -> [artist, song (may be null), wiki link]
     FrameLayout script;
     ListView sList;
     BaseAdapter sAdapter;
@@ -1262,6 +1262,8 @@ public final class MainActivity extends Activity {
         pMusic = text(15, DIM);
         pMusic.setLineSpacing(0, 1.35f);
         pMusic.setPadding(dp(2), 0, 0, dp(6));
+        pMusic.setMovementMethod(android.text.method.LinkMovementMethod.getInstance());
+        pMusic.setHighlightColor(0x00000000);
         more.addView(pMusic);
         pWiki = text(14, ACCENT);
         pWiki.setTypeface(Typeface.DEFAULT_BOLD);
@@ -2062,7 +2064,7 @@ public final class MainActivity extends Activity {
                 org.json.JSONObject o = new org.json.JSONObject(new String(Episode.read(in), "UTF-8"));
                 for (java.util.Iterator<String> it = o.keys(); it.hasNext(); ) {
                     String k = it.next(); org.json.JSONArray a = o.getJSONArray(k); List<String[]> l = new ArrayList<>();
-                    for (int i = 0; i < a.length(); i++) { org.json.JSONArray t = a.getJSONArray(i); l.add(new String[]{t.getString(0), t.isNull(1) ? null : t.getString(1)}); }
+                    for (int i = 0; i < a.length(); i++) { org.json.JSONArray t = a.getJSONArray(i); l.add(new String[]{t.getString(0), t.isNull(1) ? null : t.getString(1), t.optString(3, "music")}); }
                     music.put(k, l);
                 }
             } catch (Exception ignored) {}
@@ -2901,6 +2903,12 @@ public final class MainActivity extends Activity {
                     int a0 = b.length(); b.append(t[0]);
                     b.setSpan(new android.text.style.ForegroundColorSpan(FG), a0, b.length(), 0);
                     if (t[1] != null) { b.append("  \u2013  "); int s0 = b.length(); b.append(t[1]); b.setSpan(new android.text.style.StyleSpan(Typeface.ITALIC), s0, b.length(), 0); }
+                    b.append("  ›"); b.setSpan(new android.text.style.ForegroundColorSpan(ACCENT), b.length() - 1, b.length(), 0);
+                    final String go = t[2];   // the row opens the wiki's music page at this song: lyrics, minutes, listen links
+                    b.setSpan(new android.text.style.ClickableSpan() {
+                        @Override public void onClick(View v) { openWiki(go); }
+                        @Override public void updateDrawState(android.text.TextPaint tp) { }
+                    }, a0, b.length(), 0);
                     b.append("\n");
                 }
                 while (b.length() > 0 && b.charAt(b.length() - 1) == '\n') b.delete(b.length() - 1, b.length());

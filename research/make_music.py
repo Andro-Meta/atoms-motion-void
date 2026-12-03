@@ -1,7 +1,7 @@
 """The wiki's music page: every song credited to or heard in the shows, and where it plays.
 Sources: research/music.json (credits from the show pages and posts) and the ♪ [Artist, "Song"] labels and lyric
 lines in research/fixed. Run after make_az.py:  python research/make_music.py  -> research/wiki2/pages/music.md"""
-import glob, json, os, re, urllib.parse
+import difflib, glob, json, os, re, urllib.parse
 from make_az import ep_link, PAGES, HERE
 
 LINE = re.compile(r"^\[(\d+:\d\d)\]\s?(.*)$")
@@ -71,10 +71,12 @@ def build():
         if t: d[ep].append(t)
     # ponytail: credits as merged by wiki.py (feed + Sean's sites) from the last build; run wiki.py again after this
     wd = json.load(open(os.path.join(HERE, "wiki", "data.json"), encoding="utf-8"))
+    credit_own = set()   # episodes crediting Sherwin's music without naming the song
     for e in wd["episodes"]:
         ep = "amv:" + e["id"][4:]
         for c in e.get("music") or []:
-            if not re.match(r"sherwin|sleeves|sean hurley", c["artist"], re.I): add(c["artist"], c.get("song"), ep)
+            if re.match(r"sherwin|sleeves", c["artist"], re.I): credit_own.add(ep)
+            elif not re.match(r"sean hurley", c["artist"], re.I): add(c["artist"], c.get("song"), ep)
     own = {}     # Sherwin's songs: title -> {episode: [times]}
     for ep, L in S.items():
         for t, text in L:
@@ -110,12 +112,18 @@ def build():
             t = "%02d:%02d" % divmod(int(h["at"][0]), 60)
             if re.match(r"sherwin|sleeves", h["artist"] or "", re.I) and h["pieces"] >= 2:
                 key = next((k for k in own if norm(k) == norm(h["title"])), h["title"]); own.setdefault(key, {}).setdefault(ep, []).append(t)
-            elif norm(h["artist"]) in credited: add(h["artist"], re.sub(r"\s*\([^)]*remaster[^)]*\)", "", h["title"], flags=re.I), ep, t)
+            elif norm(h["artist"]) in credited:
+                title = re.sub(r"\s*\([^)]*remaster[^)]*\)", "", h["title"], flags=re.I)
+                have = [k for k, p in songs.items() if ep in p and norm(k[0]) == norm(h["artist"])]
+                if have and not any(k[1] is None or tnorm(k[1]) == tnorm(title) for k in have):   # Shazam's spelling of a credited song
+                    best = max(have, key=lambda k: difflib.SequenceMatcher(None, tnorm(k[1]), tnorm(title)).ratio())
+                    if len(have) == 1 or difflib.SequenceMatcher(None, tnorm(best[1]), tnorm(title)).ratio() > .6: title = best[1]
+                add(h["artist"], title, ep, t)
     about = {s["title"]: s.get("url") for s in m["sherwinSongs"]}
-    return songs, {k: v for k, v in own.items() if v}, titles, S, about
+    return songs, {k: v for k, v in own.items() if v}, titles, S, about, credit_own
 
 def main():
-    songs, own, titles, S, about = build()
+    songs, own, titles, S, about, credit_own = build()
     esc = lambda x: re.sub(r"([\\*_\[\]<>|])", r"\\\1", x)
     out = ["---\nid: music\ntype: topic\nname: Music in the shows\nepisodes: []\nrelated: [sherwin-sleeves, a-z-works]\n"
            "summary: Every song heard in the shows, who made it, where it plays, and where to find it.\n---\n",
@@ -125,14 +133,14 @@ def main():
            "first line; \"read along\" opens the episode's script at that minute for the rest. The listening links search each service, since not "
            "every song is on every one.\n",
            "\n## Sherwin's own songs\n"]
-    by_ep = {}   # episode -> [(time, line)]
+    by_ep = {}   # episode -> [(time, artist, song)]
     for title in sorted(own, key=lambda x: norm(x).replace("the ", "", 1)):
         out += ["### %s" % title, "", "**Where you hear it:** %s  " % plays_md(own[title], titles),
                 "**Listen:** %s" % links("Sherwin Sleeves", title) + (" · [about the song](%s)" % about[title] if about.get(title) else "")]
         words = next((w for k in sorted(own[title]) for t in sorted(own[title][k]) for w in [lyric(S.get(k, []), t, 40)] if w), [])
         if words: out += ["", "<details><summary>Lyrics, as heard</summary>", "", "  \n".join(esc(w) for w in words), "", "</details>"]
         out.append("")
-        for k, ts in own[title].items(): by_ep.setdefault(k, []).append((min(ts) if ts else "", "Sherwin Sleeves, \"%s\"" % title))
+        for k, ts in own[title].items(): by_ep.setdefault(k, []).append((min(ts) if ts else "", "Sherwin Sleeves", title))
     out.append("## Other artists\n")
     by = {}
     for (a, s), plays in songs.items(): by.setdefault(a, []).append((s, plays))
@@ -143,12 +151,19 @@ def main():
             line = " ".join(line.split()[:12]) + ("…" if len(line.split()) > 12 else "")
             out += ["- **%s**: %s  " % ('"%s"' % s if s else "Song not named", plays_md(p, titles)),
                     "  " + ("First line: “%s”  \n  " % esc(line) if line else "") + "**Listen:** " + links(a, s)]
-            for k, ts in p.items(): by_ep.setdefault(k, []).append((min(ts) if ts else "", a + (', "%s"' % s if s else "")))
+            for k, ts in p.items(): by_ep.setdefault(k, []).append((min(ts) if ts else "", a, s))
         out.append("")
+    for k in credit_own:
+        if not any(a == "Sherwin Sleeves" for _, a, _ in by_ep.get(k, [])): by_ep.setdefault(k, []).append(("", "Sherwin Sleeves", None))
     out.append("## By episode\n")
     order = lambda k: (0, int(k[4:])) if k[4:].isdigit() else (1, k)
     for k in sorted(by_ep, key=order):
-        out.append("- %s: %s" % (link(k, titles), "; ".join("%s%s" % (x, " (%s)" % t if t else "") for t, x in sorted(set(by_ep[k])))))
+        by_ep[k] = sorted(set(by_ep[k]), key=lambda x: (not x[0], x[0], x[1]))   # timed first, in the order they play
+        out.append("- %s: %s" % (link(k, titles), "; ".join("%s%s%s" % (a, ', "%s"' % s if s else "", " (%s)" % t if t else "") for t, a, s in by_ep[k])))
+    # the player's MUSIC list: [artist, song, "mm:ss" or null, wiki link] per show
+    go = lambda a, s: "music/" + (s or ("Sherwin's own songs" if a == "Sherwin Sleeves" else a))
+    json.dump({k: [[a, s, t or None, go(a, s)] for t, a, s in v] for k, v in by_ep.items()},
+              open(os.path.join(HERE, "..", "assets", "music.json"), "w", encoding="utf-8"), ensure_ascii=False)
     open(os.path.join(PAGES, "music.md"), "w", encoding="utf-8").write("\n".join(out) + "\n")
     print("music page: %d of Sherwin's songs, %d other artists, %d songs, %d episodes" % (len(own), len(by), len(songs), len(by_ep)))
 

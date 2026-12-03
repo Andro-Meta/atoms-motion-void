@@ -1,8 +1,8 @@
-"""Put the wiki inside the app (assets/wiki/) and the per-episode song lists in assets/music.json.
+"""Put the wiki inside the app (assets/wiki/).
 Run after research/wiki.py:  python research/bundle_wiki.py
 - assets/wiki/index.html  = research/wiki/index.html, loading marked.min.js and data.js locally (works offline)
 - assets/wiki/data.js     = window.WIKI_DATA = <research/wiki/data.json>
-- assets/music.json       = {"amv:14": [["Erik Satie", "Gnossienne No. 4"], ["Feist", null], ...], ...}  (app ids)"""
+- (assets/music.json, the player's song lists, is written by make_music.py)"""
 import json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -185,11 +185,6 @@ def main():
     with open(os.path.join(OUT, "data.js"), "w", encoding="utf-8") as f:
         f.write("window.WIKI_DATA = "); json.dump(data, f, ensure_ascii=False); f.write(";\n")
     assert os.path.exists(os.path.join(OUT, "marked.min.js")), "assets/wiki/marked.min.js missing"
-    music = {}
-    for e in data["episodes"]:
-        if e.get("missing") or not e.get("music"): continue
-        music["amv:" + e["id"][4:]] = [[c["artist"], c.get("song")] for c in e["music"]]
-    json.dump(music, open(os.path.join(APP, "assets", "music.json"), "w", encoding="utf-8"), ensure_ascii=False)
     json.dump(data.get("postcards", []), open(os.path.join(APP, "assets", "postcards.json"), "w", encoding="utf-8"), ensure_ascii=False)   # the app's postcard reveals read this, not data.js
     guide = player_guide(data)
     json.dump(guide, open(os.path.join(APP, "assets", "player.json"), "w", encoding="utf-8"), ensure_ascii=False)
@@ -197,8 +192,8 @@ def main():
     links = wiki_links(data)
     json.dump(links, open(os.path.join(APP, "assets", "wikilinks.json"), "w", encoding="utf-8"), ensure_ascii=False)
     print("wikilinks.json: %d names" % len(links))
-    print("assets/wiki: %d pages, data.js %d KB; music.json: %d shows" % (
-        len(data["pages"]), os.path.getsize(os.path.join(OUT, "data.js")) // 1024, len(music)))
+    print("assets/wiki: %d pages, data.js %d KB" % (
+        len(data["pages"]), os.path.getsize(os.path.join(OUT, "data.js")) // 1024))
 
 
 if __name__ == "__main__":
