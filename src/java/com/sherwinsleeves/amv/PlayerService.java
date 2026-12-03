@@ -328,9 +328,9 @@ public final class PlayerService extends Service implements MediaPlayer.OnPrepar
                 .putString(android.media.MediaMetadata.METADATA_KEY_TITLE, song != null ? song[1] : e.title)   // the number goes in the track number
                 .putString(android.media.MediaMetadata.METADATA_KEY_DISPLAY_TITLE, song != null ? song[1] : e.title)
                 .putString(android.media.MediaMetadata.METADATA_KEY_ARTIST, song != null ? song[0] : "Sherwin Sleeves")
-                .putString(android.media.MediaMetadata.METADATA_KEY_ALBUM, "Atoms, Motion & the Void")
+                .putString(android.media.MediaMetadata.METADATA_KEY_ALBUM, "Atoms, Motion, and the Void")   // "and", not "&": a car showed NO TITLE for the "&" version
                 .putString(android.media.MediaMetadata.METADATA_KEY_ALBUM_ARTIST, "Sean Hurley")
-                .putString(android.media.MediaMetadata.METADATA_KEY_GENRE, "Radio Show")
+                .putString(android.media.MediaMetadata.METADATA_KEY_GENRE, "RadioGhost.com")
                 .putLong(android.media.MediaMetadata.METADATA_KEY_DURATION, dur());
         if (e.n > 0) {
             if (shows == 0) for (Episode x : Episode.load(this)) shows = Math.max(shows, x.n);   // the newest show's number: "21/131"
