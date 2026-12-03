@@ -19,6 +19,7 @@ def scripts():
         out[ep_key(os.path.basename(f)[:-4])] = [(m2.group(1), m2.group(2)) for l in open(f, encoding="utf-8").read().split("\n") for m2 in [LINE.match(l)] if m2]
     return out
 
+tnorm = lambda s: re.sub(r"^the ", "", norm(s))
 secs = lambda t: int(t.split(":")[0]) * 60 + int(t.split(":")[1])
 q = lambda *xs: urllib.parse.quote(" ".join(x for x in xs if x))
 
@@ -42,8 +43,15 @@ def plays_md(plays, titles):
     """Each episode with its minutes; a minute plays from there in the app."""
     order = lambda k: (0, int(k[4:])) if k[4:].isdigit() else (1, k)
     return "; ".join((link(k, titles) + " " + ", ".join("[%s](amv://play?ep=%s&t=%d) ([read along](#script/amv-%s@%d))" % (t, k, secs(t), k[4:], secs(t))
-                                                         for t in sorted(set(ts))[:3])).strip()
+                                                         for t in near(ts)[:3])).strip()
                      for k, ts in sorted(plays.items(), key=lambda x: order(x[0])))
+
+def near(ts):
+    """Minutes sorted, dropping one within a minute of the one before (a Shazam clip start next to the script's)."""
+    out = []
+    for t in sorted(set(ts)):
+        if not out or secs(t) - secs(out[-1]) >= 60: out.append(t)
+    return out
 
 def link(key, titles):
     return ep_link("amv_" + key[4:], titles)
@@ -57,7 +65,7 @@ def build():
         artist = {"Corinna Repp": "Corrina Repp"}.get(artist.strip(), artist.strip())   # one artist, spelled two ways in the credits
         song = re.sub(r'^from\s+', '', (song or "").strip()).strip('"').strip()          # 'from "String Quartet, No. 9'
         k = (artist, song or None)
-        same = next((x for x in songs if norm(x[0]) == norm(k[0]) and (norm(x[1]) == norm(k[1]) or not x[1] or not k[1])), None)
+        same = next((x for x in songs if norm(x[0]) == norm(k[0]) and (tnorm(x[1]) == tnorm(k[1]) or not x[1] or not k[1])), None)
         if same and not same[1] and k[1]: songs[k] = songs.pop(same); same = k   # a title beats "artist only"
         d = songs.setdefault(same or k, {}); d.setdefault(ep, [])
         if t: d[ep].append(t)
@@ -91,13 +99,24 @@ def build():
             title = mk.get("label") if mk.get("label") and not re.match(r"♪|instrumental", mk["label"], re.I) else None
             if re.match(r"sherwin|sleeves", mk["artist"], re.I): own.setdefault(title or "Untitled song", {}).setdefault(ep, []).append(t)
             else: add(mk["artist"], title, ep, t)
+    # Shazam suggestions (identify_songs.py): only a match whose artist the episode already credits gives a minute;
+    # the rest wait for Michael in the song marker.
+    for f in glob.glob(os.path.join(HERE, "songs", "ids", "*.json")):
+        ep = ep_key(os.path.basename(f)[:-5])
+        credited = {norm(a) for (a, s), p in songs.items() if ep in p}
+        for r in json.load(open(f, encoding="utf-8")):
+            h = r["suggest"][0] if r["suggest"] else None
+            if not h: continue
+            t = "%02d:%02d" % divmod(int(h["at"][0]), 60)
+            if re.match(r"sherwin|sleeves", h["artist"] or "", re.I) and h["pieces"] >= 2:
+                key = next((k for k in own if norm(k) == norm(h["title"])), h["title"]); own.setdefault(key, {}).setdefault(ep, []).append(t)
+            elif norm(h["artist"]) in credited: add(h["artist"], re.sub(r"\s*\([^)]*remaster[^)]*\)", "", h["title"], flags=re.I), ep, t)
     about = {s["title"]: s.get("url") for s in m["sherwinSongs"]}
     return songs, {k: v for k, v in own.items() if v}, titles, S, about
 
 def main():
     songs, own, titles, S, about = build()
     esc = lambda x: re.sub(r"([\\*_\[\]<>|])", r"\\\1", x)
-    first = lambda plays: next(((k, t) for k in sorted(plays) for t in sorted(plays[k])), (None, None))
     out = ["---\nid: music\ntype: topic\nname: Music in the shows\nepisodes: []\nrelated: [sherwin-sleeves, a-z-works]\n"
            "summary: Every song heard in the shows, who made it, where it plays, and where to find it.\n---\n",
            "Every song heard in the shows, by who made it, with the episode and minute where it plays (in the app, a minute "
@@ -110,7 +129,7 @@ def main():
     for title in sorted(own, key=lambda x: norm(x).replace("the ", "", 1)):
         out += ["### %s" % title, "", "**Where you hear it:** %s  " % plays_md(own[title], titles),
                 "**Listen:** %s" % links("Sherwin Sleeves", title) + (" · [about the song](%s)" % about[title] if about.get(title) else "")]
-        ep, t = first(own[title]); words = lyric(S.get(ep, []), t, 40) if t else []
+        words = next((w for k in sorted(own[title]) for t in sorted(own[title][k]) for w in [lyric(S.get(k, []), t, 40)] if w), [])
         if words: out += ["", "<details><summary>Lyrics, as heard</summary>", "", "  \n".join(esc(w) for w in words), "", "</details>"]
         out.append("")
         for k, ts in own[title].items(): by_ep.setdefault(k, []).append((min(ts) if ts else "", "Sherwin Sleeves, \"%s\"" % title))
@@ -120,7 +139,7 @@ def main():
     for a in sorted(by, key=lambda x: norm(re.sub(r"^the ", "", x, flags=re.I))):
         out += ["### %s" % a, ""]
         for s, p in sorted(by[a], key=lambda x: norm(x[0])):
-            ep, t = first(p); line = (lyric(S.get(ep, []), t, 1) or [""])[0] if t else ""
+            line = next((w[0] for k in sorted(p) for t in sorted(p[k]) for w in [lyric(S.get(k, []), t, 1)] if w), "")
             line = " ".join(line.split()[:12]) + ("…" if len(line.split()) > 12 else "")
             out += ["- **%s**: %s  " % ('"%s"' % s if s else "Song not named", plays_md(p, titles)),
                     "  " + ("First line: “%s”  \n  " % esc(line) if line else "") + "**Listen:** " + links(a, s)]
@@ -137,5 +156,7 @@ if __name__ == "__main__":
     assert norm("Modern Major-General") == norm("Modern Major General") and norm("Belle & Sebastian") == "belle and sebastian"
     L = [("00:00", '♪ [Edith Piaf, "Hymn to Love"] If the sky'), ("00:28", "♪ Of the stars"), ("00:40", "Spoken."), ("00:50", "♪ later")]
     assert lyric(L, "00:00", 9) == ["If the sky", "Of the stars"] and lyric(L, "00:28", 1) == ["Of the stars"] and lyric(L, "09:99", 3) == []
+    assert tnorm("The Fox In the Snow") == tnorm("Fox in the Snow")
+    assert near(["06:49", "06:47", "08:00"]) == ["06:47", "08:00"]
     assert ep_key("AMV09") == "amv:9" and ep_key("amv_oldnumber9") == "amv:oldnumber9" and secs("10:09") == 609
     main()
