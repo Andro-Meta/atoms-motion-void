@@ -52,7 +52,7 @@ async def run(folder, shows):
             for at in pieces(a, z):
                 with tempfile.TemporaryDirectory() as d:
                     f = os.path.join(d, "p.ogg")
-                    subprocess.run(["ffmpeg", "-nostdin", "-v", "quiet", "-ss", str(at), "-t", str(PIECE), "-i", mp3, f], check=True)
+                    subprocess.run(["ffmpeg", "-nostdin", "-v", "quiet", "-ss", str(at), "-t", str(PIECE), "-i", mp3, "-vn", f], check=True)
                     try: h = found(await sz.recognize(f))
                     except Exception as e: print("  shazam error at %s %.0f: %s" % (show, at, e), flush=True); h = None
                 await asyncio.sleep(GAP)
