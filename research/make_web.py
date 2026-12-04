@@ -11,7 +11,7 @@ def main():
         missing = [f for f in os.listdir(os.path.join(APP, "assets", d)) if not os.path.exists(os.path.join(DOCS, d, f))]
         assert not missing, "docs/%s incomplete: %s" % (d, missing[:5])
     for f in ("index.html", "extras.js"): shutil.copyfile(os.path.join(APP, "web", f), os.path.join(DOCS, f))
-    for f in ("player.json", "wikilinks.json", "sound.json", "postcards.json"): shutil.copyfile(os.path.join(APP, "assets", f), os.path.join(DOCS, f))
+    for f in ("player.json", "wikilinks.json", "sound.json", "postcards.json", "music.json"): shutil.copyfile(os.path.join(APP, "assets", f), os.path.join(DOCS, f))
     # an https page can't play http audio: the shows only on atomsmotion.com (http) play from the Internet Archive's
     # https copy of the same file (research/web_audio.json; same byte size as Sean's, so the read-along still lines up)
     eps = json.load(open(os.path.join(APP, "assets", "episodes.json"), encoding="utf-8"))

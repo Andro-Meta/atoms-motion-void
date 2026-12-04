@@ -92,7 +92,7 @@ details.spoiler.heard > summary::before { content:"◆ HEARD · "; }
 .pager { display:flex; justify-content:space-between; gap:12px; margin-top:40px; padding-top:16px; border-top:1px solid var(--rule); font-size:.95rem; }
 .blurb { font-style:italic; color:var(--dim); border-left:3px solid var(--rule); padding-left:14px; margin:14px 0 22px; }
 .note { font:.8rem var(--mono); color:var(--dim); margin-top:26px; }
-.songs { padding-left:20px; } .songs li { margin:4px 0; }
+.songs { padding-left:20px; } .songs li { margin:4px 0; } .songs a { color:inherit; } .songs .dim { color:var(--dim); font-size:.9em; }
 .dimtxt { color:var(--dim); font-size:.9em; }
 details.more { margin:10px 0 0; } details.more summary { cursor:pointer; color:var(--link); }
 .links { columns:2 200px; padding-left:18px; font-size:.92rem; }
@@ -943,7 +943,7 @@ function episodePage(e) {
     <h1>${e.n != null ? `AMV ${e.n}: ` : ""}${esc(e.title)}</h1>${arcs}${(APP && !e.missing) || (X.scripts || {})[e.id] ? `<p class="listen">${APP && !e.missing ? playLink(e.id, null, "Listen") : ""}${(X.scripts || {})[e.id] ? ` <a class="btn ghost" href="${APP ? "amv://script?ep=" + encodeURIComponent(e.id.replace(/^amv-/, "amv:")) : "#script/" + e.id}">Read the script${APP && !HEARD.has(e.id) && !document.body.classList.contains("spoilers") ? " (spoilers)" : ""}</a>` : ""}</p>` : ""}</div></div>
     <div class="page"><div>
       ${e.premise ? `<p class="lede">${esc(e.premise)}</p>` : ""}<div class="blurb">${esc(e.blurb.replace(/\s*(with )?music by:?[\s\S]*$/i, ""))}</div>${body}
-      ${e.music.length ? `<h2>Music</h2><ul class="songs">${e.music.map(c => `<li><b>${esc(c.artist)}</b>${c.song ? ` – <i>${esc(c.song)}</i>` : ""}</li>`).join("")}</ul>` : ""}
+      ${e.music.length ? `<h2>Music</h2><ul class="songs">${e.music.map(c => `<li>${c.go ? `<a href="#${esc(c.go)}">` : ""}<b>${esc(c.artist)}</b>${c.song ? ` – <i>${esc(c.song)}</i>` : ""}${c.go ? "</a>" : ""}${c.at ? ` <span class="dim">at ${esc(c.at)}</span>` : ""}</li>`).join("")}</ul>` : ""}
     </div>${who.length ? `<aside class="infobox"><h4>In this episode</h4><dl>${Object.entries(groups).map(([g, ps]) => `<dt>${{ Story: "Stories", Society: "Societies" }[g] || g + "s"}</dt><dd>${ps.map(p => `<a href="#${p.id}">${esc(p.name)}</a>`).join(" · ")}</dd>`).join("")}</dl></aside>` : "<div></div>"}</div>
     <div class="pager">${prev ? `<a href="#${prev.id}">← ${esc(epLabel(prev))}</a>` : "<span></span>"}${next ? `<a href="#${next.id}">${esc(epLabel(next))} →</a>` : ""}</div>`;
 }

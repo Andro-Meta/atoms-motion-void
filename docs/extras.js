@@ -2,7 +2,8 @@
    the Sound options, chapter markers, the hold menu, Where was I?, and the hidden features. Loaded after index.html's
    script; it uses that script's globals (EPS, cur, au, heard, store, play, show, go, back, sText, sAt, lagMs...). */
 "use strict";
-let GUIDE = {}, SOUND = {}, POSTCARDS = [], following = false, curSound = null;
+let GUIDE = {}, SOUND = {}, POSTCARDS = [], MUSIC = {}, following = false, curSound = null;
+fetch("music.json").then(r => r.json()).then(m => { MUSIC = m; if (cur) fillGuide(cur); }).catch(() => {});   // the player's MUSIC list, as in the app (assets/music.json)
 var numbersShowing = false;   // (var: index.html's read-along checks window.numbersShowing)
 const wikiWin = () => { try { return $("#wiki").contentWindow; } catch (e) { return null; } };
 const openWiki = h => show("wiki", h);
@@ -80,6 +81,8 @@ function fillGuide(e) {
     h += `<div class="kick">IN THIS EPISODE</div>` + (heard.has(e.id) ? box
       : `<div class="reveal" id="reveal"><div class="m"><b>${count} ${count === 1 ? "page" : "pages"} in the wiki</b><div class="d">People, places and things. Hidden until you've heard it, in case they give something away.</div></div><span class="pillb">Show</span></div><div id="revealBox" hidden>${box}</div>`);
   }
+  const songs = MUSIC[e.id] || [];   // [artist, song, minute, wiki link]: each row opens the music page at that song
+  if (songs.length) h += `<div class="kick">MUSIC</div>` + songs.map(t => `<p style="margin:6px 0"><a href="#" data-w="${esc(t[3])}" style="color:inherit;text-decoration:none"><b>${esc(t[0])}</b>${t[1] ? `  &ndash;  <i>${esc(t[1])}</i>` : ""} <span style="color:var(--acc)">&rsaquo;</span></a></p>`).join("");
   h += `<p style="margin-top:16px"><a href="#" data-w="${esc(e.id.replace(":", "-"))}">&#9776; About this episode in the wiki &rsaquo;</a></p>`;
   $("#guide").innerHTML = h;
   const r = $("#reveal"); if (r) r.onclick = () => { r.remove(); $("#revealBox").hidden = false; };

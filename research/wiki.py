@@ -159,6 +159,7 @@ def main():
         for c in extra.get("credits", {}).get(key, []):
             if (c["artist"].lower(), (c.get("song") or "").lower()) not in have:
                 x.setdefault("music", []).append({"artist": c["artist"], "song": c.get("song"), "source": c.get("source", "")})
+    played = json.loads(read(os.path.join(HERE, "..", "assets", "music.json")) or "{}")
     for x in eps:   # the blurb and the spoken credits can name the same artist two ways
         key = lambda n: re.sub(r"[^a-z]", "", n.lower())
         solo = {key(c["artist"]) for c in x.get("music", [])}
@@ -173,7 +174,11 @@ def main():
                         out[i] = dict(o, artist=c["artist"], song=o.get("song") or c.get("song"))
                 continue
             seen.add(key(c["artist"])); out.append(c)
-        x["music"] = out
+        # the player's song list (assets/music.json, make_music.py, every row a link that lands on the music page): the
+        # same rows here, with Shazam-found names and minutes; a credit spelled differently from it stays as plain text
+        rows = played.get("amv:" + x["id"][4:], [])
+        has = {key(r[0]) for r in rows}
+        x["music"] = [{"artist": r[0], "song": r[1], "at": r[2], "go": r[3]} for r in rows] + [c for c in out if key(c["artist"]) not in has]
     fa = names.strip_notes(read(os.path.join(HERE, "first-account.md")))
     sites = read(os.path.join(HERE, "about.md"))   # reader-facing; sites.md keeps the raw research notes
     data = {
