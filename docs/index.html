@@ -43,6 +43,7 @@ a { color:var(--pill); }
 .d { color:var(--dim); font-size:.9rem; }
 .nextrow { display:flex; align-items:center; gap:10px; margin-top:14px; } .nextrow .d { flex:1; min-width:0; }
 body.living #mini { display:none !important; }   /* play along has its own controls */
+body.mini:not(.living):not(.split) #v-wiki { bottom:84px; }   /* the mini player floats over the bottom: the wiki ends above it, so its last lines can be scrolled to */
 .along { display:flex; align-items:baseline; gap:10px; width:100%; margin:14px 0 4px; padding:12px 16px; border-radius:14px; border:1.5px solid var(--acc); background:none; color:var(--acc); font:700 .95rem system-ui, sans-serif; cursor:pointer; text-align:left; }
 .along span { font-weight:400; color:var(--dim); font-size:.85rem; }
 .autonext { flex:none; font:700 .8rem system-ui, sans-serif; padding:6px 12px; border-radius:16px; border:1.5px solid var(--acc); color:var(--acc); background:none; cursor:pointer; }
@@ -307,7 +308,7 @@ function play(e, at) {
   } else if (at != null) au.currentTime = at;
   au.play().catch(() => {});
   $("#mini").onclick = ev => { if (ev.target.id !== "mPlay") openPlayer(); }; $("#mPlay").onclick = toggle;
-  $("#mini").style.display = "flex"; openPlayer(); render();
+  $("#mini").style.display = "flex"; document.body.classList.add("mini"); openPlayer(); render();
 }
 function heardMaybe(e) { heard.add(e.id); store.set("heard", [...heard]); pushHeard(); checkSecrets(); }
 /* Back: every screen (Wiki, the player, the script) is a history entry, so the phone's Back button steps back through
@@ -516,7 +517,7 @@ Promise.all([fetch("episodes.json", { cache: "no-cache" }).then(r => r.json()), 
   $("#counts").textContent = `Sherwin Sleeves · ${EPS.length - sp.length} episodes · ${sp.length - old} specials · ${old} Old Numbers`;
   render(); showWhere();
   const last = EPS.find(e => e.id === store.get("last"));
-  if (last && inline(last)) { cur = null; $("#mini").style.display = "flex"; const keep = last; $("#mini").onclick = ev => { if (ev.target.id === "mPlay") return; play(keep); }; $("#mPlay").onclick = () => play(keep);
+  if (last && inline(last)) { cur = null; $("#mini").style.display = "flex"; document.body.classList.add("mini"); const keep = last; $("#mini").onclick = ev => { if (ev.target.id === "mPlay") return; play(keep); }; $("#mPlay").onclick = () => play(keep);
     $("#mini .t").textContent = label(last); $("#mini .d").textContent = clock(store.get("pos:" + last.id, 0)) + " / " + clock(last.dur || 0); $("#mini img").src = art(last); }
 });
 </script>
