@@ -1,2 +1,5 @@
-- Wiki episode pages: each song in Music now opens the music page at that song, with the minute it plays, and names the songs Shazam found (AMV 55: Sergey Cheremisinov – Northern Lullaby at 05:17).
-- Web version: the player has the MUSIC list the app has, each song linking to the music page.
+- Now playing shows the day each episode was posted ("Episode 55 · 19 May 2020"), in the app and the web version.
+- People, places and map chips wrap onto more lines instead of running off the screen; "Up next" wraps instead of cutting off.
+- Wiki episode pages: each song in Music opens the music page at that song, with the minute it plays (all 203 linked).
+- Music credits as Sean writes them: Roy Harter (AMV 47, 49) and Angel Olsen (AMV 48, "You Are Song" at 10:44) now listed; "Corinna"/"Sleeves" spellings merged.
+- Web version: the player has the MUSIC list the app has.

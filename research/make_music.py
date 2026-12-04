@@ -75,7 +75,9 @@ def build():
     for e in wd["episodes"]:
         ep = "amv:" + e["id"][4:]
         for c in e.get("music") or []:
-            if re.match(r"sherwin|sleeves", c["artist"], re.I): credit_own.add(ep)
+            if re.match(r"sherwin|sleeves", c["artist"], re.I):
+                credit_own.add(ep)
+                for partner in re.split(r"\s+(?:&|and)\s+", c["artist"])[1:]: add(partner, None, ep)   # "Sherwin Sleeves & Roy Harter" (AMV 47, 49), "... and Angel Olsen" (48): Sean names no song for the partner
             elif not re.match(r"sean hurley", c["artist"], re.I): add(c["artist"], c.get("song"), ep)
     own = {}     # Sherwin's songs: title -> {episode: [times]}
     for ep, L in S.items():

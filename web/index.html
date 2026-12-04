@@ -120,8 +120,8 @@ input[type=range] { width:100%; accent-color:var(--acc); }
 #scBody .sp.past { color:var(--past); }
 #ra { cursor:pointer; }
 .kick { font-size:.72rem; letter-spacing:.12em; font-weight:700; color:var(--acc); margin:18px 2px 8px; }
-.chips { display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none; }
-.chips a { flex:none; white-space:nowrap; padding:8px 14px; border-radius:20px; background:#ffffff1a; color:var(--fg); text-decoration:none; font-weight:700; font-size:.9rem; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; padding-bottom:4px; }   /* wrap, so no chip is cut off at the edge */
+.chips a { flex:none; max-width:100%; overflow-wrap:anywhere; padding:8px 14px; border-radius:20px; background:#ffffff1a; color:var(--fg); text-decoration:none; font-weight:700; font-size:.9rem; }
 .chips a.map { background:#3d2620; color:var(--pill); }
 .chips.here a { background:#e8a33d26; }
 .lab { font-size:.7rem; letter-spacing:.1em; color:var(--dim); margin:8px 2px 4px; }
@@ -298,7 +298,8 @@ function play(e, at) {
     const p = at != null ? at : store.get("pos:" + e.id, 0);
     au.addEventListener("loadedmetadata", () => { if (p > 0 && p < au.duration - 5) au.currentTime = p; }, { once: true });
     $("#pArt").src = art(e); $("#pTitle").textContent = label(e);
-    $("#pSub").textContent = e.n != null ? "Episode " + e.n + " · Sherwin Sleeves" : "Sherwin Sleeves";
+    const day = ((e.date || "").match(/\d{1,2} \w{3} \d{4}/) || [""])[0].replace(/^0/, "");   // the feed's pubDate -> "19 May 2020", "5 Feb 2009"
+    $("#pSub").textContent = [e.n != null ? "Episode " + e.n : "", day, "Sherwin Sleeves"].filter(Boolean).join(" · ");
     $("#pDesc").textContent = e.desc || "";
     $("#raWiki").href = "#"; $("#raWiki").onclick = ev => { ev.preventDefault(); ev.stopPropagation(); go({ player: false, script: false }); show("wiki", e.id.replace(":", "-")); };
     loadScript(e); fillGuide(e); soundFor(e);

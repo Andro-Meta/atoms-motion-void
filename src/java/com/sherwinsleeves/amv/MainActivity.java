@@ -70,6 +70,39 @@ public final class MainActivity extends Activity {
     /** Notes for specials that belong to the AMV world but to no serial. */
     static final String[][] NOTES = {{"amv:thefingerprintsofthefallendown1montminny", "A Lemon story, told by Sean"}};
     /** Who tells it: Sherwin, except the stories Sean tells himself (as the wiki's pages say). */
+    /** The day it was posted, from the feed's pubDate ("Tue, 19 May 2020 ..." -> "19 May 2020"); "" if not known. */
+    static String day(Episode e) {
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\d{1,2} \\w{3} \\d{4}").matcher(e.date == null ? "" : e.date);
+        return m.find() ? m.group().replaceFirst("^0", "") : "";
+    }
+
+    /** Chips left to right, wrapping onto a new line when the next one won't fit (Android has no flow layout). */
+    static final class Flow extends ViewGroup {
+        final int gap;
+        Flow(android.content.Context c, int gap) { super(c); this.gap = gap; }
+        @Override protected void onMeasure(int ws, int hs) {
+            int w = MeasureSpec.getSize(ws) - getPaddingLeft() - getPaddingRight(), x = 0, y = 0, line = 0;
+            for (int i = 0; i < getChildCount(); i++) {
+                View v = getChildAt(i);
+                if (v.getVisibility() == GONE) continue;
+                measureChild(v, MeasureSpec.makeMeasureSpec(w, MeasureSpec.AT_MOST), hs);
+                if (x > 0 && x + v.getMeasuredWidth() > w) { x = 0; y += line + gap; line = 0; }
+                x += v.getMeasuredWidth() + gap; line = Math.max(line, v.getMeasuredHeight());
+            }
+            setMeasuredDimension(MeasureSpec.getSize(ws), y + line + getPaddingTop() + getPaddingBottom());
+        }
+        @Override protected void onLayout(boolean changed, int l, int t, int r, int b) {
+            int w = r - l - getPaddingLeft() - getPaddingRight(), x = 0, y = 0, line = 0;
+            for (int i = 0; i < getChildCount(); i++) {
+                View v = getChildAt(i);
+                if (v.getVisibility() == GONE) continue;
+                if (x > 0 && x + v.getMeasuredWidth() > w) { x = 0; y += line + gap; line = 0; }
+                v.layout(getPaddingLeft() + x, getPaddingTop() + y, getPaddingLeft() + x + v.getMeasuredWidth(), getPaddingTop() + y + v.getMeasuredHeight());
+                x += v.getMeasuredWidth() + gap; line = Math.max(line, v.getMeasuredHeight());
+            }
+        }
+    }
+
     static String teller(Episode e) {
         for (String k : new String[]{"unputdownable", "thestarlightexpress", "montminny", "onefellswoop", "amv:62"})
             if (e.id.contains(k) && (!k.equals("amv:62") || e.id.equals(k))) return "Sean Hurley";
@@ -140,7 +173,7 @@ public final class MainActivity extends Activity {
     /** Between paragraphs: music, a pause, before the first word or after the last (0.4 s grace for the tail of a word). */
     boolean inGap(int i, int posMs) { return !sSpan.isEmpty() && (posMs < pStart(i) || posMs > pEnd(i) + 400); }   // no .sync: as before, always lit
     long sTouched;
-    TextView hereLabel; LinearLayout hereRow; String hereKey = "";
+    TextView hereLabel; Flow hereRow; String hereKey = "";
     TextView miniTitle, miniSub, miniPlay, contMore, contLabel, contTitle, contSub, headSub, pTitle, pSub, pDesc, pPlay, pAt, pLen, pSpeed, pDl, pNext;
     ProgressBar miniProg;
     SeekBar seek;
@@ -1222,17 +1255,13 @@ public final class MainActivity extends Activity {
         hereLabel.setLetterSpacing(0.12f);
         hereLabel.setPadding(dp(4), dp(14), 0, dp(6));
         c.addView(hereLabel);
-        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
-        hs.setHorizontalScrollBarEnabled(false);
-        hereRow = new LinearLayout(this);
-        hs.addView(hereRow);
-        c.addView(hs);
+        hereRow = new Flow(this, dp(8));
+        c.addView(hereRow);
         hereLabel.setVisibility(View.GONE);
 
         LinearLayout more = column();
         pNext = text(13, DIM);
         pNext.setOnClickListener(v -> svc(sv -> sv.skip(1)));
-        oneLine(pNext);
         LinearLayout nextRow = new LinearLayout(this);   // Up next, with the Autoplay switch beside it
         nextRow.setGravity(Gravity.CENTER_VERTICAL);
         nextRow.setPadding(0, dp(12), 0, 0);
@@ -1506,9 +1535,7 @@ public final class MainActivity extends Activity {
         l.setLetterSpacing(0.1f);
         l.setPadding(dp(2), dp(6), 0, dp(4));
         box.addView(l);
-        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
-        hs.setHorizontalScrollBarEnabled(false);
-        LinearLayout row = new LinearLayout(this);
+        Flow row = new Flow(this, dp(8));   // wraps onto more lines, so no chip is cut off at the screen's edge
         for (int i = 0; i < items.length(); i++) {
             org.json.JSONArray x = items.optJSONArray(i);
             if (x == null) continue;
@@ -1519,12 +1546,9 @@ public final class MainActivity extends Activity {
             ch.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x22FFFFFF), round(map ? PILL : 0x1AFFFFFF, dp(18)), null));
             if (map) ch.setTextColor(PILL_FG);
             ch.setOnClickListener(v -> openWiki(target));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
-            lp.rightMargin = dp(8);
-            row.addView(ch, lp);
+            row.addView(ch);
         }
-        hs.addView(row);
-        box.addView(hs);
+        box.addView(row);
     }
 
     // ---- the wiki, bundled in assets/wiki (works offline) ----
@@ -2346,9 +2370,7 @@ public final class MainActivity extends Activity {
             chip.setContentDescription(f.getValue() + ", open in the wiki");
             final String id = f.getKey();
             chip.setOnClickListener(v -> openWiki(id));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, dp(40));
-            lp.rightMargin = dp(8);
-            hereRow.addView(chip, lp);
+            hereRow.addView(chip, new ViewGroup.LayoutParams(-2, dp(40)));
             if (n == 1 && !"".equals(hereKey)) chip.animate().alpha(1f).setDuration(200);
         }
         hereLabel.setVisibility(n > 0 ? View.VISIBLE : View.GONE);
@@ -2873,7 +2895,7 @@ public final class MainActivity extends Activity {
             pPlay.setContentDescription(on ? "Pause" : "Play");
             if (sPlay != null && reading == null) { sPlay.setText(on ? "❚❚" : "▶"); sPlay.setContentDescription(on ? "Pause" : "Play"); sTime.setText(Episode.clock(p / 1000) + (d > 0 ? " / " + Episode.clock(d / 1000) : "")); }
             pTitle.setText(e.title);
-            pSub.setText((e.special ? "Special" : "Episode " + e.n) + "  ·  " + teller(e));
+            pSub.setText((e.special ? "Special" : "Episode " + e.n) + (day(e).isEmpty() ? "" : "  ·  " + day(e)) + "  ·  " + teller(e));
             pDesc.setText(e.desc.replaceAll("(?i)\\s*(with )?music by:?[\\s\\S]*$", ""));   // the songs get their own list below
             if (!e.id.equals(guideFor)) { guideFor = e.id; fillGuide(e); pPage.scrollTo(0, 0); }
             if (following && wiki.getVisibility() == View.VISIBLE && System.currentTimeMillis() - followSent > 1800) {   // the living map keeps up with the voice

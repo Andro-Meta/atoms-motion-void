@@ -107,7 +107,7 @@ Short keys:
 - **AMV 46** – first aired on the live Radio Ghost show. Radio Ghost show 22 (9 Feb 2012) was titled "The Goose Hollow Girls". [p1868] http://www.atomsmotion.com/radioghost.htm
 - **AMV 48** – music by Sherwin and Angel Olsen. [p2053]
 - **AMV 49 "The Moxley Box"**
-  - Music by Roy Harter; art by Nuola; includes the song "Little Round Faces".
+  - Music by Sherwin Sleeves and Roy Harter [p2495]; art by Nuola; includes the song "Little Round Faces".
   - Recaps AMV 48: Avis Hearne found dead on Paradox Mountain, and Helen Eleanor's magic smoke.
   - [p2495]
   - A song titled "The Fingerprints of the Fallen Down" was co-written with Roy Harter (Skinnyman Studios) in 2012. [p1851]

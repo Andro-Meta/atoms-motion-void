@@ -543,6 +543,12 @@ Fall strangely through the sea.
 - **"Fjarskanistan"**: [[AMV 20]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Amina%20Fjarskanistan) · [YouTube Music](https://music.youtube.com/search?q=Amina%20Fjarskanistan) · [Bandcamp](https://bandcamp.com/search?q=Amina%20Fjarskanistan)
 
+### Angel Olsen
+
+- **"You Are Song"**: [[AMV 48]] [10:44](amv://play?ep=amv:48&t=644) ([read along](#script/amv-48@644)), [29:12](amv://play?ep=amv:48&t=1752) ([read along](#script/amv-48@1752))  
+  First line: “If I do”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Angel%20Olsen%20You%20Are%20Song) · [YouTube Music](https://music.youtube.com/search?q=Angel%20Olsen%20You%20Are%20Song) · [Bandcamp](https://bandcamp.com/search?q=Angel%20Olsen%20You%20Are%20Song)
+
 ### Anton Karas
 
 - **Song not named**: [[AMV 10]]  
@@ -1012,7 +1018,7 @@ Fall strangely through the sea.
 
 ### Roy Harter
 
-- **Song not named**: [[AMV 46]]  
+- **Song not named**: [[AMV 46]]; [[AMV 47]]; [[AMV 49]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Roy%20Harter) · [YouTube Music](https://music.youtube.com/search?q=Roy%20Harter) · [Bandcamp](https://bandcamp.com/search?q=Roy%20Harter)
 
 ### Sam Amidon
@@ -1153,9 +1159,9 @@ Fall strangely through the sea.
 - [[AMV 44]]: Sherwin Sleeves, "Lightning in the Cave" (06:38); Sherwin Sleeves, "The Spinny Song" (19:09); Sherwin Sleeves, "Of Thee I Sing" (35:53); Sherwin Sleeves, "Welcome to Wonderland" (43:16)
 - [[AMV 45]]: Sherwin Sleeves, "Holy Daydream" (07:49); Sherwin Sleeves, "I Am the Ocean" (36:06)
 - [[AMV 46]]: Sherwin Sleeves, "Another One Here" (22:35); Sherwin Sleeves, "Ask For You" (34:31); Harold Budd; Roy Harter
-- [[AMV 47]]: Sherwin Sleeves, "House in Eden" (10:28); Sherwin Sleeves, "Lost & Found" (22:57)
-- [[AMV 48]]: Sherwin Sleeves
-- [[AMV 49]]: Sherwin Sleeves, "Little Round Faces" (01:27)
+- [[AMV 47]]: Sherwin Sleeves, "House in Eden" (10:28); Sherwin Sleeves, "Lost & Found" (22:57); Roy Harter
+- [[AMV 48]]: Angel Olsen, "You Are Song" (10:44); Sherwin Sleeves
+- [[AMV 49]]: Sherwin Sleeves, "Little Round Faces" (01:27); Roy Harter
 - [[AMV 50]]: Sherwin Sleeves, "I Am the Ocean" (15:06)
 - [[AMV 51]]: Sherwin Sleeves, "Only Lou" (14:16); Sherwin Sleeves, "The Girl in the Sack Cloth" (19:36)
 - [[AMV 52]]: Sherwin Sleeves, "The Sparrow Song" (11:29)

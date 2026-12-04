@@ -131,7 +131,7 @@ def main():
                     "after": byid[beside[e["id"]]]["n"] if e["id"] in beside else None,
                     "art": e.get("art", ""),
                     "premise": PREMISES.get(e["id"], ""),   # the show's own setup, spoiler-free   # the episode's cover, shown on its page (online only)   # listed just after this episode
-                    "date": e["date"][5:16], "dur": e["dur"], "group": group, "summary": summ, "transcribed": has_tr,
+                    "date": e["date"][5:16].lstrip("0"), "dur": e["dur"], "group": group, "summary": summ, "transcribed": has_tr,
                     "arcs": [a["name"] for a in A if e["id"] in a["ids"]],
                     "music": [dict(c, source="podcast feed") for c in credits(e["desc"])]})
     for n, t, why in [(38, "The Orwell Storyteller, Part 3", "Written in 2009 for a public-radio pitch, never produced."),
@@ -159,6 +159,7 @@ def main():
         for c in extra.get("credits", {}).get(key, []):
             if (c["artist"].lower(), (c.get("song") or "").lower()) not in have:
                 x.setdefault("music", []).append({"artist": c["artist"], "song": c.get("song"), "source": c.get("source", "")})
+    ALIAS = {"Sleeves": "Sherwin Sleeves", "Corinna Repp": "Corrina Repp"}   # Sean's own spellings in the credits (amvshows.htm: AMV 22, AMV 32)
     played = json.loads(read(os.path.join(HERE, "..", "assets", "music.json")) or "{}")
     for x in eps:   # the blurb and the spoken credits can name the same artist two ways
         key = lambda n: re.sub(r"[^a-z]", "", n.lower())
@@ -178,7 +179,7 @@ def main():
         # same rows here, with Shazam-found names and minutes; a credit spelled differently from it stays as plain text
         rows = played.get("amv:" + x["id"][4:], [])
         has = {key(r[0]) for r in rows}
-        x["music"] = [{"artist": r[0], "song": r[1], "at": r[2], "go": r[3]} for r in rows] + [c for c in out if key(c["artist"]) not in has]
+        x["music"] = [{"artist": r[0], "song": r[1], "at": r[2], "go": r[3]} for r in rows] + [c for c in out if not all(key(ALIAS.get(a, a)) in has for a in (re.split(r"\s+(?:&|and)\s+", c["artist"]) if re.match(r"sherwin", c["artist"], re.I) else [c["artist"]]))]
     fa = names.strip_notes(read(os.path.join(HERE, "first-account.md")))
     sites = read(os.path.join(HERE, "about.md"))   # reader-facing; sites.md keeps the raw research notes
     data = {
