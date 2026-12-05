@@ -56,6 +56,9 @@ def near(ts):
 def link(key, titles):
     return ep_link("amv_" + key[4:], titles)
 
+# an artist's own page, where Michael picked one (Sean's credits link old MySpace pages that no longer work)
+ARTIST_PAGES = {"Corrina Repp": ("Instagram", "https://www.instagram.com/corrinarepp/")}
+
 def build():
     m = json.load(open(os.path.join(HERE, "music.json"), encoding="utf-8"))
     titles = {e["id"]: e["title"] for e in json.load(open(os.path.join(HERE, "..", "assets", "episodes.json"), encoding="utf-8"))["episodes"]}
@@ -147,7 +150,7 @@ def main():
     by = {}
     for (a, s), plays in songs.items(): by.setdefault(a, []).append((s, plays))
     for a in sorted(by, key=lambda x: norm(re.sub(r"^the ", "", x, flags=re.I))):
-        out += ["### %s" % a, ""]
+        out += ["### %s" % a, ""] + (["The artist's own page: [%s](%s)" % ARTIST_PAGES[a], ""] if a in ARTIST_PAGES else [])
         for s, p in sorted(by[a], key=lambda x: norm(x[0])):
             line = next((w[0] for k in sorted(p) for t in sorted(p[k]) for w in [lyric(S.get(k, []), t, 1)] if w), "")
             line = " ".join(line.split()[:12]) + ("…" if len(line.split()) > 12 else "")

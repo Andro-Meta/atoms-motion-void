@@ -634,6 +634,8 @@ Fall strangely through the sea.
 
 ### Corrina Repp
 
+The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
+
 - **"Song for the Cardinals"**: [[AMV 13]] [21:21](amv://play?ep=amv:13&t=1281) ([read along](#script/amv-13@1281)); [[AMV 32]] [00:36](amv://play?ep=amv:32&t=36) ([read along](#script/amv-32@36))  
   **Listen:** [Spotify](https://open.spotify.com/search/Corrina%20Repp%20Song%20for%20the%20Cardinals) · [YouTube Music](https://music.youtube.com/search?q=Corrina%20Repp%20Song%20for%20the%20Cardinals) · [Bandcamp](https://bandcamp.com/search?q=Corrina%20Repp%20Song%20for%20the%20Cardinals)
 
