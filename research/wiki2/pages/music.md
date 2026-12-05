@@ -535,15 +535,21 @@ Fall strangely through the sea.
 
 ### A Produce
 
+Their own page: [Label page](https://www.independentprojectrecords.com/a-produce)
+
 - **"Rhyolite"**: [[AMV 9]]; [[AMV 20]]  
   **Listen:** [Spotify](https://open.spotify.com/search/A%20Produce%20Rhyolite) · [YouTube Music](https://music.youtube.com/search?q=A%20Produce%20Rhyolite) · [Bandcamp](https://bandcamp.com/search?q=A%20Produce%20Rhyolite)
 
 ### Amina
 
+Their own page: [Website](https://amiina.com)
+
 - **"Fjarskanistan"**: [[AMV 20]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Amina%20Fjarskanistan) · [YouTube Music](https://music.youtube.com/search?q=Amina%20Fjarskanistan) · [Bandcamp](https://bandcamp.com/search?q=Amina%20Fjarskanistan)
 
 ### Angel Olsen
+
+Their own page: [Website](https://angelolsen.com)
 
 - **"You Are Song"**: [[AMV 48]] [10:44](amv://play?ep=amv:48&t=644) ([read along](#script/amv-48@644)), [29:12](amv://play?ep=amv:48&t=1752) ([read along](#script/amv-48@1752))  
   First line: “If I do”  
@@ -551,20 +557,28 @@ Fall strangely through the sea.
 
 ### Anton Karas
 
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Anton_Karas)
+
 - **Song not named**: [[AMV 10]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Anton%20Karas) · [YouTube Music](https://music.youtube.com/search?q=Anton%20Karas) · [Bandcamp](https://bandcamp.com/search?q=Anton%20Karas)
 
 ### Arvo Part
+
+Their own page: [Website](https://www.arvopart.ee)
 
 - **"Spiegel Im Spiegel, Fur Alina"**: [[AMV 24]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Arvo%20Part%20Spiegel%20Im%20Spiegel%2C%20Fur%20Alina) · [YouTube Music](https://music.youtube.com/search?q=Arvo%20Part%20Spiegel%20Im%20Spiegel%2C%20Fur%20Alina) · [Bandcamp](https://bandcamp.com/search?q=Arvo%20Part%20Spiegel%20Im%20Spiegel%2C%20Fur%20Alina)
 
 ### Azure Ray
 
+Their own page: [Bandcamp](https://azureray.bandcamp.com)
+
 - **"A Thousand Years"**: [[AMV 33]] [15:03](amv://play?ep=amv:33&t=903) ([read along](#script/amv-33@903))  
   **Listen:** [Spotify](https://open.spotify.com/search/Azure%20Ray%20A%20Thousand%20Years) · [YouTube Music](https://music.youtube.com/search?q=Azure%20Ray%20A%20Thousand%20Years) · [Bandcamp](https://bandcamp.com/search?q=Azure%20Ray%20A%20Thousand%20Years)
 
 ### Beck
+
+Their own page: [Website](https://www.beck.com)
 
 - **"Nobody's Fault But My Own"**: [[AMV 16]] [29:44](amv://play?ep=amv:16&t=1784) ([read along](#script/amv-16@1784))  
   First line: “I'm so grateful for the things you do. It's such a selfish…”  
@@ -572,10 +586,14 @@ Fall strangely through the sea.
 
 ### Beethoven
 
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Ludwig_van_Beethoven)
+
 - **"String Quartet, No. 9"**: [[AMV 22]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Beethoven%20String%20Quartet%2C%20No.%209) · [YouTube Music](https://music.youtube.com/search?q=Beethoven%20String%20Quartet%2C%20No.%209) · [Bandcamp](https://bandcamp.com/search?q=Beethoven%20String%20Quartet%2C%20No.%209)
 
 ### Belle & Sebastian
+
+Their own page: [Website](https://www.belleandsebastian.com)
 
 - **"Fox in the Snow"**: [[AMV 11]] [16:30](amv://play?ep=amv:11&t=990) ([read along](#script/amv-11@990))  
   First line: “Gold Fox in the snow”  
@@ -583,16 +601,22 @@ Fall strangely through the sea.
 
 ### Big Black
 
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Big_Black)
+
 - **"Kerosene"**: [[AMV 21]] [30:09](amv://play?ep=amv:21&t=1809) ([read along](#script/amv-21@1809)), [31:14](amv://play?ep=amv:21&t=1874) ([read along](#script/amv-21@1874))  
   First line: “I was born in this town.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Big%20Black%20Kerosene) · [YouTube Music](https://music.youtube.com/search?q=Big%20Black%20Kerosene) · [Bandcamp](https://bandcamp.com/search?q=Big%20Black%20Kerosene)
 
 ### Bing Crosby
 
+Their own page: [Website](https://www.bingcrosby.com)
+
 - **Song not named**: [[AMV 32]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Bing%20Crosby) · [YouTube Music](https://music.youtube.com/search?q=Bing%20Crosby) · [Bandcamp](https://bandcamp.com/search?q=Bing%20Crosby)
 
 ### Biosphere
+
+Their own page: [Website](https://www.biosphere.no)
 
 - **"Disparu"**: [[AMV 19]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Biosphere%20Disparu) · [YouTube Music](https://music.youtube.com/search?q=Biosphere%20Disparu) · [Bandcamp](https://bandcamp.com/search?q=Biosphere%20Disparu)
@@ -603,30 +627,42 @@ Fall strangely through the sea.
 
 ### Breathe Owl Breathe
 
+Their own page: [Website](https://breatheowlbreathe.com)
+
 - **"Drop and Roll"**: [[AMV 32]] [52:53](amv://play?ep=amv:32&t=3173) ([read along](#script/amv-32@3173))  
   **Listen:** [Spotify](https://open.spotify.com/search/Breathe%20Owl%20Breathe%20Drop%20and%20Roll) · [YouTube Music](https://music.youtube.com/search?q=Breathe%20Owl%20Breathe%20Drop%20and%20Roll) · [Bandcamp](https://bandcamp.com/search?q=Breathe%20Owl%20Breathe%20Drop%20and%20Roll)
 
 ### British Sea Power
+
+Their own page: [Website](https://seapowerband.com)
 
 - **Song not named**: [[AMV 34]]  
   **Listen:** [Spotify](https://open.spotify.com/search/British%20Sea%20Power) · [YouTube Music](https://music.youtube.com/search?q=British%20Sea%20Power) · [Bandcamp](https://bandcamp.com/search?q=British%20Sea%20Power)
 
 ### Burial
 
+Their own page: [Label page](https://hyperdub.net/collections/burial)
+
 - **"Night Bus"**: [[AMV 24]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Burial%20Night%20Bus) · [YouTube Music](https://music.youtube.com/search?q=Burial%20Night%20Bus) · [Bandcamp](https://bandcamp.com/search?q=Burial%20Night%20Bus)
 
 ### Carly Comando
+
+Their own page: [Website](https://carly-comando.squarespace.com)
 
 - **Song not named**: [[AMV 13]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Carly%20Comando) · [YouTube Music](https://music.youtube.com/search?q=Carly%20Comando) · [Bandcamp](https://bandcamp.com/search?q=Carly%20Comando)
 
 ### Charles Mingus
 
+Their own page: [Website](https://www.charlesmingus.com)
+
 - **"Meditation on Inner Peace"**: [[AMV 15]] [17:09](amv://play?ep=amv:15&t=1029) ([read along](#script/amv-15@1029))  
   **Listen:** [Spotify](https://open.spotify.com/search/Charles%20Mingus%20Meditation%20on%20Inner%20Peace) · [YouTube Music](https://music.youtube.com/search?q=Charles%20Mingus%20Meditation%20on%20Inner%20Peace) · [Bandcamp](https://bandcamp.com/search?q=Charles%20Mingus%20Meditation%20on%20Inner%20Peace)
 
 ### The Corries
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/The_Corries)
 
 - **"The Bricklayer's Song"**: [[AMV 11]] [25:02](amv://play?ep=amv:11&t=1502) ([read along](#script/amv-11@1502))  
   First line: “Dear sir, I write this note to you, to tell you of…”  
@@ -634,12 +670,14 @@ Fall strangely through the sea.
 
 ### Corrina Repp
 
-The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
+Their own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 - **"Song for the Cardinals"**: [[AMV 13]] [21:21](amv://play?ep=amv:13&t=1281) ([read along](#script/amv-13@1281)); [[AMV 32]] [00:36](amv://play?ep=amv:32&t=36) ([read along](#script/amv-32@36))  
   **Listen:** [Spotify](https://open.spotify.com/search/Corrina%20Repp%20Song%20for%20the%20Cardinals) · [YouTube Music](https://music.youtube.com/search?q=Corrina%20Repp%20Song%20for%20the%20Cardinals) · [Bandcamp](https://bandcamp.com/search?q=Corrina%20Repp%20Song%20for%20the%20Cardinals)
 
 ### Danny Kaye
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Danny_Kaye)
 
 - **"Accentuate the Positive"**: [[AMV 7]]; [[AMV 19]] [00:00](amv://play?ep=amv:19&t=0) ([read along](#script/amv-19@0))  
   First line: “There's no mistake here, fellas.”  
@@ -650,6 +688,8 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### David Byrne
 
+Their own page: [Website](https://davidbyrne.com)
+
 - **"Glass, Concrete & Stone"**: [[AMV 34]] [26:03](amv://play?ep=amv:34&t=1563) ([read along](#script/amv-34@1563))  
   First line: “Now, I'm waking at the crack of dawn, to send a little…”  
   **Listen:** [Spotify](https://open.spotify.com/search/David%20Byrne%20Glass%2C%20Concrete%20%26%20Stone) · [YouTube Music](https://music.youtube.com/search?q=David%20Byrne%20Glass%2C%20Concrete%20%26%20Stone) · [Bandcamp](https://bandcamp.com/search?q=David%20Byrne%20Glass%2C%20Concrete%20%26%20Stone)
@@ -659,15 +699,21 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Dianogah
 
+Their own page: [Bandcamp](https://dianogah.bandcamp.com)
+
 - **Song not named**: [[AMV 12]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Dianogah) · [YouTube Music](https://music.youtube.com/search?q=Dianogah) · [Bandcamp](https://bandcamp.com/search?q=Dianogah)
 
 ### Dick Haymes
 
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Dick_Haymes)
+
 - **"The Old Master Painter"**: [[AMV 10]] [00:53](amv://play?ep=amv:10&t=53) ([read along](#script/amv-10@53))  
   **Listen:** [Spotify](https://open.spotify.com/search/Dick%20Haymes%20The%20Old%20Master%20Painter) · [YouTube Music](https://music.youtube.com/search?q=Dick%20Haymes%20The%20Old%20Master%20Painter) · [Bandcamp](https://bandcamp.com/search?q=Dick%20Haymes%20The%20Old%20Master%20Painter)
 
 ### Dino Pacifici
+
+Their own page: [Bandcamp](https://dinopacifici.bandcamp.com)
 
 - **"The Currents of Space"**: [[AMV 24]] [00:33](amv://play?ep=amv:24&t=33) ([read along](#script/amv-24@33))  
   **Listen:** [Spotify](https://open.spotify.com/search/Dino%20Pacifici%20The%20Currents%20of%20Space) · [YouTube Music](https://music.youtube.com/search?q=Dino%20Pacifici%20The%20Currents%20of%20Space) · [Bandcamp](https://bandcamp.com/search?q=Dino%20Pacifici%20The%20Currents%20of%20Space)
@@ -680,10 +726,14 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Drowsy
 
+Their own page: [Bandcamp](https://snow-on-moss.bandcamp.com/)
+
 - **"Bed of Pyre and Wood"**: [[AMV 7]]; [[AMV 14]] [06:30](amv://play?ep=amv:14&t=390) ([read along](#script/amv-14@390))  
   **Listen:** [Spotify](https://open.spotify.com/search/Drowsy%20Bed%20of%20Pyre%20and%20Wood) · [YouTube Music](https://music.youtube.com/search?q=Drowsy%20Bed%20of%20Pyre%20and%20Wood) · [Bandcamp](https://bandcamp.com/search?q=Drowsy%20Bed%20of%20Pyre%20and%20Wood)
 
 ### The Dubliners
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/The_Dubliners)
 
 - **"Seven Drunken Nights"**: [[AMV 8]] [00:00](amv://play?ep=amv:8&t=0) ([read along](#script/amv-8@0))  
   First line: “Oh, as I went home on Monday night, As drunk as drunk…”  
@@ -691,11 +741,15 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Eddie Cantor
 
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Eddie_Cantor)
+
 - **"Laff it Off!"**: [[AMV 6]] [12:16](amv://play?ep=amv:6&t=736) ([read along](#script/amv-6@736)); [[AMV 12]]; [[AMV 19]] [11:25](amv://play?ep=amv:19&t=685) ([read along](#script/amv-19@685))  
   First line: “It doesn't pay to worry, it doesn't pay to fret.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Eddie%20Cantor%20Laff%20it%20Off%21) · [YouTube Music](https://music.youtube.com/search?q=Eddie%20Cantor%20Laff%20it%20Off%21) · [Bandcamp](https://bandcamp.com/search?q=Eddie%20Cantor%20Laff%20it%20Off%21)
 
 ### Edith Piaf
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Edith_Piaf)
 
 - **"Hymn to Love"**: [[AMV 20]] [00:00](amv://play?ep=amv:20&t=0) ([read along](#script/amv-20@0)), [10:03](amv://play?ep=amv:20&t=603) ([read along](#script/amv-20@603))  
   First line: “If the sky should fall into the sea, And the stars fade…”  
@@ -703,10 +757,14 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### The Eels
 
+Their own page: [Website](https://www.eelstheband.com)
+
 - **Song not named**: [[AMV 34]]  
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Eels) · [YouTube Music](https://music.youtube.com/search?q=The%20Eels) · [Bandcamp](https://bandcamp.com/search?q=The%20Eels)
 
 ### Elizabeth Cotten
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Elizabeth_Cotten)
 
 - **"Freight Train"**: [[AMV 34]] [55:18](amv://play?ep=amv:34&t=3318) ([read along](#script/amv-34@3318))  
   First line: “Freight train, freight train, runs so fast. Freight train, freight train, runs…”  
@@ -714,31 +772,43 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Eluvium & Drowsy
 
+Their own pages: Eluvium, [Website](https://eluvium.net) · Drowsy, [Bandcamp](https://snow-on-moss.bandcamp.com/)
+
 - **Song not named**: [[AMV 33]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Eluvium%20%26%20Drowsy) · [YouTube Music](https://music.youtube.com/search?q=Eluvium%20%26%20Drowsy) · [Bandcamp](https://bandcamp.com/search?q=Eluvium%20%26%20Drowsy)
 
 ### Enya
+
+Their own page: [Website](https://enya.com)
 
 - **Song not named**: [[AMV 7]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Enya) · [YouTube Music](https://music.youtube.com/search?q=Enya) · [Bandcamp](https://bandcamp.com/search?q=Enya)
 
 ### Erik Satie
 
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Erik_Satie)
+
 - **"Gnossienne No. 4"**: [[AMV 14]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Erik%20Satie%20Gnossienne%20No.%204) · [YouTube Music](https://music.youtube.com/search?q=Erik%20Satie%20Gnossienne%20No.%204) · [Bandcamp](https://bandcamp.com/search?q=Erik%20Satie%20Gnossienne%20No.%204)
 
 ### Faun Fables
+
+Their own page: [Bandcamp](https://faunfables.bandcamp.com)
 
 - **"Live Old"**: [[AMV 33]] [34:46](amv://play?ep=amv:33&t=2086) ([read along](#script/amv-33@2086))  
   **Listen:** [Spotify](https://open.spotify.com/search/Faun%20Fables%20Live%20Old) · [YouTube Music](https://music.youtube.com/search?q=Faun%20Fables%20Live%20Old) · [Bandcamp](https://bandcamp.com/search?q=Faun%20Fables%20Live%20Old)
 
 ### Feist
 
+Their own page: [Website](https://listentofeist.com)
+
 - **"Tout Doucement"**: [[AMV 14]] [16:21](amv://play?ep=amv:14&t=981) ([read along](#script/amv-14@981))  
   First line: “La vie, je la comprends.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Feist%20Tout%20Doucement) · [YouTube Music](https://music.youtube.com/search?q=Feist%20Tout%20Doucement) · [Bandcamp](https://bandcamp.com/search?q=Feist%20Tout%20Doucement)
 
 ### Feodor Chaliapin
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Feodor_Chaliapin)
 
 - **Song not named**: [[AMV 9]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Feodor%20Chaliapin) · [YouTube Music](https://music.youtube.com/search?q=Feodor%20Chaliapin) · [Bandcamp](https://bandcamp.com/search?q=Feodor%20Chaliapin)
@@ -751,17 +821,23 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### The Folk Implosion
 
+Their own page: [Bandcamp](https://thefolkimplosion.bandcamp.com)
+
 - **"Natural One"**: [[amv_oldnumber7|Old Number 7]] [00:00](amv://play?ep=amv:oldnumber7&t=0) ([read along](#script/amv-oldnumber7@0))  
   First line: “I'm the one natural one,”  
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Folk%20Implosion%20Natural%20One) · [YouTube Music](https://music.youtube.com/search?q=The%20Folk%20Implosion%20Natural%20One) · [Bandcamp](https://bandcamp.com/search?q=The%20Folk%20Implosion%20Natural%20One)
 
 ### Francis Lai
 
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Francis_Lai)
+
 - **"Ninna Nonna"**: [[AMV 16]] [14:16](amv://play?ep=amv:16&t=856) ([read along](#script/amv-16@856))  
   First line: “Nina oh”  
   **Listen:** [Spotify](https://open.spotify.com/search/Francis%20Lai%20Ninna%20Nonna) · [YouTube Music](https://music.youtube.com/search?q=Francis%20Lai%20Ninna%20Nonna) · [Bandcamp](https://bandcamp.com/search?q=Francis%20Lai%20Ninna%20Nonna)
 
 ### Gilbert & Sullivan
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Gilbert_and_Sullivan)
 
 - **"Modern Major General"**: [[AMV 11]] [05:08](amv://play?ep=amv:11&t=308) ([read along](#script/amv-11@308))  
   First line: “I know the kings of England, I can quote the fights historical,…”  
@@ -774,25 +850,35 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Godspeed You! Black Emperor
 
+Their own page: [Label page](https://cstrecords.com/pages/artist/godspeed-you-black-emperor)
+
 - **"Rockets Fall On Rocket Falls"**: [[AMV 6]] [02:07](amv://play?ep=amv:6&t=127) ([read along](#script/amv-6@127)); [[AMV 7]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Godspeed%20You%21%20Black%20Emperor%20Rockets%20Fall%20On%20Rocket%20Falls) · [YouTube Music](https://music.youtube.com/search?q=Godspeed%20You%21%20Black%20Emperor%20Rockets%20Fall%20On%20Rocket%20Falls) · [Bandcamp](https://bandcamp.com/search?q=Godspeed%20You%21%20Black%20Emperor%20Rockets%20Fall%20On%20Rocket%20Falls)
 
 ### Grey Area
+
+Their own page: [MusicBrainz](https://musicbrainz.org/artist/cfaeec65-75ce-4a77-95d8-2aabb3373039)
 
 - **"Amphibia"**: [[AMV 23]] [19:42](amv://play?ep=amv:23&t=1182) ([read along](#script/amv-23@1182)), [21:47](amv://play?ep=amv:23&t=1307) ([read along](#script/amv-23@1307))  
   **Listen:** [Spotify](https://open.spotify.com/search/Grey%20Area%20Amphibia) · [YouTube Music](https://music.youtube.com/search?q=Grey%20Area%20Amphibia) · [Bandcamp](https://bandcamp.com/search?q=Grey%20Area%20Amphibia)
 
 ### Harold Budd
 
+Their own page: [Website](https://haroldbudd.com)
+
 - **Song not named**: [[AMV 46]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Harold%20Budd) · [YouTube Music](https://music.youtube.com/search?q=Harold%20Budd) · [Bandcamp](https://bandcamp.com/search?q=Harold%20Budd)
 
 ### Harold Budd & Brian Eno
 
+Their own pages: Harold Budd, [Website](https://haroldbudd.com) · Brian Eno, [Website](https://www.brian-eno.net)
+
 - **"Still Return"**: [[AMV 8]]; [[AMV 17]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Harold%20Budd%20%26%20Brian%20Eno%20Still%20Return) · [YouTube Music](https://music.youtube.com/search?q=Harold%20Budd%20%26%20Brian%20Eno%20Still%20Return) · [Bandcamp](https://bandcamp.com/search?q=Harold%20Budd%20%26%20Brian%20Eno%20Still%20Return)
 
 ### Harry Nilsson
+
+Their own page: [Website](https://www.harrynilsson.com)
 
 - **"Best Friend"**: [[amv_oldnumber7|Old Number 7]] [30:03](amv://play?ep=amv:oldnumber7&t=1803) ([read along](#script/amv-oldnumber7@1803))  
   First line: “People let me tell you about my best friend.”  
@@ -800,10 +886,14 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Ingram Marshall
 
+Their own page: [Website](https://www.ingrammarshall.net)
+
 - **"Fog Tropes"**: [[AMV 23]] [00:53](amv://play?ep=amv:23&t=53) ([read along](#script/amv-23@53))  
   **Listen:** [Spotify](https://open.spotify.com/search/Ingram%20Marshall%20Fog%20Tropes) · [YouTube Music](https://music.youtube.com/search?q=Ingram%20Marshall%20Fog%20Tropes) · [Bandcamp](https://bandcamp.com/search?q=Ingram%20Marshall%20Fog%20Tropes)
 
 ### The Ink Spots
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/The_Ink_Spots)
 
 - **"My Echo, My Shadow and Me"**: [[AMV 34]] [07:21](amv://play?ep=amv:34&t=441) ([read along](#script/amv-34@441))  
   First line: “We three, we're all alone, living in a memory, my echo, my…”  
@@ -816,16 +906,22 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### James Cagney
 
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/James_Cagney)
+
 - **"Yankee Doodle Dandy"**: [[AMV 32]] [00:00](amv://play?ep=amv:32&t=0) ([read along](#script/amv-32@0))  
   First line: “I'm the kid that's all the handy, I'm a Yankee Doodle dandy,…”  
   **Listen:** [Spotify](https://open.spotify.com/search/James%20Cagney%20Yankee%20Doodle%20Dandy) · [YouTube Music](https://music.youtube.com/search?q=James%20Cagney%20Yankee%20Doodle%20Dandy) · [Bandcamp](https://bandcamp.com/search?q=James%20Cagney%20Yankee%20Doodle%20Dandy)
 
 ### Joan as Policewoman
 
+Their own page: [Website](https://www.joanaspolicewoman.com)
+
 - **Song not named**: [[AMV 32]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Joan%20as%20Policewoman) · [YouTube Music](https://music.youtube.com/search?q=Joan%20as%20Policewoman) · [Bandcamp](https://bandcamp.com/search?q=Joan%20as%20Policewoman)
 
 ### Joanna Newsom
+
+Their own page: [Label page](https://www.dragcity.com/artists/joanna-newsom)
 
 - **"Emily"**: [[AMV 17]] [00:00](amv://play?ep=amv:17&t=0) ([read along](#script/amv-17@0)); [[AMV 32]] [09:11](amv://play?ep=amv:32&t=551) ([read along](#script/amv-32@551))  
   First line: “The meadowlark and the chimchurri and the sparrow”  
@@ -833,15 +929,21 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Johann Johannsson
 
+Their own page: [Website](https://johannjohannsson.com)
+
 - **Song not named**: [[AMV 34]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Johann%20Johannsson) · [YouTube Music](https://music.youtube.com/search?q=Johann%20Johannsson) · [Bandcamp](https://bandcamp.com/search?q=Johann%20Johannsson)
 
 ### John Adams
 
+Their own page: [Website](https://www.earbox.com)
+
 - **"Light Over Water"**: [[AMV 23]]  
   **Listen:** [Spotify](https://open.spotify.com/search/John%20Adams%20Light%20Over%20Water) · [YouTube Music](https://music.youtube.com/search?q=John%20Adams%20Light%20Over%20Water) · [Bandcamp](https://bandcamp.com/search?q=John%20Adams%20Light%20Over%20Water)
 
 ### John Cage
+
+Their own page: [Website](https://johncage.org)
 
 - **"Imaginary Landscape #1"**: [[AMV 18]]  
   **Listen:** [Spotify](https://open.spotify.com/search/John%20Cage%20Imaginary%20Landscape%20%231) · [YouTube Music](https://music.youtube.com/search?q=John%20Cage%20Imaginary%20Landscape%20%231) · [Bandcamp](https://bandcamp.com/search?q=John%20Cage%20Imaginary%20Landscape%20%231)
@@ -853,15 +955,21 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### June Tabor
 
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/June_Tabor)
+
 - **Song not named**: [[AMV 9]]  
   **Listen:** [Spotify](https://open.spotify.com/search/June%20Tabor) · [YouTube Music](https://music.youtube.com/search?q=June%20Tabor) · [Bandcamp](https://bandcamp.com/search?q=June%20Tabor)
 
 ### Keiji Haino
 
+Their own page: [Website](http://www.fushitsusha.com/)
+
 - **Song not named**: [[AMV 9]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Keiji%20Haino) · [YouTube Music](https://music.youtube.com/search?q=Keiji%20Haino) · [Bandcamp](https://bandcamp.com/search?q=Keiji%20Haino)
 
 ### Kenny Baker
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Kenny_Baker_(American_performer))
 
 - **"Wait & See"**: [[AMV 9]]; [[AMV 15]] [00:30](amv://play?ep=amv:15&t=30) ([read along](#script/amv-15@30))  
   First line: “But if you don't believe, wait and see.”  
@@ -869,10 +977,14 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Kraftwerk
 
+Their own page: [Website](https://www.kraftwerk.com/)
+
 - **"Franz Schubert"**: [[AMV 16]] [00:35](amv://play?ep=amv:16&t=35) ([read along](#script/amv-16@35))  
   **Listen:** [Spotify](https://open.spotify.com/search/Kraftwerk%20Franz%20Schubert) · [YouTube Music](https://music.youtube.com/search?q=Kraftwerk%20Franz%20Schubert) · [Bandcamp](https://bandcamp.com/search?q=Kraftwerk%20Franz%20Schubert)
 
 ### Labradford
+
+Their own page: [Bandcamp](https://labradford.bandcamp.com/)
 
 - **Song not named**: [[AMV 6]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Labradford) · [YouTube Music](https://music.youtube.com/search?q=Labradford) · [Bandcamp](https://bandcamp.com/search?q=Labradford)
@@ -884,37 +996,51 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Lisa Germano
 
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Lisa_Germano)
+
 - **"Too Much Space"**: [[AMV 15]] [10:16](amv://play?ep=amv:15&t=616) ([read along](#script/amv-15@616))  
   First line: “In the morning without a sound,”  
   **Listen:** [Spotify](https://open.spotify.com/search/Lisa%20Germano%20Too%20Much%20Space) · [YouTube Music](https://music.youtube.com/search?q=Lisa%20Germano%20Too%20Much%20Space) · [Bandcamp](https://bandcamp.com/search?q=Lisa%20Germano%20Too%20Much%20Space)
 
 ### Low
 
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Low_(band))
+
 - **Song not named**: [[AMV 6]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Low) · [YouTube Music](https://music.youtube.com/search?q=Low) · [Bandcamp](https://bandcamp.com/search?q=Low)
 
 ### Mark Kozelek & Elizabeth Cotten
+
+Their own pages: Mark Kozelek, [Website](https://sunkilmoon.com/) · Elizabeth Cotten, [Wikipedia](https://en.wikipedia.org/wiki/Elizabeth_Cotten)
 
 - **Song not named**: [[AMV 34]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Mark%20Kozelek%20%26%20Elizabeth%20Cotten) · [YouTube Music](https://music.youtube.com/search?q=Mark%20Kozelek%20%26%20Elizabeth%20Cotten) · [Bandcamp](https://bandcamp.com/search?q=Mark%20Kozelek%20%26%20Elizabeth%20Cotten)
 
 ### Max Richter
 
+Their own page: [Website](https://www.maxrichtermusic.com/)
+
 - **Song not named**: [[AMV 32]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Max%20Richter) · [YouTube Music](https://music.youtube.com/search?q=Max%20Richter) · [Bandcamp](https://bandcamp.com/search?q=Max%20Richter)
 
 ### The Mills Brothers
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/The_Mills_Brothers)
 
 - **"The Jones Boy"**: [[AMV 10]] [10:04](amv://play?ep=amv:10&t=604) ([read along](#script/amv-10@604))  
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Mills%20Brothers%20The%20Jones%20Boy) · [YouTube Music](https://music.youtube.com/search?q=The%20Mills%20Brothers%20The%20Jones%20Boy) · [Bandcamp](https://bandcamp.com/search?q=The%20Mills%20Brothers%20The%20Jones%20Boy)
 
 ### Mum
 
+Their own page: [Bandcamp](https://mumband.bandcamp.com/)
+
 - **"Green Grass of Tunnel"**: [[AMV 11]] [34:10](amv://play?ep=amv:11&t=2050) ([read along](#script/amv-11@2050))  
   First line: “The sea drips great noise. It drips on my intro, a hole…”  
   **Listen:** [Spotify](https://open.spotify.com/search/Mum%20Green%20Grass%20of%20Tunnel) · [YouTube Music](https://music.youtube.com/search?q=Mum%20Green%20Grass%20of%20Tunnel) · [Bandcamp](https://bandcamp.com/search?q=Mum%20Green%20Grass%20of%20Tunnel)
 
 ### My Brightest Diamond
+
+Their own page: [Website](https://www.mybrightestdiamond.com/)
 
 - **"Disappear"**: [[AMV 10]] [33:08](amv://play?ep=amv:10&t=1988) ([read along](#script/amv-10@1988)); [[AMV 18]] [09:38](amv://play?ep=amv:18&t=578) ([read along](#script/amv-18@578))  
   First line: “Noisy alarms and phone bells”  
@@ -927,20 +1053,28 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### O Yuki Conjugate
 
+Their own page: [Website](http://www.oyukiconjugate.com/)
+
 - **"Dirty Roads"**: [[AMV 12]]; [[AMV 15]] [31:54](amv://play?ep=amv:15&t=1914) ([read along](#script/amv-15@1914)); [[AMV 17]]  
   **Listen:** [Spotify](https://open.spotify.com/search/O%20Yuki%20Conjugate%20Dirty%20Roads) · [YouTube Music](https://music.youtube.com/search?q=O%20Yuki%20Conjugate%20Dirty%20Roads) · [Bandcamp](https://bandcamp.com/search?q=O%20Yuki%20Conjugate%20Dirty%20Roads)
 
 ### Olivier Messiaen
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Olivier_Messiaen)
 
 - **Song not named**: [[AMV 13]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Olivier%20Messiaen) · [YouTube Music](https://music.youtube.com/search?q=Olivier%20Messiaen) · [Bandcamp](https://bandcamp.com/search?q=Olivier%20Messiaen)
 
 ### Perry Como
 
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Perry_Como)
+
 - **Song not named**: [[AMV 12]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Perry%20Como) · [YouTube Music](https://music.youtube.com/search?q=Perry%20Como) · [Bandcamp](https://bandcamp.com/search?q=Perry%20Como)
 
 ### Pete Seeger
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Pete_Seeger)
 
 - **"Little Boxes"**: [[AMV 6]] [00:00](amv://play?ep=amv:6&t=0) ([read along](#script/amv-6@0))  
   First line: “Little boxes on the hillside, little boxes made of ticky-tacky, little boxes,…”  
@@ -948,30 +1082,42 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Philip Glass
 
+Their own page: [Website](https://philipglass.com/)
+
 - **"Pruit Igoe"**: [[AMV 17]]; [[AMV 33]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Philip%20Glass%20Pruit%20Igoe) · [YouTube Music](https://music.youtube.com/search?q=Philip%20Glass%20Pruit%20Igoe) · [Bandcamp](https://bandcamp.com/search?q=Philip%20Glass%20Pruit%20Igoe)
 
 ### Philip Glass & Sigur Ros
+
+Their own pages: Philip Glass, [Website](https://philipglass.com/) · Sigur Ros, [Website](https://sigurros.com)
 
 - **Song not named**: [[AMV 8]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Philip%20Glass%20%26%20Sigur%20Ros) · [YouTube Music](https://music.youtube.com/search?q=Philip%20Glass%20%26%20Sigur%20Ros) · [Bandcamp](https://bandcamp.com/search?q=Philip%20Glass%20%26%20Sigur%20Ros)
 
 ### Piano Magic
 
+Their own page: [Website](https://www.piano-magic.co.uk/)
+
 - **"Son De Mar"**: [[AMV 11]] [05:43](amv://play?ep=amv:11&t=343) ([read along](#script/amv-11@343)); [[AMV 21]] [18:58](amv://play?ep=amv:21&t=1138) ([read along](#script/amv-21@1138))  
   **Listen:** [Spotify](https://open.spotify.com/search/Piano%20Magic%20Son%20De%20Mar) · [YouTube Music](https://music.youtube.com/search?q=Piano%20Magic%20Son%20De%20Mar) · [Bandcamp](https://bandcamp.com/search?q=Piano%20Magic%20Son%20De%20Mar)
 
 ### Pink Floyd
+
+Their own page: [Website](https://www.pinkfloyd.com/)
 
 - **"One of these Days"**: [[AMV 20]] [32:55](amv://play?ep=amv:20&t=1975) ([read along](#script/amv-20@1975)), [33:55](amv://play?ep=amv:20&t=2035) ([read along](#script/amv-20@2035))  
   **Listen:** [Spotify](https://open.spotify.com/search/Pink%20Floyd%20One%20of%20these%20Days) · [YouTube Music](https://music.youtube.com/search?q=Pink%20Floyd%20One%20of%20these%20Days) · [Bandcamp](https://bandcamp.com/search?q=Pink%20Floyd%20One%20of%20these%20Days)
 
 ### Piotr Ilyich Tchaikovsky
 
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Pyotr_Ilyich_Tchaikovsky)
+
 - **Song not named**: [[AMV 32]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Piotr%20Ilyich%20Tchaikovsky) · [YouTube Music](https://music.youtube.com/search?q=Piotr%20Ilyich%20Tchaikovsky) · [Bandcamp](https://bandcamp.com/search?q=Piotr%20Ilyich%20Tchaikovsky)
 
 ### The Pixies
+
+Their own page: [Website](https://www.pixiesmusic.com/)
 
 - **"Where is My Mind"**: [[AMV 22]] [35:43](amv://play?ep=amv:22&t=2143) ([read along](#script/amv-22@2143))  
   First line: “With your feet on the air, your head on the ground.”  
@@ -979,10 +1125,14 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Polyphonic Spree
 
+Their own page: [Website](https://www.thepolyphonicspree.com/)
+
 - **Song not named**: [[AMV 9]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Polyphonic%20Spree) · [YouTube Music](https://music.youtube.com/search?q=Polyphonic%20Spree) · [Bandcamp](https://bandcamp.com/search?q=Polyphonic%20Spree)
 
 ### The Raconteurs
+
+Their own page: [Website](https://theraconteurs.com/)
 
 - **"Intimate Secretary"**: [[AMV 22]] [14:22](amv://play?ep=amv:22&t=862) ([read along](#script/amv-22@862))  
   First line: “I've got a rabbit that likes to hop.”  
@@ -990,11 +1140,15 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Radiohead
 
+Their own page: [Website](https://www.radiohead.com/)
+
 - **"How to Disappear Completely"**: [[AMV 20]] [15:26](amv://play?ep=amv:20&t=926) ([read along](#script/amv-20@926)); [[AMV 32]] [28:33](amv://play?ep=amv:32&t=1713) ([read along](#script/amv-32@1713))  
   First line: “It's not me”  
   **Listen:** [Spotify](https://open.spotify.com/search/Radiohead%20How%20to%20Disappear%20Completely) · [YouTube Music](https://music.youtube.com/search?q=Radiohead%20How%20to%20Disappear%20Completely) · [Bandcamp](https://bandcamp.com/search?q=Radiohead%20How%20to%20Disappear%20Completely)
 
 ### Rammstein
+
+Their own page: [Website](https://www.rammstein.de/)
 
 - **"Reise Reise"**: [[AMV 23]] [31:49](amv://play?ep=amv:23&t=1909) ([read along](#script/amv-23@1909))  
   **Listen:** [Spotify](https://open.spotify.com/search/Rammstein%20Reise%20Reise) · [YouTube Music](https://music.youtube.com/search?q=Rammstein%20Reise%20Reise) · [Bandcamp](https://bandcamp.com/search?q=Rammstein%20Reise%20Reise)
@@ -1004,10 +1158,14 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Redwing Blackbird
 
+Their own page: [Bandcamp](https://redwingblackbird.bandcamp.com/)
+
 - **Song not named**: [[AMV 35]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Redwing%20Blackbird) · [YouTube Music](https://music.youtube.com/search?q=Redwing%20Blackbird) · [Bandcamp](https://bandcamp.com/search?q=Redwing%20Blackbird)
 
 ### Richard Thompson
+
+Their own page: [Website](https://richardthompson-music.com)
 
 - **"Remember O Thou Man"**: [[AMV 16]] [21:55](amv://play?ep=amv:16&t=1315) ([read along](#script/amv-16@1315))  
   First line: “Remember, O Thou man, O Thou man, O Thou man, Remember, O…”  
@@ -1015,30 +1173,42 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Robert Rich
 
+Their own page: [Website](https://www.robertrich.com)
+
 - **"Beyond Part 1"**: [[AMV 20]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Robert%20Rich%20Beyond%20Part%201) · [YouTube Music](https://music.youtube.com/search?q=Robert%20Rich%20Beyond%20Part%201) · [Bandcamp](https://bandcamp.com/search?q=Robert%20Rich%20Beyond%20Part%201)
 
 ### Roy Harter
+
+Their own page: [Website](https://www.royharter.com)
 
 - **Song not named**: [[AMV 46]]; [[AMV 47]]; [[AMV 49]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Roy%20Harter) · [YouTube Music](https://music.youtube.com/search?q=Roy%20Harter) · [Bandcamp](https://bandcamp.com/search?q=Roy%20Harter)
 
 ### Sam Amidon
 
+Their own page: [Website](https://samamidonmusic.com)
+
 - **"Saro"**: [[AMV 32]] [18:23](amv://play?ep=amv:32&t=1103) ([read along](#script/amv-32@1103)), [38:29](amv://play?ep=amv:32&t=2309) ([read along](#script/amv-32@2309))  
   **Listen:** [Spotify](https://open.spotify.com/search/Sam%20Amidon%20Saro) · [YouTube Music](https://music.youtube.com/search?q=Sam%20Amidon%20Saro) · [Bandcamp](https://bandcamp.com/search?q=Sam%20Amidon%20Saro)
 
 ### Sergey Cheremisinov
+
+Their own page: [Bandcamp](https://sergeycheremisinov.bandcamp.com)
 
 - **"Northern Lullaby"**: [[AMV 55]] [05:17](amv://play?ep=amv:55&t=317) ([read along](#script/amv-55@317)), [16:57](amv://play?ep=amv:55&t=1017) ([read along](#script/amv-55@1017))  
   **Listen:** [Spotify](https://open.spotify.com/search/Sergey%20Cheremisinov%20Northern%20Lullaby) · [YouTube Music](https://music.youtube.com/search?q=Sergey%20Cheremisinov%20Northern%20Lullaby) · [Bandcamp](https://bandcamp.com/search?q=Sergey%20Cheremisinov%20Northern%20Lullaby)
 
 ### Sigur Ros
 
+Their own page: [Website](https://sigurros.com)
+
 - **"Haffsol"**: [[AMV 18]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Sigur%20Ros%20Haffsol) · [YouTube Music](https://music.youtube.com/search?q=Sigur%20Ros%20Haffsol) · [Bandcamp](https://bandcamp.com/search?q=Sigur%20Ros%20Haffsol)
 
 ### Sinead O'Connor
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Sin%C3%A9ad_O%27Connor)
 
 - **"Thank You for Hearing Me"**: [[AMV 13]]; [[AMV 17]] [22:17](amv://play?ep=amv:17&t=1337) ([read along](#script/amv-17@1337))  
   First line: “Thank you for seeing me. Thank you for seeing me.”  
@@ -1046,15 +1216,21 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Skip Gorman
 
+Their own page: [Website](https://www.skipgorman.com)
+
 - **"Night Herding Song"**: [[AMV 37]] [09:12](amv://play?ep=amv:37&t=552) ([read along](#script/amv-37@552)), [18:45](amv://play?ep=amv:37&t=1125) ([read along](#script/amv-37@1125)), [39:01](amv://play?ep=amv:37&t=2341) ([read along](#script/amv-37@2341))  
   **Listen:** [Spotify](https://open.spotify.com/search/Skip%20Gorman%20Night%20Herding%20Song) · [YouTube Music](https://music.youtube.com/search?q=Skip%20Gorman%20Night%20Herding%20Song) · [Bandcamp](https://bandcamp.com/search?q=Skip%20Gorman%20Night%20Herding%20Song)
 
 ### Somei Sato
 
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Somei_Satoh)
+
 - **"Birds in Warped Time"**: [[AMV 24]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Somei%20Sato%20Birds%20in%20Warped%20Time) · [YouTube Music](https://music.youtube.com/search?q=Somei%20Sato%20Birds%20in%20Warped%20Time) · [Bandcamp](https://bandcamp.com/search?q=Somei%20Sato%20Birds%20in%20Warped%20Time)
 
 ### Soul Coughing
+
+Their own page: [Website](https://www.soulcoughingband.com/)
 
 - **"Bus To Beelzebub"**: [[AMV 8]] [13:13](amv://play?ep=amv:8&t=793) ([read along](#script/amv-8@793))  
   First line: “Get onto the bus that's gonna take you back to Beelzebub.”  
@@ -1067,20 +1243,28 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Stars of the Lid
 
+Their own page: [Website](https://brainwashed.com/sotl)
+
 - **Song not named**: [[AMV 6]]; [[AMV 10]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Stars%20of%20the%20Lid) · [YouTube Music](https://music.youtube.com/search?q=Stars%20of%20the%20Lid) · [Bandcamp](https://bandcamp.com/search?q=Stars%20of%20the%20Lid)
 
 ### Sufjan Stevens
+
+Their own page: [Bandcamp](https://sufjanstevens.bandcamp.com/)
 
 - **Song not named**: [[AMV 12]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Sufjan%20Stevens) · [YouTube Music](https://music.youtube.com/search?q=Sufjan%20Stevens) · [Bandcamp](https://bandcamp.com/search?q=Sufjan%20Stevens)
 
 ### Teddybears feat. Iggy Pop
 
+Their own pages: Iggy Pop, [Website](https://iggypop.com)
+
 - **"Punkrocker"**: [[AMV 29]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Teddybears%20feat.%20Iggy%20Pop%20Punkrocker) · [YouTube Music](https://music.youtube.com/search?q=Teddybears%20feat.%20Iggy%20Pop%20Punkrocker) · [Bandcamp](https://bandcamp.com/search?q=Teddybears%20feat.%20Iggy%20Pop%20Punkrocker)
 
 ### Tim Hecker
+
+Their own page: [Website](http://sunblind.net)
 
 - **"Harmony in Blue, Chimera"**: [[AMV 21]] [10:26](amv://play?ep=amv:21&t=626) ([read along](#script/amv-21@626))  
   **Listen:** [Spotify](https://open.spotify.com/search/Tim%20Hecker%20Harmony%20in%20Blue%2C%20Chimera) · [YouTube Music](https://music.youtube.com/search?q=Tim%20Hecker%20Harmony%20in%20Blue%2C%20Chimera) · [Bandcamp](https://bandcamp.com/search?q=Tim%20Hecker%20Harmony%20in%20Blue%2C%20Chimera)
@@ -1089,35 +1273,49 @@ The artist's own page: [Instagram](https://www.instagram.com/corrinarepp/)
 
 ### Tom Waits
 
+Their own page: [Bandcamp](https://tomwaits.bandcamp.com)
+
 - **"Soldier's Things"**: [[AMV 6]] [22:38](amv://play?ep=amv:6&t=1358) ([read along](#script/amv-6@1358))  
   **Listen:** [Spotify](https://open.spotify.com/search/Tom%20Waits%20Soldier%27s%20Things) · [YouTube Music](https://music.youtube.com/search?q=Tom%20Waits%20Soldier%27s%20Things) · [Bandcamp](https://bandcamp.com/search?q=Tom%20Waits%20Soldier%27s%20Things)
 
 ### UNKLE
+
+Their own page: [Website](https://www.unkle.com)
 
 - **"Never Never Land"**: [[AMV 18]] [20:46](amv://play?ep=amv:18&t=1246) ([read along](#script/amv-18@1246))  
   **Listen:** [Spotify](https://open.spotify.com/search/UNKLE%20Never%20Never%20Land) · [YouTube Music](https://music.youtube.com/search?q=UNKLE%20Never%20Never%20Land) · [Bandcamp](https://bandcamp.com/search?q=UNKLE%20Never%20Never%20Land)
 
 ### Velvet Underground
 
+Their own page: [Website](https://www.velvetundergroundmusic.com)
+
 - **Song not named**: [[AMV 12]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Velvet%20Underground) · [YouTube Music](https://music.youtube.com/search?q=Velvet%20Underground) · [Bandcamp](https://bandcamp.com/search?q=Velvet%20Underground)
 
 ### Vienna Teng
+
+Their own page: [Website](https://www.viennateng.com)
 
 - **Song not named**: [[AMV 7]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Vienna%20Teng) · [YouTube Music](https://music.youtube.com/search?q=Vienna%20Teng) · [Bandcamp](https://bandcamp.com/search?q=Vienna%20Teng)
 
 ### The Waterboys
 
+Their own page: [Website](https://www.mikescottwaterboys.com)
+
 - **Song not named**: [[AMV 7]]  
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Waterboys) · [YouTube Music](https://music.youtube.com/search?q=The%20Waterboys) · [Bandcamp](https://bandcamp.com/search?q=The%20Waterboys)
 
 ### William Basinski & Richard Chartier
 
+Their own pages: William Basinski, [Website](https://www.mmlxii.com) · Richard Chartier, [Website](http://www.3particles.com)
+
 - **"Untitled 2"**: [[AMV 19]]  
   **Listen:** [Spotify](https://open.spotify.com/search/William%20Basinski%20%26%20Richard%20Chartier%20Untitled%202) · [YouTube Music](https://music.youtube.com/search?q=William%20Basinski%20%26%20Richard%20Chartier%20Untitled%202) · [Bandcamp](https://bandcamp.com/search?q=William%20Basinski%20%26%20Richard%20Chartier%20Untitled%202)
 
 ### Yo La Tengo
+
+Their own page: [Website](https://www.yolatengo.com)
 
 - **"Everyday"**: [[AMV 14]] [24:20](amv://play?ep=amv:14&t=1460) ([read along](#script/amv-14@1460)), [25:24](amv://play?ep=amv:14&t=1524) ([read along](#script/amv-14@1524))  
   **Listen:** [Spotify](https://open.spotify.com/search/Yo%20La%20Tengo%20Everyday) · [YouTube Music](https://music.youtube.com/search?q=Yo%20La%20Tengo%20Everyday) · [Bandcamp](https://bandcamp.com/search?q=Yo%20La%20Tengo%20Everyday)

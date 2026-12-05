@@ -56,8 +56,16 @@ def near(ts):
 def link(key, titles):
     return ep_link("amv_" + key[4:], titles)
 
-# an artist's own page, where Michael picked one (Sean's credits link old MySpace pages that no longer work)
-ARTIST_PAGES = {"Corrina Repp": ("Instagram", "https://www.instagram.com/corrinarepp/")}
+# each artist's own page (research/artist_pages.json: name -> [kind, url]; official site first, Wikipedia for
+# historic acts; Sean's credits link old MySpace pages that no longer work). "A & B" headings link each name.
+ARTIST_PAGES = json.load(open(os.path.join(HERE, "artist_pages.json"), encoding="utf-8"))
+
+def page_line(a):
+    names = [a] if a in ARTIST_PAGES else re.split(r"\s+(?:&|feat\.)\s+", a)
+    found = [(n, ARTIST_PAGES[n]) for n in names if n in ARTIST_PAGES]
+    if not found: return []
+    if len(names) == 1: return ["Their own page: [%s](%s)" % tuple(found[0][1]), ""]
+    return ["Their own pages: " + " · ".join("%s, [%s](%s)" % (n, k, u) for n, (k, u) in found), ""]
 
 def build():
     m = json.load(open(os.path.join(HERE, "music.json"), encoding="utf-8"))
@@ -150,7 +158,7 @@ def main():
     by = {}
     for (a, s), plays in songs.items(): by.setdefault(a, []).append((s, plays))
     for a in sorted(by, key=lambda x: norm(re.sub(r"^the ", "", x, flags=re.I))):
-        out += ["### %s" % a, ""] + (["The artist's own page: [%s](%s)" % ARTIST_PAGES[a], ""] if a in ARTIST_PAGES else [])
+        out += ["### %s" % a, ""] + page_line(a)
         for s, p in sorted(by[a], key=lambda x: norm(x[0])):
             line = next((w[0] for k in sorted(p) for t in sorted(p[k]) for w in [lyric(S.get(k, []), t, 1)] if w), "")
             line = " ".join(line.split()[:12]) + ("…" if len(line.split()) > 12 else "")

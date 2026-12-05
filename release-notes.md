@@ -1,5 +1,1 @@
-- Now playing shows the day each episode was posted ("Episode 55 · 19 May 2020"), in the app and the web version.
-- People, places and map chips wrap onto more lines instead of running off the screen; "Up next" wraps instead of cutting off.
-- Wiki episode pages: each song in Music opens the music page at that song, with the minute it plays (all 203 linked).
-- Music credits as Sean writes them: Roy Harter (AMV 47, 49) and Angel Olsen (AMV 48, "You Are Song" at 10:44) now listed; "Corinna"/"Sleeves" spellings merged.
-- Web version: the player has the MUSIC list the app has.
+- Music page: 100 of the 107 artists now link to their own page (official site first; Bandcamp, Instagram or label page where there is none; Wikipedia for historic acts). Corrina Repp links her Instagram.
