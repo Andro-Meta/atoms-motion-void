@@ -540,6 +540,14 @@ Their own page: [Label page](https://www.independentprojectrecords.com/a-produce
 - **"Rhyolite"**: [[AMV 9]]; [[AMV 20]]  
   **Listen:** [Spotify](https://open.spotify.com/search/A%20Produce%20Rhyolite) · [YouTube Music](https://music.youtube.com/search?q=A%20Produce%20Rhyolite) · [Bandcamp](https://bandcamp.com/search?q=A%20Produce%20Rhyolite)
 
+### Al Jolson
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Al_Jolson)
+
+- **"A Broken Doll"**: [[amv_thebellwetherdispatch4|The Bellwether Dispatch 4]] [00:00](amv://play?ep=amv:thebellwetherdispatch4&t=0) ([read along](#script/amv-thebellwetherdispatch4@0))  
+  First line: “I wonder why I always die the way I do.”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Al%20Jolson%20A%20Broken%20Doll) · [YouTube Music](https://music.youtube.com/search?q=Al%20Jolson%20A%20Broken%20Doll) · [Bandcamp](https://bandcamp.com/search?q=Al%20Jolson%20A%20Broken%20Doll)
+
 ### Amina
 
 Their own page: [Website](https://amiina.com)
@@ -561,6 +569,14 @@ Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Anton_Karas)
 
 - **Song not named**: [[AMV 10]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Anton%20Karas) · [YouTube Music](https://music.youtube.com/search?q=Anton%20Karas) · [Bandcamp](https://bandcamp.com/search?q=Anton%20Karas)
+
+### Archie Bronson Outfit
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Archie_Bronson_Outfit)
+
+- **"Dart for My Sweetheart"**: [[AMV 28]] [25:37](amv://play?ep=amv:28&t=1537) ([read along](#script/amv-28@1537))  
+  First line: “Two, only you can remove such an egg shell.”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Archie%20Bronson%20Outfit%20Dart%20for%20My%20Sweetheart) · [YouTube Music](https://music.youtube.com/search?q=Archie%20Bronson%20Outfit%20Dart%20for%20My%20Sweetheart) · [Bandcamp](https://bandcamp.com/search?q=Archie%20Bronson%20Outfit%20Dart%20for%20My%20Sweetheart)
 
 ### Arvo Part
 
@@ -624,6 +640,22 @@ Their own page: [Website](https://www.biosphere.no)
   **Listen:** [Spotify](https://open.spotify.com/search/Biosphere%20Inverse) · [YouTube Music](https://music.youtube.com/search?q=Biosphere%20Inverse) · [Bandcamp](https://bandcamp.com/search?q=Biosphere%20Inverse)
 - **"Rotation"**: [[AMV 15]]; [[AMV 32]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Biosphere%20Rotation) · [YouTube Music](https://music.youtube.com/search?q=Biosphere%20Rotation) · [Bandcamp](https://bandcamp.com/search?q=Biosphere%20Rotation)
+
+### Björk
+
+Their own page: [Website](https://www.bjork.com)
+
+- **"Pneumonia"**: [[AMV 27]] [27:45](amv://play?ep=amv:27&t=1665) ([read along](#script/amv-27@1665))  
+  First line: “It's always going to be made of this.”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Bj%C3%B6rk%20Pneumonia) · [YouTube Music](https://music.youtube.com/search?q=Bj%C3%B6rk%20Pneumonia) · [Bandcamp](https://bandcamp.com/search?q=Bj%C3%B6rk%20Pneumonia)
+
+### Bob Dylan
+
+Their own page: [Website](https://www.bobdylan.com)
+
+- **"Moonshiner"**: [[AMV 27]] [19:27](amv://play?ep=amv:27&t=1167) ([read along](#script/amv-27@1167))  
+  First line: “I've been a...”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Bob%20Dylan%20Moonshiner) · [YouTube Music](https://music.youtube.com/search?q=Bob%20Dylan%20Moonshiner) · [Bandcamp](https://bandcamp.com/search?q=Bob%20Dylan%20Moonshiner)
 
 ### Breathe Owl Breathe
 
@@ -690,8 +722,8 @@ Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Danny_Kaye)
 
 Their own page: [Website](https://davidbyrne.com)
 
-- **"Glass, Concrete & Stone"**: [[AMV 34]] [26:03](amv://play?ep=amv:34&t=1563) ([read along](#script/amv-34@1563))  
-  First line: “Now, I'm waking at the crack of dawn, to send a little…”  
+- **"Glass, Concrete & Stone"**: [[AMV 1]] [26:27](amv://play?ep=amv:1&t=1587) ([read along](#script/amv-1@1587)), [27:28](amv://play?ep=amv:1&t=1648) ([read along](#script/amv-1@1648)); [[AMV 34]] [26:03](amv://play?ep=amv:34&t=1563) ([read along](#script/amv-34@1563))  
+  First line: “To send a little money home”  
   **Listen:** [Spotify](https://open.spotify.com/search/David%20Byrne%20Glass%2C%20Concrete%20%26%20Stone) · [YouTube Music](https://music.youtube.com/search?q=David%20Byrne%20Glass%2C%20Concrete%20%26%20Stone) · [Bandcamp](https://bandcamp.com/search?q=David%20Byrne%20Glass%2C%20Concrete%20%26%20Stone)
 - **"The Other Side of Life"**: [[AMV 15]] [24:49](amv://play?ep=amv:15&t=1489) ([read along](#script/amv-15@1489)); [[AMV 34]]  
   First line: “I don't have any more problems. All of my worries are gone.”  
@@ -791,6 +823,22 @@ Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Erik_Satie)
 - **"Gnossienne No. 4"**: [[AMV 14]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Erik%20Satie%20Gnossienne%20No.%204) · [YouTube Music](https://music.youtube.com/search?q=Erik%20Satie%20Gnossienne%20No.%204) · [Bandcamp](https://bandcamp.com/search?q=Erik%20Satie%20Gnossienne%20No.%204)
 
+### Eva Taylor
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Eva_Taylor)
+
+- **"When the Red, Red Robin Comes Bob, Bob, Bobbin' Along"**: [[AMV 27]] [00:00](amv://play?ep=amv:27&t=0) ([read along](#script/amv-27@0))  
+  First line: “I heard a robin this morning, I'm feeling happy today.”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Eva%20Taylor%20When%20the%20Red%2C%20Red%20Robin%20Comes%20Bob%2C%20Bob%2C%20Bobbin%27%20Along) · [YouTube Music](https://music.youtube.com/search?q=Eva%20Taylor%20When%20the%20Red%2C%20Red%20Robin%20Comes%20Bob%2C%20Bob%2C%20Bobbin%27%20Along) · [Bandcamp](https://bandcamp.com/search?q=Eva%20Taylor%20When%20the%20Red%2C%20Red%20Robin%20Comes%20Bob%2C%20Bob%2C%20Bobbin%27%20Along)
+
+### Ewan MacColl & Peggy Seeger
+
+Their own pages: Ewan MacColl, [Wikipedia](https://en.wikipedia.org/wiki/Ewan_MacColl) · Peggy Seeger, [Website](https://www.peggyseeger.com)
+
+- **"Ladybird"**: [[AMV 27]] [33:05](amv://play?ep=amv:27&t=1985) ([read along](#script/amv-27@1985))  
+  First line: “Ladybird sat on me ant.”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Ewan%20MacColl%20%26%20Peggy%20Seeger%20Ladybird) · [YouTube Music](https://music.youtube.com/search?q=Ewan%20MacColl%20%26%20Peggy%20Seeger%20Ladybird) · [Bandcamp](https://bandcamp.com/search?q=Ewan%20MacColl%20%26%20Peggy%20Seeger%20Ladybird)
+
 ### Faun Fables
 
 Their own page: [Bandcamp](https://faunfables.bandcamp.com)
@@ -835,6 +883,14 @@ Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Francis_Lai)
   First line: “Nina oh”  
   **Listen:** [Spotify](https://open.spotify.com/search/Francis%20Lai%20Ninna%20Nonna) · [YouTube Music](https://music.youtube.com/search?q=Francis%20Lai%20Ninna%20Nonna) · [Bandcamp](https://bandcamp.com/search?q=Francis%20Lai%20Ninna%20Nonna)
 
+### Frankie Marvin
+
+Their own page: [MusicBrainz](https://musicbrainz.org/artist/aa46195e-a731-4550-8674-47f4eba292b0)
+
+- **"Barber's Blues"**: [[AMV 28]] [00:00](amv://play?ep=amv:28&t=0) ([read along](#script/amv-28@0))  
+  First line: “I get up each morning to the barber shop I go.”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Frankie%20Marvin%20Barber%27s%20Blues) · [YouTube Music](https://music.youtube.com/search?q=Frankie%20Marvin%20Barber%27s%20Blues) · [Bandcamp](https://bandcamp.com/search?q=Frankie%20Marvin%20Barber%27s%20Blues)
+
 ### Gilbert & Sullivan
 
 Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Gilbert_and_Sullivan)
@@ -862,6 +918,14 @@ Their own page: [MusicBrainz](https://musicbrainz.org/artist/cfaeec65-75ce-4a77-
 - **"Amphibia"**: [[AMV 23]] [19:42](amv://play?ep=amv:23&t=1182) ([read along](#script/amv-23@1182)), [21:47](amv://play?ep=amv:23&t=1307) ([read along](#script/amv-23@1307))  
   **Listen:** [Spotify](https://open.spotify.com/search/Grey%20Area%20Amphibia) · [YouTube Music](https://music.youtube.com/search?q=Grey%20Area%20Amphibia) · [Bandcamp](https://bandcamp.com/search?q=Grey%20Area%20Amphibia)
 
+### Guided by Voices
+
+Their own page: [Website](https://www.guidedbyvoices.com)
+
+- **"Tractor Rape Chain"**: [[AMV 2]] [06:29](amv://play?ep=amv:2&t=389) ([read along](#script/amv-2@389))  
+  First line: “Why is it every time I think about you?”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Guided%20by%20Voices%20Tractor%20Rape%20Chain) · [YouTube Music](https://music.youtube.com/search?q=Guided%20by%20Voices%20Tractor%20Rape%20Chain) · [Bandcamp](https://bandcamp.com/search?q=Guided%20by%20Voices%20Tractor%20Rape%20Chain)
+
 ### Harold Budd
 
 Their own page: [Website](https://haroldbudd.com)
@@ -884,6 +948,14 @@ Their own page: [Website](https://www.harrynilsson.com)
   First line: “People let me tell you about my best friend.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Harry%20Nilsson%20Best%20Friend) · [YouTube Music](https://music.youtube.com/search?q=Harry%20Nilsson%20Best%20Friend) · [Bandcamp](https://bandcamp.com/search?q=Harry%20Nilsson%20Best%20Friend)
 
+### Henry Burr
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Henry_Burr)
+
+- **"Good-Bye, Good Luck, God Bless You (Is All That I Can Say)"**: [[amv_thebellwetherdispatch7|The Bellwether Dispatch 7]] [00:00](amv://play?ep=amv:thebellwetherdispatch7&t=0) ([read along](#script/amv-thebellwetherdispatch7@0))  
+  First line: “It's hard to pass, when heart to heart we've lived and loved…”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Henry%20Burr%20Good-Bye%2C%20Good%20Luck%2C%20God%20Bless%20You%20%28Is%20All%20That%20I%20Can%20Say%29) · [YouTube Music](https://music.youtube.com/search?q=Henry%20Burr%20Good-Bye%2C%20Good%20Luck%2C%20God%20Bless%20You%20%28Is%20All%20That%20I%20Can%20Say%29) · [Bandcamp](https://bandcamp.com/search?q=Henry%20Burr%20Good-Bye%2C%20Good%20Luck%2C%20God%20Bless%20You%20%28Is%20All%20That%20I%20Can%20Say%29)
+
 ### Ingram Marshall
 
 Their own page: [Website](https://www.ingrammarshall.net)
@@ -903,6 +975,9 @@ Their own page: [Wikipedia](https://en.wikipedia.org/wiki/The_Ink_Spots)
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Ink%20Spots%20Someone%27s%20Rocking%20My%20Dreamboat) · [YouTube Music](https://music.youtube.com/search?q=The%20Ink%20Spots%20Someone%27s%20Rocking%20My%20Dreamboat) · [Bandcamp](https://bandcamp.com/search?q=The%20Ink%20Spots%20Someone%27s%20Rocking%20My%20Dreamboat)
 - **"We Three"**: [[AMV 34]] [07:29](amv://play?ep=amv:34&t=449) ([read along](#script/amv-34@449))  
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Ink%20Spots%20We%20Three) · [YouTube Music](https://music.youtube.com/search?q=The%20Ink%20Spots%20We%20Three) · [Bandcamp](https://bandcamp.com/search?q=The%20Ink%20Spots%20We%20Three)
+- **"We Three (My Echo, My Shadow and Me)"**: [[AMV 2]] [13:40](amv://play?ep=amv:2&t=820) ([read along](#script/amv-2@820)), [14:55](amv://play?ep=amv:2&t=895) ([read along](#script/amv-2@895))  
+  First line: “We three, we're all alone”  
+  **Listen:** [Spotify](https://open.spotify.com/search/The%20Ink%20Spots%20We%20Three%20%28My%20Echo%2C%20My%20Shadow%20and%20Me%29) · [YouTube Music](https://music.youtube.com/search?q=The%20Ink%20Spots%20We%20Three%20%28My%20Echo%2C%20My%20Shadow%20and%20Me%29) · [Bandcamp](https://bandcamp.com/search?q=The%20Ink%20Spots%20We%20Three%20%28My%20Echo%2C%20My%20Shadow%20and%20Me%29)
 
 ### James Cagney
 
@@ -911,6 +986,14 @@ Their own page: [Wikipedia](https://en.wikipedia.org/wiki/James_Cagney)
 - **"Yankee Doodle Dandy"**: [[AMV 32]] [00:00](amv://play?ep=amv:32&t=0) ([read along](#script/amv-32@0))  
   First line: “I'm the kid that's all the handy, I'm a Yankee Doodle dandy,…”  
   **Listen:** [Spotify](https://open.spotify.com/search/James%20Cagney%20Yankee%20Doodle%20Dandy) · [YouTube Music](https://music.youtube.com/search?q=James%20Cagney%20Yankee%20Doodle%20Dandy) · [Bandcamp](https://bandcamp.com/search?q=James%20Cagney%20Yankee%20Doodle%20Dandy)
+
+### Jesca Hoop
+
+Their own page: [Website](https://www.jescahoop.com)
+
+- **"Havoc in Heaven"**: [[AMV 31]] [21:21](amv://play?ep=amv:31&t=1281) ([read along](#script/amv-31@1281))  
+  First line: “And flowers on, river bone, swift justice count, delivery white bone demand.”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Jesca%20Hoop%20Havoc%20in%20Heaven) · [YouTube Music](https://music.youtube.com/search?q=Jesca%20Hoop%20Havoc%20in%20Heaven) · [Bandcamp](https://bandcamp.com/search?q=Jesca%20Hoop%20Havoc%20in%20Heaven)
 
 ### Joan as Policewoman
 
@@ -931,8 +1014,8 @@ Their own page: [Label page](https://www.dragcity.com/artists/joanna-newsom)
 
 Their own page: [Website](https://johannjohannsson.com)
 
-- **Song not named**: [[AMV 34]]  
-  **Listen:** [Spotify](https://open.spotify.com/search/Johann%20Johannsson) · [YouTube Music](https://music.youtube.com/search?q=Johann%20Johannsson) · [Bandcamp](https://bandcamp.com/search?q=Johann%20Johannsson)
+- **"Fordlândia - Aerial View"**: [[AMV 34]] [36:09](amv://play?ep=amv:34&t=2169) ([read along](#script/amv-34@2169))  
+  **Listen:** [Spotify](https://open.spotify.com/search/Johann%20Johannsson%20Fordl%C3%A2ndia%20-%20Aerial%20View) · [YouTube Music](https://music.youtube.com/search?q=Johann%20Johannsson%20Fordl%C3%A2ndia%20-%20Aerial%20View) · [Bandcamp](https://bandcamp.com/search?q=Johann%20Johannsson%20Fordl%C3%A2ndia%20-%20Aerial%20View)
 
 ### John Adams
 
@@ -960,6 +1043,14 @@ Their own page: [Wikipedia](https://en.wikipedia.org/wiki/June_Tabor)
 - **Song not named**: [[AMV 9]]  
   **Listen:** [Spotify](https://open.spotify.com/search/June%20Tabor) · [YouTube Music](https://music.youtube.com/search?q=June%20Tabor) · [Bandcamp](https://bandcamp.com/search?q=June%20Tabor)
 
+### Karen Dalton
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Karen_Dalton)
+
+- **"Katie Cruel"**: [[AMV 26]] [10:02](amv://play?ep=amv:26&t=602) ([read along](#script/amv-26@602))  
+  First line: “I'm going through the buggy mire”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Karen%20Dalton%20Katie%20Cruel) · [YouTube Music](https://music.youtube.com/search?q=Karen%20Dalton%20Katie%20Cruel) · [Bandcamp](https://bandcamp.com/search?q=Karen%20Dalton%20Katie%20Cruel)
+
 ### Keiji Haino
 
 Their own page: [Website](http://www.fushitsusha.com/)
@@ -975,6 +1066,14 @@ Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Kenny_Baker_(American_
   First line: “But if you don't believe, wait and see.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Kenny%20Baker%20Wait%20%26%20See) · [YouTube Music](https://music.youtube.com/search?q=Kenny%20Baker%20Wait%20%26%20See) · [Bandcamp](https://bandcamp.com/search?q=Kenny%20Baker%20Wait%20%26%20See)
 
+### Kings of Leon
+
+Their own page: [Website](https://www.kingsofleon.com)
+
+- **"On Call"**: [[AMV 27]] [10:49](amv://play?ep=amv:27&t=649) ([read along](#script/amv-27@649))  
+  First line: “She said call me now, baby, I'd come a-running.”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Kings%20of%20Leon%20On%20Call) · [YouTube Music](https://music.youtube.com/search?q=Kings%20of%20Leon%20On%20Call) · [Bandcamp](https://bandcamp.com/search?q=Kings%20of%20Leon%20On%20Call)
+
 ### Kraftwerk
 
 Their own page: [Website](https://www.kraftwerk.com/)
@@ -988,6 +1087,14 @@ Their own page: [Bandcamp](https://labradford.bandcamp.com/)
 
 - **Song not named**: [[AMV 6]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Labradford) · [YouTube Music](https://music.youtube.com/search?q=Labradford) · [Bandcamp](https://bandcamp.com/search?q=Labradford)
+
+### Leonard Cohen
+
+Their own page: [Website](https://www.leonardcohen.com)
+
+- **"Bird on the Wire"**: [[AMV 1]] [15:49](amv://play?ep=amv:1&t=949) ([read along](#script/amv-1@949))  
+  First line: “Like a drunken in midnight choir, I have tried in my way…”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Leonard%20Cohen%20Bird%20on%20the%20Wire) · [YouTube Music](https://music.youtube.com/search?q=Leonard%20Cohen%20Bird%20on%20the%20Wire) · [Bandcamp](https://bandcamp.com/search?q=Leonard%20Cohen%20Bird%20on%20the%20Wire)
 
 ### Lid Emba
 
@@ -1008,6 +1115,14 @@ Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Low_(band))
 
 - **Song not named**: [[AMV 6]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Low) · [YouTube Music](https://music.youtube.com/search?q=Low) · [Bandcamp](https://bandcamp.com/search?q=Low)
+
+### Marion Harris
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Marion_Harris)
+
+- **"Don't Leave Me Daddy"**: [[amv_thebellwetherdispatch6|The Bellwether Dispatch 6]] [00:00](amv://play?ep=amv:thebellwetherdispatch6&t=0) ([read along](#script/amv-thebellwetherdispatch6@0))  
+  First line: “I've been thinking about you, Daddy, Thinking of you night and day.”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Marion%20Harris%20Don%27t%20Leave%20Me%20Daddy) · [YouTube Music](https://music.youtube.com/search?q=Marion%20Harris%20Don%27t%20Leave%20Me%20Daddy) · [Bandcamp](https://bandcamp.com/search?q=Marion%20Harris%20Don%27t%20Leave%20Me%20Daddy)
 
 ### Mark Kozelek & Elizabeth Cotten
 
@@ -1034,7 +1149,7 @@ Their own page: [Wikipedia](https://en.wikipedia.org/wiki/The_Mills_Brothers)
 
 Their own page: [Bandcamp](https://mumband.bandcamp.com/)
 
-- **"Green Grass of Tunnel"**: [[AMV 11]] [34:10](amv://play?ep=amv:11&t=2050) ([read along](#script/amv-11@2050))  
+- **"Green Grass of Tunnel"**: [[AMV 11]] [32:05](amv://play?ep=amv:11&t=1925) ([read along](#script/amv-11@1925)), [33:55](amv://play?ep=amv:11&t=2035) ([read along](#script/amv-11@2035))  
   First line: “The sea drips great noise. It drips on my intro, a hole…”  
   **Listen:** [Spotify](https://open.spotify.com/search/Mum%20Green%20Grass%20of%20Tunnel) · [YouTube Music](https://music.youtube.com/search?q=Mum%20Green%20Grass%20of%20Tunnel) · [Bandcamp](https://bandcamp.com/search?q=Mum%20Green%20Grass%20of%20Tunnel)
 
@@ -1064,6 +1179,30 @@ Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Olivier_Messiaen)
 
 - **Song not named**: [[AMV 13]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Olivier%20Messiaen) · [YouTube Music](https://music.youtube.com/search?q=Olivier%20Messiaen) · [Bandcamp](https://bandcamp.com/search?q=Olivier%20Messiaen)
+
+### Optiganally Yours
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Optiganally_Yours)
+
+- **"Guitar Song"**: [[AMV 2]] [00:38](amv://play?ep=amv:2&t=38) ([read along](#script/amv-2@38))  
+  First line: “I'm not supposed to rise in the North or East tonight.”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Optiganally%20Yours%20Guitar%20Song) · [YouTube Music](https://music.youtube.com/search?q=Optiganally%20Yours%20Guitar%20Song) · [Bandcamp](https://bandcamp.com/search?q=Optiganally%20Yours%20Guitar%20Song)
+
+### Paul Whiteman's Rhythm Boys
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/The_Rhythm_Boys)
+
+- **"Happy Feet"**: [[AMV 26]] [00:00](amv://play?ep=amv:26&t=0) ([read along](#script/amv-26@0))  
+  First line: “office,”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Paul%20Whiteman%27s%20Rhythm%20Boys%20Happy%20Feet) · [YouTube Music](https://music.youtube.com/search?q=Paul%20Whiteman%27s%20Rhythm%20Boys%20Happy%20Feet) · [Bandcamp](https://bandcamp.com/search?q=Paul%20Whiteman%27s%20Rhythm%20Boys%20Happy%20Feet)
+
+### The Peerless Quartet
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Peerless_Quartet)
+
+- **"Is There Still Room for Me 'Neath the Old Apple Tree"**: [[amv_thebellwetherdispatch5|The Bellwether Dispatch 5]] [00:00](amv://play?ep=amv:thebellwetherdispatch5&t=0) ([read along](#script/amv-thebellwetherdispatch5@0))  
+  First line: “Hello there, Long-Distance, please don't make me wait in vain.”  
+  **Listen:** [Spotify](https://open.spotify.com/search/The%20Peerless%20Quartet%20Is%20There%20Still%20Room%20for%20Me%20%27Neath%20the%20Old%20Apple%20Tree) · [YouTube Music](https://music.youtube.com/search?q=The%20Peerless%20Quartet%20Is%20There%20Still%20Room%20for%20Me%20%27Neath%20the%20Old%20Apple%20Tree) · [Bandcamp](https://bandcamp.com/search?q=The%20Peerless%20Quartet%20Is%20There%20Still%20Room%20for%20Me%20%27Neath%20the%20Old%20Apple%20Tree)
 
 ### Perry Como
 
@@ -1123,6 +1262,14 @@ Their own page: [Website](https://www.pixiesmusic.com/)
   First line: “With your feet on the air, your head on the ground.”  
   **Listen:** [Spotify](https://open.spotify.com/search/The%20Pixies%20Where%20is%20My%20Mind) · [YouTube Music](https://music.youtube.com/search?q=The%20Pixies%20Where%20is%20My%20Mind) · [Bandcamp](https://bandcamp.com/search?q=The%20Pixies%20Where%20is%20My%20Mind)
 
+### The Platters
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/The_Platters)
+
+- **"Smoke Gets in Your Eyes"**: [[AMV 26]] [28:30](amv://play?ep=amv:26&t=1710) ([read along](#script/amv-26@1710))  
+  First line: “They asked me how I knew my true love was true.”  
+  **Listen:** [Spotify](https://open.spotify.com/search/The%20Platters%20Smoke%20Gets%20in%20Your%20Eyes) · [YouTube Music](https://music.youtube.com/search?q=The%20Platters%20Smoke%20Gets%20in%20Your%20Eyes) · [Bandcamp](https://bandcamp.com/search?q=The%20Platters%20Smoke%20Gets%20in%20Your%20Eyes)
+
 ### Polyphonic Spree
 
 Their own page: [Website](https://www.thepolyphonicspree.com/)
@@ -1145,11 +1292,17 @@ Their own page: [Website](https://www.radiohead.com/)
 - **"How to Disappear Completely"**: [[AMV 20]] [15:26](amv://play?ep=amv:20&t=926) ([read along](#script/amv-20@926)); [[AMV 32]] [28:33](amv://play?ep=amv:32&t=1713) ([read along](#script/amv-32@1713))  
   First line: “It's not me”  
   **Listen:** [Spotify](https://open.spotify.com/search/Radiohead%20How%20to%20Disappear%20Completely) · [YouTube Music](https://music.youtube.com/search?q=Radiohead%20How%20to%20Disappear%20Completely) · [Bandcamp](https://bandcamp.com/search?q=Radiohead%20How%20to%20Disappear%20Completely)
+- **"The National Anthem"**: [[AMV 2]] [20:24](amv://play?ep=amv:2&t=1224) ([read along](#script/amv-2@1224)), [21:32](amv://play?ep=amv:2&t=1292) ([read along](#script/amv-2@1292)), [25:21](amv://play?ep=amv:2&t=1521) ([read along](#script/amv-2@1521))  
+  First line: “Everyone”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Radiohead%20The%20National%20Anthem) · [YouTube Music](https://music.youtube.com/search?q=Radiohead%20The%20National%20Anthem) · [Bandcamp](https://bandcamp.com/search?q=Radiohead%20The%20National%20Anthem)
 
 ### Rammstein
 
 Their own page: [Website](https://www.rammstein.de/)
 
+- **"Benzin"**: [[AMV 1]] [20:54](amv://play?ep=amv:1&t=1254) ([read along](#script/amv-1@1254))  
+  First line: “It's not true, the show has started.”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Rammstein%20Benzin) · [YouTube Music](https://music.youtube.com/search?q=Rammstein%20Benzin) · [Bandcamp](https://bandcamp.com/search?q=Rammstein%20Benzin)
 - **"Reise Reise"**: [[AMV 23]] [31:49](amv://play?ep=amv:23&t=1909) ([read along](#script/amv-23@1909))  
   **Listen:** [Spotify](https://open.spotify.com/search/Rammstein%20Reise%20Reise) · [YouTube Music](https://music.youtube.com/search?q=Rammstein%20Reise%20Reise) · [Bandcamp](https://bandcamp.com/search?q=Rammstein%20Reise%20Reise)
 - **"Rosenrot"**: [[AMV 22]] [19:48](amv://play?ep=amv:22&t=1188) ([read along](#script/amv-22@1188))  
@@ -1189,8 +1342,19 @@ Their own page: [Website](https://www.royharter.com)
 
 Their own page: [Website](https://samamidonmusic.com)
 
+- **"O Death"**: [[AMV 31]] [09:32](amv://play?ep=amv:31&t=572) ([read along](#script/amv-31@572))  
+  First line: “What is this that I can see with icy hands taking hold…”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Sam%20Amidon%20O%20Death) · [YouTube Music](https://music.youtube.com/search?q=Sam%20Amidon%20O%20Death) · [Bandcamp](https://bandcamp.com/search?q=Sam%20Amidon%20O%20Death)
 - **"Saro"**: [[AMV 32]] [18:23](amv://play?ep=amv:32&t=1103) ([read along](#script/amv-32@1103)), [38:29](amv://play?ep=amv:32&t=2309) ([read along](#script/amv-32@2309))  
   **Listen:** [Spotify](https://open.spotify.com/search/Sam%20Amidon%20Saro) · [YouTube Music](https://music.youtube.com/search?q=Sam%20Amidon%20Saro) · [Bandcamp](https://bandcamp.com/search?q=Sam%20Amidon%20Saro)
+
+### Sea Power
+
+Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Sea_Power)
+
+- **"All in It"**: [[AMV 31]] [28:02](amv://play?ep=amv:31&t=1682) ([read along](#script/amv-31@1682)), [29:42](amv://play?ep=amv:31&t=1782) ([read along](#script/amv-31@1782))  
+  First line: “We're all in it and we're, all in it and we close…”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Sea%20Power%20All%20in%20It) · [YouTube Music](https://music.youtube.com/search?q=Sea%20Power%20All%20in%20It) · [Bandcamp](https://bandcamp.com/search?q=Sea%20Power%20All%20in%20It)
 
 ### Sergey Cheremisinov
 
@@ -1205,11 +1369,17 @@ Their own page: [Website](https://sigurros.com)
 
 - **"Haffsol"**: [[AMV 18]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Sigur%20Ros%20Haffsol) · [YouTube Music](https://music.youtube.com/search?q=Sigur%20Ros%20Haffsol) · [Bandcamp](https://bandcamp.com/search?q=Sigur%20Ros%20Haffsol)
+- **"Starálfur"**: [[AMV 27]] [37:46](amv://play?ep=amv:27&t=2266) ([read along](#script/amv-27@2266))  
+  First line: “Blue night is your home, blue night is me.”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Sigur%20Ros%20Star%C3%A1lfur) · [YouTube Music](https://music.youtube.com/search?q=Sigur%20Ros%20Star%C3%A1lfur) · [Bandcamp](https://bandcamp.com/search?q=Sigur%20Ros%20Star%C3%A1lfur)
 
 ### Sinead O'Connor
 
 Their own page: [Wikipedia](https://en.wikipedia.org/wiki/Sin%C3%A9ad_O%27Connor)
 
+- **"In This Heart"**: [[AMV 26]] [37:15](amv://play?ep=amv:26&t=2235) ([read along](#script/amv-26@2235))  
+  First line: “My love, my love, my love.”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Sinead%20O%27Connor%20In%20This%20Heart) · [YouTube Music](https://music.youtube.com/search?q=Sinead%20O%27Connor%20In%20This%20Heart) · [Bandcamp](https://bandcamp.com/search?q=Sinead%20O%27Connor%20In%20This%20Heart)
 - **"Thank You for Hearing Me"**: [[AMV 13]]; [[AMV 17]] [22:17](amv://play?ep=amv:17&t=1337) ([read along](#script/amv-17@1337))  
   First line: “Thank you for seeing me. Thank you for seeing me.”  
   **Listen:** [Spotify](https://open.spotify.com/search/Sinead%20O%27Connor%20Thank%20You%20for%20Hearing%20Me) · [YouTube Music](https://music.youtube.com/search?q=Sinead%20O%27Connor%20Thank%20You%20for%20Hearing%20Me) · [Bandcamp](https://bandcamp.com/search?q=Sinead%20O%27Connor%20Thank%20You%20for%20Hearing%20Me)
@@ -1255,12 +1425,28 @@ Their own page: [Bandcamp](https://sufjanstevens.bandcamp.com/)
 - **Song not named**: [[AMV 12]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Sufjan%20Stevens) · [YouTube Music](https://music.youtube.com/search?q=Sufjan%20Stevens) · [Bandcamp](https://bandcamp.com/search?q=Sufjan%20Stevens)
 
+### Sun Kil Moon
+
+Their own page: [Website](https://www.sunkilmoon.com)
+
+- **"Exit Does Not Exist"**: [[AMV 5]] [00:49](amv://play?ep=amv:5&t=49) ([read along](#script/amv-5@49))  
+  First line: “Does not exist, take an exit. I hear voices insinuating. Feeds me…”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Sun%20Kil%20Moon%20Exit%20Does%20Not%20Exist) · [YouTube Music](https://music.youtube.com/search?q=Sun%20Kil%20Moon%20Exit%20Does%20Not%20Exist) · [Bandcamp](https://bandcamp.com/search?q=Sun%20Kil%20Moon%20Exit%20Does%20Not%20Exist)
+
 ### Teddybears feat. Iggy Pop
 
 Their own pages: Iggy Pop, [Website](https://iggypop.com)
 
 - **"Punkrocker"**: [[AMV 29]]  
   **Listen:** [Spotify](https://open.spotify.com/search/Teddybears%20feat.%20Iggy%20Pop%20Punkrocker) · [YouTube Music](https://music.youtube.com/search?q=Teddybears%20feat.%20Iggy%20Pop%20Punkrocker) · [Bandcamp](https://bandcamp.com/search?q=Teddybears%20feat.%20Iggy%20Pop%20Punkrocker)
+
+### Thomas Otten
+
+Their own page: [MusicBrainz](https://musicbrainz.org/artist/c2b59246-f22d-4d5c-9031-ed08c179616b)
+
+- **"Underdown Aperture"**: [[AMV 2]] [27:12](amv://play?ep=amv:2&t=1632) ([read along](#script/amv-2@1632))  
+  First line: “Ah”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Thomas%20Otten%20Underdown%20Aperture) · [YouTube Music](https://music.youtube.com/search?q=Thomas%20Otten%20Underdown%20Aperture) · [Bandcamp](https://bandcamp.com/search?q=Thomas%20Otten%20Underdown%20Aperture)
 
 ### Tim Hecker
 
@@ -1275,8 +1461,22 @@ Their own page: [Website](http://sunblind.net)
 
 Their own page: [Bandcamp](https://tomwaits.bandcamp.com)
 
+- **"Barber Shop"**: [[AMV 28]] [16:38](amv://play?ep=amv:28&t=998) ([read along](#script/amv-28@998))  
+  First line: “Well, I'm lucky tiger, put your wax cracker jacks, shoes shine, John…”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Tom%20Waits%20Barber%20Shop) · [YouTube Music](https://music.youtube.com/search?q=Tom%20Waits%20Barber%20Shop) · [Bandcamp](https://bandcamp.com/search?q=Tom%20Waits%20Barber%20Shop)
+- **"Hang On St. Christopher"**: [[AMV 28]] [35:07](amv://play?ep=amv:28&t=2107) ([read along](#script/amv-28@2107))  
+  First line: “I was an 88er bull. Got an overhead downshift and a two-diamond…”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Tom%20Waits%20Hang%20On%20St.%20Christopher) · [YouTube Music](https://music.youtube.com/search?q=Tom%20Waits%20Hang%20On%20St.%20Christopher) · [Bandcamp](https://bandcamp.com/search?q=Tom%20Waits%20Hang%20On%20St.%20Christopher)
 - **"Soldier's Things"**: [[AMV 6]] [22:38](amv://play?ep=amv:6&t=1358) ([read along](#script/amv-6@1358))  
   **Listen:** [Spotify](https://open.spotify.com/search/Tom%20Waits%20Soldier%27s%20Things) · [YouTube Music](https://music.youtube.com/search?q=Tom%20Waits%20Soldier%27s%20Things) · [Bandcamp](https://bandcamp.com/search?q=Tom%20Waits%20Soldier%27s%20Things)
+
+### Tori Amos
+
+Their own page: [Website](https://toriamos.com)
+
+- **"Time"**: [[AMV 1]] [00:53](amv://play?ep=amv:1&t=53) ([read along](#script/amv-1@53))  
+  First line: “The smart money's on hollow, and the moon is in the street,”  
+  **Listen:** [Spotify](https://open.spotify.com/search/Tori%20Amos%20Time) · [YouTube Music](https://music.youtube.com/search?q=Tori%20Amos%20Time) · [Bandcamp](https://bandcamp.com/search?q=Tori%20Amos%20Time)
 
 ### UNKLE
 
@@ -1322,14 +1522,17 @@ Their own page: [Website](https://www.yolatengo.com)
 
 ## By episode
 
+- [[AMV 1]]: Tori Amos, "Time" (00:53); Leonard Cohen, "Bird on the Wire" (15:49); Rammstein, "Benzin" (20:54); David Byrne, "Glass, Concrete & Stone" (26:27)
+- [[AMV 2]]: Optiganally Yours, "Guitar Song" (00:38); Guided by Voices, "Tractor Rape Chain" (06:29); The Ink Spots, "We Three (My Echo, My Shadow and Me)" (13:40); Radiohead, "The National Anthem" (20:24); Thomas Otten, "Underdown Aperture" (27:12)
 - [[AMV 3]]: Sherwin Sleeves, "Of Thee I Sing" (15:22); Sherwin Sleeves, "Welcome to Wonderland" (33:47)
 - [[AMV 4]]: Sherwin Sleeves, "Play It as It Lays" (09:00)
+- [[AMV 5]]: Sun Kil Moon, "Exit Does Not Exist" (00:49)
 - [[AMV 6]]: Pete Seeger, "Little Boxes" (00:00); Godspeed You! Black Emperor, "Rockets Fall On Rocket Falls" (02:07); Eddie Cantor, "Laff it Off!" (12:16); Tom Waits, "Soldier's Things" (22:38); Labradford; Low; Stars of the Lid
 - [[AMV 7]]: Sherwin Sleeves, "The Sparrow Song" (21:18); Sherwin Sleeves, "I Am the Ocean" (31:17); Sherwin Sleeves, "Moonlight of a Sin" (33:45); Sherwin Sleeves, "From Once Upon a Time Until the End" (34:03); Danny Kaye, "Accentuate the Positive"; Drowsy, "Bed of Pyre and Wood"; Enya; Godspeed You! Black Emperor, "Rockets Fall On Rocket Falls"; The Waterboys; Vienna Teng
 - [[AMV 8]]: The Dubliners, "Seven Drunken Nights" (00:00); Soul Coughing, "Bus To Beelzebub" (13:13); Harold Budd & Brian Eno, "Still Return"; Philip Glass & Sigur Ros
 - [[AMV 9]]: Sherwin Sleeves, "Alone You Build Your Heart" (18:22); A Produce, "Rhyolite"; Feodor Chaliapin; June Tabor; Keiji Haino; Kenny Baker, "Wait & See"; Polyphonic Spree
 - [[AMV 10]]: Dick Haymes, "The Old Master Painter" (00:53); The Mills Brothers, "The Jones Boy" (10:04); John Williams, "Prologue" (23:47); My Brightest Diamond, "Disappear" (33:08); Anton Karas; Stars of the Lid
-- [[AMV 11]]: Lid Emba, "Tubby's Tabloid" (00:31); Gilbert & Sullivan, "Modern Major General" (05:08); Piano Magic, "Son De Mar" (05:43); Belle & Sebastian, "Fox in the Snow" (16:30); The Corries, "The Bricklayer's Song" (25:02); Mum, "Green Grass of Tunnel" (34:10)
+- [[AMV 11]]: Lid Emba, "Tubby's Tabloid" (00:31); Gilbert & Sullivan, "Modern Major General" (05:08); Piano Magic, "Son De Mar" (05:43); Belle & Sebastian, "Fox in the Snow" (16:30); The Corries, "The Bricklayer's Song" (25:02); Mum, "Green Grass of Tunnel" (32:05)
 - [[AMV 12]]: Sherwin Sleeves, "The Fireman's Waiting" (15:28); Sherwin Sleeves, "Hold Still" (19:38); Dianogah; Eddie Cantor, "Laff it Off!"; Glenn Gray; O Yuki Conjugate, "Dirty Roads"; Perry Como; Sufjan Stevens; Velvet Underground
 - [[AMV 13]]: Corrina Repp, "Song for the Cardinals" (21:21); Sherwin Sleeves, "Beat & Breathe" (28:20); Carly Comando; Olivier Messiaen; Sinead O'Connor, "Thank You for Hearing Me"
 - [[AMV 14]]: Drowsy, "Bed of Pyre and Wood" (06:30); Feist, "Tout Doucement" (16:21); Yo La Tengo, "Everyday" (24:20); Erik Satie, "Gnossienne No. 4"
@@ -1344,11 +1547,15 @@ Their own page: [Website](https://www.yolatengo.com)
 - [[AMV 23]]: Ingram Marshall, "Fog Tropes" (00:53); Grey Area, "Amphibia" (19:42); Rammstein, "Reise Reise" (31:49); John Adams, "Light Over Water"
 - [[AMV 24]]: Dino Pacifici, "The Currents of Space" (00:33); Arvo Part, "Spiegel Im Spiegel, Fur Alina"; Burial, "Night Bus"; Somei Sato, "Birds in Warped Time"
 - [[AMV 25]]: Sherwin Sleeves, "Whisper, Pray, Make Room" (10:37)
+- [[AMV 26]]: Paul Whiteman's Rhythm Boys, "Happy Feet" (00:00); Karen Dalton, "Katie Cruel" (10:02); The Platters, "Smoke Gets in Your Eyes" (28:30); Sinead O'Connor, "In This Heart" (37:15)
+- [[AMV 27]]: Eva Taylor, "When the Red, Red Robin Comes Bob, Bob, Bobbin' Along" (00:00); Kings of Leon, "On Call" (10:49); Bob Dylan, "Moonshiner" (19:27); Björk, "Pneumonia" (27:45); Ewan MacColl & Peggy Seeger, "Ladybird" (33:05); Sigur Ros, "Starálfur" (37:46)
+- [[AMV 28]]: Frankie Marvin, "Barber's Blues" (00:00); Tom Waits, "Barber Shop" (16:38); Archie Bronson Outfit, "Dart for My Sweetheart" (25:37); Tom Waits, "Hang On St. Christopher" (35:07)
 - [[AMV 29]]: Teddybears feat. Iggy Pop, "Punkrocker"
 - [[AMV 30]]: Sherwin Sleeves, "Welcome to Wonderland" (00:26); Sherwin Sleeves, "I Christmas Thee" (10:18); Sherwin Sleeves, "Lost & Found" (19:25); Sherwin Sleeves, "The Christmas La La Song" (37:57); Sherwin Sleeves, "The Christmas Skater" (42:59); Sherwin Sleeves, "The Christmas Skater Theme Song"
+- [[AMV 31]]: Sam Amidon, "O Death" (09:32); Jesca Hoop, "Havoc in Heaven" (21:21); Sea Power, "All in It" (28:02)
 - [[AMV 32]]: James Cagney, "Yankee Doodle Dandy" (00:00); Corrina Repp, "Song for the Cardinals" (00:36); Joanna Newsom, "Emily" (09:11); Sam Amidon, "Saro" (18:23); Radiohead, "How to Disappear Completely" (28:33); Breathe Owl Breathe, "Drop and Roll" (52:53); Bing Crosby; Biosphere, "Rotation"; Joan as Policewoman; Max Richter; Piotr Ilyich Tchaikovsky
 - [[AMV 33]]: Sherwin Sleeves, "House in Eden" (00:06); Azure Ray, "A Thousand Years" (15:03); Faun Fables, "Live Old" (34:46); Sherwin Sleeves, "Hence I Lied" (55:05); Eluvium & Drowsy; Philip Glass, "Pruit Igoe"
-- [[AMV 34]]: Sherwin Sleeves, "House in Eden" (00:08); The Ink Spots, "My Echo, My Shadow and Me" (07:21); The Ink Spots, "We Three" (07:29); David Byrne, "Glass, Concrete & Stone" (26:03); Elizabeth Cotten, "Freight Train" (55:18); British Sea Power; David Byrne, "The Other Side of Life"; Johann Johannsson; Mark Kozelek & Elizabeth Cotten; The Eels; The Ink Spots, "Someone's Rocking My Dreamboat"
+- [[AMV 34]]: Sherwin Sleeves, "House in Eden" (00:08); The Ink Spots, "My Echo, My Shadow and Me" (07:21); The Ink Spots, "We Three" (07:29); David Byrne, "Glass, Concrete & Stone" (26:03); Johann Johannsson, "Fordlândia - Aerial View" (36:09); Elizabeth Cotten, "Freight Train" (55:18); British Sea Power; David Byrne, "The Other Side of Life"; Mark Kozelek & Elizabeth Cotten; The Eels; The Ink Spots, "Someone's Rocking My Dreamboat"
 - [[AMV 35]]: Redwing Blackbird; Sherwin Sleeves
 - [[AMV 36]]: Sherwin Sleeves, "House in Eden" (00:09)
 - [[AMV 37]]: Sherwin Sleeves, "House in Eden" (00:09); Skip Gorman, "Night Herding Song" (09:12)
@@ -1372,5 +1579,9 @@ Their own page: [Website](https://www.yolatengo.com)
 - [[amv_oldnumber7|Old Number 7]]: The Folk Implosion, "Natural One" (00:00); Harry Nilsson, "Best Friend" (30:03); Dr. Know (32:13); Fez Paul, "Ocean Dance" (38:04)
 - [[amv_oldnumber8|Old Number 8]]: Sherwin Sleeves, "song for David" (12:27); Sherwin Sleeves, "song for the Blowhard" (16:46)
 - [[amv_oldnumber9|Old Number 9]]: Sherwin Sleeves, "the Arctic song" (18:24)
+- [[amv_thebellwetherdispatch4|The Bellwether Dispatch 4]]: Al Jolson, "A Broken Doll" (00:00)
+- [[amv_thebellwetherdispatch5|The Bellwether Dispatch 5]]: The Peerless Quartet, "Is There Still Room for Me 'Neath the Old Apple Tree" (00:00)
+- [[amv_thebellwetherdispatch6|The Bellwether Dispatch 6]]: Marion Harris, "Don't Leave Me Daddy" (00:00)
+- [[amv_thebellwetherdispatch7|The Bellwether Dispatch 7]]: Henry Burr, "Good-Bye, Good Luck, God Bless You (Is All That I Can Say)" (00:00)
 - [[amv_thefingerprintsofthefallendown1montminny|The Fingerprints of the Fallen Down #1:  Montminny]]: Sherwin Sleeves, "The Fingerprints of the Fallen Down" (02:40)
 - [[amv_whisperpraymakeroomlive|Whisper, Pray, Make Room - Live]]: Sherwin Sleeves, "The Christmas Skater" (01:07); Sherwin Sleeves, "Whisper, Pray, Make Room" (25:07); Sherwin Sleeves, "The Girl in the Sack Cloth" (45:44); Sherwin Sleeves, "Hence I Lied" (60:05); Sherwin Sleeves, "Dr. Steve's "Weird Medicine" Theme" (66:26); Sherwin Sleeves, "Lost & Found" (74:58)

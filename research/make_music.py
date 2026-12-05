@@ -1,11 +1,11 @@
 """The wiki's music page: every song credited to or heard in the shows, and where it plays.
 Sources: research/music.json (credits from the show pages and posts) and the ♪ [Artist, "Song"] labels and lyric
 lines in research/fixed. Run after make_az.py:  python research/make_music.py  -> research/wiki2/pages/music.md"""
-import difflib, glob, json, os, re, urllib.parse
+import difflib, glob, json, os, re, unicodedata, urllib.parse
 from make_az import ep_link, PAGES, HERE
 
 LINE = re.compile(r"^\[(\d+:\d\d)\]\s?(.*)$")
-norm = lambda s: re.sub(r"[^a-z0-9]+", " ", (s or "").lower().replace("&", "and")).strip()
+norm = lambda s: re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFKD", (s or "").lower().replace("&", "and")).encode("ascii", "ignore").decode()).strip()   # "Sigur Rós" = "Sigur Ros"
 
 def ep_key(name):
     """'AMV09' -> 'amv:9', 'amv_oldnumber9' -> 'amv:oldnumber9' (a transcript's file name -> the key in music.json)."""
@@ -74,6 +74,7 @@ def build():
     songs = {}   # (artist, song) -> {episode: [times]}
     def add(artist, song, ep, t=None):
         artist = {"Corinna Repp": "Corrina Repp"}.get(artist.strip(), artist.strip())   # one artist, spelled two ways in the credits
+        artist = next((k for k in ARTIST_PAGES if norm(k) == norm(artist)), artist)      # Shazam's "Sigur Rós" -> the credits' "Sigur Ros"
         song = re.sub(r'^from\s+', '', (song or "").strip()).strip('"').strip()          # 'from "String Quartet, No. 9'
         k = (artist, song or None)
         same = next((x for x in songs if norm(x[0]) == norm(k[0]) and (tnorm(x[1]) == tnorm(k[1]) or not x[1] or not k[1])), None)

@@ -1,1 +1,1 @@
-- Music page: 100 of the 107 artists now link to their own page (official site first; Bandcamp, Instagram or label page where there is none; Wikipedia for historic acts). Corrina Repp links her Instagram.
+- Music: 31 more songs named in 11 shows that listed none (AMV 1, 2, 5, 26, 27, 28, 31 and Bellwether Dispatch 4-7), each matched by Shazam and checked against the lyrics; they show in the wiki, the player's Music list and read-along. 23 new artists link their own page.
